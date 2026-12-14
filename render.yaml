@@ -1,0 +1,13 @@
+# Render blueprint — one-click deploy of the Witness demo engine.
+# Sign up at render.com with GitHub, then: Dashboard → New → Blueprint → pick GC-WORK11/witness.
+# Free instance type. Cold start after idle spin-down takes ~1 minute.
+services:
+  - type: web
+    name: witness-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    healthCheckPath: /v1/deployment-meta
+    envVars:
+      - key: PORT
+        value: "10000"

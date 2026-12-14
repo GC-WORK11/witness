@@ -1,0 +1,8 @@
+# runtime requirement: Python 3.11+ — fastapi 0.168.0 and uvicorn 0.56.0 declare
+# requires-python >=3.11 in their official PyPI metadata; installing under 3.10 fails resolution.
+# (the SDK-only wheel witness_graph_sdk advertises 3.10+ separately and is not bound by this)
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+neo4j==6.4.1
+selfgraph==0.3.0  # verified: full receipts harness passes 4/4 against PyPI 0.3.0 wheel c65d1817 (match_edges carries from_label/skip/limit in both 0.3.0 and dev)
