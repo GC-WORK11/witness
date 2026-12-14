@@ -20,7 +20,7 @@ Reading: the graph signal survives the strongest non-graph pipeline. Adding a
 cross-encoder re-ranker to dense-only retrieval is the single largest
 documented lever in the literature, and graph-armed retrieval still beats that
 cascade by +2.5 nDCG@10 / +3.5 recall@10. Total margin over vector RAG
-dense-only: +12.6 nDCG@10 / +12.4 recall@10.
+dense-only: +12.5 nDCG@10 / +12.2 recall@10 for the graph-only cascade; +12.6 / +12.4 for the union-pool arm (numbers as printed, not rounded).
 
 ## Ceiling decomposition — where the margin actually comes from
 
