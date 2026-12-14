@@ -655,7 +655,7 @@ footer .fl{display:flex;gap:20px}
       </table>
     </figure>
 
-    <p class="small">Frozen byte-pinned artifacts and exact rerun commands: <span class="mono" style="font-size:0.9em">benchmark/hotpotqa/ce/</span> and <span class="mono" style="font-size:0.9em">benchmark/musique/frozen/</span> in the repository. Two scoring incidents during measurement — a content-index permutation and a stale-analysis overwrite — were caught by the validation suite and preserved in custody, documented in the audit-correction supplement.</p>
+    <p class="small">Frozen byte-pinned artifacts and exact rerun commands: <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/hotpotqa/ce"><span class="mono" style="font-size:0.9em">benchmark/hotpotqa/ce/</span></a> and <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/musique/frozen"><span class="mono" style="font-size:0.9em">benchmark/musique/frozen/</span></a> in the repository. Two scoring incidents during measurement — a content-index permutation and a stale-analysis overwrite — were caught by the validation suite and preserved in custody, documented in the <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/musique/audit-correction-supplement">audit-correction supplement</a>.</p>
   </section>
 
   <!-- correction economics -->
@@ -714,7 +714,7 @@ make -f benchmark/Makefile.hotpotqa-reproduce setup-python
 
 <span class="cm"># validate custody + recompute every published metric:</span>
 make eval</pre>
-    <p class="small">The HydraDB bounded-prefix replay re-executed the graph intervention through actual database reads and reproduced the frozen rankings exactly — 5,447/5,447 byte-identical, zero mismatches. Proof and artifact hashes: <span class="mono" style="font-size:0.9em">evidence/hydra-replay/INDEX.md</span>.</p>
+    <p class="small">The HydraDB bounded-prefix replay re-executed the graph intervention through actual database reads and reproduced the frozen rankings exactly — 5,447/5,447 byte-identical, zero mismatches. Proof and artifact hashes: <a href="https://github.com/GC-WORK11/witness/blob/master/evidence/hydra-replay/INDEX.md"><span class="mono" style="font-size:0.9em">evidence/hydra-replay/INDEX.md</span></a>.</p>
   </section>
 
   <!-- applications -->
@@ -739,14 +739,14 @@ make eval</pre>
 
   <section>
     <h2><span class="secno">5.</span>Install</h2>
-    <p>Requires a running HydraDB (or compatible bolt endpoint) and SelfGraph 0.3+. No vector index. No fixed catalog — start from an empty namespace with your own schema.</p>
+    <p>Requires a running <a href="https://github.com/hydra-db/hydradb">HydraDB</a> (or compatible bolt endpoint) and <a href="https://github.com/hydra-db/selfgraph">SelfGraph</a> 0.3+. No vector index. No fixed catalog — start from an empty namespace with your own schema.</p>
     <pre><span class="cm"># the distribution is witness-graph-sdk — never `pip install witness-sdk`,</span>
 <span class="cm"># that PyPI name belongs to an unrelated telemetry package:</span>
 pip install ./witness-sdk
 
 export WITNESS_TOKEN_FILE=/path/to/auth-token
 python -m witness.quickstart</pre>
-    <p class="small">The 60-second quickstart ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the unseen winner that surfaces, and undoes it — printing and asserting before/after/undo at each step.</p>
+    <p class="small">The <a href="https://github.com/GC-WORK11/witness/blob/master/witness-sdk/docs/quickstart.md">60-second quickstart</a> ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the unseen winner that surfaces, and undoes it — printing and asserting before/after/undo at each step.</p>
   </section>
 
   <footer>
@@ -774,6 +774,13 @@ python -m witness.quickstart</pre>
   });
   // fallback in case animationend is missed
   setTimeout(kill, 2900);
+  // click or keypress fast-forwards the entry
+  var skip = function(){
+    loader.style.animationDelay = '0s';
+    loader.style.animationDuration = '0.3s';
+  };
+  window.addEventListener('pointerdown', skip, {once:true});
+  window.addEventListener('keydown', skip, {once:true});
 })();
 </script>
 </body>
