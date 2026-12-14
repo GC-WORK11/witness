@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "detail": [
+        "ada lovelace",
+        "analytical engine",
+        "english mathematician",
+        "proposed mechanical computer"
+      ],
+      "name": "np-extraction-nonempty",
+      "ok": true
+    },
+    {
+      "detail": [
+        "ada lovelace",
+        "analytical engine",
+        "english mathematician",
+        "proposed mechanical computer"
+      ],
+      "name": "np-extraction-normalized",
+      "ok": true
+    },
+    {
+      "detail": {
+        "converged": true,
+        "iterations": 41,
+        "mass_sum": 1.0
+      },
+      "name": "reference-converged",
+      "ok": true
+    },
+    {
+      "detail": {
+        "actual_passage_mass": {
+          "0": 0.15555555555560607,
+          "1": 0.17777777777787881
+        },
+        "api": "FusionRetriever.search native extra_nodes",
+        "candidate_count": 2,
+        "expected_passage_mass": {
+          "0": 0.15555555555560607,
+          "1": 0.17777777777787881
+        },
+        "iterations": 41,
+        "passage_mass_max_abs_diff": 0.0,
+        "reference_iterations": 41,
+        "residual": 9.093975572582735e-13
+      },
+      "name": "production-converged",
+      "ok": true
+    },
+    {
+      "detail": {
+        "actual_passage_mass": {
+          "0": 0.15555555555560607,
+          "1": 0.17777777777787881
+        },
+        "api": "FusionRetriever.search native extra_nodes",
+        "candidate_count": 2,
+        "expected_passage_mass": {
+          "0": 0.15555555555560607,
+          "1": 0.17777777777787881
+        },
+        "iterations": 41,
+        "passage_mass_max_abs_diff": 0.0,
+        "reference_iterations": 41,
+        "residual": 9.093975572582735e-13
+      },
+      "name": "production-reference-small-graph-agreement",
+      "ok": true
+    },
+    {
+      "detail": [
+        {
+          "a": "x",
+          "b": 2
+        },
+        {
+          "a": "y",
+          "b": 1
+        }
+      ],
+      "name": "zstd-jsonl-roundtrip",
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "production_fusion_status": "ok-fusion-retriever-native-extra-nodes",
+  "qrels_accessed": false,
+  "schema_version": "witness-scaling-smoke-test-v2-native-extra-nodes",
+  "seconds": 1.4238652329950128,
+  "synthetic_only": true,
+  "test_accessed": false
+}

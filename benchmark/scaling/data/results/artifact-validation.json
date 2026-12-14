@@ -1,0 +1,240 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "rows": 100000,
+        "unique_ids": 100000,
+        "unique_ordinals": 100000,
+        "utf8_title_text_bytes": 29086599
+      },
+      "name": "sample-100k-contiguous-unique",
+      "ok": true
+    },
+    {
+      "detail": {
+        "rows": 100000
+      },
+      "name": "passage-nps-contiguous-sorted-unique",
+      "ok": true
+    },
+    {
+      "detail": {
+        "edge_rows": 11394,
+        "expected_edges": 11394,
+        "finite": true,
+        "nnz_ok": true,
+        "positive": true,
+        "size": 1000,
+        "symmetric": true,
+        "transition_column_mass_ok": true
+      },
+      "name": "graph-1000-csr-structural-invariants",
+      "ok": true
+    },
+    {
+      "detail": {
+        "roles": {
+          "measure": 128,
+          "warmup": 16
+        },
+        "rows": 144
+      },
+      "name": "seeds-1000-count-range-role",
+      "ok": true
+    },
+    {
+      "detail": {
+        "iteration_mismatch": 0,
+        "positive_passage_count_mismatch": 0,
+        "production_semantics_bad": 0,
+        "query_mismatch": 0,
+        "residual_max_abs_diff": 1.6543612251060553e-24,
+        "rows_each": [
+          128,
+          128
+        ],
+        "top_passage_order_mismatch": 0,
+        "top_passage_score_max_abs_diff": 1.6653345369377348e-16,
+        "top_score_tolerance": 1e-10
+      },
+      "name": "measurement-1000-scipy-production-ppr-agreement",
+      "ok": true
+    },
+    {
+      "detail": {
+        "edge_rows": 116903,
+        "expected_edges": 116903,
+        "finite": true,
+        "nnz_ok": true,
+        "positive": true,
+        "size": 10000,
+        "symmetric": true,
+        "transition_column_mass_ok": true
+      },
+      "name": "graph-10000-csr-structural-invariants",
+      "ok": true
+    },
+    {
+      "detail": {
+        "roles": {
+          "measure": 128,
+          "warmup": 16
+        },
+        "rows": 144
+      },
+      "name": "seeds-10000-count-range-role",
+      "ok": true
+    },
+    {
+      "detail": {
+        "iteration_mismatch": 0,
+        "positive_passage_count_mismatch": 0,
+        "production_semantics_bad": 0,
+        "query_mismatch": 0,
+        "residual_max_abs_diff": 9.605060799926922e-18,
+        "rows_each": [
+          128,
+          128
+        ],
+        "top_passage_order_mismatch": 0,
+        "top_passage_score_max_abs_diff": 2.220446049250313e-16,
+        "top_score_tolerance": 1e-10
+      },
+      "name": "measurement-10000-scipy-production-ppr-agreement",
+      "ok": true
+    },
+    {
+      "detail": {
+        "edge_rows": 591996,
+        "expected_edges": 591996,
+        "finite": true,
+        "nnz_ok": true,
+        "positive": true,
+        "size": 50000,
+        "symmetric": true,
+        "transition_column_mass_ok": true
+      },
+      "name": "graph-50000-csr-structural-invariants",
+      "ok": true
+    },
+    {
+      "detail": {
+        "roles": {
+          "measure": 128,
+          "warmup": 16
+        },
+        "rows": 144
+      },
+      "name": "seeds-50000-count-range-role",
+      "ok": true
+    },
+    {
+      "detail": {
+        "iteration_mismatch": 0,
+        "positive_passage_count_mismatch": 0,
+        "production_semantics_bad": 0,
+        "query_mismatch": 0,
+        "residual_max_abs_diff": 2.804720972111306e-17,
+        "rows_each": [
+          128,
+          128
+        ],
+        "top_passage_order_mismatch": 0,
+        "top_passage_score_max_abs_diff": 2.220446049250313e-16,
+        "top_score_tolerance": 1e-10
+      },
+      "name": "measurement-50000-scipy-production-ppr-agreement",
+      "ok": true
+    },
+    {
+      "detail": {
+        "edge_rows": 1180451,
+        "expected_edges": 1180451,
+        "finite": true,
+        "nnz_ok": true,
+        "positive": true,
+        "size": 100000,
+        "symmetric": true,
+        "transition_column_mass_ok": true
+      },
+      "name": "graph-100000-csr-structural-invariants",
+      "ok": true
+    },
+    {
+      "detail": {
+        "roles": {
+          "measure": 128,
+          "warmup": 16
+        },
+        "rows": 144
+      },
+      "name": "seeds-100000-count-range-role",
+      "ok": true
+    },
+    {
+      "detail": {
+        "iteration_mismatch": 0,
+        "positive_passage_count_mismatch": 0,
+        "production_semantics_bad": 0,
+        "query_mismatch": 0,
+        "residual_max_abs_diff": 5.755205230224869e-17,
+        "rows_each": [
+          128,
+          128
+        ],
+        "top_passage_order_mismatch": 0,
+        "top_passage_score_max_abs_diff": 7.771561172376096e-16,
+        "top_score_tolerance": 1e-10
+      },
+      "name": "measurement-100000-scipy-production-ppr-agreement",
+      "ok": true
+    },
+    {
+      "detail": {
+        "distinct_module_hashes": [
+          "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df"
+        ],
+        "distinct_production_modes": [
+          "fusion-retriever-native-extra-nodes-explicit-seeds"
+        ],
+        "states": [
+          {
+            "homogeneous_id_adaptation": false,
+            "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+            "native_heterogeneous_extra_nodes": true,
+            "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+            "size": 1000
+          },
+          {
+            "homogeneous_id_adaptation": false,
+            "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+            "native_heterogeneous_extra_nodes": true,
+            "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+            "size": 10000
+          },
+          {
+            "homogeneous_id_adaptation": false,
+            "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+            "native_heterogeneous_extra_nodes": true,
+            "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+            "size": 50000
+          },
+          {
+            "homogeneous_id_adaptation": false,
+            "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+            "native_heterogeneous_extra_nodes": true,
+            "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+            "size": 100000
+          }
+        ]
+      },
+      "name": "production-module-native-mode-consistent-across-sizes",
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "qrels_accessed": false,
+  "schema_version": "witness-scaling-artifact-validation-v2-native-extra-nodes",
+  "seconds": 3.6081758820000687,
+  "test_accessed": false
+}

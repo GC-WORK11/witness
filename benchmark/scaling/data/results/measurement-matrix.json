@@ -1,0 +1,1047 @@
+{
+  "artifacts": {
+    "measurement_summary_csv": {
+      "bytes": 1777,
+      "path": "data/results/measurement-summary.csv",
+      "sha256": "13bd5747753e71be81f508d360690fc9a3f69e83a0c404e6604434ea8f7cad17"
+    }
+  },
+  "cells": [
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 132022,
+          "path": "data/results/measurements/n001000/scipy-precomputed-csr-perquery.jsonl",
+          "sha256": "8e7486cddde25b27b79a3ca827a6cd07ffa46367288705e83721ea14404dadfb"
+        },
+        "stderr_log": {
+          "bytes": 1370,
+          "path": "logs/measurements/n001000-scipy-precomputed-csr.stderr.log",
+          "sha256": "5270d17acf6be7d89180a6e1f82d899c4796c9a6ff5da468d32eec3b55d5872d"
+        },
+        "stdout_log": {
+          "bytes": 154,
+          "path": "logs/measurements/n001000-scipy-precomputed-csr.stdout.log",
+          "sha256": "545051301fe02d32dcfcf00ae0235fef31186b23679df35691b18a78ffea8481"
+        },
+        "summary": {
+          "bytes": 1995,
+          "path": "data/results/measurements/n001000/scipy-precomputed-csr-summary.json",
+          "sha256": "173b5be2c1e01b2ab08ab2b4cf6aa213fb11bbe0c8afecec97d8b0b09e4ff0de"
+        }
+      },
+      "child_ru_maxrss_kib_self": 53248,
+      "child_seconds": {
+        "measurement_loop": 0.3866273050007294,
+        "setup_load": 0.0015482029994018376,
+        "total_child": 0.3902892510013771
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n001000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n001000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "scipy-precomputed-csr",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/scipy-precomputed-csr-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/scipy-precomputed-csr-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 53504,
+      "graph_counts": {
+        "bipartite_density": 0.0012487943884261288,
+        "directed_csr_nonzeros": 22788,
+        "noun_phrase_nodes": 9124,
+        "passage_nodes": 1000,
+        "total_nodes": 10124,
+        "undirected_incidence_edges": 11394
+      },
+      "implementation": "scipy-precomputed-csr",
+      "implementation_boundary": "scipy reference loop with prenormalized transition transpose; excludes per-query matrix normalization",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 3.920264,
+        "mean": 2.3120980703124987,
+        "min": 1.999026,
+        "p50": 2.249724,
+        "p90": 2.493707,
+        "p95": 2.93608,
+        "p99": 3.80208,
+        "stddev_population": 0.2745115151343605
+      },
+      "loaded_matrix_array_bytes": 313956,
+      "nominal_passages": 1000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/scipy-precomputed-csr-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 104,
+          "fallback_passage": 40
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 8.0,
+        "mean": 1.5546875,
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 4.0,
+        "stddev_population": 0.9906484125782214
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n001000-scipy-precomputed-csr.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n001000-scipy-precomputed-csr.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/scipy-precomputed-csr-summary.json",
+      "wall_seconds_parent": 0.6741819160015439,
+      "witness_fusion": {
+        "used": false
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 129442,
+          "path": "data/results/measurements/n001000/witness-fusion-perquery.jsonl",
+          "sha256": "114bdb83001917cec09d44ec0c5b79c3c3a7e23ae538d4999bd09b89e7a42174"
+        },
+        "stderr_log": {
+          "bytes": 1350,
+          "path": "logs/measurements/n001000-witness-fusion.stderr.log",
+          "sha256": "ff3df542e8f5a12aae467cb75dd710b8903565a473464240ebcddb10ce3b0ab0"
+        },
+        "stdout_log": {
+          "bytes": 147,
+          "path": "logs/measurements/n001000-witness-fusion.stdout.log",
+          "sha256": "5b3c481391b1a9263928dd68c34728f478eb4395e3dd7c83bcbdcfb1bb49f304"
+        },
+        "summary": {
+          "bytes": 2912,
+          "path": "data/results/measurements/n001000/witness-fusion-summary.json",
+          "sha256": "a9a6bd913a15fee490a2981c1bb4b8fa65dfbb89dec4e0ec8d688df8ffc427e8"
+        }
+      },
+      "child_ru_maxrss_kib_self": 65680,
+      "child_seconds": {
+        "measurement_loop": 0.5001093379978556,
+        "setup_load": 0.13612494800327113,
+        "total_child": 0.6380190889976802
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n001000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n001000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "witness-fusion",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/witness-fusion-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/witness-fusion-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 65680,
+      "graph_counts": {
+        "bipartite_density": 0.0012487943884261288,
+        "directed_csr_nonzeros": 22788,
+        "noun_phrase_nodes": 9124,
+        "passage_nodes": 1000,
+        "total_nodes": 10124,
+        "undirected_incidence_edges": 11394
+      },
+      "implementation": "witness-fusion",
+      "implementation_boundary": "production public FusionRetriever.search explicit-seed path over the exact native passage/NP extra_nodes bipartite graph; warmup builds/caches transition matrix, per-query timing includes public search seed validation, PPR, positive-passage extraction, and default-depth result construction (depth=100, top_k=10)",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 5.286194,
+        "mean": 3.3815373203124994,
+        "min": 2.409685,
+        "p50": 3.177378,
+        "p90": 4.21448,
+        "p95": 4.610598,
+        "p99": 5.010388,
+        "stddev_population": 0.535443517621781
+      },
+      "loaded_matrix_array_bytes": 313956,
+      "nominal_passages": 1000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/witness-fusion-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 104,
+          "fallback_passage": 40
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 8.0,
+        "mean": 1.5546875,
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 4.0,
+        "stddev_population": 0.9906484125782214
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n001000-witness-fusion.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n001000-witness-fusion.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n001000/witness-fusion-summary.json",
+      "wall_seconds_parent": 0.92203361299471,
+      "witness_fusion": {
+        "heterogeneous_adaptation": false,
+        "heterogeneous_adaptation_note": "native extra_nodes semantics: passages are the only constructor passages/retrievable units; normalized NP nodes are non-retrievable extra graph nodes. Exact bipartite nodes/edges and explicit seed masses are unchanged.",
+        "homogeneous_id_adaptation": false,
+        "module_file": "/home/ubuntu/repos/witness/witness-sdk/witness/fusion.py",
+        "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+        "native_heterogeneous_extra_nodes": true,
+        "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+        "public_api": "witness.fusion.FusionRetriever.search with explicit lexical_seeds",
+        "used": true
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 135018,
+          "path": "data/results/measurements/n010000/scipy-precomputed-csr-perquery.jsonl",
+          "sha256": "380d8606d31368789ba8fe73aaf11a273db43325db35334e67134d0093be323f"
+        },
+        "stderr_log": {
+          "bytes": 1372,
+          "path": "logs/measurements/n010000-scipy-precomputed-csr.stderr.log",
+          "sha256": "cbf47ce3619a944c8e874d1ef83bdc6f84eb1a7a947df30efe3817ba553595e2"
+        },
+        "stdout_log": {
+          "bytes": 155,
+          "path": "logs/measurements/n010000-scipy-precomputed-csr.stdout.log",
+          "sha256": "16dd7f9175d8a4d21226735b44d8c958d34e87310d56bfbb2cea623dc9de3df4"
+        },
+        "summary": {
+          "bytes": 2005,
+          "path": "data/results/measurements/n010000/scipy-precomputed-csr-summary.json",
+          "sha256": "7c6cbfb20932255af61117e178c0ce5635bbb98f887e5150bca73a3bbf805cca"
+        }
+      },
+      "child_ru_maxrss_kib_self": 63248,
+      "child_seconds": {
+        "measurement_loop": 4.014364755006682,
+        "setup_load": 0.006480021002062131,
+        "total_child": 4.0231627510002
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n010000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n010000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "scipy-precomputed-csr",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/scipy-precomputed-csr-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/scipy-precomputed-csr-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 63248,
+      "graph_counts": {
+        "bipartite_density": 0.00015874932102118413,
+        "directed_csr_nonzeros": 233806,
+        "noun_phrase_nodes": 73640,
+        "passage_nodes": 10000,
+        "total_nodes": 83640,
+        "undirected_incidence_edges": 116903
+      },
+      "implementation": "scipy-precomputed-csr",
+      "implementation_boundary": "scipy reference loop with prenormalized transition transpose; excludes per-query matrix normalization",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 26.658472,
+        "mean": 24.608807226562504,
+        "min": 23.665405,
+        "p50": 24.467037,
+        "p90": 25.582255,
+        "p95": 25.872411,
+        "p99": 26.559953,
+        "stddev_population": 0.6574657097473343
+      },
+      "loaded_matrix_array_bytes": 3140236,
+      "nominal_passages": 10000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/scipy-precomputed-csr-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 120,
+          "fallback_passage": 24
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 11.0,
+        "mean": 2.171875,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 4.0,
+        "p95": 5.0,
+        "p99": 7.0,
+        "stddev_population": 1.5416578687812026
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n010000-scipy-precomputed-csr.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n010000-scipy-precomputed-csr.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/scipy-precomputed-csr-summary.json",
+      "wall_seconds_parent": 4.304650972997479,
+      "witness_fusion": {
+        "used": false
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 132324,
+          "path": "data/results/measurements/n010000/witness-fusion-perquery.jsonl",
+          "sha256": "f33c4b2a6d0c88c9977402edb28ab53f0e83f05aac9cc641f6357d10499b9817"
+        },
+        "stderr_log": {
+          "bytes": 1352,
+          "path": "logs/measurements/n010000-witness-fusion.stderr.log",
+          "sha256": "d96b3fb510871fa3da8e948e63840a2c4bd865d8cb697ee3b7af3876281cbb0f"
+        },
+        "stdout_log": {
+          "bytes": 149,
+          "path": "logs/measurements/n010000-witness-fusion.stdout.log",
+          "sha256": "fcef9f9abea73b0d1cabc08336b76a78d8476090c6e356712979369910cf33f0"
+        },
+        "summary": {
+          "bytes": 2924,
+          "path": "data/results/measurements/n010000/witness-fusion-summary.json",
+          "sha256": "42a5d111b063039b07d5b36c3501887528a1319de0e230c90ef5b1aa03a7be1a"
+        }
+      },
+      "child_ru_maxrss_kib_self": 178884,
+      "child_seconds": {
+        "measurement_loop": 4.331842380997841,
+        "setup_load": 1.4182152950015734,
+        "total_child": 5.752030392999586
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n010000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n010000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "witness-fusion",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/witness-fusion-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/witness-fusion-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 178884,
+      "graph_counts": {
+        "bipartite_density": 0.00015874932102118413,
+        "directed_csr_nonzeros": 233806,
+        "noun_phrase_nodes": 73640,
+        "passage_nodes": 10000,
+        "total_nodes": 83640,
+        "undirected_incidence_edges": 116903
+      },
+      "implementation": "witness-fusion",
+      "implementation_boundary": "production public FusionRetriever.search explicit-seed path over the exact native passage/NP extra_nodes bipartite graph; warmup builds/caches transition matrix, per-query timing includes public search seed validation, PPR, positive-passage extraction, and default-depth result construction (depth=100, top_k=10)",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 32.285619,
+        "mean": 29.531507781249985,
+        "min": 28.87073,
+        "p50": 29.253951,
+        "p90": 30.604233,
+        "p95": 31.035679,
+        "p99": 31.938262,
+        "stddev_population": 0.6723620954170748
+      },
+      "loaded_matrix_array_bytes": 3140236,
+      "nominal_passages": 10000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/witness-fusion-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 120,
+          "fallback_passage": 24
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 11.0,
+        "mean": 2.171875,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 4.0,
+        "p95": 5.0,
+        "p99": 7.0,
+        "stddev_population": 1.5416578687812026
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n010000-witness-fusion.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n010000-witness-fusion.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n010000/witness-fusion-summary.json",
+      "wall_seconds_parent": 6.044838082001661,
+      "witness_fusion": {
+        "heterogeneous_adaptation": false,
+        "heterogeneous_adaptation_note": "native extra_nodes semantics: passages are the only constructor passages/retrievable units; normalized NP nodes are non-retrievable extra graph nodes. Exact bipartite nodes/edges and explicit seed masses are unchanged.",
+        "homogeneous_id_adaptation": false,
+        "module_file": "/home/ubuntu/repos/witness/witness-sdk/witness/fusion.py",
+        "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+        "native_heterogeneous_extra_nodes": true,
+        "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+        "public_api": "witness.fusion.FusionRetriever.search with explicit lexical_seeds",
+        "used": true
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 137259,
+          "path": "data/results/measurements/n050000/scipy-precomputed-csr-perquery.jsonl",
+          "sha256": "3c9af145876c7a209f4f4841738e38bdb09c9e2230622a21d5b9db82677649ad"
+        },
+        "stderr_log": {
+          "bytes": 1375,
+          "path": "logs/measurements/n050000-scipy-precomputed-csr.stderr.log",
+          "sha256": "18bc7ac2b2438104808a326f2f4d2ca31083dc0f7968667ecc7574b55af4bd51"
+        },
+        "stdout_log": {
+          "bytes": 156,
+          "path": "logs/measurements/n050000-scipy-precomputed-csr.stdout.log",
+          "sha256": "bfb9fbf15e342b73f2596c62945a5bf7c5fec626e051c7367b83edfd0d21e1f7"
+        },
+        "summary": {
+          "bytes": 2016,
+          "path": "data/results/measurements/n050000/scipy-precomputed-csr-summary.json",
+          "sha256": "49a648791608dba8f579bb146630aa8de8ebae1360b5704911aa3f901d67badd"
+        }
+      },
+      "child_ru_maxrss_kib_self": 92344,
+      "child_seconds": {
+        "measurement_loop": 37.28412039500108,
+        "setup_load": 0.022342193995427806,
+        "total_child": 37.30883971100411
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n050000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n050000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "scipy-precomputed-csr",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/scipy-precomputed-csr-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/scipy-precomputed-csr-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 92344,
+      "graph_counts": {
+        "bipartite_density": 3.916845859164621e-05,
+        "directed_csr_nonzeros": 1183992,
+        "noun_phrase_nodes": 302282,
+        "passage_nodes": 50000,
+        "total_nodes": 352282,
+        "undirected_incidence_edges": 591996
+      },
+      "implementation": "scipy-precomputed-csr",
+      "implementation_boundary": "scipy reference loop with prenormalized transition transpose; excludes per-query matrix normalization",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 288.966126,
+        "mean": 242.58957814062492,
+        "min": 234.157016,
+        "p50": 240.803419,
+        "p90": 248.004861,
+        "p95": 258.109104,
+        "p99": 277.952898,
+        "stddev_population": 7.3656623982770375
+      },
+      "loaded_matrix_array_bytes": 15617036,
+      "nominal_passages": 50000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/scipy-precomputed-csr-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 130,
+          "fallback_passage": 14
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 12.0,
+        "mean": 2.578125,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 5.0,
+        "p95": 6.0,
+        "p99": 9.0,
+        "stddev_population": 1.8691967484390186
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n050000-scipy-precomputed-csr.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n050000-scipy-precomputed-csr.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/scipy-precomputed-csr-summary.json",
+      "wall_seconds_parent": 37.59776590500405,
+      "witness_fusion": {
+        "used": false
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 134028,
+          "path": "data/results/measurements/n050000/witness-fusion-perquery.jsonl",
+          "sha256": "7d4ce83cf7956f65dd0ff4f0be1ef7cbab2ce1ea8f41b90626dd6f64e68faa9b"
+        },
+        "stderr_log": {
+          "bytes": 1354,
+          "path": "logs/measurements/n050000-witness-fusion.stderr.log",
+          "sha256": "d848b64e96bc8705bfe8ba9eb195e315178e1a80d72d5a5db0e24aa2f422ee3b"
+        },
+        "stdout_log": {
+          "bytes": 150,
+          "path": "logs/measurements/n050000-witness-fusion.stdout.log",
+          "sha256": "92bf6b375bb26e8055b7544d625b135a032abaa1ef7731371ce1cb2e74962d5b"
+        },
+        "summary": {
+          "bytes": 2931,
+          "path": "data/results/measurements/n050000/witness-fusion-summary.json",
+          "sha256": "d433ee52e75cedffecd820bcc2e9c1e840ec72bd23b36c1fff3c1c8b9445cae0"
+        }
+      },
+      "child_ru_maxrss_kib_self": 648356,
+      "child_seconds": {
+        "measurement_loop": 26.69917543999327,
+        "setup_load": 8.13980346700555,
+        "total_child": 34.84124047399382
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n050000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n050000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "witness-fusion",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/witness-fusion-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/witness-fusion-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 648356,
+      "graph_counts": {
+        "bipartite_density": 3.916845859164621e-05,
+        "directed_csr_nonzeros": 1183992,
+        "noun_phrase_nodes": 302282,
+        "passage_nodes": 50000,
+        "total_nodes": 352282,
+        "undirected_incidence_edges": 591996
+      },
+      "implementation": "witness-fusion",
+      "implementation_boundary": "production public FusionRetriever.search explicit-seed path over the exact native passage/NP extra_nodes bipartite graph; warmup builds/caches transition matrix, per-query timing includes public search seed validation, PPR, positive-passage extraction, and default-depth result construction (depth=100, top_k=10)",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 217.013493,
+        "mean": 184.65259831249995,
+        "min": 176.989591,
+        "p50": 183.267766,
+        "p90": 190.380052,
+        "p95": 193.747328,
+        "p99": 204.552028,
+        "stddev_population": 5.300408620724246
+      },
+      "loaded_matrix_array_bytes": 15617036,
+      "nominal_passages": 50000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/witness-fusion-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 130,
+          "fallback_passage": 14
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 12.0,
+        "mean": 2.578125,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 5.0,
+        "p95": 6.0,
+        "p99": 9.0,
+        "stddev_population": 1.8691967484390186
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n050000-witness-fusion.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n050000-witness-fusion.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n050000/witness-fusion-summary.json",
+      "wall_seconds_parent": 35.15307938100159,
+      "witness_fusion": {
+        "heterogeneous_adaptation": false,
+        "heterogeneous_adaptation_note": "native extra_nodes semantics: passages are the only constructor passages/retrievable units; normalized NP nodes are non-retrievable extra graph nodes. Exact bipartite nodes/edges and explicit seed masses are unchanged.",
+        "homogeneous_id_adaptation": false,
+        "module_file": "/home/ubuntu/repos/witness/witness-sdk/witness/fusion.py",
+        "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+        "native_heterogeneous_extra_nodes": true,
+        "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+        "public_api": "witness.fusion.FusionRetriever.search with explicit lexical_seeds",
+        "used": true
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 137371,
+          "path": "data/results/measurements/n100000/scipy-precomputed-csr-perquery.jsonl",
+          "sha256": "f3d48a05b13177c3c2f2cf8b56e27e7850e35ca48438ab524835fde0aab96fc6"
+        },
+        "stderr_log": {
+          "bytes": 1378,
+          "path": "logs/measurements/n100000-scipy-precomputed-csr.stderr.log",
+          "sha256": "558820056f96e0ba8c7ce464b36a09fc4ca6e36510de66f55661875c48690bf4"
+        },
+        "stdout_log": {
+          "bytes": 156,
+          "path": "logs/measurements/n100000-scipy-precomputed-csr.stdout.log",
+          "sha256": "efd5ada04a5abde7d0127352b6d2cbd1b93399d945d7f37eb2f068d86f834d0c"
+        },
+        "summary": {
+          "bytes": 2020,
+          "path": "data/results/measurements/n100000/scipy-precomputed-csr-summary.json",
+          "sha256": "4da5fc95d915d78fcedd56804c21f3cf890f927685a27b892e31b9b3cd6a6ef7"
+        }
+      },
+      "child_ru_maxrss_kib_self": 133044,
+      "child_seconds": {
+        "measurement_loop": 82.74242901300022,
+        "setup_load": 0.039970566002011765,
+        "total_child": 82.78495206099615
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n100000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n100000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "scipy-precomputed-csr",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/scipy-precomputed-csr-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/scipy-precomputed-csr-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 133044,
+      "graph_counts": {
+        "bipartite_density": 2.163424602301884e-05,
+        "directed_csr_nonzeros": 2360902,
+        "noun_phrase_nodes": 545640,
+        "passage_nodes": 100000,
+        "total_nodes": 645640,
+        "undirected_incidence_edges": 1180451
+      },
+      "implementation": "scipy-precomputed-csr",
+      "implementation_boundary": "scipy reference loop with prenormalized transition transpose; excludes per-query matrix normalization",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 590.632621,
+        "mean": 538.2433978515623,
+        "min": 511.185417,
+        "p50": 537.364975,
+        "p90": 556.343236,
+        "p95": 564.359534,
+        "p99": 585.854577,
+        "stddev_population": 15.603319826967779
+      },
+      "loaded_matrix_array_bytes": 30913388,
+      "nominal_passages": 100000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/scipy-precomputed-csr-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 137,
+          "fallback_passage": 7
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 14.0,
+        "mean": 2.6953125,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 5.0,
+        "p95": 6.0,
+        "p99": 10.0,
+        "stddev_population": 2.0293109735434216
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n100000-scipy-precomputed-csr.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n100000-scipy-precomputed-csr.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/scipy-precomputed-csr-summary.json",
+      "wall_seconds_parent": 83.07904359099484,
+      "witness_fusion": {
+        "used": false
+      }
+    },
+    {
+      "artifact_hashes": {
+        "perquery": {
+          "bytes": 134227,
+          "path": "data/results/measurements/n100000/witness-fusion-perquery.jsonl",
+          "sha256": "43674b80ce3940ded585240f97ec123962e5c9c4568ff3d6ceafa3068c639b82"
+        },
+        "stderr_log": {
+          "bytes": 1356,
+          "path": "logs/measurements/n100000-witness-fusion.stderr.log",
+          "sha256": "56395dde175f54fb6e8eb15870c5f78083de9b1949d03b9707287c91d8e90521"
+        },
+        "stdout_log": {
+          "bytes": 150,
+          "path": "logs/measurements/n100000-witness-fusion.stdout.log",
+          "sha256": "560bc48c14c9feee56f6b27e719d4c91309e06e42dcbed60371dd7a1b5401de9"
+        },
+        "summary": {
+          "bytes": 2936,
+          "path": "data/results/measurements/n100000/witness-fusion-summary.json",
+          "sha256": "5fb62f8f4d904e891b104930547cb748517d5ed2792a3e01705708ff3ccb149d"
+        }
+      },
+      "child_ru_maxrss_kib_self": 1190340,
+      "child_seconds": {
+        "measurement_loop": 65.15414066400263,
+        "setup_load": 17.14867332099675,
+        "total_child": 82.30518284899881
+      },
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+        "/home/ubuntu/repos/witness/benchmark/scaling/scripts/measure_ppr_child.py",
+        "--graph-dir",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/graphs/n100000",
+        "--seeds",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/seeds/n100000/query-ppr-seeds.jsonl.zst",
+        "--implementation",
+        "witness-fusion",
+        "--damping",
+        "0.5",
+        "--tolerance",
+        "1e-08",
+        "--max-iterations",
+        "100",
+        "--out-perquery",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/witness-fusion-perquery.jsonl",
+        "--out-summary",
+        "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/witness-fusion-summary.json"
+      ],
+      "converged_count": 128,
+      "gnu_time_maxrss_kib": 1190340,
+      "graph_counts": {
+        "bipartite_density": 2.163424602301884e-05,
+        "directed_csr_nonzeros": 2360902,
+        "noun_phrase_nodes": 545640,
+        "passage_nodes": 100000,
+        "total_nodes": 645640,
+        "undirected_incidence_edges": 1180451
+      },
+      "implementation": "witness-fusion",
+      "implementation_boundary": "production public FusionRetriever.search explicit-seed path over the exact native passage/NP extra_nodes bipartite graph; warmup builds/caches transition matrix, per-query timing includes public search seed validation, PPR, positive-passage extraction, and default-depth result construction (depth=100, top_k=10)",
+      "iterations": {
+        "count": 128,
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "stddev_population": 0.0
+      },
+      "latency_ms": {
+        "count": 128,
+        "max": 492.010401,
+        "mean": 451.6351366328124,
+        "min": 438.036446,
+        "p50": 451.765899,
+        "p90": 461.162007,
+        "p95": 466.884043,
+        "p99": 487.122805,
+        "stddev_population": 8.886587618936035
+      },
+      "loaded_matrix_array_bytes": 30913388,
+      "nominal_passages": 100000,
+      "not_converged_count": 0,
+      "perquery_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/witness-fusion-perquery.jsonl",
+      "query_workload": {
+        "measured_count": 128,
+        "seed_kind_counts_all_queries": {
+          "exact_np": 137,
+          "fallback_passage": 7
+        },
+        "warmup_count": 16
+      },
+      "returncode": 0,
+      "seed_node_count": {
+        "count": 128,
+        "max": 14.0,
+        "mean": 2.6953125,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 5.0,
+        "p95": 6.0,
+        "p99": 10.0,
+        "stddev_population": 2.0293109735434216
+      },
+      "status": "ok",
+      "stderr_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n100000-witness-fusion.stderr.log",
+      "stdout_log": "/home/ubuntu/repos/witness/benchmark/scaling/logs/measurements/n100000-witness-fusion.stdout.log",
+      "summary_path": "/home/ubuntu/repos/witness/benchmark/scaling/data/results/measurements/n100000/witness-fusion-summary.json",
+      "wall_seconds_parent": 82.6364482229983,
+      "witness_fusion": {
+        "heterogeneous_adaptation": false,
+        "heterogeneous_adaptation_note": "native extra_nodes semantics: passages are the only constructor passages/retrievable units; normalized NP nodes are non-retrievable extra graph nodes. Exact bipartite nodes/edges and explicit seed masses are unchanged.",
+        "homogeneous_id_adaptation": false,
+        "module_file": "/home/ubuntu/repos/witness/witness-sdk/witness/fusion.py",
+        "module_sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df",
+        "native_heterogeneous_extra_nodes": true,
+        "production_mode": "fusion-retriever-native-extra-nodes-explicit-seeds",
+        "public_api": "witness.fusion.FusionRetriever.search with explicit lexical_seeds",
+        "used": true
+      }
+    }
+  ],
+  "environment_artifact": {
+    "bytes": 2532,
+    "path": "data/results/environment.json",
+    "sha256": "041edaf72d5b8d03f4a43fdaee34f85a0bed0a3a07f3391e2584140066e87763"
+  },
+  "fusion_changed_during_measurement": false,
+  "fusion_end_state": {
+    "bytes": 92819,
+    "exists": true,
+    "mtime_epoch": 1797270870.968151,
+    "sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df"
+  },
+  "fusion_wait": {
+    "polls": 37,
+    "stable_for_seconds": 180.01983853300044,
+    "state": {
+      "bytes": 92819,
+      "exists": true,
+      "mtime_epoch": 1797270870.968151,
+      "sha256": "91631f9351022fd5e40be1df92e4650008232edf35733a1c1947d115b1f6e4df"
+    },
+    "status": "stable",
+    "wait_seconds": 180.02031459999853
+  },
+  "latency_methodology": "Per-query latency uses time.perf_counter_ns around exactly one PPR call after 16 warmup queries. Seed lookup/extraction and graph loading are outside the timed region. Reported distributions are across 128 distinct train queries, not repeated means only.",
+  "memory_methodology": "Each cell is a fresh Python child launched through /usr/bin/time -v. gnu_time_maxrss_kib is the child process maximum resident set size over graph load plus all warmup/measured PPR calls. It is not a steady-state or per-query allocation measurement.",
+  "parameters": {
+    "damping": 0.5,
+    "implementations_executed": [
+      "scipy-precomputed-csr",
+      "witness-fusion"
+    ],
+    "implementations_requested": [
+      "scipy-precomputed-csr",
+      "witness-fusion"
+    ],
+    "max_iterations": 100,
+    "sizes": [
+      1000,
+      10000,
+      50000,
+      100000
+    ],
+    "thread_environment_for_children": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "tolerance": 1e-08
+  },
+  "schema_version": "witness-scaling-measurement-matrix-v1",
+  "seconds": 430.48130599199794,
+  "split_policy": {
+    "qrels_accessed": false,
+    "queries": "train only",
+    "test_accessed": false
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "witness-scaling-config-v1",
+  "split_policy": {
+    "corpus": "pinned public HotpotQA BEIR corpus passages",
+    "queries": "train split only",
+    "test": "never downloaded, opened, sampled, or scored",
+    "qrels": "never opened or used for generation, sampling, seed selection, or measurement"
+  },
+  "corpus": {
+    "base": "data/beir-cohere/hotpotqa-src/hotpotqa",
+    "expected_rows": 5233329,
+    "nominal_sizes": [
+      1000,
+      10000,
+      50000,
+      100000
+    ],
+    "max_sample_passages": 100000,
+    "sample_selection_domain": "witness-scaling-hotpotqa-passage-sample-v1",
+    "sample_method": "ascending SHA256(domain || NUL || little-endian uint64 canonical corpus ordinal), nested prefixes"
+  },
+  "acquisition": {
+    "train_queries_url_revision": "f018922a46a51388348a307ec2fef28019a33026",
+    "train_queries_sha256": "00ee23b7ded32894a385ee61b6f113a49d1c9ce55ab5540185d1985304542240"
+  },
+  "extraction": {
+    "nltk_version": "3.10.4",
+    "nltk_wheel_sha256": "769ba5413f265b7d3e87cd163cc28efa01e29eeef8bb6080bc907949d9fcfb51",
+    "tagger_resource": "averaged_perceptron_tagger_eng",
+    "tagger_zip_sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+    "max_np_tokens": 12,
+    "workers": 16,
+    "chunk_size": 128
+  },
+  "query_workload": {
+    "selection_domain": "witness-scaling-hotpotqa-train-query-workload-v1",
+    "warmup_count": 16,
+    "measure_count": 128
+  },
+  "ppr": {
+    "implementations": [
+      "scipy-precomputed-csr",
+      "witness-fusion"
+    ],
+    "damping": 0.5,
+    "tolerance": 1e-8,
+    "max_iterations": 100,
+    "dtype": "float64",
+    "graph_edge_semantics": "undirected bipartite passage-to-normalized-noun-phrase incidence, duplicate surfaces collapsed per passage",
+    "seed_policy": "exact normalized query NP node matches; one deterministic fallback passage only when no NP node matches",
+    "witness_fusion_api": "native heterogeneous FusionRetriever extra_nodes path; passages are the only retrievable constructor passages and normalized NP nodes are non-retrievable extra graph nodes"
+  },
+  "measurement": {
+    "fresh_child_process_per_cell": true,
+    "gnu_time_peak_rss": true,
+    "fusion_wait_seconds": 1800,
+    "fusion_stable_seconds": 180,
+    "fusion_poll_seconds": 5,
+    "cell_timeout_seconds": 7200,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "0"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "captured_utc": "2026-12-14T18:14:26.018239+00:00",
+  "cpu": {
+    "logical_cpus": 32,
+    "model": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+    "note": "lscpu in README records socket/core topology; measurement processes use single-thread BLAS environment variables"
+  },
+  "credentials_recorded": false,
+  "git_head": "74c6690fdc8f9128dfdbf7ef77e1adfdb79d211d",
+  "hostname": "devin-box",
+  "loadavg_1_5_15": [
+    1.43310546875,
+    1.7431640625,
+    2.05224609375
+  ],
+  "memory": {
+    "memavailable_kib": 118029160,
+    "memtotal_kib": 131899552
+  },
+  "os": {
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+    "release": "6.8.0-1060-aws",
+    "system": "Linux",
+    "version": "#63~22.04.1-Ubuntu SMP Tue Jun 30 02:32:53 UTC 2026"
+  },
+  "python": {
+    "executable": "/home/ubuntu/repos/witness/benchmark/.venv/bin/python",
+    "package_versions": {
+      "nltk": null,
+      "numpy": "2.2.6",
+      "pyarrow": "25.0.1",
+      "scipy": "1.17.1",
+      "selfgraph": "0.3.0",
+      "witness-graph-sdk": null,
+      "zstandard": "0.25.0"
+    },
+    "version": "3.11.18 (main, Oct 30 2026, 04:39:56) [GCC 11.4.0]"
+  },
+  "schema_version": "witness-scaling-environment-v1",
+  "thread_env": {
+    "BLIS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "PYTHONHASHSEED": null
+  },
+  "top_processes_by_rss_at_capture": [
+    {
+      "comm": "python",
+      "pcpu": 107.0,
+      "pid": 92344,
+      "rss_kib": 7628616
+    },
+    {
+      "comm": "devin-desktop",
+      "pcpu": 46.5,
+      "pid": 127512,
+      "rss_kib": 1287516
+    },
+    {
+      "comm": "devin",
+      "pcpu": 1.6,
+      "pid": 129667,
+      "rss_kib": 544996
+    },
+    {
+      "comm": "plasmashell",
+      "pcpu": 0.0,
+      "pid": 2581,
+      "rss_kib": 404228
+    },
+    {
+      "comm": "devin-remote",
+      "pcpu": 1.3,
+      "pid": 905,
+      "rss_kib": 330752
+    },
+    {
+      "comm": "devin-desktop",
+      "pcpu": 25.2,
+      "pid": 127469,
+      "rss_kib": 255028
+    },
+    {
+      "comm": "devin-desktop",
+      "pcpu": 0.9,
+      "pid": 127948,
+      "rss_kib": 251976
+    },
+    {
+      "comm": "devin-desktop",
+      "pcpu": 1.0,
+      "pid": 127437,
+      "rss_kib": 234728
+    },
+    {
+      "comm": "systemd-journal",
+      "pcpu": 0.0,
+      "pid": 352,
+      "rss_kib": 203800
+    },
+    {
+      "comm": "python",
+      "pcpu": 0.1,
+      "pid": 5025,
+      "rss_kib": 198144
+    }
+  ]
+}
