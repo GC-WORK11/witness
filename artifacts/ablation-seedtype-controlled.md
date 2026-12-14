@@ -1,5 +1,7 @@
 # Seed-type ablation at controlled depth-1000 scale (500-query dev subset)
 
+**Headline finding: embedding seeding is INERT at controlled scale — union minus lexical-only is +0.0012 nDCG@10 (ns) and −0.0010 recall@10 (ns). The entire measured advantage of the graph mechanism comes from lexical seeding + PPR + depth-1000 pool construction. No GPU is needed anywhere in the retrieval path.**
+
 Question: does the embedding-seed half of union seeding earn its cost? Measured on identical frozen depth-1000 pools, same alpha 0.75, same truncation — only the seed distribution varies.
 
 ## Results (first-stage)
