@@ -191,9 +191,14 @@ async function probeEntity(label, kind, role) {
 
 function renderClarifyPicker(out, item, text, rel, side) {
   out.hidden = false;
+  // presentation order only: the original lookup — the exact title the user typed — leads.
+  // when it exists, every catalog suggestion is definitionally a different film the user did
+  // not ask for; sequels must never be the primary card. engine semantics unchanged.
+  const ordered = [...item.choices].sort((x, y) =>
+    (y.choice_id === "__original_lookup__" ? 1 : 0) - (x.choice_id === "__original_lookup__" ? 1 : 0));
   out.innerHTML = `
     <p class="diffbar">${item.question} <span class="src">(status: clarify — one question, then we continue)</span></p>
-    ${item.choices.map((ch) => `
+    ${ordered.map((ch) => `
       <div class="card">
         <p class="film-title" style="font-size:1.1rem">${ch.label}</p>
         <p class="reason">${(ch.disambiguating_facts || []).join(" · ")}</p>
