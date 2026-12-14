@@ -1,5 +1,7 @@
 # Passage-NP personalized PageRank scaling measurement
 
+> **PUBLIC-REPRODUCIBILITY WARNING:** this directory as currently checked in is a summary report, not a complete custody bundle. The exact measured `witness.fusion` module, raw per-query measurement rows/logs, sample/graph/seed artifacts, superseded archive, and `SHA256SUMS` are absent. Do not cite the latency comparison as independently reproducible until those files or a self-contained regeneration bundle are restored. Even after custody repair, frame it as a warm-service public retrieval call versus a prenormalized scipy propagation reference — not a same-primitive benchmark — with the production memory/setup tradeoff attached.
+
 Generated from measured artifacts at `2026-12-14T18:25:23.706775+00:00`. This README is a report,
 not a hand-maintained narrative: tables below are rendered from `data/results/measurement-matrix.json`
 and the graph/seed manifests by `scripts/render_readme.py`.

@@ -194,7 +194,7 @@
         }
         const hitEl = el("line", { stroke: "rgba(0,0,0,0)", "stroke-width": 22, "pointer-events": "stroke", style: "cursor:pointer" });
         hitEl.addEventListener("click", () => { if (api.onEdgeClick) api.onEdgeClick(f.id); });
-        const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#8a4b12" : f.type === "WROTE" ? "#5c4a7a" : "#14554c", "stroke-width": 1.7, opacity: 0.75, "stroke-linecap": "round" });
+        const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#8a4b12" : f.type === "WROTE" ? "#5c4a7a" : "#14554c", "stroke-width": 1.7, opacity: 0.75, "stroke-linecap": "round", "pointer-events": "none" });
         const lab = el("text", { "text-anchor": "middle", fill: "#6b5f4a", "font-size": G.portrait ? "9.5" : "8.5", "pointer-events": "none" });
         lab.textContent = f.type === "APPEARED_IN" ? "cast" : f.type.toLowerCase();
         G.edgeLayer.appendChild(hitEl); G.edgeLayer.appendChild(edgeEl); G.edgeLayer.appendChild(lab);

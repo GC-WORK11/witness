@@ -29,6 +29,8 @@ def main():
     ap.add_argument('--candidates', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--model', default='BAAI/bge-reranker-v2-m3')
+    ap.add_argument('--revision', default='953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e', help='pinned Hugging Face revision of the reranker')
+    ap.add_argument('--device', choices=['auto','cuda','cpu'], default='auto', help='execution device; auto uses CUDA when available, otherwise CPU')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--batch', type=int, default=32)
     ap.add_argument('--maxlen', type=int, default=512)
@@ -67,9 +69,15 @@ def main():
             pairs.append((qt, dt))
             meta.append((q, doc))
 
-    print(f'{len(pairs)} pairs; loading model {a.model}...', flush=True)
-    tok = AutoTokenizer.from_pretrained(a.model)
-    model = AutoModelForSequenceClassification.from_pretrained(a.model, torch_dtype=torch.float16).cuda().eval()
+    device = a.device
+    if device == 'auto':
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    if device == 'cuda' and not torch.cuda.is_available():
+        raise SystemExit('--device cuda requested but CUDA is unavailable')
+    dtype = torch.float16 if device == 'cuda' else torch.float32
+    print(f'{len(pairs)} pairs; loading model {a.model}@{a.revision} on {device} ({dtype})...', flush=True)
+    tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision)
+    model = AutoModelForSequenceClassification.from_pretrained(a.model, revision=a.revision, torch_dtype=dtype).to(device).eval()
 
     t0 = time.time()
     scores = []
@@ -77,7 +85,7 @@ def main():
         for i in range(0, len(pairs), a.batch):
             chunk = pairs[i:i+a.batch]
             enc = tok([p[0] for p in chunk], [p[1] for p in chunk], padding=True,
-                      truncation=True, max_length=a.maxlen, return_tensors='pt').to('cuda')
+                      truncation=True, max_length=a.maxlen, return_tensors='pt').to(device)
             out = model(**enc).logits
             if out.shape[-1] == 1:
                 sc = out.squeeze(-1)

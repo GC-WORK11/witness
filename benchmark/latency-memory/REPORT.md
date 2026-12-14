@@ -1,5 +1,7 @@
 # Latency + memory benchmark: graph vs dense retrieval, frozen HotpotQA pool setting
 
+> **PUBLIC-REPRODUCIBILITY WARNING:** the measurement scripts currently hardcode private `/home/ubuntu/cework` paths and require missing `graphppr`/`nputil` inputs, so the reported numbers are internal measurements pending custody repair, not outsider-reproducible results. Scope warning: the dense proxy is local 384-dimensional bge-small, not the benchmark's precomputed 1,024-dimensional Cohere vectors, and the 1,000-passage pool is drawn from dense-top100-exposed passages rather than a uniform corpus sample.
+
 Reproducible: `python3 bench_v2.py` (scipy CSR PPR). Setting: fixed 1000-doc pool (seed-42 sample of frozen corpus), 240 dev queries, identical CPU hardware, retrieval stage only (no CE rerank).
 
 ## Results (clean rerun, uncontended CPUs, 2026-12-14)
@@ -28,9 +30,9 @@ Reproducible: `python3 bench_v2.py` (scipy CSR PPR). Setting: fixed 1000-doc poo
 
 Custody: inputs are the frozen benchmark corpus + dev queries; see SHA256SUMS in repo evidence.
 
-## Addendum: depth-1000 controlled scale (measured 2026-12-14, same hardware)
+## Addendum: depth-1000 controlled scale (internal timing notes, not independently reproducible)
 
-The controlled union-PPR experiment uses depth-1000 per-query pools (~11,178 nodes mean). Measured query-time costs at that scale:
+The controlled union-PPR experiment reportedly uses depth-1000 per-query pools (~11,178 nodes mean). The timing rows and raw measurements for this addendum are not committed, so the figures below are internal timing notes rather than reproducible public benchmark evidence:
 
 | component | mean | p95 |
 |---|---|---|
@@ -38,4 +40,4 @@ The controlled union-PPR experiment uses depth-1000 per-query pools (~11,178 nod
 | PPR core scipy CSR damping 0.5 | 47.7ms | 68.8ms |
 | implied query-time total incl. spaCy parse (~8ms) + query embedding (~10-15ms CPU) | ~125-130ms | — |
 
-Honest framing: at depth-1000 pool scale the pilot architecture is ~8x slower query-time than dense retrieval (~15ms incl. encoding) — BUT this comparison is architecture-dependent, not fundamental. The pilot rebuilds a pool-local graph per query; a production architecture would precompute one corpus-global graph offline (HippoRAG-style) with query-time PPR only, trading the 60ms construction for index-time cost. Dense retrieval equally depends on precomputed ANN indexes. The honest claim is therefore: pool-local proof-of-concept pays ~130ms/query on CPU; production viability depends on corpus-global graph construction whose validated scale ceiling remains the disclosed open risk (published graph-RAG validated at 6-12k passages only). Index-time phrase embedding (bge-small) is offline and amortized; query-time seeding needs only the query embedding + parse.
+Honest framing: at depth-1000 pool scale the pilot architecture is reported as ~8x slower query-time than dense retrieval (~15ms incl. encoding) — BUT this comparison is architecture-dependent, not fundamental. The pilot rebuilds a pool-local graph per query; a production architecture would precompute one corpus-global graph offline (HippoRAG-style) with query-time PPR only, trading the 60ms construction for index-time cost. Dense retrieval equally depends on precomputed ANN indexes. The honest claim is therefore: the reported pool-local proof-of-concept cost is ~130ms/query on CPU pending custody restoration; production viability depends on corpus-global graph construction whose validated scale ceiling remains the disclosed open risk (published graph-RAG validated at 6-12k passages only). Index-time phrase embedding (bge-small) is offline and amortized; query-time seeding needs only the query embedding + parse.

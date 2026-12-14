@@ -1,0 +1,52 @@
+{
+ "bootstraps": 2000,
+ "clustering": "shared-gold union-find clusters; cluster sums/counts sampled with replacement",
+ "metrics": {
+  "ndcg10": {
+   "cascade_margin_train_minus_dev": {
+    "ci95": [
+     -0.001993892126613935,
+     0.017050846628162062
+    ],
+    "mean": 0.00765695999632721
+   },
+   "dense_ce_train_minus_dev": {
+    "ci95": [
+     -0.009094620784124003,
+     0.013961948473571576
+    ],
+    "mean": 0.002107410095303884
+   },
+   "dense_train_minus_dev": {
+    "ci95": [
+     -0.019294459532889573,
+     0.007725367099491061
+    ],
+    "mean": -0.005750947708854916
+   }
+  },
+  "recall10": {
+   "cascade_margin_train_minus_dev": {
+    "ci95": [
+     -0.005170580557164807,
+     0.016455646195297116
+    ],
+    "mean": 0.005348164434922847
+   },
+   "dense_ce_train_minus_dev": {
+    "ci95": [
+     -0.011687716627031658,
+     0.01476116519345013
+    ],
+    "mean": 0.001962788746912129
+   },
+   "dense_train_minus_dev": {
+    "ci95": [
+     -0.019334573551836813,
+     0.011904280785338162
+    ],
+    "mean": -0.0034166464642627404
+   }
+  }
+ }
+}

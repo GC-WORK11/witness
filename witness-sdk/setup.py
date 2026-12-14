@@ -3,7 +3,7 @@ import os
 import subprocess
 import sysconfig
 
-from setuptools import setup
+from setuptools import setup, find_packages
 from setuptools.dist import Distribution
 from setuptools.command.build_py import build_py
 
@@ -17,7 +17,7 @@ if bdist_wheel is not None:
     class PlatWheel(bdist_wheel):
         def get_tag(self):
             # python-version-independent ctypes binding, platform-specific ELF
-            return 'py3', 'none', 'linux_x86_64'
+            return 'py3', 'none', sysconfig.get_platform().replace('-', '_')
 
 
 
@@ -46,4 +46,17 @@ class BuildPy(build_py):
         super().run()
 
 
-setup(distclass=BinaryDistribution, cmdclass={'build_py': BuildPy, 'bdist_wheel': PlatWheel})
+setup(
+    name='witness-graph-sdk',
+    version='0.1.0',
+    description='Graph retrieval and incremental answer repair SDK over SelfGraph/HydraDB',
+    long_description=open(os.path.join(os.path.dirname(__file__), 'README.md'), encoding='utf8').read(),
+    long_description_content_type='text/markdown',
+    license='Apache-2.0',
+    packages=find_packages(include=['witness', 'witness.*']),
+    package_data={'witness': ['libwitness_native.so']},
+    python_requires='>=3.10',
+    install_requires=['selfgraph>=0.3.0', 'pydantic>=2', 'neo4j>=5'],
+    distclass=BinaryDistribution,
+    cmdclass={'build_py': BuildPy, 'bdist_wheel': PlatWheel},
+)

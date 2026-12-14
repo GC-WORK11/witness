@@ -1,6 +1,6 @@
 # Churn-cost benchmark: correctness maintenance under fact corrections
 
-The workload vector RAG structurally cannot do: when one source fact is corrected or
+The workload standard vector RAG does not represent directly: when one source fact is corrected or
 withdrawn, what does it cost to make the system's standing answers correct again?
 
 ## The measurement
@@ -16,29 +16,26 @@ the seeded collections) and measures:
    (a fact no collection depends on) isolating re-verification cost from re-derivation.
 
 The vector-RAG side is arithmetic on a measured constant: exact dense retrieval over the
-full 5,233,329-passage HotpotQA corpus costs **35.5 ms per query retrieval-only** (measured
-in the train-cohort run: 2000 queries exact-scanned in 71 s CPU). Re-validating N standing
+full 5,233,329-passage HotpotQA corpus costs **35.5 ms per query retrieval-only** as a batch-amortized arithmetic constant
+(measured in the train-cohort run: 2000 queries exact-scanned in 71 s CPU). Re-validating N standing
 answers after one correction costs N times that — because nothing in the vector paradigm
 records which answers depend on which facts, every answer must be re-derived blind.
-Answer regeneration cost is excluded entirely, so vector figures are strict lower bounds.
+Answer regeneration cost is excluded entirely. These vector figures are retrieval-only arithmetic estimates, not strict universal lower bounds: the 35.5 ms constant is batch-amortized and hardware/parallelization dependent.
 
 ## Reproduced public-internet measurement (Render deployment, 2026-12-14)
 
 These are wall-clock measurements of the public deployment, so they include network and
 hosting latency. They are not portable server-side compute measurements. The official
 harness measured mean impact latency of 769.7 ms for one collection (affected=1);
-using the 35.5 ms/query vector lower bound gives:
+scaling the batch-amortized 35.5 ms/query arithmetic constant gives:
 
-| standing answers | vector RAG revalidation (lower bound) | witness public wall latency | exact ratio | harness-rounded ratio |
+| standing answers | vector RAG revalidation arithmetic estimate | witness public wall latency | exact ratio | harness-rounded ratio |
 |---|---:|---:|---:|---:|
-| 100 | 3,550 ms | 769.7 ms | **4.6x** | **5x** |
-| 1,000 | 35,500 ms | 769.7 ms | **46.1x** | **46x** |
-| 10,000 | 355,000 ms | 769.7 ms | **461.2x** | **461x** |
+| 100 | 3,550 ms | not measured; current scan scales with requested collections | not established | not established |
+| 1,000 | 35,500 ms | not measured; current scan scales with requested collections | not established | not established |
+| 10,000 | 355,000 ms | not measured; current scan scales with requested collections | not established | not established |
 
-The witness server work is independent of N for a fixed affected set because impact
-analysis is graph reachability, not answer re-derivation: only collections the
-correction actually touches re-derive at all. The measured wall time additionally
-includes network latency and the current per-requested-collection verification scan.
+For a fixed affected set, the dependency-graph portion of Witness impact analysis is independent of N because only collections the correction actually touches need re-derivation. However, the current engine does not yet have a reverse-dependency index and re-verifies every requested collection, so total current-system cost is not independent of the number of standing collections. The one-collection wall measurement cannot be extrapolated to 100/1,000/10,000 standing answers.
 
 ## Honest limitation (read before citing)
 

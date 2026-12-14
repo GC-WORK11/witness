@@ -22,11 +22,14 @@ class ToyExtractor:
 
     def extract(self, text, *, source_id):
         entities, relations = [], []
-        for sent in text.split('.'):
-            sent = sent.strip()
+        cursor = 0
+        for segment in text.split('.'):
+            segment_start = cursor
+            cursor += len(segment) + 1
+            sent = segment.strip()
             if ' works at ' in sent:
                 person, org = (x.strip() for x in sent.split(' works at '))
-                start = text.index(sent)
+                start = segment_start + (len(segment) - len(segment.lstrip()))
                 entities.append(ExtractedEntity('Person', person.lower(), person))
                 entities.append(ExtractedEntity('Org', org.lower(), org))
                 relations.append(ExtractedRelation(

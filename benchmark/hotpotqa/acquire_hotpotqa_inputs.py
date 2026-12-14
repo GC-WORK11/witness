@@ -42,12 +42,16 @@ def main():
  ap.add_argument('--dest',default='data/beir-cohere/hotpotqa-src/hotpotqa')
  ap.add_argument('--manifest',default='benchmark/benchmark-out/hotpotqa/input-manifest.json')
  ap.add_argument('--include-train',action='store_true')
+ ap.add_argument('--train-inputs-only',action='store_true',help='download only pinned train queries/qrels for scoring frozen train artifacts')
  ap.add_argument('--no-qrels',action='store_true',help='omit dev qrels custody copy; generation never reads qrels either way')
  ap.add_argument('--dry-run',action='store_true')
  a=ap.parse_args()
- files=[f'corpus/{i:04d}.parquet' for i in range(6)]+['queries/dev.parquet']
- if not a.no_qrels:files.append('qrels/dev.parquet')
- if a.include_train:files += ['queries/train.parquet','qrels/train.parquet']
+ if a.train_inputs_only:
+  files=['queries/train.parquet','qrels/train.parquet']
+ else:
+  files=[f'corpus/{i:04d}.parquet' for i in range(6)]+['queries/dev.parquet']
+  if not a.no_qrels:files.append('qrels/dev.parquet')
+  if a.include_train:files += ['queries/train.parquet','qrels/train.parquet']
  if any(x.startswith('qrels/test') or x.startswith('queries/test') for x in files):raise AssertionError('test acquisition policy violation')
  plan=[];errors=[];t0=time.time()
  for rel in files:
@@ -76,7 +80,7 @@ def main():
  man={
   'schema_version':'ic006-hotpotqa-input-acquisition-manifest-v1','ok':not errors,'error_count':len(errors),'errors':errors,
   'dataset':{'repo_id':REPO,'repo_type':'dataset','revision':REV,'config':'hotpotqa'},
-  'files':records,'include_train':bool(a.include_train),'dev_qrels_custody':not a.no_qrels,
+  'files':records,'include_train':bool(a.include_train or a.train_inputs_only),'train_inputs_only':bool(a.train_inputs_only),'dev_qrels_custody':(not a.no_qrels and not a.train_inputs_only),
   'no_test_policy':'test parquet/qrels are never downloaded, opened, retrieved, or scored by this harness',
   'qrels_isolation':'dev qrels are acquired only for scoring custody; generation scripts do not accept or read qrels paths',
   'seconds':time.time()-t0,'test_accessed':False,

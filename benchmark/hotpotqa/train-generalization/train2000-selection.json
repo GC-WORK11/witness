@@ -1,0 +1,11 @@
+{
+  "schema_version": "train2000-cohort-selection-v1",
+  "split": "train",
+  "source_queries": "data/beir-cohere/hotpotqa-src/hotpotqa/queries/train.parquet",
+  "source_queries_sha256": "00ee23b7ded32894a385ee61b6f113a49d1c9ce55ab5540185d1985304542240",
+  "source_query_rows": 85000,
+  "seed": 20261214,
+  "selection_algorithm": "python random.seed(20261214); random.sample(range(85000), 2000); preserve random.sample order",
+  "query_count": 2000,
+  "first_query_id": "5ae16e4455429920d52343d1"
+}

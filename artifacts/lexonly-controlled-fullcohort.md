@@ -1,6 +1,9 @@
 # CANONICAL: lexical-only PPR controlled depth-1000 — FULL dev cohort results
 
-The canonical deployment-relevant arm: lexical-only seeding + PPR over the frozen depth-1000 pools. **No GPU anywhere in the retrieval path** — spaCy noun-chunking CPU-only, scipy CSR power iteration, no neural components. Full HotpotQA dev cohort 5,447 queries, strict harness scorer (validator-compliant full-cohort inputs), test split sealed throughout, no qrels in generation.
+The canonical deployment-relevant arm: lexical-only seeding + PPR over the frozen depth-1000 pools. **No GPU in this lexical-only reweighting computation** — spaCy noun-chunking on CPU and scipy CSR power iteration — but spaCy uses trained pipeline components, so “no neural components” is false; the dense+BM25-derived control pool means this is not standalone dense-free retrieval evidence; and the separate union-PPR arm uses neural bge-small embedding seeds plus auto-CUDA selection in its generation script. Full HotpotQA dev cohort 5,447 queries, strict harness scorer (validator-compliant full-cohort inputs), test split sealed throughout, no qrels in generation.
+
+
+> **PUBLIC-VERIFICATION WARNING:** the scoreable `lexonlyfull-sweep-a0.75.jsonl` and `lexonlyfull-ce.jsonl` rows are absent from both `main` and `evidence-staging`; only hashes/summaries are present. The generation path is not runnable as committed because `run_pilot_union.py`, importable `nputil.py`, `control-pool-full-flat.jsonl`, `np-passages*`, and undeclared spaCy/model dependencies are missing. “No neural components” is false because `en_core_web_sm` noun-chunking uses trained tok2vec/tagger/parser components; CPU-only/no-GPU is the only accurate scope. The controlled pools themselves inherit dense+BM25 exposure, so this is not standalone dense-free retrieval evidence.
 
 ## Headline results (alpha 0.75, the inherited frozen operating point)
 

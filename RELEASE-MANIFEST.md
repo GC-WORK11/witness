@@ -1,5 +1,7 @@
 # Witness r25 release manifest
 
+> **HISTORICAL / SUPERSEDED — not the current public repository or deployment state.** This r25 manifest predates the current Render deployment, the post-deploy correction/unicode fixes, the CE/scaling benchmark additions, and the current README. Several statements below are now false as current claims (for example “deployment not performed”, the referenced wheel and UI tree parity artifacts are not present in this checkout, and the benchmark summary is stale). Retain only as provenance; use the current README, benchmark custody artifacts, and live deployment evidence for present claims.
+
 Supersedes r24 and all prior. r24 was halted before delivery: public/apps-dist/source UI trees diverged and identity literals were stale. r25 enforces byte-parity across all three trees at identity regeneration time — divergence aborts the regeneration. Every claim below is backed by receipts in evidence/ and the runtime harness; nothing is aspirational.
 
 ## What r25 changes over r24

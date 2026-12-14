@@ -22,7 +22,7 @@ HYDRA_TOKEN_PATH ?=
 HYDRA_BOLT_URL ?=
 HYDRA_NAMESPACE ?= hpqa-alpha075d1k-replay
 
-.PHONY: setup-python hotpotqa-acquire hotpotqa-reproduce-smoke hotpotqa-generate-full-dev hotpotqa-reproduce-full-dev hotpotqa-verify-alpha075-perquery hotpotqa-verify-frozen-rankings hotpotqa-hydra-alpha075d1k-replay benchmark-custody-check eval
+.PHONY: setup-python hotpotqa-acquire hotpotqa-reproduce-smoke hotpotqa-generate-full-dev hotpotqa-reproduce-full-dev hotpotqa-verify-alpha075-perquery hotpotqa-verify-frozen-rankings hotpotqa-verify-ce-artifacts hotpotqa-verify-train-ce hotpotqa-verify-train-uncertainty hotpotqa-hydra-alpha075d1k-replay benchmark-custody-check eval
 .DELETE_ON_ERROR:
 
 VENV_STAMP := $(REPO_ROOT)/benchmark/.venv/.setup-complete
@@ -148,6 +148,19 @@ hotpotqa-verify-frozen-rankings: $(VENV_STAMP)
 
 hotpotqa-verify-alpha075-perquery: $(VENV_STAMP)
 	$(PY) "$(HP)/verify_perquery_payload.py" --payload "$(REPO_ROOT)/benchmark/evidence/hotpotqa-alpha075-depth1000-perquery-v2" --python "$(PY)" --out "$(HOTPOT_OUT)/alpha075-perquery-payload-verification.json" --boots $(BOOTS)
+
+
+hotpotqa-verify-ce-artifacts: $(VENV_STAMP)
+	mkdir -p "$(HOTPOT_OUT)/ce"
+	$(PY) "$(HP)/ce/analyze_ce.py" > "$(HOTPOT_OUT)/ce/ce-analysis.stdout.json"
+
+hotpotqa-verify-train-ce: $(VENV_STAMP)
+	mkdir -p "$(HOTPOT_OUT)/train-generalization"
+	$(PY) "$(HP)/train-generalization/score_train_ce.py" > "$(HOTPOT_OUT)/train-generalization/train-ce-analysis.stdout.json"
+
+hotpotqa-verify-train-uncertainty: $(VENV_STAMP)
+	mkdir -p "$(HOTPOT_OUT)/train-generalization"
+	$(PY) "$(HP)/train-generalization/verify_train_uncertainty.py" > "$(HOTPOT_OUT)/train-generalization/train-uncertainty.stdout.json"
 
 # Real HydraDB replay. The target deliberately does not fabricate a service: start a
 # HydraDB-compatible bolt endpoint separately and pass HYDRA_TOKEN_PATH/HYDRA_BOLT_URL.

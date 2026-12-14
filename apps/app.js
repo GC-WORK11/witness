@@ -13,6 +13,8 @@ if (!new URLSearchParams(location.search).has("diag")) {
   });
 }
 const announce = (msg) => { $("announcer").textContent = msg; };
+const escUser = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const safeHttpUrl = (u) => { try { const x = new URL(String(u || ""), window.location.href); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; } };
 
 /* ---------- entry / navigation ---------- */
 function showApp(which) {
@@ -207,12 +209,12 @@ function renderClarifyPicker(out, item, text, rel, side) {
   const ordered = [...item.choices].sort((x, y) =>
     (y.choice_id === "__original_lookup__" ? 1 : 0) - (x.choice_id === "__original_lookup__" ? 1 : 0));
   out.innerHTML = `
-    <p class="diffbar">${item.question} <span class="src">(status: clarify — one question, then we continue)</span></p>
+    <p class="diffbar">${escUser(item.question)} <span class="src">(status: clarify — one question, then we continue)</span></p>
     ${ordered.map((ch) => `
       <div class="card">
-        <p class="film-title" style="font-size:1.1rem">${ch.label}</p>
-        <p class="reason">${(ch.disambiguating_facts || []).join(" · ")}</p>
-        <button class="chip big" data-pick="${ch.choice_id}">This one</button>
+        <p class="film-title" style="font-size:1.1rem">${escUser(ch.label)}</p>
+        <p class="reason">${escUser((ch.disambiguating_facts || []).join(" · "))}</p>
+        <button class="chip big" data-pick="${escUser(ch.choice_id)}">This one</button>
       </div>`).join("")}
     ${item.allows_uncertain ? `<button class="chip" data-pick="unsure">I'm not sure</button>` : ""}`;
   out.querySelectorAll("[data-pick]").forEach((btn) =>
@@ -231,7 +233,7 @@ function renderClarifyPicker(out, item, text, rel, side) {
         (async () => {
           const title = ch.consequence.ingest_unseen_title;
           out.hidden = false;
-          out.innerHTML = `<div class="empty-state"><strong>“${title}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
+          out.innerHTML = `<div class="empty-state"><strong>“${escUser(title)}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
           let ing = null;
           try {
             ing = await fetch(`${window.API_BASE}/v1/catalog/ingest-unseen`, {
@@ -247,11 +249,11 @@ function renderClarifyPicker(out, item, text, rel, side) {
             return;
           }
           const honest = {
-            thin_extraction: `<strong>“${title}” was found in the public record, but no credits could be extracted from the article text.</strong><br>Reported honestly rather than as a usable film.`,
-            not_found: `<strong>“${title}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>A checked negative about the lookup — not a claim about the world.`,
-            unavailable: `<strong>“${title}” is not in this catalog, and the public record could not be reached just now.</strong><br>A failed lookup proves nothing either way — try again in a moment; nothing is assumed.`,
+            thin_extraction: `<strong>“${escUser(title)}” was found in the public record, but no credits could be extracted from the article text.</strong><br>Reported honestly rather than as a usable film.`,
+            not_found: `<strong>“${escUser(title)}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>A checked negative about the lookup — not a claim about the world.`,
+            unavailable: `<strong>“${escUser(title)}” is not in this catalog, and the public record could not be reached just now.</strong><br>A failed lookup proves nothing either way — try again in a moment; nothing is assumed.`,
           };
-          out.innerHTML = `<div class="empty-state">${honest[ing && ing.status] || `<strong>“${title}” could not be looked up just now — the engine did not answer.</strong><br>Nothing is assumed either way.`}</div>`;
+          out.innerHTML = `<div class="empty-state">${honest[ing && ing.status] || `<strong>“${escUser(title)}” could not be looked up just now — the engine did not answer.</strong><br>Nothing is assumed either way.`}</div>`;
         })();
         return;
       }
@@ -277,14 +279,14 @@ async function expandFilmCredits(entityId, filmName, text, rel, out, key, logit)
   if (!cr || cr.status === "failed") {
     logit("credits-unreachable", entityId);
     out.hidden = false;
-    out.innerHTML = `<div class="empty-state"><strong>The credits of “${filmName}” could not be verified right now.</strong><br>The engine did not answer — nothing was assumed, no search ran on unverified inputs.</div>`;
+    out.innerHTML = `<div class="empty-state"><strong>The credits of “${escUser(filmName)}” could not be verified right now.</strong><br>The engine did not answer — nothing was assumed, no search ran on unverified inputs.</div>`;
     return null;
   }
   const rows = (cr.credits || []).filter((row) => (row.roles || []).includes(wantRole));
   if (rows.length === 0) {
     logit("credits-empty-for-role", `${entityId} ${wantRole}`);
     out.hidden = false;
-    out.innerHTML = `<div class="empty-state"><strong>No verified ${wantRole === "cast" ? "cast" : wantRole} credit for “${filmName}” in this catalog.</strong><br>The engine's graph holds no such credit — it does not guess. Absence in this small catalog is not evidence of absence in the world.</div>`;
+    out.innerHTML = `<div class="empty-state"><strong>No verified ${wantRole === "cast" ? "cast" : wantRole} credit for “${escUser(filmName)}” in this catalog.</strong><br>The engine's graph holds no such credit — it does not guess. Absence in this small catalog is not evidence of absence in the world.</div>`;
     return null;
   }
   if (rows.length === 1) {
@@ -293,13 +295,13 @@ async function expandFilmCredits(entityId, filmName, text, rel, out, key, logit)
   }
   logit("credits-picker", rows.map((r) => r.name).join(","));
   out.hidden = false;
-  out.innerHTML = `<p class="diffbar">${filmName} — several people ${wantRole === "cast" ? "in the cast" : wantRole === "directed" ? "who directed it" : "who wrote it"} in this catalog. Which one?</p>
+  out.innerHTML = `<p class="diffbar">${escUser(filmName)} — several people ${wantRole === "cast" ? "in the cast" : wantRole === "directed" ? "who directed it" : "who wrote it"} in this catalog. Which one?</p>
     ${rows.map((r) => {
       // the credits endpoint carries counts, not spans — and the same document ships under two
       // source labels in this catalog (catalog-corroborating-madame IS quest row 562), so even a
       // neutral count would present one document twice as corroboration. no count is shown here.
       const tag = "";
-      return `<button class="chip big" data-person="${r.name}" data-person-id="${r.entity_id}" style="margin:0.2rem 0.3rem 0 0">${r.name}${tag}</button>`;
+      return `<button class="chip big" data-person="${escUser(r.name)}" data-person-id="${escUser(r.entity_id)}" style="margin:0.2rem 0.3rem 0 0">${escUser(r.name)}${tag}</button>`;
     }).join("")}`;
   out.querySelectorAll("[data-person]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -343,7 +345,7 @@ async function resolveConsumerInput(text, rel, out, side, _ingestTried) {
     // auto_seedable true even when prefix suggestions ride along (Alien exact + Alien 3 prefix).
     // the exact-class match is the resolution; prefix matches are never seeds here.
     const okSeedable = resp && resp.status === "ok" && resp.matches && resp.matches.length >= 1
-      && (resp.matches.length === 1 || resp.auto_seedable === true);
+      && resp.auto_seedable === true;
     if (okSeedable) {
       const m0 = resp.matches.find((m) => m.match_class === "exact") || resp.matches[0];
       const isFilm = (m0.type || "film").toLowerCase() === "film";
@@ -364,7 +366,7 @@ async function resolveConsumerInput(text, rel, out, side, _ingestTried) {
     // honest at every step: progress is labeled, failure shapes are distinct, nothing is fabricated.
     if (resp && resp.status === "empty" && !_ingestTried) {
       out.hidden = false;
-      out.innerHTML = `<div class="empty-state"><strong>“${text}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
+      out.innerHTML = `<div class="empty-state"><strong>“${escUser(text)}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
       let ing = null;
       try {
         ing = await fetch(`${window.API_BASE}/v1/catalog/ingest-unseen`, {
@@ -377,21 +379,21 @@ async function resolveConsumerInput(text, rel, out, side, _ingestTried) {
       }
       if (ing && ing.status === "thin_extraction") {
         out.innerHTML = `<div class="empty-state">
-          <strong>“${text}” was found in the public record, but no credits could be extracted from the article text.</strong><br>
+          <strong>“${escUser(text)}” was found in the public record, but no credits could be extracted from the article text.</strong><br>
           Reported honestly rather than as a usable film — the article is at <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(text.replace(/ /g, "_"))}" target="_blank" rel="noopener">wikipedia.org</a>.
         </div>`;
         return null;
       }
       if (ing && ing.status === "not_found") {
         out.innerHTML = `<div class="empty-state">
-          <strong>“${text}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>
+          <strong>“${escUser(text)}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>
           A checked negative about the lookup — the registry responded and there was nothing usable. Not a claim about the world: check the spelling, or try the exact Wikipedia title.
         </div>`;
         return null;
       }
       if (ing && ing.status === "unavailable") {
         out.innerHTML = `<div class="empty-state">
-          <strong>“${text}” is not in this catalog, and the public record could not be reached just now.</strong><br>
+          <strong>“${escUser(text)}” is not in this catalog, and the public record could not be reached just now.</strong><br>
           A failed lookup proves nothing either way — the article may exist and we could not check. Try again in a moment; nothing is assumed.
         </div>`;
         return null;
@@ -412,9 +414,9 @@ async function resolveConsumerInput(text, rel, out, side, _ingestTried) {
       return null;
     }
     out.innerHTML = `<div class="empty-state">
-      <strong>No catalog entity exactly matches “${text}”.</strong><br>
+      <strong>No catalog entity exactly matches “${escUser(text)}”.</strong><br>
       The engine does not guess at near-matches — an exact verified entity is required before any answer.
-      Resolution status: <strong>${resp.status}</strong>.
+      Resolution status: <strong>${escUser(resp.status)}</strong>.${resp.error ? `<br><span class="src">${escUser(resp.error)}</span>` : ""}
       A miss here is not evidence of absence in the world — the catalog is whatever the engine currently holds.
     </div>`;
     logit("not-in-catalog", resp.status);
@@ -507,7 +509,7 @@ $("recut-go").addEventListener("click", async () => {
       const films = (rr.matches || []).filter((m) => m.type === "Film");
       const exacts = films.filter((m) => m.match_class === "exact");
       const resolvable = rr.status === "ok" && exacts.length === 1
-        && (rr.auto_seedable === true || (rr.matches || []).length === 1);
+        && rr.auto_seedable === true;
       if (resolvable) {
         seenIds.push(exacts[0].entity_id);
       } else if (exacts.length > 1) {
@@ -560,7 +562,7 @@ $("recut-go").addEventListener("click", async () => {
       announce("Search interrupted — nothing was saved");
     } else {
       $("recut-results").hidden = false;
-      $("recut-results").innerHTML = `<div class="empty-state"><strong>${err.userMessage ? err.userMessage() : "The search failed."}</strong></div>`;
+      $("recut-results").innerHTML = `<div class="empty-state"><strong>${escUser(err.userMessage ? err.userMessage() : "The search failed.")}</strong></div>`;
     }
   } finally {
     inflight = false;
@@ -581,7 +583,7 @@ function challengeButtonHtml(p) {
   const liveChallengeable = ["DIRECTED", "WROTE", "APPEARED_IN"].includes(p.predicate);
   if (!liveChallengeable) return "";
   const label = "this credit looks wrong";
-  return `<button class="chip challenge-btn" data-challenge="${p.assertion_id}" data-evid="${p.evidence_id || ""}" data-supports="${p.support_count || ""}" data-source="${p.source_id}" data-sv="${p.source_version}" data-start="${p.start_offset}" data-end="${p.end_offset}" data-pred="${p.predicate}" data-excerpt="${p.excerpt.replace(/"/g, "&quot;")}" style="font-size:var(--t-caption);min-height:44px;margin-top:0.2rem;padding:0.45rem 0.9rem">${label}</button><span class="src" style="font-size:10px">if this looks wrong — tap, or pull the line left</span>`;
+  return `<button class="chip challenge-btn" data-challenge="${escUser(p.assertion_id)}" data-evid="${escUser(p.evidence_id || "")}" data-supports="${escUser(p.support_count || "")}" data-source="${escUser(p.source_id)}" data-sv="${escUser(p.source_version)}" data-start="${escUser(p.start_offset)}" data-end="${escUser(p.end_offset)}" data-pred="${escUser(p.predicate)}" data-excerpt="${escUser(p.excerpt)}" style="font-size:var(--t-caption);min-height:44px;margin-top:0.2rem;padding:0.45rem 0.9rem">${label}</button><span class="src" style="font-size:10px">if this looks wrong — tap, or pull the line left</span>`;
 }
 
 // lazy exact-highlight loading: opening a proof panel expands the excerpt into its real context
@@ -598,7 +600,7 @@ document.addEventListener("toggle", async (e) => {
     if (!source || !sv || isNaN(s) || isNaN(en)) continue;
     try {
       const pad = 110;
-      const u = `${window.API_BASE}/v1/sources/${source}/versions/${encodeURIComponent(sv)}/passage?start=${Math.max(0, s - pad)}&end=${en + pad}`;
+      const u = `${window.API_BASE}/v1/sources/${encodeURIComponent(source)}/versions/${encodeURIComponent(sv)}/passage?start=${Math.max(0, s - pad)}&end=${en + pad}`;
       const resp = await fetch(u).then((r) => r.json());
       if (!resp || typeof resp.passage !== "string") continue;
       const q0 = s - Math.max(0, s - pad);
@@ -610,7 +612,7 @@ document.addEventListener("toggle", async (e) => {
       const before = cps.slice(0, q0).join(""), exact = cps.slice(q0, q1).join(""), after = cps.slice(q1).join("");
       const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
       holder.innerHTML = `<div class="passage hl-context">…${esc(before)}<mark>${esc(exact)}</mark>${esc(after)}…
-        <div class="src">the exact words, highlighted where they sit in the source · ${source}${resp.title ? ` — ${resp.title}` : ""}</div></div>`;
+        <div class="src">the exact words, highlighted where they sit in the source · ${escUser(source)}${resp.title ? ` — ${escUser(resp.title)}` : ""}</div></div>`;
     } catch (err) { /* excerpt-only rendering stands */ }
   }
 }, true);
@@ -625,21 +627,22 @@ function attributionHtml(p) {
   const otype = (p.origin && p.origin.type) || null;
   const ourl = (p.origin && (p.origin.article_url || p.origin.url)) || null;
   const escA = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const linkA = (url, text) => { const safe = safeHttpUrl(url); return safe ? `<a href="${escA(safe)}" target="_blank" rel="noopener">${escA(text)}</a>` : escA(text); };
   const isWiki = otype === "live-wikipedia-fetch" || (!otype && r.attribution_url && /wikipedia/.test(r.attribution_url));
   if (isWiki && r.attribution_required && r.attribution_url && r.license_url) {
-    return ` · text from the Wikipedia article “<a href="${escA(r.attribution_url)}" target="_blank" rel="noopener">${escA(r.attribution_title)}</a>”, <a href="${escA(r.license_url)}" target="_blank" rel="noopener">${escA(r.license)}</a>, ${escA(r.modification_note || "modified")}`;
+    return ` · text from the Wikipedia article “${linkA(r.attribution_url, r.attribution_title)}”, ${linkA(r.license_url, r.license)}, ${escA(r.modification_note || "modified")}`;
   }
   if (otype && otype !== "live-wikipedia-fetch" && /studio|first.party|publisher/i.test(otype)) {
     // first-party studio material: the studio speaks for itself; no license claim is made or needed here
     const title = r.attribution_title || p.source_id;
-    const link = ourl ? `<a href="${escA(ourl)}" target="_blank" rel="noopener">${escA(title)}</a>` : escA(title);
-    return ` · from the studio's own published material — ${link} · normalized-text offsets [${p.start_offset}:${p.end_offset}) · no license claim made`;
+    const link = ourl ? linkA(ourl, title) : escA(title);
+    return ` · from the studio's own published material — ${link} · normalized-text offsets [${escUser(p.start_offset)}:${escUser(p.end_offset)}) · no license claim made`;
   }
   if (r.provenance_uncertain || r.attribution_required == null) {
     return ` · attribution status unverified for this source — no license claim is made; check the source before redistribution`;
   }
   if (r.attribution_required && r.attribution_url) {
-    return ` · attributed source “<a href="${escA(r.attribution_url)}" target="_blank" rel="noopener">${escA(r.attribution_title || p.source_id)}</a>”${r.license_url ? `, <a href="${escA(r.license_url)}" target="_blank" rel="noopener">${escA(r.license)}</a>` : " · license terms unstated — none invented"}${r.modification_note ? `, ${escA(r.modification_note)}` : ""}`;
+    return ` · attributed source “${linkA(r.attribution_url, r.attribution_title || p.source_id)}”${r.license_url ? `, ${linkA(r.license_url, r.license)}` : " · license terms unstated — none invented"}${r.modification_note ? `, ${escA(r.modification_note)}` : ""}`;
   }
   if (!r.attribution_required && r.attribution_title) {
     return ` · provenance: ${escA(r.attribution_title)} (no attribution required)`;
@@ -657,15 +660,15 @@ function passageViewHtml(p) {
   if (isWiki && r && r.attribution_required && (!r.attribution_url || !r.license_url)) {
     return `<div class="passage"><em>this line stays hidden — its license attribution is incomplete, so it cannot be shown honestly</em></div>`;
   }
-  return `<div class="passage">“${p.excerpt}”
-    <div class="src">${p.source_id} · ${p.predicate}${attributionHtml(p)}</div>
-    <div data-hl-source data-source="${p.source_id}" data-sv="${p.source_version}" data-start="${p.start_offset}" data-end="${p.end_offset}"></div>
+  return `<div class="passage">“${escUser(p.excerpt)}”
+    <div class="src">${escUser(p.source_id)} · ${escUser(p.predicate)}${attributionHtml(p)}</div>
+    <div data-hl-source data-source="${escUser(p.source_id)}" data-sv="${escUser(p.source_version)}" data-start="${escUser(p.start_offset)}" data-end="${escUser(p.end_offset)}"></div>
   </div>`;
 }
 
 function inspectorHtml(mv) {
   return `<details class="inspector"><summary>the proof, exactly</summary>
-    ${mv.passages.map((p) => `<p class="src">${p.assertion_id} · ${p.source_id} @ ${p.source_version} · half-open offsets [${p.start_offset}:${p.end_offset}) · predicate ${p.predicate} · object ${p.object}</p>`).join("")}
+    ${mv.passages.map((p) => `<p class="src">${escUser(p.assertion_id)} · ${escUser(p.source_id)} @ ${escUser(p.source_version)} · half-open offsets [${escUser(p.start_offset)}:${escUser(p.end_offset)}) · predicate ${escUser(p.predicate)} · object ${escUser(p.object)}</p>`).join("")}
   </details>`;
 }
 
@@ -692,8 +695,8 @@ function passagesWithCitationsHtml(p) {
   // multi-cited credit: every citation renders through the SAME passage path — rights, origin,
   // version, lazy highlight all preserved per citation; a studio citation is never labeled
   // visitor-supplied or stripped of its attribution rendering.
-  return `<div class="passage">“${p.excerpt}”
-      <div class="src">${p.predicate === "APPEARED_IN" ? "cast credit" : "credit"} — cited in ${p.support_count || cits.length} distinct document${(p.support_count || cits.length) === 1 ? "" : "s"}; each line below is independently withdrawable</div>
+  return `<div class="passage">“${escUser(p.excerpt)}”
+      <div class="src">${p.predicate === "APPEARED_IN" ? "cast credit" : "credit"} — cited in ${escUser(p.support_count || cits.length)} distinct document${(p.support_count || cits.length) === 1 ? "" : "s"}; each line below is independently withdrawable</div>
     </div>` + cits.map((c) => {
     const asPassage = {
       assertion_id: p.assertion_id, predicate: p.predicate, excerpt: c.quote,
@@ -721,7 +724,7 @@ function tonightPickHtml(pick, ls) {
       : [];
     // when the seed carries no entity id, a subject-matched row is impossible — say so rather than guess
     if (!rows.length) {
-      return `<p class="reason" style="margin:0.25rem 0"><strong>${i === 0 ? "for you" : "for them"}:</strong> ${seed.label} ${roleVerb[role] || "is credited"} — <span class="src">no exact proof line in this pick's evidence for this person; see the full proof below</span></p>`;
+      return `<p class="reason" style="margin:0.25rem 0"><strong>${i === 0 ? "for you" : "for them"}:</strong> ${escUser(seed.label)} ${roleVerb[role] || "is credited"} — <span class="src">no exact proof line in this pick's evidence for this person; see the full proof below</span></p>`;
     }
     const row = rows.find((pp) => (pp.citations || []).length) || rows[0];
     // provenance labels are exact: visitor-supplied means a live extraction supplied in this
@@ -735,11 +738,11 @@ function tonightPickHtml(pick, ls) {
         : row.provenance === "visitor-supplied" ? "visitor-supplied source"
         : row.provenance === "scratch" ? "extracted live in this session"
         : "source provenance unstated";
-    return `<p class="reason" style="margin:0.25rem 0"><strong>${i === 0 ? "for you" : "for them"}:</strong> ${seed.label} ${roleVerb[role] || "is credited"} — “${row.excerpt || row.quote || ""}” <span class="src">exact line, ${provLabel}</span></p>`;
+    return `<p class="reason" style="margin:0.25rem 0"><strong>${i === 0 ? "for you" : "for them"}:</strong> ${escUser(seed.label)} ${roleVerb[role] || "is credited"} — “${escUser(row.excerpt || row.quote || "")}” <span class="src">exact line, ${provLabel}</span></p>`;
   }).join("");
-  return `<div class="card survivor" data-entity="${mv.id}" style="border:2px solid var(--teal); margin-top:0.4rem">
+  return `<div class="card survivor" data-entity="${escUser(mv.id)}" style="border:2px solid var(--teal); margin-top:0.4rem">
     <p class="src" style="margin:0; display:inline-block; background:var(--teal); color:#fff; font-weight:600; padding:2px 9px; border-radius:6px">tonight's pick — neither of your films, both of your tastes</p>
-    <p class="film-title" style="font-size:1.35rem; margin:0.2rem 0">${mv.title}${mv.year ? ` <span class="year">${mv.year}</span>` : ""}</p>
+    <p class="film-title" style="font-size:1.35rem; margin:0.2rem 0">${escUser(mv.title)}${mv.year ? ` <span class="year">${escUser(mv.year)}</span>` : ""}</p>
     ${perPerson}
     <details><summary>every exact line behind this pick</summary>
       ${mv.passages.map((p) => passagesWithCitationsHtml(p)).join("")}
@@ -748,9 +751,9 @@ function tonightPickHtml(pick, ls) {
 }
 
 function matchCardHtml(mv, badge, extraClass) {
-  return `<div class="card ${extraClass}" data-entity="${mv.id}">
-    <p class="film-title">${mv.title}${mv.year ? ` <span class="year">${mv.year}</span>` : ""}<span class="badge ${badge.cls}">${badge.text}</span></p>
-    <p class="reason">${reasonLine(mv)}</p>
+  return `<div class="card ${extraClass}" data-entity="${escUser(mv.id)}">
+    <p class="film-title">${escUser(mv.title)}${mv.year ? ` <span class="year">${escUser(mv.year)}</span>` : ""}<span class="badge ${badge.cls}">${escUser(badge.text)}</span></p>
+    <p class="reason">${escUser(reasonLine(mv))}</p>
     <details><summary>Why this film? — the exact lines</summary>
       ${mv.passages.map((p) => passagesWithCitationsHtml(p)).join("")}
           </details>
@@ -823,7 +826,7 @@ document.addEventListener("click", async (e) => {
     chooser.style.cssText = "border-left:3px solid var(--amber); margin-top:0.4rem; padding:0.5rem 0.7rem";
     const enc = encodeURIComponent(JSON.stringify(step));
     chooser.innerHTML = `<p class="stepnum" style="margin-top:0">this credit is cited in ${independentCount} distinct documents — choose exactly what to withdraw:</p>
-      <button class="chip" data-challenge-pick="evidence" data-step="${enc}" style="margin-right:0.3rem">withdraw just this citation <span class="src" style="font-size:10px">— the line from ${step.source_id}; the credit itself stays, standing on ${independentCount - 1 === 1 ? "the other document" : "the other documents"}</span></button>
+      <button class="chip" data-challenge-pick="evidence" data-step="${enc}" style="margin-right:0.3rem">withdraw just this citation <span class="src" style="font-size:10px">— the line from ${escUser(step.source_id)}; the credit itself stays, standing on ${independentCount - 1 === 1 ? "the other document" : "the other documents"}</span></button>
       <button class="chip" data-challenge-pick="assertion" data-step="${enc}">withdraw the whole credit <span class="src" style="font-size:10px">— every citation, all ${independentCount} documents at once</span></button>`;
     btn.parentElement.insertBefore(chooser, btn.nextSibling);
     return;
@@ -956,12 +959,18 @@ async function runChallenge(step, role, challengeMode) {
     // Client-side preflight still verifies the pin against the retrieved passage — fail closed locally.
     let resp = null;
     try {
-      const u = `${window.API_BASE}/v1/sources/${step.source_id}/versions/${step.source_version}/passage?start=${Math.max(0, step.start_offset - 5)}&end=${step.end_offset + 5}`;
+      const u = `${window.API_BASE}/v1/sources/${encodeURIComponent(step.source_id)}/versions/${encodeURIComponent(step.source_version)}/passage?start=${Math.max(0, step.start_offset - 5)}&end=${step.end_offset + 5}`;
       resp = await fetch(u).then((r) => r.json());
     } catch (e) { resp = null; }
     if (!resp || typeof resp.passage !== "string") failClosed("The exact source passage could not be retrieved — the pin cannot be verified, so the challenge does not run.");
-    const spanInPassage = resp.passage.slice(step.start_offset - Math.max(0, step.start_offset - 5), step.end_offset - Math.max(0, step.start_offset - 5));
-    if (spanInPassage !== step.excerpt) failClosed(`The displayed quote does not verify at its pinned offsets in the current source version — the challenge refuses to guess. (saw: "${spanInPassage.slice(0, 60)}")`);
+    // pinned offsets are Python/codepoint offsets; slice by codepoints here too. JS .slice()
+    // counts UTF-16 units and fail-closes valid challenges when an astral character sits in
+    // the five-codepoint pre-context or inside the quoted span.
+    const passCps = Array.from(resp.passage);
+    const cpStart = step.start_offset - Math.max(0, step.start_offset - 5);
+    const cpEnd = step.end_offset - Math.max(0, step.start_offset - 5);
+    const spanInPassage = passCps.slice(cpStart, cpEnd).join("");
+    if (spanInPassage !== step.excerpt) failClosed(`The displayed quote does not verify at its pinned offsets in the current source version — the challenge refuses to guess. (saw: "${Array.from(spanInPassage).slice(0, 60).join("")}")`);
     replaceItem = {
       source_id: step.source_id,
       pinned_source_version: step.source_version,
@@ -1118,24 +1127,24 @@ function renderChallenge(diff, step) {
   const removedN = removedMatches.length;
   const remainN = afterMatches.length;
   const headline = filmSurvived
-    ? `${titleOf(challengedMatch)} still matches — the withdrawn ${withdrawnNoun} was not its only support`
+    ? `${escUser(titleOf(challengedMatch))} still matches — the withdrawn ${withdrawnNoun} was not its only support`
     : removedN > 0
       ? `${removedN} film${removedN === 1 ? "" : "s"} removed · ${remainN} still match${remainN === 1 ? "es" : ""}`
       : `Nothing changed — the withdrawn ${withdrawnNoun} was not load-bearing here`;
   const subjectName = (step.excerpt || "").replace(/^(directed|written|screenplay) by /i, "");
   const survivalBasis = genuinelyIndependent
-    ? `survives — ${survivingDocCount === 1 ? "one other source still credits" : "other distinct documents still credit"} this exact fact${survivorLine ? `: “${survivorLine.quote}” (${survivorLine.source})` : ""} — genuinely distinct from the withdrawn one`
+    ? `survives — ${survivingDocCount === 1 ? "one other source still credits" : "other distinct documents still credit"} this exact fact${survivorLine ? `: “${escUser(survivorLine.quote)}” (${escUser(survivorLine.source)})` : ""} — genuinely distinct from the withdrawn one`
     : sameDocumentOnly
       ? "survives on the same document cited elsewhere — corroboration inside one document, not independent support"
       : independenceUnknown
         ? "survives, but the remaining citations share a document with the withdrawn one — independence not asserted"
         : survivingDocCount === 1
-          ? `survives on a single remaining document${survivorLine ? ` — “${survivorLine.quote}” (${survivorLine.source})` : ""} — one document is corroboration, not independent support`
+          ? `survives on a single remaining document${survivorLine ? ` — “${escUser(survivorLine.quote)}” (${escUser(survivorLine.source)})` : ""} — one document is corroboration, not independent support`
           : "survives — the lineage of what remains could not be determined, independence not asserted";
   const titlesLine = filmSurvived
-    ? `<strong>${titleOf(challengedMatch)}</strong> ${survivalBasis}${othersRemain.length ? ` — and ${othersRemain.map((m) => titleOf(m)).join(", ")} ${othersRemain.length === 1 ? "was" : "were"} never in question` : ""}.`
+    ? `<strong>${escUser(titleOf(challengedMatch))}</strong> ${survivalBasis}${othersRemain.length ? ` — and ${othersRemain.map((m) => escUser(titleOf(m))).join(", ")} ${othersRemain.length === 1 ? "was" : "were"} never in question` : ""}.`
     : removedN > 0
-      ? `<strong>${removedMatches.map((m) => titleOf(m)).join(", ")}</strong> no longer match${removedN === 1 ? "es" : ""}${othersRemain.length ? `. <strong>${othersRemain.map((m) => titleOf(m)).join(", ")}</strong> still ${othersRemain.length === 1 ? "matches" : "match"} — on their own evidence, which this withdrawal never touched` : ""}.`
+      ? `<strong>${removedMatches.map((m) => escUser(titleOf(m))).join(", ")}</strong> no longer match${removedN === 1 ? "es" : ""}${othersRemain.length ? `. <strong>${othersRemain.map((m) => escUser(titleOf(m))).join(", ")}</strong> still ${othersRemain.length === 1 ? "matches" : "match"} — on their own evidence, which this withdrawal never touched` : ""}.`
       : `Every film that matched before still matches.`;
 
   let html = `
@@ -1156,7 +1165,7 @@ function renderChallenge(diff, step) {
         : survivingDocCount === 1
           ? "Surviving proof is a single document — corroboration, not independence"
           : "Surviving proof lineage undetermined";
-    html += `<details class="inspector" open><summary>Why ${titleOf(challengedMatch)} survives — the exact remaining proof</summary>`;
+    html += `<details class="inspector" open><summary>Why ${escUser(titleOf(challengedMatch))} survives — the exact remaining proof</summary>`;
     html += matchCardHtml(mv, { cls: "kept", text: lineageLabel }, "survivor");
     html += `<p class="src">Same-film survival, stated exactly: withdrawing one ${withdrawnNoun} removed ${citationNotCredit ? "that citation" : "one proof"}. What remains is whatever support this same film carries — shown verbatim above. ${genuinelyIndependent
       ? "The remaining lines come from documents genuinely distinct from the withdrawn one — different passages, different offsets."
@@ -1196,12 +1205,12 @@ function renderChallenge(diff, step) {
         ? "Exactly one credit was withdrawn — nothing re-read, nothing else touched. Everyone else's correct credits keep their support."
         : "The whole sentence was struck — anything else it supported went with it. That collateral is why the precise withdrawal exists.";
     html += `<details class="inspector"><summary>Why nothing else holds it up</summary>
-      <p class="src">${covLine} ${modeNote}</p></details>`;
+      <p class="src">${escUser(covLine)} ${modeNote}</p></details>`;
   }
 
   // ----- detail layer 2: mechanics, ids, snapshots — engineers only -----
   html += `<details class="inspector"><summary>Mechanics — exact ids, proof paths, snapshots</summary>
-      <p class="src">challenged assertion ${step.assertion_id} · entity ${challengedId} · before: ${beforeMatches.map((m) => idOf(m)).join(", ") || "none"} → after: ${afterIds.join(", ") || "nothing"} · overlay ${diff.after.overlay_id || "n/a"} · snapshot ${diff.difference ? diff.difference.current_snapshot : "n/a"}${diff.difference && String(diff.difference.current_snapshot).startsWith("sandbox:") ? " (ephemeral)" : ""}</p>
+      <p class="src">challenged assertion ${escUser(step.assertion_id)} · entity ${escUser(challengedId)} · before: ${beforeMatches.map((m) => escUser(idOf(m))).join(", ") || "none"} → after: ${afterIds.map(escUser).join(", ") || "nothing"} · overlay ${escUser(diff.after.overlay_id || "n/a")} · snapshot ${escUser(diff.difference ? diff.difference.current_snapshot : "n/a")}${diff.difference && String(diff.difference.current_snapshot).startsWith("sandbox:") ? " (ephemeral)" : ""}</p>
     </details>`;
   out.innerHTML = html;
   wireUndo();
@@ -1289,19 +1298,19 @@ function renderShortlist(impact) {
     let impHtml = "";
     if (imp) {
       if (imp.error) {
-        impHtml = `<p class="src" style="color:#a33c2a">impact unknown — the engine could not re-evaluate (${imp.error}); nothing is claimed either way</p>`;
+        impHtml = `<p class="src" style="color:#a33c2a">impact unknown — the engine could not re-evaluate (${escUser(imp.error)}); nothing is claimed either way</p>`;
       } else if (!imp.lost.length && !imp.gained.length && !(imp.proofChanged || []).length) {
         impHtml = `<p class="src" style="color:var(--teal,#2c6e63)">unaffected — every match still stands on its evidence under this change</p>`;
       } else {
-        impHtml = (imp.lost.length ? `<p class="src" style="color:#a33c2a">would become wrong: ${imp.lost.map((t) => `<strong>${t}</strong>`).join(", ")} — nothing else in the catalog holds them up once this credit is withdrawn</p>` : "")
-          + ((imp.proofChanged || []).length ? `<p class="src" style="color:#8a6d1d">still ${imp.proofChanged.length === 1 ? "matches" : "match"}, but the proof changed under this withdrawal: ${imp.proofChanged.map((t) => `<strong>${t}</strong>`).join(", ")} — read what now holds them up before relying on them</p>` : "")
-          + (imp.surviving.length ? `<p class="src">still ${imp.surviving.length === 1 ? "matches" : "match"}: ${imp.surviving.join(", ")} — their own support was never touched by this withdrawal</p>` : "")
-          + (imp.gained.length ? `<p class="src">newly appearing: ${imp.gained.join(", ")}</p>` : "");
+        impHtml = (imp.lost.length ? `<p class="src" style="color:#a33c2a">would become wrong: ${imp.lost.map((t) => `<strong>${escUser(t)}</strong>`).join(", ")} — nothing else in the catalog holds them up once this credit is withdrawn</p>` : "")
+          + ((imp.proofChanged || []).length ? `<p class="src" style="color:#8a6d1d">still ${imp.proofChanged.length === 1 ? "matches" : "match"}, but the proof changed under this withdrawal: ${imp.proofChanged.map((t) => `<strong>${escUser(t)}</strong>`).join(", ")} — read what now holds them up before relying on them</p>` : "")
+          + (imp.surviving.length ? `<p class="src">still ${imp.surviving.length === 1 ? "matches" : "match"}: ${imp.surviving.map(escUser).join(", ")} — their own support was never touched by this withdrawal</p>` : "")
+          + (imp.gained.length ? `<p class="src">newly appearing: ${imp.gained.map(escUser).join(", ")}</p>` : "");
       }
     }
-    return `<div class="card" data-col="${c.id}" style="padding:0.8rem">
-      <p style="margin:0;font-size:0.95rem"><strong>${c.label}</strong> <span class="src">· ${c.baseline.length} match${c.baseline.length === 1 ? "" : "es"} saved</span></p>
-      <p class="src" style="margin:0.2rem 0 0">${c.baseline.map((b) => b.title).join(" · ") || "no matches"}</p>
+    return `<div class="card" data-col="${escUser(c.id)}" style="padding:0.8rem">
+      <p style="margin:0;font-size:0.95rem"><strong>${escUser(c.label)}</strong> <span class="src">· ${c.baseline.length} match${c.baseline.length === 1 ? "" : "es"} saved</span></p>
+      <p class="src" style="margin:0.2rem 0 0">${c.baseline.map((b) => escUser(b.title)).join(" · ") || "no matches"}</p>
       ${impHtml}
     </div>`;
   }).join("");
@@ -1377,7 +1386,7 @@ function renderRecut() {
     // where a silently-dropped seen title would mislead most ('nothing fits' could be wrong).
     const ls0 = window.__lastSearch || {};
     const unresolvedNote = (ls0.seenUnresolved || []).length
-      ? `<p class="src" style="margin:0.4rem 0 0"><strong>already-seen filter — not excludable:</strong> no exact catalog film for: ${ls0.seenUnresolved.join(", ")} — nothing was excluded for those, so this empty result does not account for them. resolve the exact title (with year or full name) and search again if one of them should filter.</p>`
+      ? `<p class="src" style="margin:0.4rem 0 0"><strong>already-seen filter — not excludable:</strong> no exact catalog film for: ${ls0.seenUnresolved.map(escUser).join(", ")} — nothing was excluded for those, so this empty result does not account for them. resolve the exact title (with year or full name) and search again if one of them should filter.</p>`
       : (ls0.seenIds || []).length
         ? `<p class="src" style="margin:0.4rem 0 0">already-seen filter applied by exact film identity — exclusions held in this empty result too.</p>`
         : "";
@@ -1386,7 +1395,7 @@ function renderRecut() {
       The engine examined the evidence and found nothing satisfying both conditions — it does not guess.
       ${unresolvedNote}
       <details class="inspector"><summary>the coverage of this empty result, exactly</summary>
-        <p class="src">status ${diffResponse.before.status} · examined ${cov.examined ?? "?"} of ${cov.total ?? "?"} ${cov.units || ""} · complete: ${cov.complete} · an exhausted search of this small catalog is not evidence of absence in the world.</p>
+        <p class="src">status ${escUser(diffResponse.before.status)} · examined ${cov.examined ?? "?"} of ${cov.total ?? "?"} ${escUser(cov.units || "")} · complete: ${cov.complete} · an exhausted search of this small catalog is not evidence of absence in the world.</p>
       </details></div>
       <div id="solo-alternatives"><p class="src">Looking at what each of you might enjoy separately…</p></div>`;
     announce("No confirmed match in this catalog");
@@ -1413,8 +1422,8 @@ function renderRecut() {
           const titles = (resp.matches || []).filter((m) => !seenSetSolo.has(m.entity_id)).map((m) => (m.display_meta || {}).title || m.display || m.entity_id).filter(Boolean)
             .filter((t) => !seedTitles.some((st) => st && t.toLowerCase().replace(/\s*\(\d{4}[^)]*\)\s*$/, "").trim() === st));
           if (titles.length) {
-            parts.push(`<div class="card" style="margin-top:0.6rem"><p class="film-title" style="font-size:1.05rem">For the one who loves ${(ls.inputs || [])[i] || seed.label}</p>
-              <p class="reason" style="margin-top:0.2rem">${titles.slice(0, 4).map((t) => `<strong>${t}</strong>`).join(" · ")} — ${seed.label} ${relNoun[(i === 0 ? ls.yourRole : ls.theirRole)] || "appears in"} ${titles.length === 1 ? "it" : "them"}. Not a shared pick — just theirs.</p></div>`);
+            parts.push(`<div class="card" style="margin-top:0.6rem"><p class="film-title" style="font-size:1.05rem">For the one who loves ${escUser((ls.inputs || [])[i] || seed.label)}</p>
+              <p class="reason" style="margin-top:0.2rem">${titles.slice(0, 4).map((t) => `<strong>${escUser(t)}</strong>`).join(" · ")} — ${escUser(seed.label)} ${relNoun[(i === 0 ? ls.yourRole : ls.theirRole)] || "appears in"} ${titles.length === 1 ? "it" : "them"}. Not a shared pick — just theirs.</p></div>`);
           }
         } catch (e) { /* solo alternative is optional; the honest empty stands regardless */ }
       }
@@ -1440,10 +1449,10 @@ function renderRecut() {
     if (sameCredit) {
       // degenerate input, honestly named: both sides picked the identical credit — there is nothing
       // to intersect, and a duplicated sentence would pretend otherwise
-      html += `<p class="recap-sentence"><strong>${ls.seeds[0].label}</strong> ${sentence[dispYour] || dispYour}.</p>`;
+      html += `<p class="recap-sentence"><strong>${escUser(ls.seeds[0].label)}</strong> ${sentence[dispYour] || dispYour}.</p>`;
       html += `<p class="src">Both picks are the same credit — the interesting question is what ELSE matches it. Try a different film for one of you to compare two credits.</p>`;
     } else {
-      html += `<p class="recap-sentence"><strong>${ls.seeds[0].label}</strong> ${sentence[dispYour] || dispYour}. <strong>${ls.seeds[1].label}</strong> ${sentence[ls.theirRole] || ls.theirRole}.</p>`;
+      html += `<p class="recap-sentence"><strong>${escUser(ls.seeds[0].label)}</strong> ${sentence[dispYour] || dispYour}. <strong>${escUser(ls.seeds[1].label)}</strong> ${sentence[ls.theirRole] || ls.theirRole}.</p>`;
     }
     html += `<button class="chip" id="save-search" style="margin:0.3rem 0 0.6rem">Save this search — track what credit changes do to it</button>`;
   }
@@ -1469,7 +1478,7 @@ function renderRecut() {
       html += `<p class="src" style="color:#a33c2a">the live-extracted portion of this answer is flagged incomplete by the engine — treat the answer as partial, not exhaustive.</p>`;
     }
     if (all.length >= 64) {
-      html += `<p class="src" style="color:#8a6d1d">showing the first 64 matches the engine returned${beforeTotal !== null ? ` of ${beforeTotal} total` : " — the engine did not report a total, so this answer may be incomplete"}; narrow the search for an exhaustive answer.</p>`;
+      html += `<p class="src" style="color:#8a6d1d">showing the first 64 matches the engine returned${beforeTotal !== null ? ` of ${escUser(beforeTotal)} total` : " — the engine did not report a total, so this answer may be incomplete"}; narrow the search for an exhaustive answer.</p>`;
     }
     // exact-entity exclusion of already-seen films — never fuzzy title matching; unresolved
     // typed titles are disclosed as not excludable rather than silently dropped.
@@ -1477,7 +1486,7 @@ function renderRecut() {
     const excludedCount = all.filter((x) => seenSet.has(x.m.entity_id)).length;
     const visible = all.filter((x) => !seenSet.has(x.m.entity_id));
     if ((ls.seenIds || []).length || (ls.seenUnresolved || []).length) {
-      html += `<p class="src" style="margin:0.2rem 0 0.5rem">already-seen filter: ${excludedCount} match${excludedCount === 1 ? "" : "es"} excluded by exact film identity${(ls.seenUnresolved || []).length ? ` · <strong>not excludable</strong> — no exact catalog film for: ${ls.seenUnresolved.map((t) => t).join(", ")} (so nothing was excluded for those)` : ""}</p>`;
+      html += `<p class="src" style="margin:0.2rem 0 0.5rem">already-seen filter: ${excludedCount} match${excludedCount === 1 ? "" : "es"} excluded by exact film identity${(ls.seenUnresolved || []).length ? ` · <strong>not excludable</strong> — no exact catalog film for: ${ls.seenUnresolved.map(escUser).join(", ")} (so nothing was excluded for those)` : ""}</p>`;
     }
     const discoveries = visible.filter((x) => !isInputFilm(x.m));
     const seedMatches = visible.filter((x) => isInputFilm(x.m));
@@ -1538,11 +1547,11 @@ function renderRecut() {
     const lostT = lostVisible.map((l) => (l.match && l.match.title) || l.entity_id).filter(Boolean);
     // the summary counts ONLY what the visitor can see — exact names, exact counts, masked items named separately
     const honestSummary = [
-      keptT.length ? `still matching (${keptT.length}): ${keptT.join(", ")}` : "nothing still matches",
-      addedT.length ? `entered (${addedT.length}): ${addedT.join(", ")}` : "nothing entered",
-      lostT.length ? `dropped out (${lostT.length}): ${lostT.join(", ")}` : "nothing dropped out",
+      keptT.length ? `still matching (${keptT.length}): ${keptT.map(escUser).join(", ")}` : "nothing still matches",
+      addedT.length ? `entered (${addedT.length}): ${addedT.map(escUser).join(", ")}` : "nothing entered",
+      lostT.length ? `dropped out (${lostT.length}): ${lostT.map(escUser).join(", ")}` : "nothing dropped out",
     ].join(" · ") + (lostMasked.length ? ` · (${lostMasked.length} already-seen film${lostMasked.length === 1 ? "" : "s"} also left the raw answer — invisible to you by your own exclusion, never counted above)` : "");
-    html += `<div class="card departed"><p class="film-title" style="font-size:1.05rem">What changed — one word, exactly: <strong>${lsE.seeds ? lsE.seeds[0].label : ""}</strong> now ${roleVerb(editRole)} (was ${roleVerb(origRole)})</p>
+    html += `<div class="card departed"><p class="film-title" style="font-size:1.05rem">What changed — one word, exactly: <strong>${lsE.seeds ? escUser(lsE.seeds[0].label) : ""}</strong> now ${roleVerb(editRole)} (was ${roleVerb(origRole)})</p>
       <p>${honestSummary}</p>
       <div class="segctl" id="edit-seg" role="group" aria-label="Change one word: ${origRole} or ${editRole}" aria-valuenow="${editRole}">
         <div class="seg-thumb" aria-hidden="true"></div>
@@ -1550,7 +1559,7 @@ function renderRecut() {
         <button id="seg-wrote" aria-pressed="true"><em>${roleVerb(editRole).replace(/ it$/, "")}</em> it</button>
       </div>
       <details class="inspector"><summary>Inspector</summary>
-        <p class="src">Difference.complete = ${dv.complete} · typed losses: ${dv.lost.length} (${dv.lost.map((l) => l.kind).join(", ") || "none"}) · snapshot ${diffResponse.difference.current_snapshot}${diffResponse.difference.current_snapshot.startsWith("sandbox:") ? ' <span class="badge added">ephemeral</span>' : ""} · schema ic-004</p>
+        <p class="src">Difference.complete = ${dv.complete} · typed losses: ${dv.lost.length} (${dv.lost.map((l) => escUser(l.kind)).join(", ") || "none"}) · snapshot ${escUser(diffResponse.difference.current_snapshot)}${diffResponse.difference.current_snapshot.startsWith("sandbox:") ? ' <span class="badge added">ephemeral</span>' : ""} · schema ic-004</p>
       </details></div>`;
   }
   out.innerHTML = html;
@@ -1828,7 +1837,7 @@ async function renderFcLiveChallenge(kind, binding) {
       fcSuppressDependent(true);
       fcAnswer = null;
       holder.innerHTML = `
-        <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${snap}</strong>.${snapNote}</div>
+        <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
         <div class="empty-state" style="margin-top:0.6rem">
           <strong>The question below was rebuilt — the evidence it was built from did not survive, though a verified link to ${fcTargetNct()} still stands on other citations.</strong><br><br>
           The earlier question, your answer, and the call script were removed because they quoted what was withdrawn. The question now shown derives only from what remains. This is a challenge to this graph's citation, not to ClinicalTrials.gov — the registry records themselves are unchanged.
@@ -1847,7 +1856,7 @@ async function renderFcLiveChallenge(kind, binding) {
     // a withdrawn sibling citation has no place in the rendered proof. re-render the journey
     // from the post-challenge truth; the banner and undo live outside the replaced subtree.
     holder.innerHTML = `
-      <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — this citation withdrawn. Sandbox reference <strong>${snap}</strong>.${snapNote}</div>
+      <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — this citation withdrawn. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
       <div class="empty-state" style="margin-top:0.6rem">
         <strong>The participation question still stands — carried by what remains, not by what was withdrawn.</strong> The evidence below now shows only the surviving citations; the withdrawn one is gone from the list because it no longer carries anything. Undo restores it exactly.
       </div>
@@ -1867,10 +1876,10 @@ async function renderFcLiveChallenge(kind, binding) {
     fcSuppressDependent(true);
     fcAnswer = null;
     holder.innerHTML = `
-      <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${snap}</strong>.${snapNote}</div>
+      <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
       <div class="empty-state" style="margin-top:0.6rem">
         <strong>This page's question no longer applies — it was specifically about completion of ${fcTargetNct()}, and that link does not survive.</strong><br><br>
-        The question, the answer you gave, and the call script are removed because they belonged to that link alone. The graph does still hold ${unrelatedSurviving.length === 1 ? "one verified prerequisite" : unrelatedSurviving.length + " verified prerequisites"} for this record — concerning ${unrelatedSurviving.map((p) => p.target_nct).join(", ")} — but this page does not know what those studies are or what they would ask, and it does not guess. What they mean is a question for the study team, starting from nothing.<br><br>
+        The question, the answer you gave, and the call script are removed because they belonged to that link alone. The graph does still hold ${unrelatedSurviving.length === 1 ? "one verified prerequisite" : unrelatedSurviving.length + " verified prerequisites"} for this record — concerning ${unrelatedSurviving.map((p) => escUser(p.target_nct)).join(", ")} — but this page does not know what those studies are or what they would ask, and it does not guess. What they mean is a question for the study team, starting from nothing.<br><br>
         This is a challenge to this graph's citation, not to ClinicalTrials.gov — the registry records themselves are unchanged.
       </div>
       <button class="chip big" id="fc-undo-challenge" style="margin-top:0.6rem">Undo the challenge — restore the citation</button>`;
@@ -1882,7 +1891,7 @@ async function renderFcLiveChallenge(kind, binding) {
     // outcome (a): relationship ABSENT — suppress everything depending on the prerequisite
     fcSuppressDependent(true);
     holder.innerHTML = `
-      <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${snap}</strong>.${snapNote}</div>
+      <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
       <div class="empty-state" style="margin-top:0.6rem">
         <strong>In this graph, the link between the two records is now absent.</strong><br><br>
         The participation question and the call script are hidden, because they only existed through that link. Were this the real state of the evidence, there would be no dependency — each study team would be asked independently, starting from nothing.<br><br>
@@ -1896,7 +1905,7 @@ async function renderFcLiveChallenge(kind, binding) {
   // outcome (b): asserted but no cited support — unverified, neither absent nor verified
   fcSuppressDependent(true);
   holder.innerHTML = `
-    <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — cited evidence withdrawn, assertion retained. Sandbox reference <strong>${snap}</strong>.${snapNote}</div>
+    <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — cited evidence withdrawn, assertion retained. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
     <div class="empty-state" style="margin-top:0.6rem">
       <strong>The link is still asserted — but nothing cited supports it now.</strong><br><br>
       That is neither verification nor absence: it is an unverified claim. The participation question and call script are hidden because no actionable claim may rest on an empty support list — but the link is not gone either, and this page does not say it is. Were this the real state of the evidence, the honest move would be to ask the study team what verifies the requirement.<br><br>
@@ -1948,20 +1957,20 @@ $("fc-go").addEventListener("click", () => {
   // and guessing which one the family means is how people call the wrong team.
   let id = null;
   {
-    const raw = ($("unseen-nct").value || "").trim().toUpperCase();
-    // host-exact clinicaltrials.gov, exact study-path id; a trailing slash, query string or
-    // fragment is fine (people copy links with ?format=... or #eligibility); extra path digits
-    // or any other host/path shape is rejected, never partially matched into a wrong trial
-    const urlm = raw.match(/^HTTPS?:\/\/(?:WWW\.)?CLINICALTRIALS\.GOV\/(?:STUDY|CT2\/SHOW)\/(NCT\d{8})(?:\/?(?:[?#][^\s]*)?)?$/);
+    const raw = ($("unseen-nct").value || "").trim();
+    // Match case-insensitively only to recognize the identifier shape, then preserve the
+    // visitor's exact case in the backend request. The backend canonicalizes NCT ids and
+    // returns canonicalization_disclosed; correcting case here would hide that disclosure.
+    const urlm = raw.match(/^https?:\/\/(?:www\.)?clinicaltrials\.gov\/(?:study|ct2\/show)\/(nct\d{8})(?:\/?(?:[?#][^\s]*)?)?$/i);
     if (urlm) {
       id = urlm[1];
-    } else if (/^NCT\d{8}$/.test(raw)) {
+    } else if (/^nct\d{8}$/i.test(raw)) {
       id = raw;
     } else {
       id = null;  // rejected below — never partially matched into a real but wrong trial id
     }
   }
-  if (!id || !/^NCT\d{8}$/.test(id)) {
+  if (!id || !/^nct\d{8}$/i.test(id)) {
     const out = $("fc-results");
     out.hidden = false;
     out.innerHTML = `<div class="empty-state">
@@ -2039,7 +2048,7 @@ async function renderFcLookup(id) {
         `We cannot tell whether the record is absent or the registry's format changed — an honest unknown about the lookup itself. Nothing is assumed; the record may be checkable directly: ${link}.`],
     }[fc] || [`<strong>The lookup did not complete.</strong>`, `Nothing is assumed either way.`];
     out.innerHTML = `<div class="empty-state">${copy[0]}<br>${copy[1]}
-      <p class="src">lookup class: ${fc}${resp.retryable ? " · retryable — worth trying again" : " · not retryable — the answer is final"}</p>
+      <p class="src">lookup class: ${escUser(fc)}${resp.retryable ? " · retryable — worth trying again" : " · not retryable — the answer is final"}</p>
     </div>`;
     announce("Registry lookup: " + fc);
     return;
@@ -2064,7 +2073,7 @@ async function renderFcLookup(id) {
         if (neg) {
           out.innerHTML = `<div class="empty-state">
             <strong>${id} — the record explicitly negates a prior-completion requirement.</strong><br>
-            Exact text: "${neg.quote}" — a backed negative, not an inference.
+            Exact text: "${escUser(neg.quote)}" — a backed negative, not an inference.
             <p class="src">source: clinicaltrials.gov/api/v2/studies/${id}, retrieved and extracted just now.</p>
           </div>`;
           announce("Explicit negation in the record");
@@ -2084,7 +2093,7 @@ async function renderFcLookup(id) {
             ? `retrieved live from the registry${when || " just now"} and extracted by the engine`
             : `already in this catalog — retrieved from the registry${when} when first ingested`);
         const liveWord = fresh ? "was checked against the live ClinicalTrials.gov record" : `was checked against its ClinicalTrials.gov record as retrieved${when || " earlier"} — a cached check, not a live one`;
-        const unknownTitle = resp.study_title ? `<p style="font-size:0.92rem; color:var(--fc-ink-soft, #52707a); margin:0.3rem 0 0"><em>${resp.study_title}</em></p>` : "";
+        const unknownTitle = resp.study_title ? `<p style="font-size:0.92rem; color:var(--fc-ink-soft, #52707a); margin:0.3rem 0 0"><em>${escUser(resp.study_title)}</em></p>` : "";
         const retrievedLine = resp.source_retrieved ? ` · record retrieved ${String(resp.source_retrieved).slice(0, 10)}` : (when ? ` · record retrieved${when}` : "");
         const neutralQ = `Does ${id} require taking part in or completing an earlier study, and where should I check exactly what is required?`;
         out.innerHTML = `<div class="empty-state">
@@ -2093,7 +2102,7 @@ async function renderFcLookup(id) {
           That is an <strong>unknown</strong>, not a negative: the extraction may miss phrasings it does not know, so absence of a detected clause is not evidence of absence. The record itself is the source of truth.
           <div class="question-box" id="fc-question-text" style="margin-top:0.6rem">“${neutralQ}”</div>
           <button class="chip" id="fc-copy-question" style="margin:0.35rem 0 0.2rem">Copy the question</button><span class="src" id="fc-copy-note" style="font-size:10px; margin-left:0.4rem"></span>
-          <p class="src">source: <a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">clinicaltrials.gov/study/${id}</a>${retrievedLine} — ${provenanceLine}; eligibility questions remain with the study team.</p>
+          <p class="src">source: <a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">clinicaltrials.gov/study/${id}</a>${escUser(retrievedLine)} — ${escUser(provenanceLine)}; eligibility questions remain with the study team.</p>
         </div>`;
         const cp2 = document.getElementById("fc-copy-question");
         if (cp2) cp2.addEventListener("click", async () => {
@@ -2125,13 +2134,13 @@ async function renderFcLookup(id) {
   const complexEdges = edges.filter((e) => e.complex);
   if (!verifiedEdges.length && complexEdges.length) {
     const ce = complexEdges[0];
-    const linkFor2 = (n) => `<a href="https://clinicaltrials.gov/study/${n}" target="_blank" rel="noopener">${n}</a>`;
+    const linkFor2 = (n) => /^nct\d{8}$/i.test(String(n || "")) ? `<a href="https://clinicaltrials.gov/study/${n}" target="_blank" rel="noopener">${escUser(n)}</a>` : escUser(n || "unknown target");
     out.innerHTML = `<div class="empty-state">
       <strong>${id} links to ${linkFor2(ce.target)} — but the wording is complex, and this page will not simplify it.</strong><br>
       The exact clause in the registry record:
-      <div class="passage" style="margin:0.6rem 0">“${ce.sup.quote}”</div>
+      <div class="passage" style="margin:0.6rem 0">“${escUser(ce.sup.quote)}”</div>
       It appears to require something about the earlier study — but parts of the clause are conditional, so the words do not settle what it means on their own. What it means for any person is a question for the study team, not for this page.
-      <p class="src">A suggested question, verbatim: "I'm calling about study ${id}. Its record mentions study ${ce.target} in the entry criteria — can you tell me exactly what is required about that study, and how it is confirmed?" · verified offsets [${ce.sup.start_offset}:${ce.sup.end_offset}) · check the record yourself: ${linkFor2(id)}</p>
+      <p class="src">A suggested question, verbatim: "I'm calling about study ${id}. Its record mentions study ${escUser(ce.target)} in the entry criteria — can you tell me exactly what is required about that study, and how it is confirmed?" · verified offsets [${escUser(ce.sup.start_offset)}:${escUser(ce.sup.end_offset)}) · check the record yourself: ${linkFor2(id)}</p>
     </div>`;
     announce("Complex clause — exact text shown, question suggested, nothing simplified");
     return;
@@ -2141,8 +2150,8 @@ async function renderFcLookup(id) {
       <strong>${id} — no verified prerequisite link in this catalog.</strong><br>
       ${edges.length ? "The engine found possible links but none with cited positive support — they are reported as unverified, never treated as requirements." : "The engine holds no verified record for it — an honest unknown, not a negative."}
       The checkable record is always at <a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">clinicaltrials.gov/study/${id}</a>.
-      ${edges.length ? `<div style="margin-top:0.6rem">${edges.map((e) => `<p class="src">possible link to <a href="https://clinicaltrials.gov/study/${e.target || ''}" target="_blank" rel="noopener">${e.target || "unknown target"}</a> — <strong>not verified</strong> (${e.polarity}); never a requirement until verified</p>`).join("")}</div>` : ""}
-      <p class="src">engine status: ${resp.status} — absence is reported, never assumed either way.</p>
+      ${edges.length ? `<div style="margin-top:0.6rem">${edges.map((e) => `<p class="src">possible link to <a href="https://clinicaltrials.gov/study/${e.target || ''}" target="_blank" rel="noopener">${e.target || "unknown target"}</a> — <strong>not verified</strong> (${escUser(e.polarity)}); never a requirement until verified</p>`).join("")}</div>` : ""}
+      <p class="src">engine status: ${escUser(resp.status)} — absence is reported, never assumed either way.</p>
     </div>`;
     announce("No verified record — honest unknown");
     return;
@@ -2217,6 +2226,7 @@ function clauseQualifier(quote) {
 // Everything below is derived from the verified edges; titles come from the registry only
 // when the engine surfaces them — NCT ids are always accurate links.
 function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
+  nctId = (resp && resp.nct_id) || nctId;
   const out = $("fc-results");
   const primary = verifiedEdges[0];
   const W = predWording((primary.p || {}).predicate);
@@ -2230,7 +2240,7 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
     scope: (primary.sup && primary.sup.completion_scope) || (primary.p || {}).completion_scope || null,
     quote: (primary.sup && primary.sup.quote) || null,
   };
-  const linkFor = (n) => `<a href="https://clinicaltrials.gov/study/${n}" target="_blank" rel="noopener">${n}</a>`;
+  const linkFor = (n) => /^nct\d{8}$/i.test(String(n || "")) ? `<a href="https://clinicaltrials.gov/study/${n}" target="_blank" rel="noopener">${escUser(n)}</a>` : escUser(n || "unknown target");
   const others = verifiedEdges.slice(1);
   const retrievalDate = (resp && resp.source_retrieved) || (primary.sup && (primary.sup.retrieved_at || primary.sup.retrieval_date)) || null;
   const studyTitle = (resp && resp.study_title) || (resp && resp.title) || null;
@@ -2246,26 +2256,31 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
   // when the clause is more specific than generic participation, the question preserves the
   // qualifier verbatim rather than collapsing it — and defers interpretation to the study team.
   const questionText = participation && qual.specific
-    ? `Has the person joining <strong>${qual.verb} in the earlier study</strong> — exactly as the registry words below describe?`
+    ? `Has the person joining <strong>${escUser(qual.verb)} in the earlier study</strong> — exactly as the registry words below describe?`
     : completion && completionScope
-      ? `Did the person joining <strong>complete ${completionScope} of the earlier study</strong> — exactly as the registry words below describe?`
+      ? `Did the person joining <strong>complete ${escUser(completionScope)} of the earlier study</strong> — exactly as the registry words below describe?`
       : completion && !completionScope
         ? `The registry ties this study to an earlier one with a completion requirement whose exact scope the record does not settle — read the exact clause below; what counts is a question for the study team.`
         : W.question;
+  const escHtml = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const canonicalizationNote = resp && resp.canonicalization_disclosed
+    ? `<p class="src" style="margin:0 0 0.45rem">${escHtml(resp.canonicalization_disclosed)}</p>`
+    : "";
   out.innerHTML = `
     <div class="card">
       <h2 style="margin-top:0">One question first</h2>
+      ${canonicalizationNote}
       <p style="font-size:1.2rem; line-height:1.55; font-weight:500">${questionText}</p>
-      <div class="passage" style="margin:0.5rem 0 0.6rem">“${primary.sup.quote}”
-        <div class="src">the exact words in ${nctId}'s entry criteria${retrievalDate ? ` · retrieved from the registry on ${String(retrievalDate).slice(0, 10)}` : ""}${sourceUrl ? ` · <a href="${sourceUrl}" target="_blank" rel="noopener">the source record</a>` : ""}</div>
+      <div class="passage" style="margin:0.5rem 0 0.6rem">“${escUser(primary.sup.quote)}”
+        <div class="src">the exact words in ${escUser(nctId)}'s entry criteria${retrievalDate ? ` · retrieved from the registry on ${escUser(String(retrievalDate).slice(0, 10))}` : ""}${safeHttpUrl(sourceUrl) ? ` · <a href="${escUser(safeHttpUrl(sourceUrl))}" target="_blank" rel="noopener">the source record</a>` : ""}</div>
       </div>
       ${participation && qual.specific ? `<p class="src" style="margin:0 0 0.4rem">The clause is more specific than simply taking part — what the exact words mean for any person is a question for the study team, and the read-aloud question below quotes them verbatim.</p>` : ""}
-      ${studyTitle ? `<p style="font-size:0.92rem; color:var(--fc-ink-soft, #52707a); margin:0.2rem 0 0.4rem"><em>${studyTitle}</em></p>` : ""}
+      ${studyTitle ? `<p style="font-size:0.92rem; color:var(--fc-ink-soft, #52707a); margin:0.2rem 0 0.4rem"><em>${escUser(studyTitle)}</em></p>` : ""}
       <p style="font-size:0.95rem; color:var(--fc-ink-soft, #52707a); margin-top:0.1rem">The earlier study is ${linkFor(primary.target)}. Both records can be checked any time at clinicaltrials.gov.</p>
       <div role="group" aria-label="${W.chipLegend}" class="ansgrid">
         <button class="chip big" data-ans="never">${participation ? "No — never" : (predicateIsCompletion((primary.p || {}).predicate) ? "Never took part" : "No — does not meet it")}</button>
         ${participation ? "" : `<button class="chip big" data-ans="started">${W.stateStarted}</button>`}
-        <button class="chip big" data-ans="completed">${participation ? (qual.specific ? `Yes — ${qual.verb}, as described` : "Yes — took part in it") : completion && completionScope ? `Yes — completed ${completionScope}` : W.stateCompleted}</button>
+        <button class="chip big" data-ans="completed">${participation ? (qual.specific ? `Yes — ${escUser(qual.verb)}, as described` : "Yes — took part in it") : completion && completionScope ? `Yes — completed ${escUser(completionScope)}` : W.stateCompleted}</button>
         <button class="chip big" data-ans="unsure">Not sure</button>
       </div>
       <p class="src">Your answer never leaves this browser tab. Not stored, not sent — anywhere.</p>
@@ -2273,7 +2288,7 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
     <div id="fc-answer"></div>
     <div id="fc-evidence" hidden>
       <h2>Where this comes from</h2>
-      <p class="dated">Verified live against the graph just now${retrievalDate ? `; the underlying registry text was retrieved ${retrievalDate}` : ""}. The registry may have changed since — anything we cannot verify is marked unknown, never filled in.${resp && resp.registry_freshness ? ` <span class="src">registry freshness: <strong>${resp.registry_freshness.display_rule}</strong>${resp.registry_freshness.ingested_at ? ` · in this catalog since ${resp.registry_freshness.ingested_at}` : ""}${resp.registry_freshness.fetched_at ? ` · live-fetched ${resp.registry_freshness.fetched_at}` : ""}</span>` : ""}</p>
+      <p class="dated">Verified live against the graph just now${retrievalDate ? `; the underlying registry text was retrieved ${escUser(retrievalDate)}` : ""}. The registry may have changed since — anything we cannot verify is marked unknown, never filled in.${resp && resp.registry_freshness ? ` <span class="src">registry freshness: <strong>${escUser(resp.registry_freshness.display_rule)}</strong>${resp.registry_freshness.ingested_at ? ` · in this catalog since ${escUser(resp.registry_freshness.ingested_at)}` : ""}${resp.registry_freshness.fetched_at ? ` · live-fetched ${escUser(resp.registry_freshness.fetched_at)}` : ""}</span>` : ""}</p>
       ${verifiedEdges.map((e) => {
         const rows = (e.supports && e.supports.length ? e.supports : (e.sup ? [e.sup] : []));
         return `
@@ -2283,24 +2298,24 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
           ${rows.map((supRow, ri) => {
             const evId = supRow.evidence_id || supRow.id || "";
             const rowScope = supRow.completion_scope || null;
-            return `<div class="passage" style="margin:0.5rem 0 0.2rem">“${supRow.quote}”
-              <div class="src">from ${nctId}'s entry criteria on ClinicalTrials.gov · verified offsets [${supRow.start_offset}:${supRow.end_offset})${rowScope ? ` · scope: ${rowScope}` : ""}${supRow.source_version ? ` · ${supRow.source_version}` : ""}</div>
+            return `<div class="passage" style="margin:0.5rem 0 0.2rem">“${escUser(supRow.quote)}”
+              <div class="src">from ${escUser(nctId)}'s entry criteria on ClinicalTrials.gov · verified offsets [${escUser(supRow.start_offset)}:${escUser(supRow.end_offset)})${rowScope ? ` · scope: ${escUser(rowScope)}` : ""}${supRow.source_version ? ` · ${escUser(supRow.source_version)}` : ""}</div>
             </div>
-            <button class="chip challenge-btn" data-fc-kind="evidence" data-assertion="${e.p.assertion_id || ""}" data-evidence="${evId}" data-target="${e.target || ""}" style="font-size:var(--t-caption);min-height:44px;padding:0.45rem 0.9rem">What if this exact citation did not hold?</button>`;
+            <button class="chip challenge-btn" data-fc-kind="evidence" data-assertion="${escUser(e.p.assertion_id || "")}" data-evidence="${escUser(evId)}" data-target="${escUser(e.target || "")}" style="font-size:var(--t-caption);min-height:44px;padding:0.45rem 0.9rem">What if this exact citation did not hold?</button>`;
           }).join("")}
           <p class="src" style="margin-top:0.5rem">${(() => {
             const qq = clauseQualifier(e.sup && e.sup.quote);
             if ((e.p || {}).predicate === "REQUIRES_PRIOR_PARTICIPATION_IN" && qq.specific) {
-              return `Taking part in some other study is not the same as having ${qq.verb} in this one — check the exact clause above for what counts.`;
+              return `Taking part in some other study is not the same as having ${escUser(qq.verb)} in this one — check the exact clause above for what counts.`;
             }
             return predWording((e.p || {}).predicate).notTheSame;
           })()}</p>
-          ${e.p.assertion_id ? `<button class="chip challenge-btn" data-fc-kind="assertion" data-assertion="${e.p.assertion_id}" data-evidence="" data-target="${e.target || ""}" style="font-size:var(--t-caption);min-height:44px;padding:0.45rem 0.9rem">What if the whole requirement — every citation of it — did not hold?</button>` : ""}
+          ${e.p.assertion_id ? `<button class="chip challenge-btn" data-fc-kind="assertion" data-assertion="${escUser(e.p.assertion_id)}" data-evidence="" data-target="${escUser(e.target || "")}" style="font-size:var(--t-caption);min-height:44px;padding:0.45rem 0.9rem">What if the whole requirement — every citation of it — did not hold?</button>` : ""}
         </details>
       </div>`;
       }).join("")}
       ${others.length ? `<p class="src">Additional verified requirements also link this study to: ${others.map((e) => `${linkFor(e.target)} (${predWording((e.p || {}).predicate).linkNoun})`).join(", ")} — each stands on its own cited line.</p>` : ""}
-      ${allEdges.filter((e) => !e.verified).map((e) => `<p class="src">a possible link to ${linkFor(e.target || "")} was found but is <strong>not verified</strong> (${e.polarity}) — never treated as a requirement.</p>`).join("")}
+      ${allEdges.filter((e) => !e.verified).map((e) => `<p class="src">a possible link to ${linkFor(e.target || "")} was found but is <strong>not verified</strong> (${escUser(e.polarity)}) — never treated as a requirement.</p>`).join("")}
     </div>`;
   out.querySelectorAll("[data-ans]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -2352,7 +2367,7 @@ function renderFcJourneyAnswer(prev, nctId, targetNct, predicate, quote, complet
       : `I'm calling about study ${nctId}. Its registry record says ${criterionPhrase} is part of the entry criteria. The person hoping to join ${stateWords}. Can you tell me what that means for whether they can join — and ${confirmHow}?`;
   el.innerHTML = `
     ${changed ? `<p class="diffbar">Your answer changed — the question below updated. Nothing else was settled.</p>` : ""}
-    <div class="question-box" id="fc-question-text">“${q}”</div>
+    <div class="question-box" id="fc-question-text">“${escUser(q)}”</div>
     <button class="chip" id="fc-copy-question" style="margin:0.35rem 0 0.2rem">Copy the question</button><span class="src" id="fc-copy-note" style="font-size:10px; margin-left:0.4rem"></span>
     <p class="copyline">Read this aloud when you call. The first team to contact is ${which}'s team — contact details, where the registry lists any, are on the study's own page at clinicaltrials.gov; some records list none. Nothing is sent automatically.</p>
     ${fcAnswer === "started" ? `<p class="pending"><strong>Started but did not finish is not the same as never participating</strong> — and this page cannot say what it means for the follow-on study. Only the study team can. That is exactly what the question above asks.</p>` : ""}

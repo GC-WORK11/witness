@@ -6,7 +6,7 @@ Dense retrieval is precomputed Cohere embed-english-v3, not BGE. Legacy `dense_b
 
 ## Compressed blob custody (v2)
 
-The large `.jsonl` artifacts ship as `*.jsonl.zst` zstd-compressed blobs (level 19, `--long=27`) so the repository stays clonable — 910 MiB uncompressed becomes 87 MiB in-repo. Compression is lossless and verified: each blob decompresses byte-exactly to the original file whose sha256 is embedded in the filename and tabulated above. `frozen_blob.materialize()` streams the decompression, hashes as it writes, and **refuses to install bytes that do not match the embedded digest**. Both the custody validator and the scorers materialize on demand; the plain `.jsonl` files are byte-exact local caches and may be deleted freely (they are not tracked).
+The large `.jsonl` artifacts ship as `*.jsonl.zst` zstd-compressed blobs (level 19, `--long=27`) so the repository stays clonable — 910 MiB uncompressed becomes 87 MiB in-repo. Compression is lossless and verified: each blob decompresses byte-exactly to the original file whose sha256 is embedded in the filename and tabulated above. `frozen_blob.materialize()` streams the decompression, hashes as it writes, and **refuses to install bytes that do not match the embedded digest**. The custody validator materializes on demand. The lightweight scorers require plain `.jsonl` inputs unless the caller materializes them first with `frozen_blob.py`; the plain `.jsonl` files are byte-exact local caches and may be deleted freely (they are not tracked).
 
 Requirements add the `zstd` CLI (any recent version; decompression format is stable).
 

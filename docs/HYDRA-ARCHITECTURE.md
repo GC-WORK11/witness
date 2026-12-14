@@ -62,11 +62,16 @@ ceiling decomposition measured and published).
    selective computation is exactly equivalent to revalidating everything
 4. undo applies the inverse overlay — byte-exact restoration, verified
 
-Measured cost on the public deployment: ~103 ms for a real correction. Vector revalidation
-of the same standing answers is blind and linear — 343x at 1,000 saved answers, arithmetic
-and raw measurements in `benchmark/churn-cost/`. The measured honest limitation (per-collection
-re-verification scan) and the reverse-dependency index design that removes it are documented
-there — we publish the limitation rather than round it off.
+Measured cost on the public deployment is environment- and network-dependent rather than a
+portable constant. In the reproducible public-internet harness measurement against the Render
+deployment on 2026-12-14, one-collection impact averaged 769.7 ms wall time. This measurement
+does not establish fixed 5x / 46x / 461x ratios for 100 / 1,000 / 10,000 standing answers,
+because the current engine re-verifies every requested collection and no 10,000-standing-answer
+Witness measurement exists. Server-side impact timing is lower, but the public wall measurement
+is the reproducible outsider number. Arithmetic and raw measurements are in
+`benchmark/churn-cost/`. The measured honest limitation (per-collection re-verification scan)
+and the reverse-dependency index design that removes it are documented there — we publish the
+limitation rather than round it off.
 
 ## Where HydraDB ends today (honest boundary)
 

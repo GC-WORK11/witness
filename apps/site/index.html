@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Witness — Graph retrieval and incremental answer repair</title>
-<meta name="description" content="Witness stores facts as a versioned knowledge graph with exact provenance. When a fact is corrected or retracted, it computes exactly which answers change — and undo restores everything byte-identically.">
+<meta name="description" content="Witness stores extracted assertions in a versioned knowledge graph with quote/character-offset provenance. When a sourced fact is corrected or retracted, it computes which answers change; measured demo undo restores the prior result state exactly.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <meta property="og:title" content="Witness — Graph retrieval and incremental answer repair">
-<meta property="og:description" content="Exact provenance for every answer. Exact impact for every correction. Undo restores everything byte-identically.">
+<meta property="og:description" content="Quote/character-offset provenance for extracted assertions. Exact impact computation for corrections. Measured demo undo restores prior result state exactly.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -285,16 +285,16 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
     <div class="tile" id="t9"><img src="assets/tile-pen.jpg" alt=""></div>
 
     <div class="type-tile" id="t5">
-      <div class="num">461×</div>
-      <div class="cap">correction cost<br>ten thousand answers</div>
+      <div class="num">769.7<span style="font-size:2.2cqw">ms</span></div>
+      <div class="cap">observed wall-clock impact<br>one collection</div>
     </div>
     <div class="type-tile" id="t6">
-      <div class="num">+13.1</div>
-      <div class="cap">nDCG@10 over dense vector rag<br>hotpotqa dev, canonical cascade</div>
+      <div class="num">+3.1</div>
+      <div class="cap">nDCG@10 over dense+ce<br>hotpotqa dev, lexsynth cascade</div>
     </div>
     <div class="type-tile" id="t7">
       <div class="num" style="font-size:4.2cqw">5,447/5,447</div>
-      <div class="cap">byte-identical<br>hydra replay</div>
+      <div class="cap">artifact-hash-exact<br>hydra replay</div>
     </div>
 
     <div class="type-tile" id="t8"><div class="wm">WITNESS</div></div>
@@ -322,22 +322,22 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
     <h1>Witness</h1>
     <div class="subtitle">Graph retrieval and incremental answer repair</div>
     <div class="byline">built on HydraDB &nbsp;·&nbsp; SelfGraph &nbsp;·&nbsp; no vector index</div>
-    <div class="venue">HydraDB Prove-It, December 2026 — artifacts sha256-pinned, reproduction by make eval</div>
+    <div class="venue">HydraDB Prove-It, December 2026 — first-stage artifacts sha256-pinned; reproduction scope disclosed below</div>
   </header>
 
   <figure class="plate">
     <img src="assets/hero-plate.jpg" alt="Ink-drawn graph on cream paper: nodes joined by straight edges into a triangular mesh, one triangle tinted by a sepia wash">
-    <figcaption><span class="fig">Fig. 1</span>The evidence graph. Assertions join entities through typed edges; every edge stores the exact quote it came from, its character offsets, and the version of its source. Answers are computed over this structure, so a correction to one fact can be traced to every answer it affects.</figcaption>
+    <figcaption><span class="fig">Fig. 1</span>The evidence graph. Assertions join entities through typed edges; extracted assertion evidence stores the exact quote, character offsets, and source version. Visitor-supplied scratch facts without source evidence are labeled as such. Answers are computed over this structure, so a correction to one sourced fact can be traced to affected answers.</figcaption>
   </figure>
 
   <section>
     <div class="margin-note">Abstract</div>
-    <p>Witness ingests sources into a versioned knowledge graph with exact provenance: every fact carries its quote, character offsets, and source version. When one fact is corrected or retracted, Witness computes exactly which saved answers become wrong, which survive and why, and which new answers qualify — and undo restores everything byte-identically. Vector retrieval finds text that looks relevant. It cannot tell you which answers depended on a fact that stopped being true.</p>
+    <p>Witness ingests sources into a versioned knowledge graph with evidence provenance: extracted assertions carry quote, character offsets, and source version; visitor-supplied scratch facts without source evidence are labeled as such. When a sourced fact is corrected or retracted, Witness computes affected saved answers, surviving answers, and newly qualifying answers — and measured demo undo restores the prior result state exactly. Vector retrieval finds text that looks relevant. It cannot tell you which answers depended on a fact that stopped being true.</p>
   </section>
 
   <section id="measured">
     <h2><span class="no">1.</span>The measured comparison</h2>
-    <p>Cross-encoder cascade measurements over frozen candidate rankings: zero-shot <span class="mono">bge-reranker-v2-m3</span> re-ordering only, no new text, no new candidates, no test split. The graph arm keeps its margin after the strongest documented retrieval lever is applied to every arm. Negative results are published with the same frozen artifacts.</p>
+    <p>Cross-encoder cascade measurements over frozen candidate rankings: zero-shot <span class="mono">bge-reranker-v2-m3</span> re-ordering only, no new text, no new candidates, no test split. HotpotQA shows a graph-arm margin after cascading; MuSiQue does not show a broad graph win and the small significant graph-arm loss is published with the same prominence.</p>
 
     <figure class="table">
       <table>
@@ -349,11 +349,12 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
           <tr><td>dense-only <span class="v">(vector rag)</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">baseline</td></tr>
           <tr><td>dense + ce</td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strongest non-graph</td></tr>
           <tr><td>graph + ce</td><td class="n pos">84.81</td><td class="n pos">85.16</td><td class="v">+2.5 / +3.5 over dense+ce</td></tr>
-          <tr><td>union-pool + ce</td><td class="n pos">84.93</td><td class="n pos">85.37</td><td class="v">+12.6 / +12.4 over dense-only</td></tr>
-          <tr><td><strong>canonical synthesis + ce</strong> <span class="v">(cpu-only, zero neural)</span></td><td class="n pos"><strong>85.39</strong></td><td class="n pos"><strong>85.95</strong></td><td class="v"><strong>strongest measured — sig over every control</strong></td></tr>
+          <tr><td>union-pool + ce</td><td class="n pos">84.93</td><td class="n pos">85.37</td><td class="v">+2.7 / +3.7 over dense+ce</td></tr>
+          <tr><td><strong>lexsynth + ce</strong> <span class="v">(evidence-staging artifacts; neural CE)</span></td><td class="n pos"><strong>85.39</strong></td><td class="n pos"><strong>85.95</strong></td><td class="v"><strong>+3.1 / +4.3 over dense+ce; mechanism unresolved</strong></td></tr>
         </tbody>
       </table>
     </figure>
+    <p class="small">Lexsynth operational-cost caveat: coverage insertion is cheap per query only after corpus-scale state is loaded. Child-D measured the current Python graph+mandatory lowered-corpus representation at about 8.11GB additional current RSS; compressed/native representations are not yet measured evidence.</p>
 
     <figure class="table">
       <table>
@@ -364,8 +365,8 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
         <tbody>
           <tr><td>dense + ce</td><td class="n">63.59</td><td class="n">64.37</td><td class="v"></td></tr>
           <tr><td>normsum + ce <span class="v">(strongest hybrid)</span></td><td class="n">64.15</td><td class="n">65.18</td><td class="v"></td></tr>
-          <tr><td>graph + ce</td><td class="n">63.93</td><td class="n">64.87</td><td class="v">wash — 41/36 win/loss</td></tr>
-          <tr><td>union-pool + ce</td><td class="n pos">64.16</td><td class="n pos">65.22</td><td class="v">+8.93 / +7.28 vs dense-only</td></tr>
+          <tr><td>graph + ce</td><td class="n">63.93</td><td class="n">64.87</td><td class="v">small significant loss vs normsum+ce</td></tr>
+          <tr><td>union-pool + ce</td><td class="n pos">64.16</td><td class="n pos">65.22</td><td class="v">parity with strongest hybrid</td></tr>
         </tbody>
       </table>
     </figure>
@@ -377,16 +378,17 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 
   <section>
     <h2><span class="no">2.</span>Correction economics</h2>
-    <p>Re-validating 1,000 standing answers after one correction costs vector RAG 35+ seconds of retrieval compute at the measured exact-scan lower bound, excluding regeneration. Witness computes the exact impact set from the dependency graph without re-deriving unaffected answers: measured against the public deployment, one collection's impact averaged 769.7 ms wall time. Vector indexes do not store dependency structure, so the gap is structural, not parametric.</p>
+    <p>Re-validating 1,000 standing answers after one correction gives a vector-RAG retrieval-only arithmetic estimate of about 35.5 seconds using the batch-amortized exact-scan constant, excluding regeneration. Witness computes the exact impact set from dependency structure without re-deriving unaffected answers; measured against the public deployment, one collection's impact averaged 769.7 ms wall time. The current engine still scans requested collections, so no fixed 100/1,000/10,000-answer ratio is claimed. Standard vector indexes do not store dependency structure; closing the gap requires additional structure outside vector retrieval itself.</p>
 
     <figure class="table">
       <table>
-        <caption><span class="tno">Table 3</span>Rounded cost ratio, witness vs vector re-validation, by number of standing answers.</caption>
+        <caption><span class="tno">Table 3</span>Vector re-validation lower bound; no fixed Witness ratio claimed for the current scan-limited engine.</caption>
         <thead>
           <tr><th>standing answers</th><th class="n">100</th><th class="n">1,000</th><th class="n">10,000</th></tr>
         </thead>
         <tbody>
-          <tr><td>correction cost ratio</td><td class="n pos">5×</td><td class="n pos">46×</td><td class="n pos">461×</td></tr>
+          <tr><td>vector lower bound</td><td class="n">3.55s</td><td class="n">35.5s</td><td class="n">355s</td></tr>
+          <tr><td>witness at scale</td><td class="v" colspan="3">not measured; current verification scan scales with requested collections</td></tr>
         </tbody>
       </table>
     </figure>
@@ -403,11 +405,11 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
         <div class="ba"><span class="strike">Grease (1978)</span> — <span class="new">impact computed: one answer lost, survivors enumerated with proofs, newly qualifying answers surfaced</span></div>
       </div>
       <div class="beat">
-        <div class="bt">undo — byte-identical restore</div>
+        <div class="bt">undo — exact restore in measured demo</div>
         <div class="bq">the inverse overlay replays the retraction in reverse</div>
         <div class="ba">Grease (1978) — every answer, proof, and version restored exactly</div>
       </div>
-      <figcaption><span class="fig">Fig. 2</span>Correction propagation over one saved query. The repair is computed from dependency structure; it is not a regeneration of the answer set.</figcaption>
+      <figcaption><span class="fig">Fig. 2</span>Correction propagation over one saved query. The repair is computed from dependency structure; it is not a regeneration of the answer set. In the public demo the challenge is an ephemeral overlay evaluation, not a persistent catalog mutation.</figcaption>
     </figure>
   </section>
 
@@ -415,13 +417,13 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 
   <section id="reproduction">
     <h2><span class="no">3.</span>Reproduction</h2>
-    <p>Every number on this page recomputes from frozen, sha256-pinned artifacts. <span class="mono">make eval</span> validates frozen-ranking custody byte-exactly, then rescores the published metrics for the dense-only, hybrid graph-off, and graph-on arms, with paired bootstrap intervals and win/loss/tie counts. Test splits remain sealed.</p>
+    <p>First-stage retrieval numbers recompute from frozen, sha256-pinned artifacts. The frozen HotpotQA CE cascade metrics, train-cohort CE analysis, and deterministic train/dev clustered uncertainty intervals are also recomputed and byte/value-checked by make eval. Correction-economics numbers are live-deployment wall-time measurements and are labeled as such. <span class="mono">make eval</span> validates frozen-ranking custody byte-exactly, then rescores the frozen first-stage metrics for the dense-only, hybrid graph-off, and graph-on arms, with paired bootstrap intervals and win/loss/tie counts. Test splits remain sealed.</p>
     <pre><span class="cm"># one-time setup — pinned dependency tree:</span>
 make -f benchmark/Makefile.hotpotqa-reproduce setup-python
 
-<span class="cm"># validate custody + recompute every published metric:</span>
+<span class="cm"># validate custody + recompute the frozen core metrics:</span>
 make eval</pre>
-    <p class="small">A separate HydraDB bounded-prefix replay re-executed the graph intervention through actual database reads and reproduced the frozen rankings exactly — 5,447 of 5,447 byte-identical, zero mismatches. Proof and artifact hashes: <a href="https://github.com/GC-WORK11/witness/blob/master/evidence/hydra-replay/INDEX.md"><span class="mono">evidence/hydra-replay/INDEX.md</span></a>.</p>
+    <p class="small">A separate HydraDB bounded-prefix replay re-executed the graph intervention through actual database reads and reproduced the frozen rankings exactly — 5,447/5,447 query outputs matched and the final rank-consistent artifact SHA256 was byte-exact, with zero mismatches. Scope: the minimal bounded-24 edge-prefix union was ingested rather than the full corpus graph, and corpus text remained local. Proof and artifact hashes: <a href="https://github.com/GC-WORK11/witness/blob/master/evidence/hydra-replay/INDEX.md"><span class="mono">evidence/hydra-replay/INDEX.md</span></a>.</p>
   </section>
 
   <section id="applications">

@@ -74,7 +74,7 @@ Abstentions must copy the base `(rank,doc_id)` order exactly. Scores may be synt
 
 1. Fetch pinned public inputs using `FETCH_INPUTS.md` and verify all hashes in `pinned.json`.
 2. Build the dense cache with `build_dense_cache.py`; expected cache and ID-map hashes are in `pinned.json`.
-3. Run dense retrieval with `retrieve_dense.py` using frozen block shape `[64,1024] @ [1024,5233329]`, lexical doc-ID tie policy, and recorded BLAS thread count.
+3. Run dense retrieval with `retrieve_dense.py` using frozen block shape `[64,1024] @ [1024,5233329]`, lexical doc-ID tie policy, and recorded BLAS thread count; then canonicalize row byte order with `canonicalize_ranking_query_order.py` because raw retrieval emits source-parquet query order while frozen artifacts are sorted lexically by `query_id`.
 4. Build/search the Anserini index using `run_anserini_search.sh`; exact control is Porter stemming/default English stopwords, separate `contents` and `title` fields weighted 1/1, BM25 `k1=0.9,b=0.4`.
 5. Fuse frozen inputs with `fuse_rankings.py --method normsum --param 0.75 --topk 100`.
 6. Validate ranking mechanics before scoring. Score dev/train only during development. Test remains sealed unless the freeze document explicitly releases one final scoring run.
@@ -93,8 +93,31 @@ python benchmark/hotpotqa/build_dense_cache.py \
 python benchmark/hotpotqa/retrieve_dense.py \
   --split dev --out-prefix artifacts/beir-dense/dev \
   --query-block 64 --blas-threads 16
+# query_block is part of the numerical contract, not merely throughput tuning: float32 BLAS
+# reduction order is batch-shape-dependent. Independent probing of the same first score showed
+# 0.11384288966655731 in the frozen [64,1024] shape vs 0.1138429120182991 in a [1,1024]
+# single-query shape (2.2351741790771484e-08 difference). Byte-exact reproduction requires
+# the frozen block shape above; single-query latency measurements are not byte-exact artifact
+# reproduction semantics. Even with shape fixed, low bits can in principle depend on BLAS
+# implementation/version/threading; the frozen config records thread count, but not a complete
+# BLAS build identity. Treat byte-exact dense regeneration as environment-sensitive forensic
+# evidence, not a portable floating-point axioms claim.
+# retrieve_dense emits queries in source-parquet row order; the frozen byte artifacts are
+# canonical lexical query_id order. Canonicalize before byte comparison, preserving the
+# validated within-query rank order exactly.
+python benchmark/hotpotqa/canonicalize_ranking_query_order.py \
+  --input artifacts/beir-dense/dev.topk.jsonl \
+  --output artifacts/beir-dense/dev.canonical-topk.jsonl \
+  --meta artifacts/beir-dense/dev.canonicalize-meta.json
 bash benchmark/hotpotqa/run_dense_parallel.sh \
   train artifacts/beir-dense/train 85000 4 64 8
+# The parallel train merger concatenates ascending query-start parts, still source-parquet
+# order rather than canonical lexical artifact order. Canonicalize train the same way before
+# byte comparison.
+python benchmark/hotpotqa/canonicalize_ranking_query_order.py \
+  --input artifacts/beir-dense/train.topk.jsonl \
+  --output artifacts/beir-dense/train.canonical-topk.jsonl \
+  --meta artifacts/beir-dense/train.canonicalize-meta.json
 
 # 3. Anserini collection/topics/index
 python benchmark/hotpotqa/prepare_anserini.py \

@@ -23,9 +23,12 @@
     "corpus_embeddings_float32_npy": "48bc10948031ee1a41cfb88cabbd2d6863e5254d69370f3da9eae91f890065e4",
     "corpus_id_map_jsonl": "672578c9a0436844c2de9ff04008a91f2cdd27d426981632aa33dc4039d020dd"
   },
+  "frozen_output_order_note": "dense_dev_top100 is the raw retriever byte hash in source-parquet query order, preserved for compatibility; canonical frozen ranking artifacts are sorted lexically by query_id and the canonical dense hash is dense_dev_top100_canonical_frozen_artifact",
   "frozen_output_sha256": {
     "anserini_train_bm25": "cedd8cc5c9988969279edb535535920c76bb079a202138aa5e2bce06630593e3",
     "dense_dev_top100": "f465c445b7ced1d09c9355ebd2441fdbd9ec58f4a24c47108bf2755631d508d6",
+    "dense_dev_top100_canonical_frozen_artifact": "7b7a7c52934dcddfc921d4f650552a79b15666cfa2773ba71b6b644caef3a1e0",
+    "dense_dev_top100_raw_retriever_parquet_query_order": "f465c445b7ced1d09c9355ebd2441fdbd9ec58f4a24c47108bf2755631d508d6",
     "dense_train_top100": "7265637e359d3266680ac43d33b3e402c8da9250ed523d3ecf061f0bc0bd8200",
     "fusion_dev_top100": "329981d5a516613c79affc666cf02e111426a97db269e1c6471a649a280b9a95",
     "fusion_train_top100": "6ec76873840983a7e7a48e9943ea2536324d296e1d14e2191828defa29714672"

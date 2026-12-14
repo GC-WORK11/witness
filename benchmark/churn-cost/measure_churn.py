@@ -7,11 +7,11 @@ Measures, on any running witness deployment:
   2. witness scaling with collection count (the honest current limitation: the engine
      re-verifies every requested collection regardless of affectedness)
 
-The vector-RAG comparison is arithmetic on a MEASURED constant: exact dense retrieval
-latency per query over the 5.23M-passage HotpotQA corpus on this machine class
-(measured 35.5 ms/query retrieval-only in the train-cohort measurement run; the full
-revalidation of N standing answers costs N times that, excluding answer regeneration
-entirely — a lower bound).
+The vector-RAG comparison is arithmetic on a batch-amortized measured constant: exact dense
+retrieval latency per query over the 5.23M-passage HotpotQA corpus on this machine class
+(35.5 ms/query retrieval-only in the 2,000-query train-cohort measurement run). Scaling that
+constant to N standing answers is a retrieval-only arithmetic estimate, excluding answer
+regeneration; it is not a strict universal lower bound or a portable hardware constant.
 
 Usage: python3 measure_churn.py [base_url]   — default http://localhost:8060
 The deployment must carry the seeded demo collections (the public demo image does).
@@ -70,12 +70,14 @@ def main():
         'note': 'zero-affected control — isolates per-collection re-verification cost from re-derivation cost'}
 
     result['vector_rag_comparison'] = {
-        'measured_exact_scan_ms_per_query': 35.5,
-        'basis': 'exact dot-product scan of the full 5,233,329-passage HotpotQA corpus, measured on the train-cohort retrieval run (2000 queries in 71s CPU, retrieval-only)',
-        'excludes': 'answer regeneration cost entirely — the vector figures are lower bounds',
-        'revalidation_ms': {str(n): round(n * 35.5) for n in (100, 1000, 10000)}}
-    one = result['measurements']['1_collections']['mean_ms']
-    result['ratios'] = {f'{n}_answers': round(n * 35.5 / one) for n in (100, 1000, 10000)}
+        'batch_amortized_exact_scan_ms_per_query': 35.5,
+        'basis': 'exact dot-product scan of the full 5,233,329-passage HotpotQA corpus, batch-amortized in the train-cohort retrieval run (2000 queries in 71s CPU, retrieval-only)',
+        'excludes': 'answer regeneration cost entirely — vector figures are retrieval-only arithmetic estimates, not strict universal lower bounds',
+        'revalidation_ms_arithmetic_estimate': {str(n): round(n * 35.5) for n in (100, 1000, 10000)}}
+    result['ratios'] = {
+        'status': 'not_established',
+        'reason': 'the current engine re-verifies requested collections and no 100/1,000/10,000-standing-answer Witness measurement exists; one-collection wall latency cannot be extrapolated',
+    }
     result['honest_limitation'] = ('the current engine re-verifies every requested collection regardless of '
         'affectedness; compare the zero-affected control in these measurements. Public wall latency includes '
         'network/deployment overhead, so ratios are environment-specific and not portable server-compute constants. '
@@ -84,7 +86,7 @@ def main():
 
     with open('churn-measurement.json', 'w') as f:
         json.dump(result, f, indent=1)
-    print(json.dumps(result['ratios'], indent=1))
+    print(json.dumps({'vector_rag_revalidation_ms_arithmetic_estimate': result['vector_rag_comparison']['revalidation_ms_arithmetic_estimate'], 'ratios': result['ratios']}, indent=1))
     print('written churn-measurement.json')
 
 if __name__ == '__main__':

@@ -2,9 +2,10 @@
 
 Frozen evidence, HotpotQA dev (5,447 queries), corpus 5,233,329 paragraphs.
 Candidates: the published frozen top-100 pools in
-`benchmark/evidence/hotpotqa-frozen-rankings-v1/` — dense-only (cohere
+`benchmark/evidence/hotpotqa-frozen-rankings-v1/` — dense-only (Cohere
 embed-english-v3) and graph-on (alpha 0.75, depth 1000). No new text, no new
-candidates: the cross-encoder only re-orders existing frozen candidates.
+candidates in the frozen-artifact verification path: the cross-encoder only
+re-orders existing frozen candidates.
 
 ## Results (nDCG@10 / recall@10, pytrec_eval, same qrels, same scorer)
 
@@ -16,11 +17,14 @@ candidates: the cross-encoder only re-orders existing frozen candidates.
 | graph-on + CE re-rank | 0.8481 | 0.8516 |
 | union-pool + CE re-rank | 0.8493 | 0.8537 |
 
+Terminology: **union-pool** here means the union of the dense and graph-on CE-scored candidate rows keyed by best CE score. It is not the separate union-seeded PPR arm discussed in the controlled lexical/union-PPR ladder.
+
 Reading: the graph signal survives the strongest non-graph pipeline. Adding a
 cross-encoder re-ranker to dense-only retrieval is the single largest
 documented lever in the literature, and graph-armed retrieval still beats that
 cascade by +2.5 nDCG@10 / +3.5 recall@10. Total margin over vector RAG
-dense-only: +12.5 nDCG@10 / +12.2 recall@10 for the graph-only cascade; +12.6 / +12.4 for the union-pool arm (numbers as printed, not rounded).
+dense-only: +12.5 nDCG@10 / +12.2 recall@10 for the graph-only cascade; +12.6 /
++12.4 for the union-pool arm (numbers as printed, not rounded).
 
 ## Ceiling decomposition — where the margin actually comes from
 
@@ -42,12 +46,90 @@ is the honest contribution decomposition: pool quality is the graph's
 contribution, ordering is the re-ranker's, and both are required for the
 headline number.
 
-## Rerun every number
+## Verify the frozen numbers without regeneration
 
-Requirements: one NVIDIA GPU with >=4 GB free (T4 used; fp16, batch 32,
-maxlen 512, ~110 pairs/s). The current public regeneration script is CUDA-only;
-CPU is not supported as written. Network access to huggingface.co once, to fetch
-`BAAI/bge-reranker-v2-m3` (~2.2 GB).
+This is the lightweight public reproduction path. It does not download model
+weights, run neural inference, acquire the corpus, or access any test split.
+
+Requirements:
+
+- Python 3.11+
+- the `zstd` command-line tool
+- network access only for pip package installation
+
+```bash
+python3.11 -m venv benchmark/.venv
+benchmark/.venv/bin/pip install \
+  numpy==2.2.6 \
+  pyarrow==25.0.1 \
+  pytrec-eval-terrier==0.5.11
+```
+
+Materialize the byte-pinned compressed artifacts. `frozen_blob.py` streams
+decompression, hashes while writing, and refuses to install bytes that do not
+match the digest embedded in each filename:
+
+```bash
+python benchmark/evidence/hotpotqa-frozen-rankings-v1/frozen_blob.py \
+  dense-cohere-embed-english-v3-dev-top100.sha256-7b7a7c52934dcddfc921d4f650552a79b15666cfa2773ba71b6b644caef3a1e0.jsonl \
+  alpha075-depth1000-graph-on-final-top100.sha256-7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36.jsonl \
+  dense-ce-bge-reranker-v2m3-dev-top100.sha256-0e6e231d6e2455dbcc8337d25ad5471d9cf06221511cf8888d06451f9a90e5ca.jsonl \
+  graphon-ce-bge-reranker-v2m3-dev-top100.sha256-4a4f02f866d39eed487bb12ab4239f4418ccf83f23961745b99f395613b044c5.jsonl \
+  unionpool-ce-bge-reranker-v2m3-dev-top100.sha256-3218b62f1ffc0627d39044af0de1352be7e62b93cf735a14cf289ab98fa7b1f6.jsonl
+```
+
+Then score every frozen arm and verify that an independently rebuilt union pool
+is byte-identical to the shipped union artifact:
+
+```bash
+benchmark/.venv/bin/python benchmark/hotpotqa/ce/analyze_ce.py
+```
+
+`analyze_ce.py` uses repository-relative paths, writes
+`benchmark/benchmark-out/ce/ce-analysis.json`, materializes the frozen inputs if
+they are not already present, and exits nonzero if the independently rebuilt
+cap-100 union does not match the shipped union artifact.
+
+To score one artifact directly:
+
+```bash
+benchmark/.venv/bin/python benchmark/hotpotqa/score_pytrec.py \
+  --qrels benchmark/evidence/hotpotqa-frozen-rankings-v1/hotpotqa-dev-qrels.sha256-64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439.parquet \
+  --ranking benchmark/evidence/hotpotqa-frozen-rankings-v1/graphon-ce-bge-reranker-v2m3-dev-top100.sha256-4a4f02f866d39eed487bb12ab4239f4418ccf83f23961745b99f395613b044c5.jsonl \
+  --expect-k 100
+```
+
+The union pool merges dense and graph-on candidates per query keyed by best CE
+score, capped at exactly 100 rows per query. That cap is part of the artifact
+contract and is checked by `analyze_ce.py`.
+
+## Full cross-encoder regeneration (optional, expensive)
+
+Regeneration is separate from frozen-artifact verification. It requires the
+HotpotQA corpus/query inputs, network access to huggingface.co, local neural
+inference, and either CUDA or a much slower CPU run. This benchmark lane is an
+explicit exception to the repository's default “local neural inference is off”
+developer-runtime policy; it must remain read-only with respect to frozen inputs
+and must never access held-out/test data.
+
+Requirements used for the shipped artifacts:
+
+- NVIDIA GPU with at least 4 GB free (T4 used; fp16, batch 32, maxlen 512,
+  about 110 pairs/s), or CPU with `--device cpu` (much slower; fp32 on CPU)
+- torch 2.5.1 and transformers 4.46.3
+- `BAAI/bge-reranker-v2-m3` at revision
+  `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e` (~2.2 GB download once)
+
+Install the regeneration/scoring dependencies:
+
+```bash
+benchmark/.venv/bin/pip install \
+  torch==2.5.1 \
+  transformers==4.46.3 \
+  numpy==2.2.6 \
+  pyarrow==25.0.1 \
+  pytrec-eval-terrier==0.5.11
+```
 
 Inputs: the standard pinned acquisition (`acquire_hotpotqa_inputs.py`, see
 HOTPOTQA_REPRODUCE.md) fetches the corpus parquet shards and
@@ -55,18 +137,23 @@ HOTPOTQA_REPRODUCE.md) fetches the corpus parquet shards and
 the lowered corpus pickle (the documented canonical transform —
 `title.lower() + " " + text.lower()`, keyed by row id as string):
 
-```
-python benchmark/hotpotqa/ce/build_ce_inputs.py
+```bash
+benchmark/.venv/bin/python benchmark/hotpotqa/ce/build_ce_inputs.py
 ```
 
-```
-pip install torch transformers   # torch 2.5.1+cu121, transformers 4.46.3 used
-python benchmark/hotpotqa/ce/rerank_arm.py \
+Run the two rerank arms. `--device auto` uses CUDA when available and CPU
+otherwise; pass `--device cuda` to fail closed when CUDA is required, or
+`--device cpu` for an explicit CPU run.
+
+```bash
+benchmark/.venv/bin/python benchmark/hotpotqa/ce/rerank_arm.py \
+  --device auto \
   --queries  benchmark/benchmark-out/hotpotqa/queries/dev.parquet \
   --corpus   benchmark/benchmark-out/hotpotqa/corpus-lowered.pkl \
   --candidates benchmark/evidence/hotpotqa-frozen-rankings-v1/dense-cohere-embed-english-v3-dev-top100.sha256-7b7a7c52934dcddfc921d4f650552a79b15666cfa2773ba71b6b644caef3a1e0.jsonl \
   --out /tmp/dense-ce.jsonl
-python benchmark/hotpotqa/ce/rerank_arm.py \
+benchmark/.venv/bin/python benchmark/hotpotqa/ce/rerank_arm.py \
+  --device auto \
   --queries  benchmark/benchmark-out/hotpotqa/queries/dev.parquet \
   --corpus   benchmark/benchmark-out/hotpotqa/corpus-lowered.pkl \
   --candidates benchmark/evidence/hotpotqa-frozen-rankings-v1/alpha075-depth1000-graph-on-final-top100.sha256-7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36.jsonl \
@@ -74,10 +161,15 @@ python benchmark/hotpotqa/ce/rerank_arm.py \
   --cache /tmp/dense-ce.jsonl
 ```
 
-Score either artifact against the frozen qrels with the same harness scorer:
+For a smoke test, add `--limit 50` to the first command. A limited run is a
+pipeline smoke test only; its metrics are not comparable to the full-dev headline
+numbers because they are computed on a different query slice.
 
-```
-python benchmark/hotpotqa/score_pytrec.py \
+Score either regenerated artifact against the frozen qrels with the same harness
+scorer:
+
+```bash
+benchmark/.venv/bin/python benchmark/hotpotqa/score_pytrec.py \
   --qrels benchmark/evidence/hotpotqa-frozen-rankings-v1/hotpotqa-dev-qrels.sha256-64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439.parquet \
   --ranking /tmp/graphon-ce.jsonl --expect-k 100
 ```
@@ -88,11 +180,9 @@ The frozen output artifacts (what we shipped, byte-pinned):
 - `graphon-ce-bge-reranker-v2m3-dev-top100.sha256-4a4f02f8….jsonl`
 - `unionpool-ce-bge-reranker-v2m3-dev-top100.sha256-3218b62f….jsonl`
 
-The union pool merges dense and graph-on candidates per query keyed by best CE
-score, capped at 100 per query. `analyze_ce.py` reproduces the comparison
-table above from the frozen artifacts in one shot.
-
-fp16 nondeterminism note: exact tie rows are ordered lexically by doc id at
-write time, so ranking order is deterministic. Raw floating-point score bytes are
-not guaranteed bit-identical across devices, dtypes, BLAS/CUDA versions, or
-hardware-dependent kernel scheduling.
+Numerical reproducibility note: exact tie rows are ordered lexically by doc id
+at write time, so ranking order is deterministic even when raw logits differ in
+the last ulp. Raw floating-point score bytes are not guaranteed bit-identical
+across devices, BLAS/CUDA versions, or CPU-vs-GPU dtype choices; the custody
+contract is the validated ranking order and the shipped byte-pinned frozen
+artifacts, not universal bit-identical regenerated logits.

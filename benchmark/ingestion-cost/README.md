@@ -1,5 +1,9 @@
 # Ingestion-cost measurement: spaCy noun chunks vs CPU passage embeddings
 
+## Public reproducibility status
+
+**Custody repair is still required before citing these numbers as reproduced evidence.** Summary, validation, and measurement-config JSON artifacts have now landed, but `prepare_sample.py`, `summarize_results.py`, `validate_outputs.py`, `environment/setup-commands.sh`, environment facts, deterministic sample/manifest inputs, raw passage/batch timing JSONL, and `SHA256SUMS` are still absent from the public checkout. The published commands therefore cannot run as written. The numbers below are internally consistent artifact summaries pending custody repair, not outsider-reproduced evidence. Also note the scope boundary already documented below: spaCy noun-chunk extraction is not the current independent benchmark graph scan; the scan uses a capitalized-phrase regex.
+
 **Primary result of the full run (`results/full`, 1,200 measurement passages):**
 on this single-thread CPU configuration, minimal spaCy noun-chunk extraction cost
 **9.031 ms/passage mean** (p50 8.851, p95 11.535). Local small sentence embedding
@@ -300,10 +304,11 @@ The smoke command was identical except `--outdir results/smoke`,
 
 ## Artifact integrity
 
-`SHA256SUMS` pins every file artifact in this directory except `SHA256SUMS`
-itself, including scripts, input shards, sample, raw timing JSONL, summaries,
-validation files, environment facts, and this README. Verify from the repository
-root with:
+`SHA256SUMS` is intended to pin every file artifact in this directory except
+`SHA256SUMS` itself, including scripts, input shards, sample, raw timing JSONL,
+summaries, validation files, environment facts, and this README. That manifest is
+currently absent, so this verification is not yet possible. Once repaired, verify
+from the repository root with:
 
 ```bash
 (cd benchmark/ingestion-cost && sha256sum -c SHA256SUMS)

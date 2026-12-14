@@ -1,4 +1,5 @@
 {
+ "public_verification_warning": "Scoreable ctrlunion/lexonly artifact rows are absent; this JSON is a summary plus hashes, not independently rescoreable evidence. Controlled pools inherit dense+BM25 exposure. Union seeding uses neural bge-small embeddings and auto-selects CUDA when available; lexical-only seeding uses spaCy trained-pipeline noun chunks.",
  "cohort": "hotpotqa dev full 5447, strict harness scorer, test sealed",
  "first_stage": {
   "dense-only": {

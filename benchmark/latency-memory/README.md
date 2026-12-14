@@ -1,5 +1,7 @@
 # Latency + memory benchmark — honest both-directions tradeoff
 
+> **PUBLIC-REPRODUCIBILITY WARNING:** `python3 bench.py && python3 bench_v2.py` does not run from a fresh public checkout because private `/home/ubuntu/cework` paths and missing `graphppr`/`nputil` inputs are required. Treat measurements as internal until input custody and runnable scripts are restored. Additionally, `SHA256SUMS` contains broken absolute `/home/ubuntu/cework` paths, while `SHA256SUMS.local` has a stale REPORT.md hash (`5d350...` expected vs current `f7b341...`), so the checksum custody itself currently fails.
+
 Setting: fixed 1000-document pool (deterministic seed 42 draw from the 389,551 passages
 appearing in the frozen dense top-100 candidate pools), 240 HotpotQA dev queries,
 retrieval stage only (no CE, no generation), identical CPU hardware for both paths.

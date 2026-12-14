@@ -2,7 +2,7 @@
 
 Purpose: requirement 4 of the hackathon — "a launch video for the product to post on social media."
 Distinct from the technical walkthrough (requirement 3). This one is punchy, product-first, for X/LinkedIn.
-No AI voiceover — Govinda's voice, energetic, casual. Screen capture heavy, face optional (loom face-in-corner fine).
+Claims-safety correction: the currently rendered `witness-launch-video.mp4` is **not safe to post as-is** because its narration repeats the misleading “over thirteen points” and one-command reproducibility claims. Use the corrected copy below and regenerate/replace the video before posting. No AI voiceover — Govinda's voice, energetic, casual — unless a corrected synthetic narration is explicitly re-rendered.
 
 ## Structure (75 seconds)
 
@@ -16,15 +16,15 @@ Voice: "Vector search stores vibes — chunks of text squashed into numbers. Whe
 
 **0:20–0:35 — The product**
 Screen: witness-demo.onrender.com — live query. "Whoever wrote Pulp Fiction" + "someone in the cast of Fight Club" → Brad Pitt. Then: the exact source lines, with the citation receipt open.
-Voice: "Witness stores facts, not vibes. Every claim is an edge in a graph with the receipt — the exact bytes it came from. So answers don't just rank — they carry proof."
+Voice: "Witness stores facts, not vibes. Every extracted claim is a graph assertion with evidence — the verbatim source span it came from. So answers don't just rank — they carry proof."
 
 **0:35–0:55 — The correction (the signature moment, slow down here)**
 Screen: challenge the Brad Pitt credit. Watch the mutation propagate. The mutation list fills. Undo restores it.
-Voice: "And when a fact is wrong — watch this. I challenge one edge. Every answer that depended on it recomputes in milliseconds. One surgical repair instead of a full re-index. Then undo puts it back. Nobody else can do this."
+Voice: "And when a fact is wrong — watch this. I challenge one edge. Every answer that depended on it recomputes in milliseconds. One surgical repair instead of a full re-index. Then undo puts it back. The retrieval baseline has no notion of this."
 
 **0:55–1:10 — The receipts, fast**
 Screen: quick cuts — the benchmark numbers table (or the repo README table), the paper-style website, make eval running in a terminal.
-Voice: "It's not a demo trick. On a public benchmark the retrieval core beats vector RAG by over four points — measured, significant, reproducible with one command. The repo is open. Every number regenerates."
+Voice: "It's not a demo trick. On HotpotQA dev the measured cascade beats dense+CE by about three nDCG points. On untouched MuSiQue the graph transfer does not beat the strongest hybrid — and we publish that negative. Frozen core numbers recompute with one command."
 
 **1:10–1:15 — Close**
 Screen: black card, white text: "Witness — answers with receipts." + GitHub URL + hydra mention.

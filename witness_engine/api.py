@@ -5,6 +5,7 @@ import os
 import json
 import re
 import time
+import unicodedata
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -62,6 +63,21 @@ ROLE_MAP = {
     'satisfied_by': 'SATISFIED_BY', 'satisfies': 'SATISFIED_BY', 'met_by': 'SATISFIED_BY',
 }
 KIND_MAP = {'film': 'Film', 'movie': 'Film', 'person': 'Person', 'actor': 'Person', 'director': 'Person', 'writer': 'Person', 'item': 'Item', 'attribute': 'Attribute'}
+
+def invisible_format_char(c):
+    cp = ord(c)
+    # Unicode format/control/surrogate/separator characters are invisible input identity.
+    # Reject them before ASCII-only normalization can erase them and falsely promote a
+    # different byte string to an exact match. Zs is whitespace except ordinary ASCII space;
+    # Zl/Zp are line/paragraph separators; Mn CGJ and blank/filler codepoints below are
+    # invisible or blank despite not being Cf/Zs.
+    return (unicodedata.category(c) in {'Cf', 'Cc', 'Cs', 'Zl', 'Zp'}
+            or (unicodedata.category(c) == 'Zs' and c != ' ')
+            or cp == 0x034F
+            or cp in {0x115F, 0x1160, 0x3164, 0xFFA0, 0x2800}
+            or 0xFE00 <= cp <= 0xFE0F
+            or 0xE0000 <= cp <= 0xE0FFF)
+
 def _load_catalog_meta():
     # DOC_INDEX/DOC_TITLES are derived from the packaged passages file itself — never
     # hardcoded — so the served catalog exactly matches the packaged inventory.
@@ -1196,6 +1212,16 @@ def create_app():
         source_id = f'sandbox:{salt}:{src_token}'
         facts = []
         seen = set()
+        def slugx(x):
+            # collision-safe sandbox identity: the readable slug is kept ONLY when it round-trips
+            # the original exactly — untruncated lowercase ascii alnum. any truncation, accent
+            # folding, punctuation stripping or case folding mixes in a short hash of the original
+            # string, so visually/textually distinct visitor entities can never silently merge.
+            if x and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in x) and len(x) <= 60:
+                return slug(x)
+            base_s = slug(x)
+            h = hashlib.sha256(x.encode('utf-8')).hexdigest()[:8]
+            return (base_s or 'x') + '-' + h
         # generic personal-list rows: "Item name | attribute | attribute" per line. when the
         # input is majority pipe-shaped it is criteria data, not prose — extraction emits
         # attribute-oriented facts (attribute -[SATISFIED_BY]-> item) so conjunction queries
@@ -1205,17 +1231,6 @@ def create_app():
         pipe_lines = [l for l in nonempty_lines if l.count('|') >= 1]
         is_criteria_input = len(nonempty_lines) >= 1 and len(pipe_lines) == len(nonempty_lines) and len(pipe_lines) >= 1
         if is_criteria_input:
-            def slugx(x):
-                # collision-safe identity: the readable slug is kept ONLY when it round-trips the
-                # original exactly — untruncated lowercase alnum. any truncation (the 60-char cap),
-                # accent folding, punctuation stripping or case folding mixes in a short hash of the
-                # original string, so two long lowercase names differing past char 60 can never merge
-                # (the disjoint-lists false positive chain reproduced).
-                if x and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in x) and len(x) <= 60:
-                    return slug(x)
-                base_s = slug(x)
-                h = hashlib.sha256(x.encode('utf-8')).hexdigest()[:8]
-                return (base_s or 'x') + '-' + h
             seen_rows = set()
             cursor = 0
             for line in nonempty_lines:
@@ -1337,8 +1352,8 @@ def create_app():
                         continue
                     if not plausible_name(person) or not plausible_name(film):
                         continue
-                    pkey = f'sb-{salt}-{slug(person)}'
-                    fkey = f'sb-{salt}-{slug(film)}-film'
+                    pkey = f'sb-{salt}-{slugx(person)}'
+                    fkey = f'sb-{salt}-{slugx(film)}-film'
                     pid = entity_id('Person', pkey)
                     fid = entity_id('Film', fkey)
                     rid = relation_id(pid, predicate, fid)
@@ -1507,12 +1522,16 @@ def create_app():
         kind = body.get('kind')
         if kind is not None and not isinstance(kind, str):
             raise HTTPException(422, 'kind must be a string')
-        q = (raw_q or '').strip()
-        if any(ord(c) < 32 for c in q):
-            # control characters change input identity invisibly — rejecting them is
+        raw_text = raw_q or ''
+        if any(ord(c) < 32 or invisible_format_char(c) for c in raw_text):
+            # control/format characters change input identity invisibly — rejecting them is
             # the honest behavior, silent canonicalization is not.
-            return {'schema_version': 'ic-006', 'q': q, 'matches': [], 'status': 'invalid',
-                    'error': 'input contains control characters — rejected rather than silently normalized'}
+            return {'schema_version': 'ic-006', 'q': raw_text, 'matches': [], 'status': 'invalid',
+                    'error': 'input contains invisible control, Unicode format, or non-ASCII whitespace characters — rejected rather than silently normalized'}
+        # only ordinary ASCII spaces are insignificant padding here. Python str.strip()
+        # would also strip non-ASCII Unicode whitespace before the rejection above, silently
+        # erasing exactly the confusable identity characters this endpoint must disclose/reject.
+        q = raw_text.strip(' ')
         if not q:
             return {'schema_version': 'ic-006', 'q': q, 'matches': [], 'status': 'empty'}
         store = state['store']
@@ -1579,19 +1598,23 @@ def create_app():
                         seen[ent['id']] = ent
             except Exception:
                 pass  # scratch unreadable never degrades catalog resolution
-        # exact-title priority: a candidate whose name IS the query (optionally with the
-        # standard edition/disambiguation parenthetical) outranks every fuzzy or substring hit.
-        # fuzzy-only suggestions must be visibly marked so no client can silently auto-seed them.
+        # exact-title priority: only a raw candidate-name equality is exact. Case/punctuation/
+        # parenthetical normalization may produce a labeled normalized_exact suggestion, but
+        # normalization never grants auto-seed authority; fuzzy-only suggestions must be visibly
+        # marked so no client can silently auto-seed them.
         qnorm = re.sub(r'[^a-z0-9]+', ' ', q.lower()).strip()
         def match_class(r):
-            n = re.sub(r'[^a-z0-9]+', ' ', (r.get('name') or '').lower()).strip()
+            raw_name = (r.get('name') or '').strip()
+            if raw_name == q:
+                return 'exact'
+            n = re.sub(r'[^a-z0-9]+', ' ', raw_name.lower()).strip()
             n_base = re.sub(r'\s+(film|novel|book|\\d{4}.*)$', '', n).strip()
             if n == qnorm or n_base == qnorm:
-                return 'exact'
+                return 'normalized_exact'
             if n.startswith(qnorm):
                 return 'prefix'
             return 'fuzzy'
-        rank = {'exact': 0, 'prefix': 1, 'fuzzy': 2}
+        rank = {'exact': 0, 'normalized_exact': 1, 'prefix': 2, 'fuzzy': 3}
         matches = [
             {'entity_id': r['id'], 'type': r.get('type'), 'name': r.get('name'),
              'match_class': match_class(r),
@@ -1599,8 +1622,8 @@ def create_app():
              **({'provenance': 'user-ingested'} if r.get('user_ingested') else {})}
             for r in sorted(seen.values(), key=lambda x: (rank[match_class(x)], x['id']))
         ][:12]
-        # auto-seeding discipline: only an exact-class singleton may ever be treated as the
-        # unambiguous answer; fuzzy/prefix-only result sets always carry the explicit choice list.
+        # auto-seeding discipline: only a raw exact-class singleton may ever be treated as the
+        # unambiguous answer; normalized/prefix/fuzzy result sets always carry the explicit choice list.
         exact_matches = [m for m in matches if m['match_class'] == 'exact']
         # exact-title priority: exactly one exact-class hit IS the answer regardless of how much
         # prefix/fuzzy noise coexists — 'Alien' after lookup resolves even though 'Alien 3' still
@@ -1615,11 +1638,11 @@ def create_app():
             matches = exact_matches
         return {'schema_version': 'ic-006', 'q': q, 'matches': matches, 'status': status,
                 'auto_seedable': auto_seedable,
-                'resolution_note': 'only exact-title singletons are auto-seedable; prefix/fuzzy suggestions always require an explicit choice or the original lookup',
+                'resolution_note': 'only raw exact-title singletons are auto-seedable; normalized-exact, prefix, and fuzzy suggestions always require an explicit choice or the original lookup',
                 # a non-exact result set must NEVER dead-end: every suggestion is an explicit
                 # choice (even a singleton prefix/fuzzy hit) AND the original lookup stays
                 # available as a bounded option. sequels/remakes are exact only when the
-                # normalized title IS the query; nothing fuzzy ever auto-seeds.
+                # normalized title IS the query; normalization itself never auto-seeds, and nothing fuzzy ever auto-seeds.
                 'ambiguity': ([] if len(exact_matches) == 1 else [{
                     'kind': 'entity_choice', 'question': f'Which {q}?',
                     'choices': (
@@ -1643,7 +1666,14 @@ def create_app():
         catalog. Writes go to the scratch store only: the curated catalog snapshot is immutable
         and user-ingested content is isolated from it physically. Bounded live fetch, fixed
         extractor, provenance metadata, honest failure shapes. A failed lookup never proves absence."""
-        title = (body.get('title') or '').strip()
+        raw_title = body.get('title')
+        if raw_title is not None and not isinstance(raw_title, str):
+            raise HTTPException(422, 'title must be a string')
+        raw_title = raw_title or ''
+        if any(ord(c) < 32 or invisible_format_char(c) for c in raw_title):
+            return {'status': 'invalid', 'title': raw_title,
+                    'error': 'input contains invisible control, Unicode format, or non-ASCII whitespace characters — rejected rather than silently normalized'}
+        title = raw_title.strip(' ')
         if not title or len(title) < 2 or len(title) > 120:
             return {'status': 'invalid', 'error': 'a film title is required (2-120 chars)'}
         ustore = state.get('fc_store')
@@ -1781,9 +1811,21 @@ def create_app():
         """Reverse credit lookup: people credited on a film, with predicates and relation ids.
         Live-mode replacement for any fixture-derived credit map: every row is graph-read."""
         store = state['store']
-        film_id = (body.get('entity_id') or '').strip()
+        raw_entity_id = body.get('entity_id')
+        if raw_entity_id is not None and not isinstance(raw_entity_id, str):
+            raise HTTPException(422, 'entity_id must be a string')
+        if any(ord(c) < 32 or invisible_format_char(c) for c in (raw_entity_id or '')):
+            return {'schema_version': 'ic-006', 'status': 'invalid', 'credits': [],
+                    'error': 'input contains invisible control, Unicode format, or non-ASCII whitespace characters — rejected rather than silently normalized'}
+        film_id = (raw_entity_id or '').strip(' ')
         if not film_id:
-            q = (body.get('q') or '').strip()
+            raw_q = body.get('q')
+            if raw_q is not None and not isinstance(raw_q, str):
+                raise HTTPException(422, 'q must be a string')
+            if any(ord(c) < 32 or invisible_format_char(c) for c in (raw_q or '')):
+                return {'schema_version': 'ic-006', 'status': 'invalid', 'credits': [],
+                        'error': 'input contains invisible control, Unicode format, or non-ASCII whitespace characters — rejected rather than silently normalized'}
+            q = (raw_q or '').strip(' ')
             if not q:
                 return {'schema_version': 'ic-006', 'status': 'empty', 'credits': [],
                         'error': 'entity_id or q required'}
@@ -1965,7 +2007,9 @@ def create_app():
         raw_nct = body.get('nct_id')
         if raw_nct is not None and not isinstance(raw_nct, str):
             return {'status': 'failed', 'errors': [{'code': 'bad_request', 'message': 'nct_id must be a string — nothing was checked', 'retryable_hint': False}]}
-        raw_stripped = (raw_nct or '').strip()
+        if any(ord(c) < 32 or invisible_format_char(c) for c in (raw_nct or '')):
+            return {'status': 'failed', 'errors': [{'code': 'invalid_input', 'message': 'input contains invisible control, Unicode format, or non-ASCII whitespace characters — rejected rather than silently normalized', 'retryable_hint': False}]}
+        raw_stripped = (raw_nct or '').strip(' ')
         nct = raw_stripped.upper()
         canonicalization_note = None
         if raw_stripped and raw_stripped != nct:
@@ -2270,7 +2314,9 @@ def create_app():
         """On-demand ingestion of an unknown public ClinicalTrials.gov ID: bounded live fetch
         of the official v2 record, SelfGraph extraction, ingest into witness-firstcall-v1.
         Returns the ingestion outcome; never fabricates on failure."""
-        nct = nctid.strip().upper()
+        if any(ord(c) < 32 or invisible_format_char(c) for c in nctid):
+            return {'status': 'failed', 'errors': [{'code': 'invalid_input', 'message': 'input contains invisible control, Unicode format, or non-ASCII whitespace characters — rejected rather than silently normalized', 'retryable_hint': False}]}
+        nct = nctid.strip(' ').upper()
         if not re.fullmatch(r'NCT\d{8}', nct):
             return {'status': 'failed', 'errors': [{'code': 'bad_request', 'message': 'not a valid NCT id shape', 'retryable_hint': False}]}
         from selfgraph.ids import entity_id

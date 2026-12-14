@@ -13,7 +13,7 @@ PY ?= $(shell if [ -x "$(ROOT)/benchmark/.venv/bin/python" ]; then echo "$(ROOT)
 GATE ?= $(ROOT)/.eval-out
 QUEST ?= $(ROOT)/data/quest/val.jsonl
 
-.PHONY: eval eval-facets eval-scored eval-traversal eval-correction verify eval-musique benchmark-custody-check
+.PHONY: eval eval-facets eval-scored eval-traversal eval-correction verify eval-musique eval-hotpotqa-ce eval-train-ce eval-train-uncertainty benchmark-custody-check
 
 # custody gate at the ROOT: no eval path can bypass it. rules —
 #   distributed package (runtime SHA256SUMS present): the benchmark evidence manifest
@@ -37,8 +37,8 @@ benchmark-custody-check:
 	  echo "custody: bare repository checkout (no package manifests) — skipping inventory gate; regeneration targets acquire inputs by design"; \
 	fi
 
-eval: benchmark-custody-check eval-musique eval-hotpotqa eval-hotpotqa-metrics eval-replay-receipt
-	@echo "frozen custody validated and published metric recomputation passed (see banner-free per-target output above)"
+eval: benchmark-custody-check eval-musique eval-hotpotqa eval-hotpotqa-metrics eval-hotpotqa-ce eval-train-ce eval-train-uncertainty eval-replay-receipt
+	@echo "frozen custody validated and frozen-core metric recomputation passed (see banner-free per-target output above)"
 
 $(GATE):
 	mkdir -p $(GATE)
@@ -81,6 +81,15 @@ eval-legacy-quest: eval-facets eval-scored eval-sqlflat eval-correction verify
 # recomputes the actual published nDCG numbers (75.074589 hybrid -> 75.783900 graph-armed).
 eval-hotpotqa-metrics:
 	$(MAKE) -f "$(ROOT)/benchmark/Makefile.hotpotqa-reproduce" hotpotqa-verify-alpha075-perquery
+
+eval-hotpotqa-ce:
+	$(MAKE) -f "$(ROOT)/benchmark/Makefile.hotpotqa-reproduce" hotpotqa-verify-ce-artifacts
+
+eval-train-ce:
+	$(MAKE) -f "$(ROOT)/benchmark/Makefile.hotpotqa-reproduce" hotpotqa-verify-train-ce
+
+eval-train-uncertainty:
+	$(MAKE) -f "$(ROOT)/benchmark/Makefile.hotpotqa-reproduce" hotpotqa-verify-train-uncertainty
 
 eval-replay-receipt:
 	$(PY) "$(ROOT)/benchmark/hotpotqa/verify_replay_receipt.py"

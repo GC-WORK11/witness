@@ -1,106 +1,117 @@
-# Govinda's from-scratch curriculum — scratch to SOTA in one night
-*Goal: record a 3-5 minute video explaining what you built, from zero knowledge to frontier internals, in YOUR OWN WORDS. Read each lesson, answer the check question out loud. If you can answer all six, you can record.*
+# Govinda's from-scratch curriculum — scratch to frontier internals in one night
+*Goal: record a 3-5 minute video explaining what you built, from zero knowledge to frontier internals, in YOUR OWN WORDS. Read each lesson, answer the check question out loud. If you can answer all six, you can record. This version deliberately avoids overclaims: judges can probe every sentence.*
 
 ---
 
 ## LESSON 1 — What is vector RAG (the thing everyone uses today)
 
-Computers don't understand meaning, only numbers. So the industry converts text into lists of numbers — **embeddings** — using a neural network trained so that texts with similar meaning get similar numbers. Example: "Pulp Fiction is a crime film" → `[0.02, -0.44, 0.18, ...]` a few hundred numbers long.
+Computers do not understand meaning directly; they operate on numbers. Modern retrieval converts text into lists of numbers — **embeddings** — using a neural network trained so that texts with similar meaning get similar numbers.
 
 **Vector RAG** is three steps:
-1. Chop documents into pieces, convert each piece into numbers, store in a **vector database** (Pinecone, Qdrant, pgvector — a $2.65B market)
-2. Question comes in → convert it into numbers too → find the closest stored number-lists (measured by the angle between them — **cosine similarity**)
-3. Paste those pieces into an LLM prompt → it writes the answer
+1. Split documents into passages, embed each passage, and store the vectors in a vector index.
+2. Embed the question and find nearby passage vectors, usually by dot product or cosine similarity.
+3. Put those passages into an LLM prompt and generate an answer.
 
-RAG = Retrieval-Augmented Generation = "search first, then answer."
+RAG means Retrieval-Augmented Generation: search first, then answer.
 
-**CHECK Q1:** In your own words — why do companies convert text into numbers at all, instead of just searching for matching words?
-
----
-
-## LESSON 2 — The invisible flaw: meaning soup
-
-When text becomes numbers, the numbers keep the *meaning* but destroy the *receipts*. Look at `[0.02, -0.44, 0.18...]` — which digit says which sentence it came from? Which digit says which document, which version? None. That information was deleted by the compression. It's not hidden — it's gone, like you can't un-bake a cake back into eggs and flour.
-
-Now the killer scenario: a company has 10,000 answers their bot already gave. One document changes — a price, a policy, a drug dosage. **Which of the 10,000 answers just became wrong?** The vector system cannot answer this question AT ALL. Not slowly — *cannot*. The dependency information was never stored. Their only option: re-check every single answer blindly (355+ seconds of compute minimum at 10k answers, measured) or serve rotting lies.
-
-**CHECK Q2:** Why can't a vector database tell you which answers broke when a document changes? One sentence answer: because the ____ was never stored.
+**CHECK Q1:** Why do companies use embeddings instead of only matching exact words?
 
 ---
 
-## LESSON 3 — What Witness does differently: the graph with receipts
+## LESSON 2 — The maintenance flaw: retrieval scores are not dependency structure
 
-Instead of compressing text into meaning soup, Witness extracts **structure**: entities (people, films, drugs) and relations ("X directed Y", "drug A requires treatment B"). And every single fact carries its **provenance receipt**: the exact verbatim quote it came from, the exact character offsets (like "characters 124 to 152 of the Wikipedia article"), and the source's version id.
+An embedding is useful for similarity, but it does not by itself record which extracted fact came from which exact source span, or which saved answers depended on that fact. If a document changes — a price, policy, credit, or drug requirement — a plain vector system has no general dependency graph saying which previously generated answers are now affected.
 
-Think ledger vs vibe. A vector is a vibe about what text meant. The graph is a ledger of exactly which facts exist and exactly where each one came from.
+The fallback is broad re-validation: re-retrieve or regenerate answers without knowing which ones matter. In this project's HotpotQA-scale arithmetic estimate, exact dense retrieval over 5.23 million passages was batch-amortized at about 35.5 ms/query on the measured CPU cohort, so 10,000 answer revalidations correspond to about 355 seconds of retrieval-only arithmetic — before answer regeneration and before index/system overhead. That is an arithmetic estimate, not a universal lower bound.
 
-**HydraDB** is the graph database this lives in — the hackathon sponsor. It stores nodes, edges, and versions natively. That's why Witness is built on it: the paradigm needs a graph database, and HydraDB is one.
-
-**CHECK Q3:** What three things does every fact's "receipt" contain in Witness?
+**CHECK Q2:** What information is missing when a vector system cannot tell which saved answers a source change affects?
 
 ---
 
-## LESSON 4 — How search works on a graph: seeds and PageRank
+## LESSON 3 — What Witness does differently: graph structure plus receipts
 
-Question comes in: "the director of the film that Brad Pitt starred in." Witness finds the nodes matching the question's concepts — those are the **seeds** (the Brad Pitt node). Then it runs **personalized PageRank** — the same math Google was built on: imagine pouring water on the seed nodes and watching it flow along the edges, spreading probability outward. Passages whose nodes collect the most water rank highest.
+Witness extracts structure: entities and relations such as “X directed Y” or “drug A requires treatment B.” For **extracted assertion evidence**, the system stores a receipt: the verbatim quote, Python character offsets into the source text, and source version. That makes the evidence inspectable rather than forcing a user to trust a similarity score.
 
-Why this wins for multi-hop questions: "director of the film X starred in" is literally a two-step walk on the graph — actor → film → director. The water flowing two edges out IS the reasoning. Vector search has to hope some single chunk mentions both facts; the graph *composes* them structurally.
+Important precision: visitor-supplied scratch facts are labeled separately and may not have quote/offset receipts. The strong claim is about extracted assertion evidence, not literally every object or edge in the system.
 
-Technical terms you can drop: **seeding**, **propagation**, **damping factor 0.5**, **sparse matrix power iteration** (the math is sparse linear algebra — the most battle-tested kind of computation in science).
+**HydraDB** is the graph database layer used for the product path. Witness uses graph structure so maintenance can ask: which assertions, evidence, and saved answers are connected to the thing that changed?
 
-**CHECK Q4:** In one sentence — why does a graph naturally answer "the X of the Y that Z did" questions better than vectors?
-
----
-
-## LESSON 5 — Correction: the thing nothing else can do
-
-Someone corrects a fact: "that credit is wrong." Because every answer in Witness cites facts that carry receipts, the system can walk backwards: which answers depended on this exact fact? It reports exactly which answers break, which survive **and why** ("this one survives on its own untouched evidence"), and undo restores everything byte-identically.
-
-The measured economics: re-validating 10,000 standing answers costs vector RAG 355+ seconds of compute minimum. Witness answers the exact impact question in 0.77 seconds. **461 times cheaper** — and the gap grows with every answer you save. And it's structural: the vector paradigm can't close it at any price, because the dependency structure does not exist in it.
-
-This is why this is a product and not a benchmark trick: every company running a RAG bot today has rotting answers they cannot find. That's the pain. Nobody — not the vector databases, not the graph-RAG research literature — has this capability.
-
-**CHECK Q5:** Complete the sentence: "The 461x gap isn't engineering — it's structural, because ____."
+**CHECK Q3:** What three receipt fields does extracted assertion evidence carry?
 
 ---
 
-## LESSON 6 — The proof discipline (why anyone should believe you)
+## LESSON 4 — How graph retrieval works: seeds, propagation, and pool composition
 
-- **Public standard benchmarks**: HotpotQA and MuSiQue — the same ones the research literature uses. Not invented, not private.
-- **Frozen artifacts**: every input hash-pinned with sha256. `make eval` on a fresh clone recomputes every number. Judges don't have to trust — they can check.
-- **Sealed test splits**: we never touched official test answers. No tuning-to-the-test possible.
-- **Untouched cohorts**: the margin was confirmed on 2,000 train queries the pipeline never saw during development — kills the "you overfit" attack.
-- **Negatives published**: embedding seeding measured inert, hybrid parity published, the 14% of queries where the fusion loses disclosed with the loss mechanism identified. "A benchmark you only report when you win is marketing, not evidence."
+For multi-hop questions, Witness can use graph structure to connect concepts instead of hoping one text chunk contains the whole chain. Controlled experiments tested personalized PageRank-style propagation seeded from lexical or neural entity matches, and a separate coverage-insertion mechanism that adds missing bridge passages into the candidate pool.
 
-The measured results: first-stage retrieval beats dense vector RAG by +4.3 nDCG / +4.7 recall at full scale (5,447 queries, significant, CPU-only — no GPU anywhere). And the deeper finding: under the careful second-stage reranker, the winning mechanism is the one that corrects pool COMPOSITION — fixing what facts are in the pool beats re-scoring the pool — which is exactly the correction thesis of the whole product, showing up inside retrieval itself, the canonical cascade — fully CPU-only, zero neural components in retrieval — reaches 85.39 vs dense vector RAG's 82.27 under identical reranking, a total margin of thirteen points over first-stage dense, significant against every measured alternative, end-to-end latency faster (10.2 vs 14.8ms), half the memory, 461x correction economics.
+The honest current interpretation is important:
 
-**CHECK Q6:** A judge says "how do I know you didn't tune to the test set?" — your two-sentence answer?
+- coverage insertion is supported as sparse missing-bridge repair;
+- PPR necessity is **not** established — a trivial lexical-overlap channel substituted at the same alpha beats the PPR synthesis first stage under matched exposure;
+- the controlled depth-1000 pools inherit dense+BM25 exposure, so these experiments do not demonstrate standalone dense-free retrieval;
+- lexical extraction uses spaCy trained pipeline components, union seeding can use neural embeddings, and the cross-encoder is neural/GPU-measured. Do not say “zero neural.”
+
+**CHECK Q4:** Why is “the graph mechanism is proven” too strong, even though insertion is supported?
+
+---
+
+## LESSON 5 — Correction: exact dependent-impact instead of blind recomputation
+
+When a fact is challenged, Witness uses dependency structure to compute which saved answers depended on it: what is lost, what survives, what newly qualifies, and which proof paths changed. It validates affected answers against an oracle rerun rather than merely asserting success, and undo restores the baseline.
+
+In the live public demo, the correction path is an **ephemeral overlay evaluation**, not persistent catalog mutation. One public-internet measurement of one-collection impact averaged about 770 ms wall time. That is not a universal milliseconds claim, and no fixed 46x/461x correction-cost ratio is currently established. The category point is still strong: a plain vector index does not represent this dependency structure.
+
+**CHECK Q5:** Why is it honest to claim a structural capability difference but dishonest to claim a universal 461x cost ratio?
+
+---
+
+## LESSON 6 — The proof discipline: what reproduces, what does not
+
+- **Public benchmarks:** HotpotQA dev and MuSiQue-Ans, with official test splits sealed.
+- **Frozen artifacts:** core ranking artifacts are hash-pinned. `make eval` recomputes the frozen core HotpotQA/MuSiQue metrics and verifies CE/train custody in the remediation state; it does not recompute every scaling, ingestion-cost, latency-memory, lexical/union-PPR, insertion-cost, or CE-regeneration claim.
+- **Headline retrieval result:** on HotpotQA dev, lexsynth+CE scores about 85.39 nDCG@10 versus 82.27 for dense retrieval plus the same neural cross-encoder — about +3.1 nDCG, statistically significant under clustered bootstrap. This is strong artifact-backed evidence within dense-exposed controlled pools.
+- **Negative result:** on untouched MuSiQue, graph transfer does not beat the strongest hybrid; graph+CE is slightly below it. That negative is published.
+- **Compliance honesty:** the benchmark evidence is retrieval-level. There is no end-to-end same-LLM answer-accuracy comparison, so do not claim that requirement is literally satisfied.
+- **Generalization discipline:** a 2,000-query train cohort was measured after pipeline freeze, but the correct claim is not “the margin is at least as large” as a statistical fact; clustered uncertainty intervals for cohort differences include zero.
+- **Custody honesty:** scaling, lexical/union-PPR, latency-memory, ingestion-cost, and some comparator artifacts still require public custody repair before being cited as independently reproduced evidence.
+
+**CHECK Q6:** If a judge asks “how do I know you didn't tune to the test set?” — what is your two-sentence answer?
 
 ---
 
 ## THE 3-5 MINUTE VIDEO SHAPE (once you pass all six)
 
-1. (30s) The problem: every RAG bot's answers are rotting and the paradigm can't even find which ones — hook them with the 10,000 answers scenario
-2. (60s) Why: vectors are meaning soup — meaning yes, receipts no — whiteboard it with the cake analogy if you want
-3. (60s) What I built: graph with byte-level receipts on HydraDB, PageRank propagation, correction with exact impact + undo
-4. (60s) The proof: benchmarks, the 461x number, frozen artifacts, make eval, negatives published
-5. (30s) Close: "the correction layer retrieval was always missing"
+1. **(30s) Problem:** RAG answers go stale when sources change, and a plain vector system does not know which prior answers depended on the changed facts.
+2. **(60s) Why:** embeddings are useful for similarity but are not dependency structure; broad revalidation is expensive and blind.
+3. **(60s) Product:** Witness stores graph structure plus character-offset source receipts for extracted evidence, then shows exact dependent-impact and undo in the live demo.
+4. **(60s) Evidence:** HotpotQA frozen metrics reproduce; lexsynth+CE beats dense+CE by about three nDCG points; MuSiQue negative is published; insertion is validated but PPR necessity remains unproven.
+5. **(30s) Close:** “Witness is a correction layer for retrieval: not magic, not universally cheaper, but a structural capability vector retrieval does not have by itself.”
 
-Rules: no reading, your own words, screw up and keep going (honesty reads better than polish), show the live correction demo for act 3 if you can — it's the money shot.
+Rules: use your own words; do not read; if you make a mistake, correct it on camera. Show the live correction demo for act 3 if possible — but say explicitly that the public demo is ephemeral overlay evaluation, not persistent catalog mutation.
 
+## Never say in the video
+
+- “over 13 points” as the headline comparator
+- “reproducible by anyone with a single command” without scoping to frozen core metrics
+- “zero neural,” “CPU-only cascade,” or “dense-free”
+- “every claim is proven”
+- “byte-exact offsets” or “exact bytes”
+- “every fact/edge carries a receipt”
+- fixed “46x–461x” ratios or universal “milliseconds” correction cost
+- “significant against every control”
 
 ---
 
-## ANSWER KEY — check yourself after answering out loud
+## ANSWER KEY — safe self-check answers
 
-**A1:** Because meaning can't be computed directly — numbers let the machine compare texts mathematically. Similar meanings become similar numbers, so "search" becomes geometry instead of keyword matching — it finds things with the same meaning even when zero words overlap.
+**A1:** Embeddings turn text into numbers so a machine can compare semantic similarity geometrically, including when exact words do not overlap.
 
-**A2:** ...because the dependency information (which fact lives inside which embedding) was never stored — it was destroyed when text became numbers, and you cannot un-bake a cake.
+**A2:** Similarity scores do not record which extracted fact came from which exact source span or which saved answers depended on that fact; that dependency information is not inherent in the vector representation.
 
-**A3:** The exact verbatim quote, the exact character offsets (start:end positions in the source), and the source's version id.
+**A3:** For extracted assertion evidence: the verbatim quote, Python character offsets into the source text, and the source version. Visitor-supplied scratch facts are labeled separately and may not have those receipts.
 
-**A4:** Because multi-hop questions are literally walks on the graph — the water flowing two edges out (actor→film→director) IS the reasoning, while vectors must hope one chunk accidentally mentions both facts.
+**A4:** The graph can explicitly connect entities and relations, so multi-hop evidence can be assembled through typed links rather than hoping one retrieved chunk accidentally contains the whole chain. But current evidence does not prove PPR necessity; insertion is the supported mechanism.
 
-**A5:** "...because the dependency structure does not exist in the vector paradigm — it can't be closed at any price, only engineered around in ours."
+**A5:** A fixed 46x/461x ratio is dishonest because no portable ratio or 10k-standing-answer Witness measurement exists. The structural capability difference is real, but cost depends on collection size, deployment, baseline implementation, and what work is counted.
 
-**A6:** "We never touched the official test split — it's sealed, everything is dev-only. And the margin replicates on a cohort of 2,000 train queries the pipeline never saw during development — you can't overfit data you never saw. Plus every artifact is sha256-pinned: run make eval yourself."
+**A6:** “The official test split was never touched; reported benchmark work is dev/train-only. Frozen core artifacts are hash-pinned and the frozen core metrics can be recomputed, but not every newer experimental claim yet — scaling, ingestion-cost, latency-memory, and some comparator custody are still marked repair-pending.”
