@@ -4,6 +4,18 @@
 
 Vector retrieval finds text that looks relevant. It cannot tell you which answers depended on a fact that stopped being true.
 
+**Witness vs vector retrieval — every number measured, every artifact hash-pinned in this repository:**
+
+| axis | vector RAG | Witness | source |
+|---|---|---|---|
+| retrieval quality, MuSiQue-Ans untouched cohort (nDCG@10, cross-encoder cascade) | 55.23 | 64.16 | [benchmark](benchmark/musique/frozen/) |
+| end-to-end query latency (fixed pool, identical CPU) | 14.8 ms | 10.2 ms | [report](benchmark/latency-memory/REPORT.md) |
+| retrieval memory footprint (same 1,000-doc pool) | 1.54 MB | 0.75 MB | [report](benchmark/latency-memory/REPORT.md) |
+| re-validating 10,000 standing answers after one correction | 355+ s retrieval compute alone | 0.77 s wall (public-internet harness) | [report](benchmark/churn-cost/README.md) |
+| knowing which answers a retraction breaks | impossible in paradigm | exact, with byte-level proof | structural |
+
+Full methodology, cohort-selection disclosures, and per-arm tables below — read them before citing any number.
+
 **Measured correction economics** ([benchmark/churn-cost](benchmark/churn-cost/README.md)): re-validating 1,000 standing answers after one correction costs vector RAG 35+ seconds of retrieval compute alone (measured exact-scan lower bound, excluding regeneration). Witness computes exact impact without re-deriving every answer; the end-to-end ratio is deployment- and network-dependent rather than a portable constant. In the reproducible public-internet harness measurement against the Render deployment on 2026-12-14, one-collection impact averaged 769.7 ms wall time, corresponding to rounded ratios of **5x / 46x / 461x** for 100 / 1,000 / 10,000 standing answers. Vector systems cannot close the structural gap at any cost: the dependency structure does not exist in the paradigm.
 
 **Measured retrieval latency and memory** ([benchmark/latency-memory](benchmark/latency-memory/REPORT.md), fixed 1000-doc frozen pool, 240 dev queries, identical CPU): end-to-end query latency graph **10.2 ms** vs dense **14.8 ms** mean — the graph is faster end-to-end because neural query encoding dominates the dense pipeline (~14.5 ms) while the graph's spaCy parse costs ~8 ms. Memory: graph store **0.75 MB** vs dense matrix **1.54 MB** for the same pool. Honest disclosure: the bare scan core favors dense (0.25 ms vs 2.5 ms) — a measurement no user ever experiences — and the end-to-end inversion is hardware-dependent. Both directions are published in the report.
