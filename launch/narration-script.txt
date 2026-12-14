@@ -6,6 +6,6 @@ Witness is built differently. It stores facts. Every extracted claim is a graph 
 
 Watch what that means. Ask a question, and the answer flows through the connections — every step inspectable, each extracted claim traceable to its source span. Then challenge one fact. One edge — ephemeral in the public demo, not a persistent catalog write. Witness computes exactly which saved answers depended on it and rederives only the affected ones — milliseconds-to-seconds in the small live demo, not a fake universal constant. No re-embedding. No prayer. And undo puts it back.
 
-This is not a demo trick. On a public benchmark, the frozen core evaluation reproduces byte-exactly, and the lexical-seeded graph-plus-insertion cascade, followed by a neural reranker, scores zero point eight five four nDCG — about three points above the strong dense-plus-cross-encoder baseline. On untouched MuSiQue, the graph transfer does not beat the strongest hybrid, and we publish that negative.
+This is not a demo trick. On a public benchmark, the frozen core evaluation reproduces byte-exactly, and the lexical-seeded graph-plus-insertion cascade inside controlled benchmark pools, followed by a neural reranker, scores zero point eight five four nDCG — about three points above the strong dense-plus-cross-encoder baseline. On untouched MuSiQue, the graph transfer does not beat the strongest hybrid, and we publish that negative.
 
 Witness. Answers with receipts. Built on HydraDB.

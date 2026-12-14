@@ -5,7 +5,7 @@
 **06:00–06:40** — learn the script below out loud, twice. Not memorize — internalize the shape.
 **06:40–06:50** — rehearse the click path once on the live site.
 **06:50–07:20** — record the technical walkthrough (loom, face + screen, one take, 3–5 min).
-**07:20–07:40** — the launch video is FINAL and judge-safe: `launch/witness-launch-video.mp4` (103s, corrected narration AND corrected frame text, verified against the hostile audit). Watch once, post it. Do not use any older MP4.
+**07:20–07:40** — the launch video is FINAL and frame-audited: `launch/witness-launch-video.mp4` (104s — corrected narration AND corrected frame text: opening hook, surgical-repair caption, lexical-synthesis label, margin row, frozen-core footnote). Watch once, post it. Do not use any older MP4.
 **07:40–08:30** — fill the submission form (contents pre-written below — copy-paste).
 **08:30–09:00** — buffer for disasters. I am online the whole time.
 

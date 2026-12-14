@@ -25,7 +25,7 @@ Witness is a fact-level graph retrieval and correction engine built on HydraDB. 
 7. “PPR mechanism resolved” or “inversion resolved” — insertion is supported; PPR necessity is refuted at first stage under matched exposure.
 8. scaling “production beats scipy” as public evidence until raw custody lands.
 9. ingestion-cost as a reproduced indexing-cost claim until raw custody lands; spaCy is not the current benchmark graph scan path.
-10. posting `launch/witness-launch-video.mp4` uncritically: the regenerated narration removed the worst universal latency/receipt wording, but still opens with the unprovable universal “Every AI answer you have ever read is wrong somewhere” and omits controlled-exposure/MuSiQue/mechanism caveats.
+10. posting `launch/witness-launch-video.mp4` uncritically: v6 narration is mostly corrected, but visible frames still carry the old universal opening, universal “in milliseconds,” and an unfinished bare “margin” benchmark slide.
 
 Additional forbidden/overstrong phrasing:
 
@@ -44,7 +44,7 @@ Do not copy the newly added upstream A5/A6 answer key verbatim. Unsafe phrases: 
 - Dense dev exact retrieval independently reproduced byte-exactly: raw pinned hash `f465c445...`; canonical frozen artifact hash `7b7a7c52...`; direct `cmp` pass. Use this as a strong reproducibility fact, but disclose that exactness depends on frozen block shape/BLAS environment.
 - Synthesis/lexsynth artifact math reproduces exactly; lexsynth+CE is about +3.1 nDCG / +4.3 recall over dense+CE.
 - Insertion is real sparse missing-bridge repair: exact slot audit shows net relevant-target substitutions dominate relevant displacements.
-- Public `main b536c96` contains the residual hardening; exact `8051680` `make eval` independently passed exit 0 in a fresh clone before the documentation/video/copy-only advancement, and the live deployment regression matrix was 34 PASS / 0 FAIL at `8051680`.
+- Public `main b536c96` `make eval` passes exit 0, covering frozen core metrics plus frozen CE/train verification; the live deployment regression matrix is 34 PASS / 0 FAIL.
 
 ## Mandatory caveats when a judge probes
 
