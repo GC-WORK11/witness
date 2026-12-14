@@ -12,7 +12,7 @@ Date: 2026-12-15. This is the hostile-validator approved wording boundary. Do no
 
 ## Safe submission paragraph
 
-Witness is a fact-level graph retrieval and correction engine built on HydraDB. Instead of relying only on opaque embedding vectors, it stores facts as typed edges in a graph — extracted assertion evidence carrying verbatim quotes and character offsets into source passages. On HotpotQA dev, graph-armed first-stage retrieval improves dense-only retrieval by +3.46 nDCG@10 across 5,447 queries; the strongest measured cascade scores about 85.4 nDCG / 86.0 recall versus 82.27 / 81.68 for dense retrieval plus the same neural cross-encoder. The controlled pools inherit dense+BM25 exposure, so this is mechanism evidence inside fixed exposure, not standalone dense-free retrieval. On untouched MuSiQue, the graph transfer does not beat the strongest hybrid; that negative result is published alongside the wins. The correction primitive is the category shift: retracting one assertion exposes exact dependent-answer impact and rederives affected answers — showing what broke, what survived, and what evidence remains. Frozen core benchmark metrics reproduce with `make eval`; newer scaling/controlled experimental claims are explicitly marked custody-repair pending rather than overclaimed.
+Witness is a fact-level graph retrieval and correction engine built on HydraDB. Instead of relying only on opaque embedding vectors, it stores facts as typed edges in a graph — extracted assertion evidence carrying verbatim quotes and character offsets into source passages. On HotpotQA dev, graph-armed first-stage retrieval improves dense-only retrieval by +3.46 nDCG@10 across 5,447 queries; the lexical-seeded synthesis cascade scores about 85.39 nDCG / 85.95 recall versus 82.27 / 81.68 for dense retrieval plus the same neural cross-encoder; the slightly higher union-seeded synthesis cascade is statistically indistinguishable and uses neural embedding seeds. The controlled pools inherit dense+BM25 exposure, so this is mechanism evidence inside fixed exposure, not standalone dense-free retrieval. On untouched MuSiQue, the graph transfer does not beat the strongest hybrid; that negative result is published alongside the wins. The correction primitive is the category shift: retracting one assertion exposes exact dependent-answer impact and rederives affected answers — showing what broke, what survived, and what evidence remains. Frozen core benchmark metrics reproduce with `make eval`; newer scaling/controlled experimental claims are explicitly marked custody-repair pending rather than overclaimed.
 
 ## Forbidden until evidence/custody changes
 
@@ -25,7 +25,7 @@ Witness is a fact-level graph retrieval and correction engine built on HydraDB. 
 7. “PPR mechanism resolved” or “inversion resolved” — insertion is supported; PPR necessity is refuted at first stage under matched exposure.
 8. scaling “production beats scipy” as public evidence until raw custody lands.
 9. ingestion-cost as a reproduced indexing-cost claim until raw custody lands; spaCy is not the current benchmark graph scan path.
-10. posting `launch/witness-launch-video.mp4` as-is: the current regenerated narration still says every connection carries a receipt, universal “in milliseconds,” and an ambiguous three-point architecture claim.
+10. posting `launch/witness-launch-video.mp4` uncritically: the regenerated narration removed the worst universal latency/receipt wording, but still opens with the unprovable universal “Every AI answer you have ever read is wrong somewhere” and omits controlled-exposure/MuSiQue/mechanism caveats.
 
 Additional forbidden/overstrong phrasing:
 
@@ -44,7 +44,7 @@ Do not copy the newly added upstream A5/A6 answer key verbatim. Unsafe phrases: 
 - Dense dev exact retrieval independently reproduced byte-exactly: raw pinned hash `f465c445...`; canonical frozen artifact hash `7b7a7c52...`; direct `cmp` pass. Use this as a strong reproducibility fact, but disclose that exactness depends on frozen block shape/BLAS environment.
 - Synthesis/lexsynth artifact math reproduces exactly; lexsynth+CE is about +3.1 nDCG / +4.3 recall over dense+CE.
 - Insertion is real sparse missing-bridge repair: exact slot audit shows net relevant-target substitutions dominate relevant displacements.
-- Public `main 8051680` extended `make eval` covers frozen core metrics plus frozen CE/train verification; patched-tree eval passed locally before landing, and the live deployment regression matrix is now 34 PASS / 0 FAIL.
+- Public `main b536c96` contains the residual hardening; exact `8051680` `make eval` independently passed exit 0 in a fresh clone before the documentation/video/copy-only advancement, and the live deployment regression matrix was 34 PASS / 0 FAIL at `8051680`.
 
 ## Mandatory caveats when a judge probes
 

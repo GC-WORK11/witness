@@ -5,7 +5,7 @@
 **06:00–06:40** — learn the script below out loud, twice. Not memorize — internalize the shape.
 **06:40–06:50** — rehearse the click path once on the live site.
 **06:50–07:20** — record the technical walkthrough (loom, face + screen, one take, 3–5 min).
-**07:20–07:40** — the launch video is ALREADY RENDERED: `launch/witness-launch-video.mp4` in the repo (68.6s, motion film, professional voiceover, paper aesthetic). Watch it once. If you love it, it's yours to post — no recording needed. If you want changes, tell me and I regenerate segments.
+**07:20–07:40** — the launch video is FINAL and judge-safe: `launch/witness-launch-video.mp4` (103s, corrected narration AND corrected frame text, verified against the hostile audit). Watch once, post it. Do not use any older MP4.
 **07:40–08:30** — fill the submission form (contents pre-written below — copy-paste).
 **08:30–09:00** — buffer for disasters. I am online the whole time.
 
@@ -13,15 +13,15 @@
 
 ## THE SCRIPT — what Witness is, in your voice (say it until it's yours)
 
-**The problem.** Every AI answer you've ever read is wrong somewhere — and the system cannot tell you where. The reason is structural: the whole industry stores knowledge by shredding text into numbers — embeddings. Similar meanings, similar numbers. But the numbers are opaque — you cannot look inside and ask "which fact is this?" So when the world changes, the only repair is re-embedding everything and praying.
+**The problem.** AI answers go stale as the world changes — and the system usually cannot tell you where. The reason is structural: the whole industry stores knowledge by shredding text into numbers — embeddings. Similar meanings, similar numbers. But the numbers are opaque — you cannot look inside and ask "which fact is this?" So when the world changes, the only repair is re-embedding everything and praying.
 
-**What I built.** Witness is a fact-level graph retrieval and correction engine. Instead of storing chunks as embeddings, it stores facts as typed edges in a graph — who wrote what, who acted in what — and every edge carries its receipt: the exact passage of the source it came from. Retrieval runs personalized PageRank over that graph — the mathematics that made Google — flowing probability from the entities in your question through the connections.
+**What I built.** Witness is a fact-level graph retrieval and correction engine. Instead of storing chunks as embeddings, it stores facts as typed edges in a graph — who wrote what, who acted in what — and extracted assertion evidence carries its receipt: the verbatim quote and character offsets of the source span it came from. Retrieval runs personalized PageRank over that graph — the mathematics that made Google — flowing probability from the entities in your question through the connections.
 
-**The evidence.** On HotpotQA — a public benchmark, real documents, gold answers, dev split, test sealed — graph-armed first-stage retrieval beats dense-only by +3.46 nDCG across all 5,447 queries. And the strongest measured cascade scores 85.4 nDCG against 82.27 for dense retrieval under the SAME neural cross-encoder — about three points, statistically significant, with the frozen baseline reproduced byte-for-byte on all 5,447 queries before any comparison was trusted. Honest caveat I can say out loud: the controlled pools inherit dense exposure, so this is mechanism evidence inside fixed exposure — and on MuSiQue, the cleaner transfer benchmark, the graph does NOT beat the strongest hybrid, and we publish that negative right beside the wins. The core frozen numbers reproduce with one command — make eval. If a judge pushes on claims, the safe-claims cheatsheet is in the repo — `launch/` — use its exact wording.
+**The evidence.** On HotpotQA — a public benchmark, real documents, gold answers, the dev split, test sealed — the frozen core evaluation reproduces byte-exactly. The lexical/PPR-reweighted first-stage path inside dense+BM25-exposed control pools, followed by a neural cross-encoder cascade, hits 0.854 nDCG / 0.859 recall — within noise of the best measured synthesis cascade and about +3.1 nDCG / +4.3 recall above the strong dense+CE baseline. It is not standalone dense-free retrieval. The graphon consistency control has been independently reproduced byte-for-byte on all 5,447 queries. Do not say “zero neural”: spaCy uses trained pipeline components. Do not say “every number regenerates”: `make eval` covers the frozen core, while scaling, lexical/union-PPR, ingestion-cost, and insertion-cost custody remain incomplete. The mechanism story also has an important caveat: coverage insertion is strongly supported, but trivial lexical+insertion beats the PPR synthesis first stage, so PPR necessity is not established.
 
-**The thing nobody else has.** Correction economics. In the live product you can challenge one fact — one edge — and every answer that depended on it re-derives surgically in one surgical step. Vector systems can only re-embed the corpus: the retrieval baseline has no notion of this dependency structure at all. Insertion — repairing what the pool contains — is real, measured missing-bridge repair, independently regenerated byte-exactly. That's the honest internal evidence, published negative results and all.
+**The thing nobody else has.** Correction economics. In the live product you can challenge one fact — one edge — through an ephemeral overlay (not persistent catalog mutation), and in the measured demo Witness computes which saved answers depended on it, rederiving the affected ones. The measured public-internet one-collection impact path averaged about 770 ms; do not call that a universal constant or “almost free.” Vector systems do not carry dependency structure for selective repair; exact end-to-end cost ratios are deployment-dependent and the earlier fixed 46x–461x ratios must not be used. Correction of content is still the architectural difference: Witness computes exact impact through receipts and dependency edges instead of re-deriving every answer blindly.
 
-**The close.** Witness is open source. The demo is live. The benchmark harness is in the repo. This is what post-vector memory looks like: answers with receipts, and correction that is surgical instead of total.
+**The close.** Witness is open source. The demo is live. The benchmark harness is in the repo. This is what post-vector memory looks like: answers with receipts, and correction whose blast radius is explicit instead of blind.
 
 ---
 
@@ -29,12 +29,12 @@
 
 1. Open https://witness-demo.onrender.com — the main page IS the playground.
 2. Click "load the worked example pair" → "Extract and connect". Watch the constellation bloom — facts appearing as edges LIVE. Say: "nothing hardcoded — this extraction just happened."
-3. **Click any edge in the constellation** — the receipt inspector opens: exact quote + byte offsets. Say the line: "every extracted fact carries its evidence — the exact passage it came from."
+3. **Click any edge in the constellation** — the receipt inspector opens: exact quote + character offsets. Say the line: "extracted assertion evidence carries its receipt — the verbatim source span it came from."
 4. Tap exactly two people to connect → the answer derives. Open the proof — exact lines.
-5. **The money shot**: tap an extracted credit to retract exactly that fact — watch the constellation ripple, the answer re-derive live: what broke, what survived, what newly surfaced. Say: "the retrieval baseline has no notion of which answers depended on that fact — in the baseline paradigm."
+5. **The money shot**: tap an extracted credit to retract exactly that fact — watch the constellation ripple and the affected-answer analysis update live: what broke, what survived, what newly surfaced. Say: "one surgical repair instead of re-embedding everything — the exact large-scale cost ratio is still being measured, so I am not going to quote a fake multiplier."
 6. Tap again — undo restores it.
 7. Then quickly show https://witness-demo.onrender.com/app.html#recut — "the same engine as a consumer product: movie night for two" — run the Pulp Fiction / Fight Club path if time allows, or just show it and move on.
-8. Close on https://witness-demo.onrender.com/site/ — "and the whole thing is open source, every number reproducible with make eval."
+8. Close on https://witness-demo.onrender.com/site/ — "and the whole thing is open source — the frozen core benchmark reproduces byte-exactly with make eval."
 
 If anything hiccups: keep talking, honesty over polish, one take is fine.
 
@@ -44,7 +44,7 @@ If anything hiccups: keep talking, honesty over polish, one take is fine.
 
 **Project name:** Witness — answers with receipts
 
-**Tagline:** Fact-level graph retrieval with byte-exact provenance and surgical correction — the post-vector memory architecture, built on HydraDB.
+**Tagline:** Fact-level graph retrieval with character-offset provenance and surgical correction — the post-vector memory architecture, built on HydraDB.
 
 **Repo:** https://github.com/GC-WORK11/witness (public)
 
@@ -53,11 +53,11 @@ If anything hiccups: keep talking, honesty over polish, one take is fine.
 **Product site:** https://witness-demo.onrender.com/site/
 
 **Description (copy-paste):**
-Witness is a fact-level graph retrieval and correction engine built on HydraDB. Instead of relying only on opaque embedding vectors, it stores facts as typed edges in a graph — extracted assertion evidence carrying verbatim quotes and character offsets into source passages. On HotpotQA dev, graph-armed first-stage retrieval improves dense-only retrieval by +3.46 nDCG@10 across 5,447 queries; the strongest measured cascade scores about 85.4 nDCG / 86.0 recall versus 82.27 / 81.68 for dense retrieval plus the same neural cross-encoder. The controlled pools inherit dense+BM25 exposure, so this is mechanism evidence inside fixed exposure, not standalone dense-free retrieval. On untouched MuSiQue, the graph transfer does not beat the strongest hybrid; that negative result is published alongside the wins. The correction primitive is the category shift: retracting one assertion exposes exact dependent-answer impact and rederives affected answers — showing what broke, what survived, and what evidence remains. Frozen core benchmark metrics reproduce with `make eval`; newer scaling/controlled experimental claims are explicitly marked custody-repair pending rather than overclaimed.
+Witness is a fact-level graph retrieval and correction engine built on HydraDB. Instead of shredding text into opaque embedding vectors, it stores facts as typed edges in a graph — extracted evidence carrying verbatim quotes and character offsets into source passages. The frozen HotpotQA core evaluation reproduces byte-exactly. The lexical/PPR-reweighted first-stage path inside dense+BM25-exposed control pools plus neural cross-encoder cascade reaches 0.8539 nDCG@10 / 0.8595 recall@10, statistically indistinguishable from the best measured synthesis cascade and about +3.1 nDCG / +4.3 recall above the strong dense+CE baseline in independent clustered bootstrap. This is mechanism evidence inside fixed exposure, not standalone dense-free retrieval. The correction primitive is the category shift: retracting one assertion exposes exact dependent-answer impact and rederives affected answers rather than blind corpus-wide recomputation. `make eval` regenerates the frozen core evidence, frozen CE metrics, train-cohort CE scoring, and deterministic train/dev uncertainty intervals; extended scaling, lexical/union-PPR, ingestion-cost, and insertion-cost custody is explicitly labeled where incomplete. Negative results, statistical-power corrections, and adversarial caveats are published alongside the wins.
 
-**Benchmark:** HotpotQA dev split (test sealed). Harness in-repo under benchmark/. Same text, same LLM-free retrieval comparison, controlled pools. Accuracy-cost-latency per query reported in README.
+**Benchmark:** HotpotQA dev split (test sealed) plus untouched MuSiQue dev transfer. Harness in-repo under benchmark/. Retrieval-only comparison with controlled exposure; no end-to-end same-LLM answer-accuracy claim. Core frozen metrics reproduce with `make eval`; newer experimental custody is labeled explicitly.
 
-**What challenged us / how we solved it:** (the honest engineering story — initial fusion pilot negative due to pool-depth confound, resolved by controlled depth-1000 experiment; pilot-scale statistical-power artifact on embedding seeding caught and corrected at cohort scale; cascade inversion discovery — reweighting advantages alone get absorbed by the cross-encoder while coverage insertion compounds — resolved by composing both: the synthesis cascade is the strongest measured, confirming correction-of-composition as the binding constraint.)
+**What challenged us / how we solved it:** (the honest engineering story — initial fusion pilot negative due to pool-depth confound, resolved by controlled depth-1000 experiment; pilot-scale statistical-power artifact on embedding seeding caught and corrected at cohort scale; cascade inversion discovery — reweighting advantages alone get absorbed by the cross-encoder while coverage insertion compounds; synthesis is artifact-validated, but adversarial controls show insertion is the supported mechanism and PPR necessity is not established.)
 
 ---
 
