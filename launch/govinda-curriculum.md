@@ -87,3 +87,20 @@ The measured results: first-stage retrieval beats dense vector RAG by +4.3 nDCG 
 5. (30s) Close: "the correction layer retrieval was always missing"
 
 Rules: no reading, your own words, screw up and keep going (honesty reads better than polish), show the live correction demo for act 3 if you can — it's the money shot.
+
+
+---
+
+## ANSWER KEY — check yourself after answering out loud
+
+**A1:** Because meaning can't be computed directly — numbers let the machine compare texts mathematically. Similar meanings become similar numbers, so "search" becomes geometry instead of keyword matching — it finds things with the same meaning even when zero words overlap.
+
+**A2:** ...because the dependency information (which fact lives inside which embedding) was never stored — it was destroyed when text became numbers, and you cannot un-bake a cake.
+
+**A3:** The exact verbatim quote, the exact character offsets (start:end positions in the source), and the source's version id.
+
+**A4:** Because multi-hop questions are literally walks on the graph — the water flowing two edges out (actor→film→director) IS the reasoning, while vectors must hope one chunk accidentally mentions both facts.
+
+**A5:** "...because the dependency structure does not exist in the vector paradigm — it can't be closed at any price, only engineered around in ours."
+
+**A6:** "We never touched the official test split — it's sealed, everything is dev-only. And the margin replicates on a cohort of 2,000 train queries the pipeline never saw during development — you can't overfit data you never saw. Plus every artifact is sha256-pinned: run make eval yourself."
