@@ -8,7 +8,9 @@ Vector retrieval finds text that looks relevant. It cannot tell you which answer
 
 | axis | vector RAG | Witness | source |
 |---|---|---|---|
+| retrieval quality, HotpotQA full dev cohort, canonical cascade (nDCG@10) | 82.27 | **85.39** (+3.1 SIG, CPU-only) | [synthesis](artifacts/synthesis-experiment.md) |
 | retrieval quality, MuSiQue-Ans untouched cohort (nDCG@10, cross-encoder cascade) | 55.23 | 64.16 | [benchmark](benchmark/musique/frozen/) |
+| first-stage retrieval, HotpotQA controlled identical pools (nDCG@10) | 72.33 | **77.42** (+5.1 SIG) | [matrix](artifacts/consolidated-controlled-matrix.md) |
 | end-to-end query latency (fixed pool, identical CPU) | 14.8 ms | 10.2 ms | [report](benchmark/latency-memory/REPORT.md) |
 | retrieval memory footprint (same 1,000-doc pool) | 1.54 MB | 0.75 MB | [report](benchmark/latency-memory/REPORT.md) |
 | re-validating 10,000 standing answers after one correction | 355+ s retrieval compute alone | 0.77 s wall (public-internet harness) | [report](benchmark/churn-cost/README.md) |
