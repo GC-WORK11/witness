@@ -14,6 +14,10 @@
   }
 
   function mount(container) {
+    // portrait geometry on narrow screens: the 720-wide landscape viewBox shrinks to half-scale
+    // on a phone, making labels illegible — a tall layout keeps fonts near true size
+    const cw = container.clientWidth || window.innerWidth || 720;
+    if (cw < 520) { G.W = 360; G.H = 520; G.portrait = true; } else { G.W = 720; G.H = 340; G.portrait = false; }
     const svg = el("svg", { viewBox: `0 0 ${G.W} ${G.H}`, width: "100%", style: "display:block;border-radius:12px;background:radial-gradient(ellipse at 50% 40%, #1a1611 0%, #0d0b08 70%);margin:0.9rem 0 0.4rem" });
     svg.innerHTML = `<defs>
       <radialGradient id="wg-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e8b96f" stop-opacity="0.9"/><stop offset="100%" stop-color="#e8b96f" stop-opacity="0"/></radialGradient>
@@ -33,7 +37,7 @@
     for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
       const a = ns[i], b = ns[j];
       let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy || 1;
-      const f = Math.min(5200 / d2, 7);
+      const f = Math.min((G.portrait ? 6800 : 5200) / d2, 7);
       a.fx += dx / Math.sqrt(d2) * f; a.fy += dy / Math.sqrt(d2) * f;
       b.fx -= dx / Math.sqrt(d2) * f; b.fy -= dy / Math.sqrt(d2) * f;
     }
@@ -46,9 +50,15 @@
       b.fx -= dx / d * f * d * 0.02; b.fy -= dy / d * f * d * 0.02;
     }
     for (const n of ns) {
-      const biasX = n.kind === "person" ? G.W * 0.17 : G.W * 0.82;
-      n.fx += (biasX - n.x) * 0.022 + (G.W / 2 - n.x) * 0.0004;
-      n.fy += (G.H / 2 - n.y) * 0.004;
+      if (G.portrait) {
+        const biasY = n.kind === "person" ? G.H * 0.18 : G.H * 0.82;
+        n.fx += (G.W / 2 - n.x) * 0.004;
+        n.fy += (biasY - n.y) * 0.022 + (G.H / 2 - n.y) * 0.0004;
+      } else {
+        const biasX = n.kind === "person" ? G.W * 0.17 : G.W * 0.82;
+        n.fx += (biasX - n.x) * 0.022 + (G.W / 2 - n.x) * 0.0004;
+        n.fy += (G.H / 2 - n.y) * 0.004;
+      }
       n.vx = (n.vx + n.fx) * 0.82; n.vy = (n.vy + n.fy) * 0.82;
       n.x = Math.max(46, Math.min(G.W - 46, n.x + n.vx));
       n.y = Math.max(34, Math.min(G.H - 30, n.y + n.vy));
@@ -114,7 +124,10 @@
         for (const [id, kind] of [[f.from_id, "person"], [f.to_id, "film"]]) {
           if (!seen.has(id)) {
             seen.add(id);
-            const n = {
+            const n = G.portrait ? {
+              id, kind, x: G.W * 0.14 + Math.random() * G.W * 0.72,
+              y: (kind === "person" ? G.H * 0.18 : G.H * 0.82) + (Math.random() - 0.5) * 160, vx: 0, vy: 0, scale: 0, born: performance.now() + i * 130,
+            } : {
               id, kind, x: (kind === "person" ? G.W * 0.17 : G.W * 0.82) + (Math.random() - 0.5) * 200,
               y: G.H * 0.12 + Math.random() * G.H * 0.72, vx: 0, vy: 0, scale: 0, born: performance.now() + i * 130,
             };
@@ -122,8 +135,10 @@
             const glowR = kind === "film" ? 34 : 26;
             const glow = el("circle", { r: glowR, fill: kind === "film" ? "url(#wg-glow)" : "url(#wg-glow-teal)", opacity: 0, class: "wg-noglow" });
             const c = el("circle", { r: kind === "film" ? 15 : 11, fill: kind === "film" ? "#241d13" : "#16211d", stroke: kind === "film" ? "#e8b96f" : "#7fd4c1", "stroke-width": 1.6 });
-            const t = el("text", { y: kind === "film" ? 30 : 25, "text-anchor": "middle", fill: "#c9b896", "font-size": "10.5", "font-family": "inherit" });
-            t.textContent = nameOf(id).length > 20 ? nameOf(id).slice(0, 19) + "…" : nameOf(id);
+            const fs = G.portrait ? "12" : "10.5";
+            const t = el("text", { y: kind === "film" ? 32 : 27, "text-anchor": "middle", fill: "#c9b896", "font-size": fs, "font-family": "inherit" });
+            const lim = G.portrait ? 18 : 20;
+            t.textContent = nameOf(id).length > lim ? nameOf(id).slice(0, lim - 1) + "…" : nameOf(id);
             g.appendChild(glow); g.appendChild(c); g.appendChild(t);
             n.g = g; n.glow = glow; n.circle = c;
             G.nodes.set(id, n);
@@ -132,7 +147,7 @@
           }
         }
         const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#e8b96f" : f.type === "WROTE" ? "#c9a2e8" : "#7fd4c1", "stroke-width": 1.6, opacity: 0.62 });
-        const lab = el("text", { "text-anchor": "middle", fill: "#8a7d63", "font-size": "8.5" });
+        const lab = el("text", { "text-anchor": "middle", fill: "#8a7d63", "font-size": G.portrait ? "9.5" : "8.5" });
         lab.textContent = f.type === "APPEARED_IN" ? "cast" : f.type.toLowerCase();
         G.edgeLayer.appendChild(edgeEl); G.edgeLayer.appendChild(lab);
         G.edges.set(f.id, { id: f.id, from: f.from_id, to: f.to_id, el: edgeEl, label: lab, type: f.type });
