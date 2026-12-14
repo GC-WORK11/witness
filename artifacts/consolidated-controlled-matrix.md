@@ -51,3 +51,7 @@ Does the fused union system beat EVERY measured arm? **First-stage: yes, signifi
 - lexonlyfull-ce.jsonl: 9836463371701fc3397e4627cdb688e1146881afa66e7186254b8d9ca640b1a0
 
 Consistency controls: both cohort runs restricted to pilot qids reproduce pilot measurements exactly (deterministic pipeline).
+
+## Post-script: seed-type triangle complete (pilot-500 controlled)
+
+emb-only 0.7374/0.7570, lexonly 0.7594/0.7740, union 0.7606/0.7730, dense-only 0.7104/0.7310 — lexical dominates, embedding-only still beats dense, union adds nothing at pilot power and +0.0026 SIG at cohort power. Full analysis in ablation-seedtype-triangle.md.
