@@ -55,3 +55,19 @@ Dev-only, exploratory, retrieval-only; alpha 0.75 inherited; insertion parameter
 
 - synthesis-fs-full.jsonl and synthesis-ce.jsonl sha256-pinned in evidence-staging custody (this commit)
 - graph regeneration pipeline: harness scripts verbatim, scan-summary + assembly manifest in ~/cework/synth/independent/ (row counts, edge counts, zero quote mismatches, zero null rows)
+
+## Canonical CPU-only variant — the product mechanism (added 03:05 IST)
+
+The same insertion applied over the canonical CPU-only lexonly-PPR arm (no neural component anywhere in retrieval):
+
+| arm | ndcg@10 | recall@10 |
+|---|---|---|
+| lexonly-PPR first-stage | 0.7659 | 0.7765 |
+| lexsynth first-stage | 0.7722 | 0.7934 |
+| lexonly-PPR+CE | 0.8430 | 0.8437 |
+| **lexsynth+CE (canonical)** | **0.8539** | **0.8595** |
+| unionsynth+CE (GPU-seeded seeds) | 0.8550 | 0.8615 |
+
+Significance: lexsynth+CE vs unionsynth+CE — ndcg −0.0011 [−0.0027,+0.0005] ns, recall −0.0020 [−0.0041,+0.0004] ns — **statistically indistinguishable**. lexsynth+CE vs graphon+CE +0.0059/+0.0079 both SIG. lexsynth first-stage vs lexonly first-stage +0.0062/+0.0169 both SIG, W/L/T 203/18 — insertion helps the canonical arm decisively.
+
+Canonical product conclusion: **CPU-only lexical seeding + PPR reweighting + coverage-bridge insertion + CE cascade = 0.8539/0.8595, within noise of the best measured system, with zero neural dependency in the retrieval path.** The embedding-seed sacrifice is statistically invisible at cascade level on both metrics — the GPU-free deployment story loses nothing.
