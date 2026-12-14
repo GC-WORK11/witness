@@ -1,5 +1,50 @@
 {
  "answer_text": "Orbital Decay connects them \u2014 Marcus Webb appears in it, Nebula Chen directed it.\n\ncast: \u201cOrbital Decay stars Marcus Webb\u201d \u00b7 offsets [54:85) \u00b7 visitor-supplied\ndirected: \u201cOrbital Decay is a 2024 film directed by Nebula Chen\u201d \u00b7 offsets [0:52) \u00b7 visitor-supplied",
  "after_retract_text": "Now change a credit\n\n1 assertion retracted \u2014 tap the struck-through credit above to restore it. nothing else was touched.\n\nEdit either source above \u2014 change a name, delete a line \u2014 then re-run. Witness re-derives the answer and shows exactly what changed. Nothing is recomputed in this page.\n\nRe-extract with my edits",
- "restored_text": "Orbital Decay connects them \u2014 Marcus Webb appears in it, Nebula Chen directed it.\n\ncast: \u201cOrbital Decay stars Marcus Webb\u201d \u00b7 offsets [54:85) \u00b7 visitor-supplied\ndirected: \u201cOrbital Decay is a 2024 film directed by Nebula Chen\u201d \u00b7 offsets [0:52) \u00b7 visitor-supplied"
+ "restored_text": "Orbital Decay connects them \u2014 Marcus Webb appears in it, Nebula Chen directed it.\n\ncast: \u201cOrbital Decay stars Marcus Webb\u201d \u00b7 offsets [54:85) \u00b7 visitor-supplied\ndirected: \u201cOrbital Decay is a 2024 film directed by Nebula Chen\u201d \u00b7 offsets [0:52) \u00b7 visitor-supplied",
+ "grease_ingestion_capture": {
+  "captured": "2026-12-14T14:05Z",
+  "engine": "final6 local boot, live Wikipedia fetch ingest path",
+  "ingest_request": {
+   "title": "Grease"
+  },
+  "ingest_response": {
+   "status": "ingested",
+   "title": "Grease (film)",
+   "film_entity_id": "film:grease-film",
+   "source_id": "wikipedia-grease-film",
+   "provenance": "live-wikipedia-fetch",
+   "store": "scratch",
+   "persistence_note": "user-ingested content lives on the ephemeral scratch store; re-ingesting the same title reproduces it after a cold start"
+  },
+  "credits_request": {
+   "entity_id": "film:grease-film"
+  },
+  "evidence_rows": {
+   "Randal Kleiser": {
+    "entity_id": "person:randal-kleiser",
+    "predicate": "DIRECTED",
+    "relation_id": "relation:6d26b8c322b2961fe7b8d5df",
+    "source_id": "wikipedia-grease-film",
+    "source_version": "sv:4dc85b41031b11e0fa69a335",
+    "start_offset": 55,
+    "end_offset": 81
+   },
+   "Bronte Woodard": {
+    "entity_id": "person:bronte-woodard",
+    "predicate": "WROTE",
+    "relation_id": "relation:70463ec041abd346943b2c2a",
+    "source_id": "wikipedia-grease-film",
+    "source_version": "sv:4dc85b41031b11e0fa69a335",
+    "start_offset": 124,
+    "end_offset": 152
+   }
+  },
+  "verbatim_at_offsets": {
+   "55:81": "directed by Randal Kleiser",
+   "124:152": "screenplay by Bront\u00e9 Woodard"
+  },
+  "passage_excerpt_first_320": "Grease is a 1978 American musical romantic comedy film directed by Randal Kleiser (in his feature directorial debut) from a screenplay by Bront\u00e9 Woodard and an adaptation by co-producer Allan Carr.  The movie is based on the 1971 stage musical of the same name by Jim Jacobs and Warren Casey. The plot follows a greaser,",
+  "verification_note": "offsets verified against the passage endpoint byte ranges: passage[55:81] and passage[124:152] reproduce the quoted strings exactly"
+ }
 }
