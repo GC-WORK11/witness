@@ -20,7 +20,8 @@
   .src-note { display: block; text-transform: none; letter-spacing: 0; font-size: 0.72rem; margin-top: 0.25rem; opacity: 0.75; }
   .prompt { font-style: italic; font-size: 0.85rem; border-left: 3px solid #ccc; padding-left: 0.7rem; margin: 0.4rem 0 0.8rem; color: #555; }
   .witness-side .prompt { border-color: #665; color: #cbb; }
-  .output { white-space: pre-wrap; line-height: 1.58; font-size: 0.94rem; }
+  .output { white-space: pre-wrap; line-height: 1.58; font-size: 0.94rem; overflow-wrap: anywhere; }
+  .src-note, .tag, .lede, .honesty { overflow-wrap: anywhere; }
   .hallucination { background: #fdeaea; border-bottom: 2px solid #c0392b; padding: 0 2px; }
   .tag { margin-top: 0.9rem; font-size: 0.78rem; padding-top: 0.55rem; border-top: 1px dashed #bbb; line-height: 1.5; }
   .llm-tag { color: var(--warn); }
@@ -37,18 +38,18 @@
 <p class="stakes">A real film, a factual question, a confident answer — with one name invented out of thin air.</p>
 <div class="pair">
   <div class="side llm-side">
-    <header>what the LLM says<span class="src-note">Llama 3.2 3B (open weights) — local ollama, zero-cost, verbatim unedited<br>captured 2026-12-14T12:25Z · verbatim</span></header>
+    <header>what the LLM says<span class="src-note">Llama 3.2 3B (open weights) — local ollama, zero-cost, verbatim unedited<br>captured 2026-12-14T12:25Z · verbatim · llama3.2:3b (ollama id a80c4f17acd5, weights sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff) · ollama defaults (no seed fixed — verbatim output is the capture, not a reproduction recipe)</span></header>
     <blockquote class="prompt">“Who wrote the screenplay for the 1978 film Grease, and who directed it? Answer in two or three sentences.”</blockquote>
     <div class="output">The screenplay for the 1978 film Grease was written by <span class="hallucination">Bronte Woodard, Olivia DeJonge,</span> and Jim Jacobs, based on the 1971 musical of the same name by Jim Jacobs and Warren Casey. The film was directed by Randal Kleiser.</div>
-    <footer class="tag llm-tag"><strong>Olivia DeJonge never wrote Grease.</strong> She is an actress born in 1998 — twenty years after the film. The screenplay credit is Brontë Woodard's alone; Jacobs and Casey wrote the stage musical. The model states the invention in the same confident tone as the facts, in the same sentence, with nothing to check it against. (Verbatim capture unedited — the invention is the model's, the highlighting is ours.)</footer>
+    <footer class="tag llm-tag"><strong>Olivia DeJonge never wrote Grease.</strong> She is an actress born in 1998 — twenty years after the film. The screenplay credit — excluding the separate adaptation credit, which is Allan Carr's — is Brontë Woodard's alone; Jacobs and Casey wrote the stage musical. The model states the invention in the same confident tone as the facts, in the same sentence, with nothing to check it against. (Verbatim capture unedited — the invention is the model's, the highlighting is ours.)</footer>
   </div>
   <div class="side witness-side">
-    <header>what Witness proves<span class="src-note">summary of the live final6 ingestion verification, 2026-12-14 — real catalog ingest of the Grease write-up; reproducible end-to-end at the demo URL by pasting the same write-up</span></header>
+    <header>what Witness proves<span class="src-note">live engine capture, final6 ingestion path — real catalog ingest of the Grease Wikipedia article, captured 2026-12-14T14:05Z; full request/response artifact in witness-captures.json beside this page</span></header>
     <div class="output">person:bronte-woodard — WROTE — film:grease-film
-evidence line: &quot;screenplay by Bronté Woodard&quot; — verbatim quote row, visitor-supplied source
+evidence: &quot;screenplay by Bronté Woodard&quot; — exactly offsets [124:152) of wikipedia-grease-film sv:4dc85b41031b11e0fa69a335
 
 person:randal-kleiser — DIRECTED — film:grease-film
-evidence line: &quot;directed by Randal Kleiser&quot; — verbatim quote row, visitor-supplied source
+evidence: &quot;directed by Randal Kleiser&quot; — exactly offsets [55:81) of the same source version
 
 no mention of Olivia DeJonge anywhere — she is in no evidence line, so she is in no answer.
 every line independently withdrawable: retract the Woodard line and the writing credit
