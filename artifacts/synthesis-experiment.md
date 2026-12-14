@@ -1,0 +1,57 @@
+# Synthesis experiment — reweight AND insert: the composition confirmed
+
+2026-12-15 ~02:15 IST. HotpotQA dev full cohort 5,447, test split sealed, strict harness scorer, sha256-pinned custody. This experiment tests the compositional hypothesis implied by the cascade inversion: union-PPR reweighting (attacks ranking) + augment_v5 coverage-bridge insertion (attacks pool composition) applied in sequence, then cross-encoder cascade.
+
+## Exact-reproduction discipline
+
+The independent mention graph was regenerated from the pinned public corpus in this lane (no chain infrastructure): title map over 5,233,329 rows (63.6s), scan emitting 23,267,512 mention edges (34s, 22 workers, exact canonical-order harness semantics), assembly (357s). **Consistency control: augment_v5 verbatim over the frozen graphoff rankings reproduces the frozen graphon artifact byte-exactly on 5,447/5,447 queries (full top-100), 1,768 substitutions.** Only then was the same mechanism applied to the union-PPR rankings.
+
+## Mechanism
+
+synthesis = augment_v5(union-PPR-alpha075-ranking) — coverage analysis of the union top-10, mention-edge walk from the union top-5 anchors, score `2.0|new_uncovered| + 0.5|coverage|`, insert up to 2 qualifying bridges (margin 1.0, budget 24) at zero-based slots 8/9, never displacing positions 1-8. Identical parameters to the frozen mechanism — zero tuning.
+
+Substitution statistics: 1,591/5,447 substituted (29.2% vs 32.5% over graphoff); 2,078 queries (38.1%) abstain because the union top-10 already covers all query terms — union-PPR's ranking already surfaces coverage-bearing documents more often than graphoff's, so fewer bridges are needed. Mechanistic evidence the two interventions interact non-trivially rather than merely concatenating.
+
+## Results — full cohort, strict scorer
+
+First-stage:
+
+| arm | ndcg@10 | recall@10 |
+|---|---|---|
+| graphon (insert only) | 0.7578 | 0.7774 |
+| union-PPR (reweight only) | 0.7686 | 0.7798 |
+| **synthesis (reweight+insert)** | **0.7742** | **0.7952** |
+
+vs union-PPR: +0.0057 [+0.0047,+0.0066] / +0.0154 [+0.0129,+0.0181] both SIG, W/L/T 188/20/5239 — nearly pure win. vs graphon: +0.0164/+0.0178 both SIG.
+
+Cascade (bge-reranker-v2-m3, identical recipe, 92.7% cache-hit rerun — cache validity: CE scores deterministic per (query,doc)):
+
+| arm | ndcg@10 | recall@10 |
+|---|---|---|
+| dense+CE | 0.8227 | 0.8168 |
+| graphoff+CE | 0.8353 | 0.8334 |
+| lexonly-PPR+CE | 0.8430 | 0.8437 |
+| union-PPR+CE | 0.8453 | 0.8474 |
+| graphon+CE (frozen authoritative) | 0.8481 | 0.8516 |
+| unionpool+CE (frozen authoritative) | 0.8493 | 0.8537 |
+| **synthesis+CE** | **0.8550** | **0.8615** |
+
+Significance of synthesis+CE against every measured cascade:
+- vs graphon+CE: +0.0069 [+0.0050,+0.0090] / +0.0099 [+0.0073,+0.0127] both SIG
+- vs unionpool+CE: +0.0058 [+0.0039,+0.0079] / +0.0078 [+0.0052,+0.0107] both SIG
+- vs union-PPR+CE: +0.0097 [+0.0080,+0.0115] / +0.0140 [+0.0117,+0.0166] both SIG, W/L/T 189/25
+- vs dense+CE: +0.0323 [+0.0290,+0.0356] / +0.0447 [+0.0407,+0.0489] both SIG — the cascade landslide
+- total margin over dense-only vector RAG first-stage: +13.2 ndcg / +13.2 recall points
+
+## What this resolves
+
+The cascade inversion is explained and resolved: reweighting and insertion attack orthogonal constraints (ranking quality vs pool composition), and their composition dominates both parents under cascade — synthesis+CE is the strongest measured cascade on every pairwise comparison, and synthesis first-stage is the strongest measured first-stage. The product-level lesson stands: correcting pool composition and correcting ranking are complementary, and the SDK should compose them, not choose between them.
+
+## Honest boundaries
+
+Dev-only, exploratory, retrieval-only; alpha 0.75 inherited; insertion parameters inherited verbatim from augment_v5 (zero tuning for this experiment — the only change is the base ranking it operates on); the abstention shift (union covers more, inserts less) means part of the gain is interaction rather than addition; no test claims, no accuracy claims. CE cache reuse is valid because scores are deterministic per (query,doc) pair; 39,880 novel pairs (7.3%) were scored fresh on GPU.
+
+## Custody
+
+- synthesis-fs-full.jsonl and synthesis-ce.jsonl sha256-pinned in evidence-staging custody (this commit)
+- graph regeneration pipeline: harness scripts verbatim, scan-summary + assembly manifest in ~/cework/synth/independent/ (row counts, edge counts, zero quote mismatches, zero null rows)
