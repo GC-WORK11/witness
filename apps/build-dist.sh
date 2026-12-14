@@ -7,4 +7,8 @@ cd "$(dirname "$0")"
 rm -rf dist
 mkdir dist
 cp index.html app.html app.js witness.js api-client.js config.js dist/
+cp -r verdict dist/
+# graphviz.js ships when present — the evidence-graph hooks no-op without it, but a
+# partially-copied package must never 404 a file the pages reference
+[ -f graphviz.js ] && cp graphviz.js dist/
 echo "dist built: $(ls dist | tr '\n' ' ')"
