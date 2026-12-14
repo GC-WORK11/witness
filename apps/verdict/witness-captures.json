@@ -46,5 +46,7 @@
   },
   "passage_excerpt_first_320": "Grease is a 1978 American musical romantic comedy film directed by Randal Kleiser (in his feature directorial debut) from a screenplay by Bront\u00e9 Woodard and an adaptation by co-producer Allan Carr.  The movie is based on the 1971 stage musical of the same name by Jim Jacobs and Warren Casey. The plot follows a greaser,",
   "verification_note": "offsets verified against the passage endpoint byte ranges: passage[55:81] and passage[124:152] reproduce the quoted strings exactly"
- }
+ },
+ "retracted_answer_text": "No film in your two sources connects Marcus Webb and Nebula Chen that way.\n\nHonest empty \u2014 nothing in these sources carries support for that combination. This is absence of support in the text you pasted, not a negative fact about the world.",
+ "retraction_capture_note": "captured 2026-12-14, approx 14:20Z live on the final6 engine: retracting exactly relation:a570a44592cabe967e418652 (the Marcus Webb APPEARED_IN credit) rederives the answer to honest-empty \u2014 verbatim innerText of the answer area"
 }
