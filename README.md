@@ -72,6 +72,17 @@ Results as observed, published without framing. All numbers are nDCG@10 in perce
 | MuSiQue-Ans dev (2,417, untouched, post-freeze selection) | 59.75 | 59.90 | 55.23 | **no broad graph win** — small significant gain only over matched slot controls |
 | HotpotQA dev (5,447, selection-contaminated) | 75.78 | 75.07 | 72.33 | large positive, but dev informed design iteration — mechanism demonstration, not clean generalization |
 
+**Cross-encoder cascade (HotpotQA dev, frozen candidates, bge-reranker-v2-m3 re-ordering only — no new text, no new candidates, no test split):**
+
+| arm | nDCG@10 (%) | recall@10 (%) |
+|---|---|---|
+| vector RAG dense-only | 72.33 | 72.97 |
+| dense + cross-encoder re-rank | 82.27 | 81.68 |
+| graph-on + cross-encoder re-rank | 84.81 | 85.16 |
+| union-pool + cross-encoder re-rank | 84.93 | 85.37 |
+
+The graph signal survives the strongest non-graph pipeline: a cross-encoder re-ranker is the single largest documented retrieval lever in the literature, and the graph-armed cascade still beats dense+CE by +2.5 nDCG@10 / +3.5 recall@10 — total margin over vector RAG dense-only is +12.6 nDCG@10. Frozen byte-pinned artifacts and the exact rerun commands are in [`benchmark/hotpotqa/ce/`](benchmark/hotpotqa/ce/). Same honesty caveat as every dev number above: dev informed design iteration.
+
 [`benchmark/`](benchmark/) contains the deterministic harnesses: pinned public inputs, strict scoring, freeze audit, predeclarations, failure ledgers, and the full reports including the negative results that are part of the honest record. Test splits remain sealed.
 
 ## License

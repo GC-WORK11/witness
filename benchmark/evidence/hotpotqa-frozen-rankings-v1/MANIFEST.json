@@ -70,6 +70,24 @@
    "path": "benchmark/Makefile.hotpotqa-reproduce",
    "role": "makefile_with_lightweight_frozen_rankings_validation_target",
    "sha256": "ee822b607c9f591b61dc58df0c63e21611ef65c07d4af33d0a41301b9b72f7bd"
+  },
+  {
+   "bytes": 51926166,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/dense-ce-bge-reranker-v2m3-dev-top100.sha256-0e6e231d6e2455dbcc8337d25ad5471d9cf06221511cf8888d06451f9a90e5ca.jsonl",
+   "role": "cross_encoder_reranked_dense",
+   "sha256": "0e6e231d6e2455dbcc8337d25ad5471d9cf06221511cf8888d06451f9a90e5ca"
+  },
+  {
+   "bytes": 51941001,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/graphon-ce-bge-reranker-v2m3-dev-top100.sha256-4a4f02f866d39eed487bb12ab4239f4418ccf83f23961745b99f395613b044c5.jsonl",
+   "role": "cross_encoder_reranked_graphon",
+   "sha256": "4a4f02f866d39eed487bb12ab4239f4418ccf83f23961745b99f395613b044c5"
+  },
+  {
+   "bytes": 51953193,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/unionpool-ce-bge-reranker-v2m3-dev-top100.sha256-3218b62f1ffc0627d39044af0de1352be7e62b93cf735a14cf289ab98fa7b1f6.jsonl",
+   "role": "cross_encoder_reranked_unionpool",
+   "sha256": "3218b62f1ffc0627d39044af0de1352be7e62b93cf735a14cf289ab98fa7b1f6"
   }
  ],
  "policy": {
