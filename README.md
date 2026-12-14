@@ -6,6 +6,8 @@ Vector retrieval finds text that looks relevant. It cannot tell you which answer
 
 **Measured correction economics** ([benchmark/churn-cost](benchmark/churn-cost/README.md)): re-validating 1,000 standing answers after one correction costs vector RAG 35+ seconds of retrieval compute alone (measured exact-scan lower bound, excluding regeneration). Witness computes exact impact without re-deriving every answer; the end-to-end ratio is deployment- and network-dependent rather than a portable constant. In the reproducible public-internet harness measurement against the Render deployment on 2026-12-14, one-collection impact averaged 769.7 ms wall time, corresponding to rounded ratios of **5x / 46x / 461x** for 100 / 1,000 / 10,000 standing answers. Vector systems cannot close the structural gap at any cost: the dependency structure does not exist in the paradigm.
 
+Root integrity manifest: `SHA256SUMS` covers every frozen measurement artifact in the repository — `sha256sum -c --quiet SHA256SUMS && echo integrity-verified` verifies custody in one command on a fresh clone. (Artifact filenames embed content hashes of the uncompressed payloads; the manifest hashes the shipped files byte-for-byte.)
+
 ## Install
 
 ```bash
