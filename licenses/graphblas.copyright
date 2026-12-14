@@ -1,0 +1,166 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SuiteSparse:GraphBLAS
+Upstream-Contact: Timothy A. Davis <davis@tamu.edu>
+Source: https://people.engr.tamu.edu/davis/GraphBLAS.html
+Files-Excluded: CUDA/templates/cooperative_groups.h
+                CUDA/templates/cooperative_groups_helpers.h
+                *.pdf
+Comment: PDFs are excluded because their source code is not provided.
+         Some non-free source files from NVIDIA are also excluded.
+         The file rmm_wrap_test is a binary executable.
+
+Files: *
+Copyright: 2017-2022 Timothy A. Davis
+License: Apache-2.0
+
+Files: Test/spok/*
+Copyright: 2008-2011 Timothy A. Davis, http://suitesparse.com
+License: Apache-2.0
+
+Files: CUDA/*
+Copyright: 2020 NVIDIA CORPORATION
+License: Apache-2.0
+
+Files: CUDA/GB_Matrix_allocate.*
+Copyright: 2017-2021 Timothy A. Davis
+License: Apache-2.0
+
+Files: CUDA/GB_jit_cache.cu
+       CUDA/GB_jit_cache.h
+       CUDA/type_name.hpp
+Copyright: 2019-2020 NVIDIA CORPORATION
+License: Apache-2.0
+
+Files: CUDA/jitFactory.hpp
+       CUDA/jitFactory_reduce.hpp
+Copyright: 2017-2019 NVIDIA CORPORATION
+License: Apache-2.0
+
+Files: GraphBLAS/*
+Copyright: 2017-2022 Timothy A. Davis
+License: GPL-3+
+
+Files: CUDA/jitify.hpp
+       CUDA/stringify.cpp
+       CUDA/test/*
+       CUDA/tofix/testJit.cpp
+Copyright: 2017-2020 NVIDIA CORPORATION
+License: BSD-3-clause
+
+Files: CUDA/GB_jit_launcher.cu
+       CUDA/GB_jit_launcher.h
+Copyright: 2019-2020 NVIDIA CORPORATION
+           2018-2019 BlazingDB, Inc.
+           2018 Christian Noboa Mardini <christian@blazingdb.com>
+License: Apache-2.0
+
+Files: CUDA/local_cub/*
+Copyright: 2011-2018 NVIDIA CORPORATION
+           2011 Duane Merrill
+License: BSD-3-clause
+
+Files: debian/*
+Copyright: 2021-2022 Vincent Prat <vivi@debian.org>
+License: GPL-3+
+
+Files: lz4/*
+Copyright: 2011-2016 Yann Collet
+License: BSD-2-clause
+
+Files: cpu_features/*
+Copyright: 2017 Google LLC
+License: Apache-2.0
+
+Files: cpu_features/include/cpuinfo_ppc.h
+       cpu_features/src/impl_ppc_linux.c
+Copyright: 2018 IBM
+License: Apache-2.0
+
+Files: cpu_features/include/cpuinfo_x86.h
+       cpu_features/src/impl_x86__base_implementation.inl
+Copyright: 2017 Google LLC
+           2020 Intel Corporation
+License: Apache-2.0
+
+Files: cpu_features/ndk_compat/*
+Copyright: 2010 The Android Open Source Project
+License: BSD-2-clause
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+ http://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+ implied. See the License for the specific language governing
+ .
+ On Debian systems, the complete text of the Apache
+ License, version 2.0, can be found in the file
+ `/usr/share/common-licenses/Apache-2.0'.
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+     * Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+     * Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+     * Neither the name of the organizations to which the authors are
+       affiliated, nor the names of its contributors may be used to endorse
+       or promote products derived from this software without specific prior
+       written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+ DAMAGE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU General Public
+ License, version 3, can be found in the file
+ `/usr/share/common-licenses/GPL-3'.
+
+License: BSD-2-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+     * Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+     * Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

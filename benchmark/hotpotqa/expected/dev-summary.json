@@ -1,0 +1,19 @@
+{
+  "schema_version": "ic006-hotpotqa-dev-summary-v1",
+  "split": "dev",
+  "percent_metrics": {
+    "dense": {"ndcg10": 72.32705932421407, "recall2": 59.74848540480999, "recall10": 72.9667706994676, "recall100": 83.2201211676152, "coverage10": 49.91738571690839, "coverage100": 67.83550541545787},
+    "frozen_fusion_normsum_alpha_0_75": {"ndcg10": 74.53873911646679, "recall2": 62.11676152010281, "recall10": 75.15145951900128, "recall100": 84.6612814393244, "coverage10": 53.662566751606204, "coverage100": 70.33229318927869},
+    "anserini_bm25": {"ndcg10": 62.90424954201633, "recall2": 50.2937396732146, "recall10": 64.52175509454746, "recall100": 76.27134202313199, "coverage10": 38.773637047916654, "coverage100": 56.39801725702259},
+    "v5_graph_rank_authoritative": {"ndcg10": 73.19264898156003, "recall2": 59.74848540480999, "recall10": 75.3166880851845, "recall100": 85.57003855333211, "coverage10": 54.67229667706994, "coverage100": 72.57205801358546}
+  },
+  "paired_clustered_dev_diffs": {
+    "graph_minus_dense_ndcg10": {"mean": 0.008656, "ci95": [0.007505, 0.009835]},
+    "graph_minus_fusion_ndcg10": {"mean": -0.013461, "ci95": [-0.015972, -0.010934]},
+    "graph_minus_fusion_coverage10": {"mean": 0.010097, "ci95": [0.001283, 0.018955]},
+    "fusion_minus_dense_ndcg10": {"mean": 0.022117, "ci95": [0.019999, 0.024184]}
+  },
+  "serialization_warning": "v5 graph/shuffled/randomtail attachments originally had non-monotone scores for substituted rows; use rankconsistent serialization before official pytrec_eval scoring",
+  "negative_control_summary": "RM3 and custom lexical feedback lose significantly to BM25/dense across unconstrained and candidate-constrained variants",
+  "test_policy": "test remains sealed; no test retrieval or scoring is part of this expected file"
+}

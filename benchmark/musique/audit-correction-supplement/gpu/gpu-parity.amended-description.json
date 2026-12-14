@@ -1,0 +1,20 @@
+{
+  "correction": "original key names top100_overlap_* were mislabeled: dense_retrieve used limit=1000, so overlap is top-1000, not top-100",
+  "dense_original_sha256": "ac46e4f66e63f54c4038b282808a5e4c2c3b57a3acb81dc7bc42d359bb91ac73",
+  "dense_rerun_seconds": 47.30907964706421,
+  "dense_rerun_sha256": "ac46e4f66e63f54c4038b282808a5e4c2c3b57a3acb81dc7bc42d359bb91ac73",
+  "deterministic_dense_repro_sha256_match": true,
+  "gpu_seconds": 0.5974485874176025,
+  "gpu_status": "pass",
+  "max_abs_score_diff": 1.1324882507324219e-06,
+  "nvidia_smi": "2026/12/13 16:20:35.606, Tesla T4, 580.196.07, 0 %, 615 MiB",
+  "nvidia_smi_timing": "nvidia-smi row was sampled after the GPU matrix multiplication completed; 0% utilization does not prove zero utilization during the kernel",
+  "overlap_depth": 1000,
+  "raw_preserved_adjacent": "gpu-parity.raw.json",
+  "supplementary_rerun_reason": "initial CUDA-library ImportError; deterministic dense bytes were rerun once before scoring and compared by hash",
+  "supplementary_timestamp_utc": "2026-12-13T16:20:38Z",
+  "timestamp_utc": "2026-12-13T16:20:35Z",
+  "top1000_overlap_mean": 0.9999954489035997,
+  "top1000_overlap_min": 0.999,
+  "top1_mismatch": 0
+}

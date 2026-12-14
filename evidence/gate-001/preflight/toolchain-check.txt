@@ -1,0 +1,15 @@
+python
+Python 3.10.12
+node
+bash: line 1: node: command not found
+npm
+bash: line 1: npm: command not found
+docker
+Docker version 29.9.2, build a82e528
+git
+git version 2.56.0
+java
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics
+openjdk version "17.0.20.1" 2026-08-18
+make
+GNU Make 4.3

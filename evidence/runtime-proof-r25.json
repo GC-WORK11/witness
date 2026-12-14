@@ -1,0 +1,75 @@
+{
+ "failures": [],
+ "scratch": "/tmp/hydra-r18",
+ "api_port": 8051,
+ "node_pids": [
+  158258,
+  158309
+ ],
+ "api_listener_pid": 158255,
+ "pinned_graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+ "nodes": [
+  {
+   "pid": 158258,
+   "comm": "ld-linux-x86-64",
+   "cmdline_shape": "ld-linux --library-path <pkg>/hydra/lib <pkg>/hydra/graph-node",
+   "ppid": 158255,
+   "graph_node_in_maps": true,
+   "graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+   "local_path": "/tmp/hydra-r18.7V6VAH/store",
+   "bolt_addr": "127.0.0.1:24117",
+   "listening_ports": [
+    24117,
+    25117,
+    26117
+   ]
+  },
+  {
+   "pid": 158309,
+   "comm": "ld-linux-x86-64",
+   "cmdline_shape": "ld-linux --library-path <pkg>/hydra/lib <pkg>/hydra/graph-node",
+   "ppid": 158255,
+   "graph_node_in_maps": true,
+   "graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+   "local_path": "/tmp/hydra-r18.7V6VAH/fc/store",
+   "bolt_addr": "127.0.0.1:24217",
+   "listening_ports": [
+    24217,
+    25217,
+    26217
+   ]
+  }
+ ],
+ "bolt_base_ports": [
+  24117,
+  24217
+ ],
+ "health": {
+  "status": "ok",
+  "schema_version": "ic-006",
+  "snapshot_id": "witness-demo-v7",
+  "engine": "hydradb-selfgraph"
+ },
+ "diff_snapshot_exact": {
+  "api": "published:witness-demo-v7:snapshot-bytes-sha256:e27d1c920bc6f4536e74df6f600334b37ca6ee4730437a094993e5b053dc9ef7",
+  "expected": "published:witness-demo-v7:snapshot-bytes-sha256:e27d1c920bc6f4536e74df6f600334b37ca6ee4730437a094993e5b053dc9ef7",
+  "recomputed": "e27d1c920bc6f4536e74df6f600334b37ca6ee4730437a094993e5b053dc9ef7",
+  "exact": true
+ },
+ "fc_write_read": {
+  "verdict": "pass",
+  "semantics": "true cold absent -> live-fetched ingest -> exact readback, same id/title/version",
+  "cold_id": "NCT00000145",
+  "first_status": "empty",
+  "first_live_fetch": true,
+  "second_status": "empty",
+  "second_live_fetch": false,
+  "second_served_from_write": true,
+  "title": "Age-Related Eye Disease Study (AREDS)",
+  "first_source_version": "sv:9c219f9155c28fd73c2f47b0",
+  "second_source_version": "sv:9c219f9155c28fd73c2f47b0",
+  "source_versions_equal": true,
+  "distinct_from_harness_warm_id": true
+ },
+ "status": "PASS"
+}

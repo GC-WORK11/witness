@@ -1,0 +1,54 @@
+{
+  "schema_version": "hydra-portable-replay-scrub-mapping-v1",
+  "original": {
+    "path_on_child_d": "/home/ubuntu/repos/witness-child-d/measurement-protocol/benchmark-out/controls-alpha075d1k/hydra-alpha075d1k-manifest.json",
+    "duplicate_path_on_child_d": "/home/ubuntu/repos/witness-child-d/measurement-protocol/results/hydra-warm-report/bundle/hydra-alpha075d1k-manifest.json",
+    "sha256": "31f2a0cdeadcec1ea58e2cea98b905ef9c317f488fb162a3ee9151eed1555de4",
+    "bytes": 3689
+  },
+  "scrubbed": {
+    "path_on_child_d": "/home/ubuntu/repos/witness-child-d/hotpotqa-depth1000-deliverable/validation-evidence/hydra-portable-replay-manifest.scrubbed.json",
+    "sha256": "466b4b913452eb1cce40996239ccf13e9bbcfd37a0af643cc5832c05856f68f9",
+    "bytes": 3732
+  },
+  "exact_json_differences": [
+    {
+      "json_path": "$.edge_scan.seconds",
+      "original": 106.75940936299958,
+      "scrubbed": 93.83459198099808,
+      "classification": "timing-field divergence, not privacy scrubbing"
+    },
+    {
+      "json_path": "$.ingest.seconds",
+      "original": 130.12509057900024,
+      "scrubbed": 136.942573291999,
+      "classification": "timing-field divergence, not privacy scrubbing"
+    },
+    {
+      "json_path": "$.input.description",
+      "original": "frozen fusion dev top100 baseline input",
+      "scrubbed": "alpha075 depth-1000 dev top100 baseline input for this replay; exact path/hash govern",
+      "classification": "provenance-description rewrite/clarification, not privacy scrubbing"
+    },
+    {
+      "json_path": "$.input.path",
+      "original": "/home/ubuntu/repos/witness-child-d/measurement-protocol/benchmark-out/fulldev/normsum-alpha075-d1000-top100.topk.jsonl",
+      "scrubbed": "<measurement-workspace>/measurement-protocol/benchmark-out/fulldev/normsum-alpha075-d1000-top100.topk.jsonl",
+      "classification": "privacy/path scrub: absolute machine-local workspace prefix replaced by <measurement-workspace>"
+    },
+    {
+      "json_path": "$.namespace",
+      "original": "alpha075d1k-hydra-v1",
+      "scrubbed": "hpqa-alpha075d1k-portable-check",
+      "classification": "namespace relabeling, not privacy scrubbing"
+    },
+    {
+      "json_path": "$.seconds_total",
+      "original": 396.27022654400207,
+      "scrubbed": 494.37953923999885,
+      "classification": "timing-field divergence, not privacy scrubbing"
+    }
+  ],
+  "unchanged_note": "Recursive JSON comparison found exactly these six scalar differences and no added/removed keys. Only $.input.path is a privacy/path scrub in the strict sense. The timing and namespace differences mean the scrubbed file is a normalized/relabeled derivative, not a byte-preserving scrub of only private paths.",
+  "generated_by": "child-d evidence-custody response; no measurement rerun"
+}

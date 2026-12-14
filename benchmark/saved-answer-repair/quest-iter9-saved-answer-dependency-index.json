@@ -1,0 +1,7407 @@
+{
+  "granularity": "atom-to-query only; no document-level selectivity",
+  "key_dependencies": {
+    "author:bankim chandra chattopadhyay": {
+      "all": [
+        52
+      ],
+      "negative": [],
+      "positive": [
+        52
+      ]
+    },
+    "author:benjamin disraeli": {
+      "all": [
+        144
+      ],
+      "negative": [],
+      "positive": [
+        144
+      ]
+    },
+    "author:ernest raymond": {
+      "all": [
+        71
+      ],
+      "negative": [],
+      "positive": [
+        71
+      ]
+    },
+    "author:farley mowat": {
+      "all": [
+        123
+      ],
+      "negative": [],
+      "positive": [
+        123
+      ]
+    },
+    "author:miyuki miyabe": {
+      "all": [
+        10
+      ],
+      "negative": [],
+      "positive": [
+        10
+      ]
+    },
+    "author:o'": {
+      "all": [
+        240
+      ],
+      "negative": [],
+      "positive": [
+        240
+      ]
+    },
+    "decade:1760s": {
+      "all": [
+        56
+      ],
+      "negative": [],
+      "positive": [
+        56
+      ]
+    },
+    "decade:1810s": {
+      "all": [
+        192
+      ],
+      "negative": [],
+      "positive": [
+        192
+      ]
+    },
+    "decade:1850s": {
+      "all": [
+        196
+      ],
+      "negative": [],
+      "positive": [
+        196
+      ]
+    },
+    "decade:1890s": {
+      "all": [
+        85
+      ],
+      "negative": [],
+      "positive": [
+        85
+      ]
+    },
+    "decade:1900s": {
+      "all": [
+        242
+      ],
+      "negative": [],
+      "positive": [
+        242
+      ]
+    },
+    "decade:1910s": {
+      "all": [
+        48
+      ],
+      "negative": [],
+      "positive": [
+        48
+      ]
+    },
+    "decade:1940s": {
+      "all": [
+        107,
+        178
+      ],
+      "negative": [],
+      "positive": [
+        107,
+        178
+      ]
+    },
+    "decade:1970s": {
+      "all": [
+        114
+      ],
+      "negative": [],
+      "positive": [
+        114
+      ]
+    },
+    "decade:1980s": {
+      "all": [
+        93,
+        120,
+        148,
+        247
+      ],
+      "negative": [],
+      "positive": [
+        93,
+        120,
+        148,
+        247
+      ]
+    },
+    "decade:1990s": {
+      "all": [
+        65,
+        122,
+        143,
+        172
+      ],
+      "negative": [],
+      "positive": [
+        65,
+        122,
+        143,
+        172
+      ]
+    },
+    "decade:2000s": {
+      "all": [
+        24,
+        126,
+        169,
+        224,
+        241
+      ],
+      "negative": [],
+      "positive": [
+        24,
+        126,
+        169,
+        224,
+        241
+      ]
+    },
+    "decade:2010s": {
+      "all": [
+        12,
+        20,
+        25,
+        37,
+        84,
+        94,
+        190,
+        221,
+        222
+      ],
+      "negative": [],
+      "positive": [
+        12,
+        20,
+        25,
+        37,
+        84,
+        94,
+        190,
+        221,
+        222
+      ]
+    },
+    "described-year:1763": {
+      "all": [
+        213
+      ],
+      "negative": [],
+      "positive": [
+        213
+      ]
+    },
+    "described-year:1793": {
+      "all": [
+        246
+      ],
+      "negative": [],
+      "positive": [
+        246
+      ]
+    },
+    "described-year:1860": {
+      "all": [
+        44
+      ],
+      "negative": [],
+      "positive": [
+        44
+      ]
+    },
+    "described-year:1877": {
+      "all": [
+        216
+      ],
+      "negative": [],
+      "positive": [
+        216
+      ]
+    },
+    "described-year:1959": {
+      "all": [
+        61
+      ],
+      "negative": [],
+      "positive": [
+        61
+      ]
+    },
+    "described-year:1998": {
+      "all": [
+        73
+      ],
+      "negative": [],
+      "positive": [
+        73
+      ]
+    },
+    "extinct:true": {
+      "all": [
+        23,
+        44,
+        102,
+        245
+      ],
+      "negative": [],
+      "positive": [
+        23,
+        44,
+        102,
+        245
+      ]
+    },
+    "geo:albania": {
+      "all": [
+        226
+      ],
+      "negative": [],
+      "positive": [
+        226
+      ]
+    },
+    "geo:bahamas": {
+      "all": [
+        194
+      ],
+      "negative": [],
+      "positive": [
+        194
+      ]
+    },
+    "geo:belarus": {
+      "all": [
+        230
+      ],
+      "negative": [],
+      "positive": [
+        230
+      ]
+    },
+    "geo:belize": {
+      "all": [
+        188
+      ],
+      "negative": [],
+      "positive": [
+        188
+      ]
+    },
+    "geo:both north": {
+      "all": [
+        81
+      ],
+      "negative": [],
+      "positive": [
+        81
+      ]
+    },
+    "geo:california desert regions": {
+      "all": [
+        74
+      ],
+      "negative": [
+        74
+      ],
+      "positive": []
+    },
+    "geo:canada": {
+      "all": [
+        202
+      ],
+      "negative": [
+        202
+      ],
+      "positive": [
+        202
+      ]
+    },
+    "geo:caribbean": {
+      "all": [
+        191
+      ],
+      "negative": [],
+      "positive": [
+        191
+      ]
+    },
+    "geo:cayman islands": {
+      "all": [
+        4,
+        80,
+        90
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        80,
+        90
+      ]
+    },
+    "geo:central america": {
+      "all": [
+        121
+      ],
+      "negative": [],
+      "positive": [
+        121
+      ]
+    },
+    "geo:cerrado": {
+      "all": [
+        31
+      ],
+      "negative": [],
+      "positive": [
+        31
+      ]
+    },
+    "geo:chihuahuan desert": {
+      "all": [
+        74
+      ],
+      "negative": [],
+      "positive": [
+        74
+      ]
+    },
+    "geo:chile": {
+      "all": [
+        15,
+        38
+      ],
+      "negative": [],
+      "positive": [
+        15,
+        38
+      ]
+    },
+    "geo:china": {
+      "all": [
+        145,
+        152,
+        244
+      ],
+      "negative": [
+        152
+      ],
+      "positive": [
+        145,
+        244
+      ]
+    },
+    "geo:cuba": {
+      "all": [
+        140
+      ],
+      "negative": [],
+      "positive": [
+        140
+      ]
+    },
+    "geo:dominica": {
+      "all": [
+        80
+      ],
+      "negative": [],
+      "positive": [
+        80
+      ]
+    },
+    "geo:east asia": {
+      "all": [
+        72
+      ],
+      "negative": [],
+      "positive": [
+        72
+      ]
+    },
+    "geo:eastern": {
+      "all": [
+        35
+      ],
+      "negative": [],
+      "positive": [
+        35
+      ]
+    },
+    "geo:eastern europe": {
+      "all": [
+        134
+      ],
+      "negative": [],
+      "positive": [
+        134
+      ]
+    },
+    "geo:eastern united states": {
+      "all": [
+        188
+      ],
+      "negative": [],
+      "positive": [
+        188
+      ]
+    },
+    "geo:europe that are insects of southeast asia": {
+      "all": [
+        105
+      ],
+      "negative": [],
+      "positive": [
+        105
+      ]
+    },
+    "geo:grenada": {
+      "all": [
+        42,
+        80
+      ],
+      "negative": [],
+      "positive": [
+        42,
+        80
+      ]
+    },
+    "geo:guadeloupe the windward islands": {
+      "all": [
+        88
+      ],
+      "negative": [],
+      "positive": [
+        88
+      ]
+    },
+    "geo:guanajuato": {
+      "all": [
+        185
+      ],
+      "negative": [],
+      "positive": [
+        185
+      ]
+    },
+    "geo:india": {
+      "all": [
+        98
+      ],
+      "negative": [
+        98
+      ],
+      "positive": []
+    },
+    "geo:indochina": {
+      "all": [
+        216
+      ],
+      "negative": [],
+      "positive": [
+        216
+      ]
+    },
+    "geo:indonesia": {
+      "all": [
+        219
+      ],
+      "negative": [],
+      "positive": [
+        219
+      ]
+    },
+    "geo:islands in the atlantic ocean": {
+      "all": [
+        69
+      ],
+      "negative": [],
+      "positive": [
+        69
+      ]
+    },
+    "geo:martinique": {
+      "all": [
+        184
+      ],
+      "negative": [],
+      "positive": [
+        184
+      ]
+    },
+    "geo:mexico": {
+      "all": [
+        59
+      ],
+      "negative": [],
+      "positive": [
+        59
+      ]
+    },
+    "geo:mexico that are monotypic asparagales genera": {
+      "all": [
+        175
+      ],
+      "negative": [],
+      "positive": [
+        175
+      ]
+    },
+    "geo:middle east": {
+      "all": [
+        72
+      ],
+      "negative": [],
+      "positive": [
+        72
+      ]
+    },
+    "geo:new guinea": {
+      "all": [
+        147
+      ],
+      "negative": [],
+      "positive": [
+        147
+      ]
+    },
+    "geo:nicobar islands": {
+      "all": [
+        73
+      ],
+      "negative": [],
+      "positive": [
+        73
+      ]
+    },
+    "geo:northeast asia": {
+      "all": [
+        64
+      ],
+      "negative": [
+        64
+      ],
+      "positive": []
+    },
+    "geo:northeastern mexico": {
+      "all": [
+        113
+      ],
+      "negative": [
+        113
+      ],
+      "positive": []
+    },
+    "geo:northern mariana islands": {
+      "all": [
+        160
+      ],
+      "negative": [],
+      "positive": [
+        160
+      ]
+    },
+    "geo:peru": {
+      "all": [
+        38
+      ],
+      "negative": [],
+      "positive": [
+        38
+      ]
+    },
+    "geo:russia": {
+      "all": [
+        134
+      ],
+      "negative": [
+        134
+      ],
+      "positive": []
+    },
+    "geo:sinaloa": {
+      "all": [
+        113
+      ],
+      "negative": [],
+      "positive": [
+        113
+      ]
+    },
+    "geo:sonoran deserts": {
+      "all": [
+        74
+      ],
+      "negative": [],
+      "positive": [
+        74
+      ]
+    },
+    "geo:south china": {
+      "all": [
+        127
+      ],
+      "negative": [],
+      "positive": [
+        127
+      ]
+    },
+    "geo:southeast asia": {
+      "all": [
+        43
+      ],
+      "negative": [],
+      "positive": [
+        43
+      ]
+    },
+    "geo:southeast asia that are fiber plants": {
+      "all": [
+        233
+      ],
+      "negative": [],
+      "positive": [
+        233
+      ]
+    },
+    "geo:tabasco": {
+      "all": [
+        231
+      ],
+      "negative": [],
+      "positive": [
+        231
+      ]
+    },
+    "geo:western canada": {
+      "all": [
+        177
+      ],
+      "negative": [],
+      "positive": [
+        177
+      ]
+    },
+    "geo:western united states": {
+      "all": [
+        177
+      ],
+      "negative": [
+        177
+      ],
+      "positive": []
+    },
+    "geo:windward islands": {
+      "all": [
+        197
+      ],
+      "negative": [],
+      "positive": [
+        197
+      ]
+    },
+    "geo:\u00eeles des saintes": {
+      "all": [
+        86,
+        184
+      ],
+      "negative": [],
+      "positive": [
+        86,
+        184
+      ]
+    },
+    "lang:chinese": {
+      "all": [
+        50
+      ],
+      "negative": [],
+      "positive": [
+        50
+      ]
+    },
+    "lang:english": {
+      "all": [
+        253
+      ],
+      "negative": [],
+      "positive": [
+        253
+      ]
+    },
+    "nat:australia": {
+      "all": [
+        119,
+        243
+      ],
+      "negative": [],
+      "positive": [
+        119,
+        243
+      ]
+    },
+    "nat:austria": {
+      "all": [
+        139,
+        166,
+        224
+      ],
+      "negative": [],
+      "positive": [
+        139,
+        166,
+        224
+      ]
+    },
+    "nat:belgium": {
+      "all": [
+        106
+      ],
+      "negative": [],
+      "positive": [
+        106
+      ]
+    },
+    "nat:canada": {
+      "all": [
+        125,
+        126,
+        161
+      ],
+      "negative": [],
+      "positive": [
+        125,
+        126,
+        161
+      ]
+    },
+    "nat:china": {
+      "all": [
+        211,
+        220
+      ],
+      "negative": [],
+      "positive": [
+        211,
+        220
+      ]
+    },
+    "nat:czech republic": {
+      "all": [
+        107
+      ],
+      "negative": [],
+      "positive": [
+        107
+      ]
+    },
+    "nat:dominican republic": {
+      "all": [
+        140
+      ],
+      "negative": [],
+      "positive": [
+        140
+      ]
+    },
+    "nat:france": {
+      "all": [
+        159
+      ],
+      "negative": [],
+      "positive": [
+        159
+      ]
+    },
+    "nat:germany": {
+      "all": [
+        20,
+        75,
+        77,
+        196,
+        201
+      ],
+      "negative": [
+        75
+      ],
+      "positive": [
+        20,
+        75,
+        77,
+        196,
+        201
+      ]
+    },
+    "nat:hungary": {
+      "all": [
+        139
+      ],
+      "negative": [],
+      "positive": [
+        139
+      ]
+    },
+    "nat:india": {
+      "all": [
+        36,
+        52,
+        169,
+        241,
+        244
+      ],
+      "negative": [
+        241
+      ],
+      "positive": [
+        36,
+        52,
+        169,
+        244
+      ]
+    },
+    "nat:indonesia": {
+      "all": [
+        253
+      ],
+      "negative": [],
+      "positive": [
+        253
+      ]
+    },
+    "nat:ireland": {
+      "all": [
+        41,
+        87,
+        132
+      ],
+      "negative": [],
+      "positive": [
+        41,
+        87,
+        132
+      ]
+    },
+    "nat:israel": {
+      "all": [
+        45,
+        206
+      ],
+      "negative": [],
+      "positive": [
+        45,
+        206
+      ]
+    },
+    "nat:italy": {
+      "all": [
+        63
+      ],
+      "negative": [],
+      "positive": [
+        63
+      ]
+    },
+    "nat:japan": {
+      "all": [
+        10
+      ],
+      "negative": [],
+      "positive": [
+        10
+      ]
+    },
+    "nat:malaysia": {
+      "all": [
+        104,
+        110
+      ],
+      "negative": [],
+      "positive": [
+        104,
+        110
+      ]
+    },
+    "nat:mexico": {
+      "all": [
+        85
+      ],
+      "negative": [],
+      "positive": [
+        85
+      ]
+    },
+    "nat:netherlands": {
+      "all": [
+        199
+      ],
+      "negative": [],
+      "positive": [
+        199
+      ]
+    },
+    "nat:new zealand": {
+      "all": [
+        18,
+        70,
+        193
+      ],
+      "negative": [],
+      "positive": [
+        18,
+        70,
+        193
+      ]
+    },
+    "nat:norway": {
+      "all": [
+        250
+      ],
+      "negative": [
+        250
+      ],
+      "positive": []
+    },
+    "nat:philippines": {
+      "all": [
+        155
+      ],
+      "negative": [],
+      "positive": [
+        155
+      ]
+    },
+    "nat:poland": {
+      "all": [
+        139
+      ],
+      "negative": [],
+      "positive": [
+        139
+      ]
+    },
+    "nat:romania": {
+      "all": [
+        217
+      ],
+      "negative": [],
+      "positive": [
+        217
+      ]
+    },
+    "nat:scotland": {
+      "all": [
+        151
+      ],
+      "negative": [],
+      "positive": [
+        151
+      ]
+    },
+    "nat:spain": {
+      "all": [
+        24
+      ],
+      "negative": [],
+      "positive": [
+        24
+      ]
+    },
+    "nat:sweden": {
+      "all": [
+        41
+      ],
+      "negative": [],
+      "positive": [
+        41
+      ]
+    },
+    "nat:united kingdom": {
+      "all": [
+        7,
+        22,
+        24,
+        32,
+        53,
+        67,
+        71,
+        103,
+        126,
+        161,
+        164
+      ],
+      "negative": [
+        7,
+        103,
+        161
+      ],
+      "positive": [
+        22,
+        24,
+        32,
+        53,
+        67,
+        71,
+        126,
+        164
+      ]
+    },
+    "nat:united states": {
+      "all": [
+        12,
+        29,
+        32,
+        39,
+        48,
+        78,
+        94,
+        108,
+        142,
+        167,
+        181,
+        203,
+        221,
+        232,
+        234,
+        236,
+        239,
+        247,
+        255
+      ],
+      "negative": [
+        39,
+        247
+      ],
+      "positive": [
+        12,
+        29,
+        32,
+        48,
+        78,
+        94,
+        108,
+        142,
+        167,
+        181,
+        203,
+        221,
+        232,
+        234,
+        236,
+        239,
+        255
+      ]
+    },
+    "nat:wales": {
+      "all": [
+        120
+      ],
+      "negative": [],
+      "positive": [
+        120
+      ]
+    },
+    "period:cenozoic": {
+      "all": [
+        18,
+        235
+      ],
+      "negative": [],
+      "positive": [
+        18,
+        235
+      ]
+    },
+    "period:cretaceous": {
+      "all": [
+        14
+      ],
+      "negative": [],
+      "positive": [
+        14
+      ]
+    },
+    "period:eocene": {
+      "all": [
+        117
+      ],
+      "negative": [],
+      "positive": [
+        117
+      ]
+    },
+    "period:jurassic": {
+      "all": [
+        223
+      ],
+      "negative": [],
+      "positive": [
+        223
+      ]
+    },
+    "period:mesozoic": {
+      "all": [
+        207
+      ],
+      "negative": [],
+      "positive": [
+        207
+      ]
+    },
+    "period:miocene": {
+      "all": [
+        154,
+        200,
+        252
+      ],
+      "negative": [],
+      "positive": [
+        154,
+        200,
+        252
+      ]
+    },
+    "period:neogene": {
+      "all": [
+        81
+      ],
+      "negative": [],
+      "positive": [
+        81
+      ]
+    },
+    "period:oligocene": {
+      "all": [
+        117
+      ],
+      "negative": [],
+      "positive": [
+        117
+      ]
+    },
+    "period:ordovician": {
+      "all": [
+        232
+      ],
+      "negative": [],
+      "positive": [
+        232
+      ]
+    },
+    "period:paleogene": {
+      "all": [
+        229,
+        235
+      ],
+      "negative": [],
+      "positive": [
+        229,
+        235
+      ]
+    },
+    "period:pleistocene": {
+      "all": [
+        163
+      ],
+      "negative": [],
+      "positive": [
+        163
+      ]
+    },
+    "period:pliocene": {
+      "all": [
+        99
+      ],
+      "negative": [],
+      "positive": [
+        99
+      ]
+    },
+    "period:quaternary": {
+      "all": [
+        229
+      ],
+      "negative": [],
+      "positive": [
+        229
+      ]
+    },
+    "period:triassic": {
+      "all": [
+        207
+      ],
+      "negative": [],
+      "positive": [
+        207
+      ]
+    },
+    "prehistoric:true": {
+      "all": [
+        28,
+        200,
+        207,
+        252
+      ],
+      "negative": [
+        28
+      ],
+      "positive": [
+        200,
+        207,
+        252
+      ]
+    },
+    "setting:": {
+      "all": [
+        115
+      ],
+      "negative": [],
+      "positive": [
+        115
+      ]
+    },
+    "setting:ankara": {
+      "all": [
+        248
+      ],
+      "negative": [],
+      "positive": [
+        248
+      ]
+    },
+    "setting:asia about writers": {
+      "all": [
+        100,
+        146
+      ],
+      "negative": [],
+      "positive": [
+        100,
+        146
+      ]
+    },
+    "setting:forests but aren't based on fairy tails": {
+      "all": [
+        60
+      ],
+      "negative": [],
+      "positive": [
+        60
+      ]
+    },
+    "setting:german": {
+      "all": [
+        75
+      ],
+      "negative": [],
+      "positive": [
+        75
+      ]
+    },
+    "setting:iceland": {
+      "all": [
+        34
+      ],
+      "negative": [],
+      "positive": [
+        34
+      ]
+    },
+    "setting:italy": {
+      "all": [
+        2
+      ],
+      "negative": [
+        2
+      ],
+      "positive": []
+    },
+    "setting:jakarta": {
+      "all": [
+        253
+      ],
+      "negative": [],
+      "positive": [
+        253
+      ]
+    },
+    "setting:japan": {
+      "all": [
+        131
+      ],
+      "negative": [],
+      "positive": [
+        131
+      ]
+    },
+    "setting:norway": {
+      "all": [
+        250
+      ],
+      "negative": [],
+      "positive": [
+        250
+      ]
+    },
+    "setting:paraguay": {
+      "all": [
+        209
+      ],
+      "negative": [],
+      "positive": [
+        209
+      ]
+    },
+    "setting:prison in poland": {
+      "all": [
+        254
+      ],
+      "negative": [],
+      "positive": [
+        254
+      ]
+    },
+    "setting:russia": {
+      "all": [
+        11
+      ],
+      "negative": [],
+      "positive": [
+        11
+      ]
+    },
+    "setting:south korea": {
+      "all": [
+        171
+      ],
+      "negative": [],
+      "positive": [
+        171
+      ]
+    },
+    "setting:the": {
+      "all": [
+        192
+      ],
+      "negative": [],
+      "positive": [
+        192
+      ]
+    },
+    "setting:the   not based on real events": {
+      "all": [
+        242
+      ],
+      "negative": [],
+      "positive": [
+        242
+      ]
+    },
+    "setting:the edo period": {
+      "all": [
+        168
+      ],
+      "negative": [],
+      "positive": [
+        168
+      ]
+    },
+    "setting:the middle ages": {
+      "all": [
+        2,
+        39
+      ],
+      "negative": [],
+      "positive": [
+        2,
+        39
+      ]
+    },
+    "setting:the song dynasty": {
+      "all": [
+        211
+      ],
+      "negative": [],
+      "positive": [
+        211
+      ]
+    },
+    "setting:the southwestern united states": {
+      "all": [
+        37
+      ],
+      "negative": [],
+      "positive": [
+        37
+      ]
+    },
+    "setting:the southwestern united states about marines": {
+      "all": [
+        204
+      ],
+      "negative": [],
+      "positive": [
+        204
+      ]
+    },
+    "setting:vietnam": {
+      "all": [
+        149
+      ],
+      "negative": [],
+      "positive": [
+        149
+      ]
+    },
+    "taxon:bird": {
+      "all": [
+        28,
+        31,
+        38,
+        44,
+        61,
+        72,
+        73,
+        99,
+        117,
+        127,
+        130,
+        136,
+        202,
+        213,
+        216,
+        229,
+        235,
+        246
+      ],
+      "negative": [
+        136
+      ],
+      "positive": [
+        28,
+        31,
+        38,
+        44,
+        61,
+        72,
+        73,
+        99,
+        117,
+        127,
+        130,
+        202,
+        213,
+        216,
+        229,
+        235,
+        246
+      ]
+    },
+    "taxon:mammal": {
+      "all": [
+        26,
+        81,
+        82,
+        236
+      ],
+      "negative": [
+        82
+      ],
+      "positive": [
+        26,
+        81,
+        236
+      ]
+    },
+    "taxon:plant": {
+      "all": [
+        4,
+        35,
+        83,
+        95,
+        129,
+        134,
+        153,
+        156,
+        160,
+        182,
+        189,
+        233,
+        234,
+        237
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        35,
+        83,
+        95,
+        129,
+        134,
+        153,
+        156,
+        160,
+        182,
+        189,
+        233,
+        234,
+        237
+      ]
+    },
+    "taxon:tree": {
+      "all": [
+        59,
+        80,
+        86,
+        88,
+        90,
+        108,
+        140,
+        145,
+        147,
+        153,
+        177,
+        184,
+        185,
+        188,
+        191,
+        197,
+        231,
+        244
+      ],
+      "negative": [
+        177
+      ],
+      "positive": [
+        59,
+        80,
+        86,
+        88,
+        90,
+        108,
+        140,
+        145,
+        147,
+        153,
+        177,
+        184,
+        185,
+        188,
+        191,
+        197,
+        231,
+        244
+      ]
+    },
+    "type:book": {
+      "all": [
+        6,
+        8,
+        16,
+        17,
+        19,
+        20,
+        29,
+        30,
+        40,
+        49,
+        54,
+        55,
+        56,
+        57,
+        67,
+        68,
+        76,
+        110,
+        112,
+        122,
+        164,
+        170,
+        173,
+        181,
+        186,
+        190,
+        196,
+        203,
+        205,
+        209,
+        238,
+        240
+      ],
+      "negative": [],
+      "positive": [
+        6,
+        8,
+        16,
+        17,
+        19,
+        20,
+        29,
+        30,
+        40,
+        49,
+        54,
+        55,
+        56,
+        57,
+        67,
+        68,
+        76,
+        110,
+        112,
+        122,
+        164,
+        170,
+        173,
+        181,
+        186,
+        190,
+        196,
+        203,
+        205,
+        209,
+        238,
+        240
+      ]
+    },
+    "type:documentary": {
+      "all": [
+        45,
+        208
+      ],
+      "negative": [],
+      "positive": [
+        45,
+        208
+      ]
+    },
+    "type:film": {
+      "all": [
+        3,
+        5,
+        12,
+        24,
+        32,
+        36,
+        37,
+        39,
+        41,
+        45,
+        47,
+        48,
+        53,
+        60,
+        63,
+        65,
+        75,
+        79,
+        84,
+        85,
+        93,
+        94,
+        106,
+        107,
+        112,
+        114,
+        115,
+        126,
+        131,
+        138,
+        139,
+        141,
+        143,
+        148,
+        155,
+        158,
+        161,
+        167,
+        168,
+        169,
+        171,
+        172,
+        178,
+        179,
+        195,
+        198,
+        199,
+        204,
+        206,
+        208,
+        210,
+        214,
+        217,
+        220,
+        221,
+        222,
+        224,
+        225,
+        243,
+        247,
+        248,
+        253
+      ],
+      "negative": [
+        112
+      ],
+      "positive": [
+        3,
+        5,
+        12,
+        24,
+        32,
+        36,
+        37,
+        39,
+        41,
+        45,
+        47,
+        48,
+        53,
+        60,
+        63,
+        65,
+        75,
+        79,
+        84,
+        85,
+        93,
+        94,
+        106,
+        107,
+        114,
+        115,
+        126,
+        131,
+        138,
+        139,
+        141,
+        143,
+        148,
+        155,
+        158,
+        161,
+        167,
+        168,
+        169,
+        171,
+        172,
+        178,
+        179,
+        195,
+        198,
+        199,
+        204,
+        206,
+        208,
+        210,
+        214,
+        217,
+        220,
+        221,
+        222,
+        224,
+        225,
+        243,
+        247,
+        248,
+        253
+      ]
+    },
+    "type:genus": {
+      "all": [
+        15,
+        59,
+        156,
+        174,
+        175,
+        227
+      ],
+      "negative": [],
+      "positive": [
+        15,
+        59,
+        156,
+        174,
+        175,
+        227
+      ]
+    },
+    "type:non-fiction": {
+      "all": [
+        20,
+        30,
+        54,
+        55,
+        190
+      ],
+      "negative": [],
+      "positive": [
+        20,
+        30,
+        54,
+        55,
+        190
+      ]
+    },
+    "type:novel": {
+      "all": [
+        1,
+        2,
+        8,
+        10,
+        11,
+        22,
+        25,
+        34,
+        50,
+        52,
+        56,
+        71,
+        77,
+        78,
+        87,
+        89,
+        92,
+        100,
+        103,
+        119,
+        120,
+        123,
+        125,
+        132,
+        135,
+        137,
+        144,
+        146,
+        149,
+        151,
+        157,
+        159,
+        166,
+        176,
+        192,
+        198,
+        201,
+        209,
+        211,
+        215,
+        220,
+        242,
+        249,
+        250,
+        251,
+        254
+      ],
+      "negative": [
+        249,
+        250
+      ],
+      "positive": [
+        1,
+        2,
+        8,
+        10,
+        11,
+        22,
+        25,
+        34,
+        50,
+        52,
+        56,
+        71,
+        77,
+        78,
+        87,
+        89,
+        92,
+        100,
+        103,
+        119,
+        120,
+        123,
+        125,
+        132,
+        135,
+        137,
+        144,
+        146,
+        149,
+        151,
+        157,
+        159,
+        166,
+        176,
+        192,
+        198,
+        201,
+        209,
+        211,
+        215,
+        220,
+        242,
+        249,
+        250,
+        251,
+        254
+      ]
+    },
+    "type:species": {
+      "all": [
+        9,
+        83,
+        189
+      ],
+      "negative": [],
+      "positive": [
+        9,
+        83,
+        189
+      ]
+    },
+    "year:1560": {
+      "all": [
+        6
+      ],
+      "negative": [],
+      "positive": [
+        6
+      ]
+    },
+    "year:1564": {
+      "all": [
+        6
+      ],
+      "negative": [],
+      "positive": [
+        6
+      ]
+    },
+    "year:1574": {
+      "all": [
+        6
+      ],
+      "negative": [],
+      "positive": [
+        6
+      ]
+    },
+    "year:1759": {
+      "all": [
+        159,
+        209
+      ],
+      "negative": [],
+      "positive": [
+        159,
+        209
+      ]
+    },
+    "year:1760": {
+      "all": [
+        56
+      ],
+      "negative": [],
+      "positive": [
+        56
+      ]
+    },
+    "year:1831": {
+      "all": [
+        144
+      ],
+      "negative": [],
+      "positive": [
+        144
+      ]
+    },
+    "year:1839": {
+      "all": [
+        30
+      ],
+      "negative": [],
+      "positive": [
+        30
+      ]
+    },
+    "year:1908": {
+      "all": [
+        22
+      ],
+      "negative": [],
+      "positive": [
+        22
+      ]
+    },
+    "year:1916": {
+      "all": [
+        240
+      ],
+      "negative": [],
+      "positive": [
+        240
+      ]
+    },
+    "year:1930": {
+      "all": [
+        119
+      ],
+      "negative": [],
+      "positive": [
+        119
+      ]
+    },
+    "year:1931": {
+      "all": [
+        158,
+        225
+      ],
+      "negative": [],
+      "positive": [
+        158,
+        225
+      ]
+    },
+    "year:1934": {
+      "all": [
+        159
+      ],
+      "negative": [],
+      "positive": [
+        159
+      ]
+    },
+    "year:1945": {
+      "all": [
+        186
+      ],
+      "negative": [],
+      "positive": [
+        186
+      ]
+    },
+    "year:1948": {
+      "all": [
+        75
+      ],
+      "negative": [],
+      "positive": [
+        75
+      ]
+    },
+    "year:1952": {
+      "all": [
+        123
+      ],
+      "negative": [],
+      "positive": [
+        123
+      ]
+    },
+    "year:1971": {
+      "all": [
+        151
+      ],
+      "negative": [],
+      "positive": [
+        151
+      ]
+    },
+    "year:1980": {
+      "all": [
+        49
+      ],
+      "negative": [],
+      "positive": [
+        49
+      ]
+    },
+    "year:1991": {
+      "all": [
+        34,
+        176
+      ],
+      "negative": [],
+      "positive": [
+        34,
+        176
+      ]
+    },
+    "year:1993": {
+      "all": [
+        68,
+        78
+      ],
+      "negative": [],
+      "positive": [
+        68,
+        78
+      ]
+    },
+    "year:1997": {
+      "all": [
+        87
+      ],
+      "negative": [],
+      "positive": [
+        87
+      ]
+    },
+    "year:1999": {
+      "all": [
+        8,
+        10
+      ],
+      "negative": [],
+      "positive": [
+        8,
+        10
+      ]
+    },
+    "year:2000": {
+      "all": [
+        164
+      ],
+      "negative": [],
+      "positive": [
+        164
+      ]
+    },
+    "year:2005": {
+      "all": [
+        201
+      ],
+      "negative": [],
+      "positive": [
+        201
+      ]
+    },
+    "year:2007": {
+      "all": [
+        77
+      ],
+      "negative": [],
+      "positive": [
+        77
+      ]
+    },
+    "year:2010": {
+      "all": [
+        208,
+        238
+      ],
+      "negative": [],
+      "positive": [
+        208,
+        238
+      ]
+    },
+    "year:2012": {
+      "all": [
+        45,
+        54
+      ],
+      "negative": [],
+      "positive": [
+        45,
+        54
+      ]
+    },
+    "year:2017": {
+      "all": [
+        132
+      ],
+      "negative": [],
+      "positive": [
+        132
+      ]
+    },
+    "year:2040": {
+      "all": [
+        115
+      ],
+      "negative": [],
+      "positive": [
+        115
+      ]
+    }
+  },
+  "residual_dependencies": {
+    "abuse": {
+      "all": [
+        79
+      ],
+      "negative": [],
+      "positive": [
+        79
+      ]
+    },
+    "action": {
+      "all": [
+        32,
+        79
+      ],
+      "negative": [],
+      "positive": [
+        32,
+        79
+      ]
+    },
+    "actual": {
+      "all": [
+        170
+      ],
+      "negative": [],
+      "positive": [
+        170
+      ]
+    },
+    "adapted": {
+      "all": [
+        52,
+        131
+      ],
+      "negative": [],
+      "positive": [
+        52,
+        131
+      ]
+    },
+    "adeline": {
+      "all": [
+        211
+      ],
+      "negative": [],
+      "positive": [
+        211
+      ]
+    },
+    "adopted": {
+      "all": [
+        220
+      ],
+      "negative": [],
+      "positive": [
+        220
+      ]
+    },
+    "adventure": {
+      "all": [
+        37,
+        148,
+        199,
+        210,
+        224
+      ],
+      "negative": [],
+      "positive": [
+        37,
+        148,
+        199,
+        210,
+        224
+      ]
+    },
+    "affair": {
+      "all": [
+        85
+      ],
+      "negative": [],
+      "positive": [
+        85
+      ]
+    },
+    "africa": {
+      "all": [
+        9,
+        28,
+        51,
+        69,
+        165,
+        207,
+        235
+      ],
+      "negative": [],
+      "positive": [
+        9,
+        28,
+        51,
+        69,
+        165,
+        207,
+        235
+      ]
+    },
+    "african": {
+      "all": [
+        82,
+        253
+      ],
+      "negative": [
+        82
+      ],
+      "positive": [
+        253
+      ]
+    },
+    "african-american": {
+      "all": [
+        167
+      ],
+      "negative": [],
+      "positive": [
+        167
+      ]
+    },
+    "albania": {
+      "all": [
+        226
+      ],
+      "negative": [],
+      "positive": [
+        226
+      ]
+    },
+    "alcoholism": {
+      "all": [
+        222
+      ],
+      "negative": [],
+      "positive": [
+        222
+      ]
+    },
+    "alexander": {
+      "all": [
+        5
+      ],
+      "negative": [],
+      "positive": [
+        5
+      ]
+    },
+    "alfred": {
+      "all": [
+        186
+      ],
+      "negative": [],
+      "positive": [
+        186
+      ]
+    },
+    "algeria": {
+      "all": [
+        95
+      ],
+      "negative": [],
+      "positive": [
+        95
+      ]
+    },
+    "alien": {
+      "all": [
+        249
+      ],
+      "negative": [],
+      "positive": [
+        249
+      ]
+    },
+    "amaryllidaceae": {
+      "all": [
+        95
+      ],
+      "negative": [],
+      "positive": [
+        95
+      ]
+    },
+    "america": {
+      "all": [
+        9,
+        31,
+        35,
+        59,
+        69,
+        81,
+        91,
+        99,
+        102,
+        117,
+        121,
+        162,
+        182,
+        183,
+        194,
+        210,
+        223,
+        239
+      ],
+      "negative": [],
+      "positive": [
+        9,
+        31,
+        35,
+        59,
+        69,
+        81,
+        91,
+        99,
+        102,
+        117,
+        121,
+        162,
+        182,
+        183,
+        194,
+        210,
+        223,
+        239
+      ]
+    },
+    "amphibian": {
+      "all": [
+        58
+      ],
+      "negative": [],
+      "positive": [
+        58
+      ]
+    },
+    "andrew": {
+      "all": [
+        205
+      ],
+      "negative": [],
+      "positive": [
+        205
+      ]
+    },
+    "angele": {
+      "all": [
+        203
+      ],
+      "negative": [],
+      "positive": [
+        203
+      ]
+    },
+    "angiosperm": {
+      "all": [
+        21,
+        150
+      ],
+      "negative": [],
+      "positive": [
+        21,
+        150
+      ]
+    },
+    "animal": {
+      "all": [
+        0,
+        9,
+        18,
+        27,
+        44,
+        82,
+        91,
+        94,
+        102,
+        117,
+        124,
+        154,
+        163,
+        183,
+        207,
+        223,
+        229,
+        232,
+        245
+      ],
+      "negative": [],
+      "positive": [
+        0,
+        9,
+        18,
+        27,
+        44,
+        82,
+        91,
+        94,
+        102,
+        117,
+        124,
+        154,
+        163,
+        183,
+        207,
+        223,
+        229,
+        232,
+        245
+      ]
+    },
+    "animated": {
+      "all": [
+        24,
+        94,
+        115,
+        139,
+        148,
+        224
+      ],
+      "negative": [],
+      "positive": [
+        24,
+        94,
+        115,
+        139,
+        148,
+        224
+      ]
+    },
+    "anseriforme": {
+      "all": [
+        229
+      ],
+      "negative": [],
+      "positive": [
+        229
+      ]
+    },
+    "antarctica": {
+      "all": [
+        229
+      ],
+      "negative": [],
+      "positive": [
+        229
+      ]
+    },
+    "antille": {
+      "all": [
+        4,
+        83
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        83
+      ]
+    },
+    "aquatic": {
+      "all": [
+        91
+      ],
+      "negative": [],
+      "positive": [
+        91
+      ]
+    },
+    "arabian": {
+      "all": [
+        153
+      ],
+      "negative": [],
+      "positive": [
+        153
+      ]
+    },
+    "arctic": {
+      "all": [
+        165,
+        237
+      ],
+      "negative": [],
+      "positive": [
+        165,
+        237
+      ]
+    },
+    "art": {
+      "all": [
+        112,
+        179
+      ],
+      "negative": [],
+      "positive": [
+        112,
+        179
+      ]
+    },
+    "asia": {
+      "all": [
+        28,
+        43,
+        62,
+        64,
+        72,
+        105,
+        165,
+        200,
+        207,
+        228,
+        233,
+        235
+      ],
+      "negative": [
+        64
+      ],
+      "positive": [
+        28,
+        43,
+        62,
+        64,
+        72,
+        105,
+        165,
+        200,
+        207,
+        228,
+        233,
+        235
+      ]
+    },
+    "asparagale": {
+      "all": [
+        175
+      ],
+      "negative": [],
+      "positive": [
+        175
+      ]
+    },
+    "asterale": {
+      "all": [
+        227
+      ],
+      "negative": [],
+      "positive": [
+        227
+      ]
+    },
+    "astronomy": {
+      "all": [
+        96
+      ],
+      "negative": [],
+      "positive": [
+        96
+      ]
+    },
+    "atlantic": {
+      "all": [
+        31,
+        69,
+        213,
+        218
+      ],
+      "negative": [],
+      "positive": [
+        31,
+        69,
+        213,
+        218
+      ]
+    },
+    "auk": {
+      "all": [
+        213
+      ],
+      "negative": [],
+      "positive": [
+        213
+      ]
+    },
+    "australasia": {
+      "all": [
+        70,
+        193
+      ],
+      "negative": [],
+      "positive": [
+        70,
+        193
+      ]
+    },
+    "australasian": {
+      "all": [
+        33
+      ],
+      "negative": [],
+      "positive": [
+        33
+      ]
+    },
+    "australia": {
+      "all": [
+        70,
+        91,
+        108,
+        109,
+        193
+      ],
+      "negative": [
+        109
+      ],
+      "positive": [
+        70,
+        91,
+        108,
+        193
+      ]
+    },
+    "autobiographical": {
+      "all": [
+        146
+      ],
+      "negative": [
+        146
+      ],
+      "positive": []
+    },
+    "aviation": {
+      "all": [
+        32
+      ],
+      "negative": [],
+      "positive": [
+        32
+      ]
+    },
+    "bacon": {
+      "all": [
+        205
+      ],
+      "negative": [],
+      "positive": [
+        205
+      ]
+    },
+    "bahama": {
+      "all": [
+        90,
+        194,
+        197
+      ],
+      "negative": [],
+      "positive": [
+        90,
+        194,
+        197
+      ]
+    },
+    "balkan": {
+      "all": [
+        57
+      ],
+      "negative": [],
+      "positive": [
+        57
+      ]
+    },
+    "bangladesh": {
+      "all": [
+        3
+      ],
+      "negative": [],
+      "positive": [
+        3
+      ]
+    },
+    "bankim": {
+      "all": [
+        52
+      ],
+      "negative": [],
+      "positive": [
+        52
+      ]
+    },
+    "barbado": {
+      "all": [
+        26
+      ],
+      "negative": [],
+      "positive": [
+        26
+      ]
+    },
+    "based": {
+      "all": [
+        5,
+        29,
+        47,
+        92,
+        135,
+        141,
+        170,
+        172,
+        198,
+        214,
+        220
+      ],
+      "negative": [],
+      "positive": [
+        5,
+        29,
+        47,
+        92,
+        135,
+        141,
+        170,
+        172,
+        198,
+        214,
+        220
+      ]
+    },
+    "bat": {
+      "all": [
+        194,
+        228
+      ],
+      "negative": [],
+      "positive": [
+        194,
+        228
+      ]
+    },
+    "beetle": {
+      "all": [
+        51,
+        124
+      ],
+      "negative": [
+        51
+      ],
+      "positive": [
+        51,
+        124
+      ]
+    },
+    "belarus": {
+      "all": [
+        230
+      ],
+      "negative": [],
+      "positive": [
+        230
+      ]
+    },
+    "belize": {
+      "all": [
+        188
+      ],
+      "negative": [],
+      "positive": [
+        188
+      ]
+    },
+    "benjamin": {
+      "all": [
+        144
+      ],
+      "negative": [],
+      "positive": [
+        144
+      ]
+    },
+    "bible": {
+      "all": [
+        29
+      ],
+      "negative": [],
+      "positive": [
+        29
+      ]
+    },
+    "biographical": {
+      "all": [
+        100,
+        253
+      ],
+      "negative": [
+        100
+      ],
+      "positive": [
+        253
+      ]
+    },
+    "bird": {
+      "all": [
+        28,
+        31,
+        38,
+        44,
+        61,
+        72,
+        73,
+        99,
+        117,
+        127,
+        130,
+        136,
+        202,
+        213,
+        216,
+        229,
+        235,
+        246
+      ],
+      "negative": [
+        136
+      ],
+      "positive": [
+        28,
+        31,
+        38,
+        44,
+        61,
+        72,
+        73,
+        99,
+        117,
+        127,
+        130,
+        202,
+        213,
+        216,
+        229,
+        235,
+        246
+      ]
+    },
+    "black-and-white": {
+      "all": [
+        141
+      ],
+      "negative": [],
+      "positive": [
+        141
+      ]
+    },
+    "bolivia": {
+      "all": [
+        13
+      ],
+      "negative": [],
+      "positive": [
+        13
+      ]
+    },
+    "book": {
+      "all": [
+        6,
+        8,
+        16,
+        17,
+        19,
+        20,
+        29,
+        30,
+        40,
+        49,
+        54,
+        55,
+        56,
+        57,
+        67,
+        68,
+        76,
+        110,
+        112,
+        122,
+        164,
+        170,
+        173,
+        181,
+        186,
+        190,
+        196,
+        203,
+        205,
+        209,
+        238,
+        240
+      ],
+      "negative": [],
+      "positive": [
+        6,
+        8,
+        16,
+        17,
+        19,
+        20,
+        29,
+        30,
+        40,
+        49,
+        54,
+        55,
+        56,
+        57,
+        67,
+        68,
+        76,
+        110,
+        112,
+        122,
+        164,
+        170,
+        173,
+        181,
+        186,
+        190,
+        196,
+        203,
+        205,
+        209,
+        238,
+        240
+      ]
+    },
+    "brazil": {
+      "all": [
+        215
+      ],
+      "negative": [],
+      "positive": [
+        215
+      ]
+    },
+    "broad-bodied": {
+      "all": [
+        174
+      ],
+      "negative": [],
+      "positive": [
+        174
+      ]
+    },
+    "broad-tailed": {
+      "all": [
+        46
+      ],
+      "negative": [],
+      "positive": [
+        46
+      ]
+    },
+    "brother": {
+      "all": [
+        67
+      ],
+      "negative": [],
+      "positive": [
+        67
+      ]
+    },
+    "brunswick": {
+      "all": [
+        19
+      ],
+      "negative": [],
+      "positive": [
+        19
+      ]
+    },
+    "bryophyta": {
+      "all": [
+        70,
+        193
+      ],
+      "negative": [],
+      "positive": [
+        70,
+        193
+      ]
+    },
+    "buddy": {
+      "all": [
+        171
+      ],
+      "negative": [],
+      "positive": [
+        171
+      ]
+    },
+    "but": {
+      "all": [
+        238
+      ],
+      "negative": [],
+      "positive": [
+        238
+      ]
+    },
+    "cacti": {
+      "all": [
+        162
+      ],
+      "negative": [],
+      "positive": [
+        162
+      ]
+    },
+    "caledonia": {
+      "all": [
+        187,
+        236
+      ],
+      "negative": [],
+      "positive": [
+        187,
+        236
+      ]
+    },
+    "california": {
+      "all": [
+        37,
+        74,
+        142,
+        203
+      ],
+      "negative": [
+        37,
+        74
+      ],
+      "positive": [
+        142,
+        203
+      ]
+    },
+    "cambodia": {
+      "all": [
+        66
+      ],
+      "negative": [],
+      "positive": [
+        66
+      ]
+    },
+    "can": {
+      "all": [
+        0
+      ],
+      "negative": [],
+      "positive": [
+        0
+      ]
+    },
+    "canada": {
+      "all": [
+        27,
+        129,
+        177,
+        202
+      ],
+      "negative": [
+        202
+      ],
+      "positive": [
+        27,
+        129,
+        177,
+        202
+      ]
+    },
+    "canis": {
+      "all": [
+        60
+      ],
+      "negative": [],
+      "positive": [
+        60
+      ]
+    },
+    "caribbean": {
+      "all": [
+        83,
+        191
+      ],
+      "negative": [],
+      "positive": [
+        83,
+        191
+      ]
+    },
+    "carnivoran": {
+      "all": [
+        64,
+        245
+      ],
+      "negative": [],
+      "positive": [
+        64,
+        245
+      ]
+    },
+    "cathartidae": {
+      "all": [
+        99
+      ],
+      "negative": [],
+      "positive": [
+        99
+      ]
+    },
+    "caucasus": {
+      "all": [
+        237
+      ],
+      "negative": [],
+      "positive": [
+        237
+      ]
+    },
+    "cave": {
+      "all": [
+        124
+      ],
+      "negative": [],
+      "positive": [
+        124
+      ]
+    },
+    "cayman": {
+      "all": [
+        4,
+        80,
+        90
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        80,
+        90
+      ]
+    },
+    "central": {
+      "all": [
+        31,
+        59,
+        121
+      ],
+      "negative": [],
+      "positive": [
+        31,
+        59,
+        121
+      ]
+    },
+    "cerrado": {
+      "all": [
+        31
+      ],
+      "negative": [],
+      "positive": [
+        31
+      ]
+    },
+    "chandra": {
+      "all": [
+        52
+      ],
+      "negative": [],
+      "positive": [
+        52
+      ]
+    },
+    "chattopadhyay": {
+      "all": [
+        52
+      ],
+      "negative": [],
+      "positive": [
+        52
+      ]
+    },
+    "chihuahuan": {
+      "all": [
+        74
+      ],
+      "negative": [],
+      "positive": [
+        74
+      ]
+    },
+    "children": {
+      "all": [
+        68,
+        158
+      ],
+      "negative": [],
+      "positive": [
+        68,
+        158
+      ]
+    },
+    "children'": {
+      "all": [
+        40,
+        67,
+        94,
+        148,
+        181,
+        240
+      ],
+      "negative": [],
+      "positive": [
+        40,
+        67,
+        94,
+        148,
+        181,
+        240
+      ]
+    },
+    "chile": {
+      "all": [
+        15,
+        38
+      ],
+      "negative": [],
+      "positive": [
+        15,
+        38
+      ]
+    },
+    "china": {
+      "all": [
+        116,
+        127,
+        145,
+        152,
+        244
+      ],
+      "negative": [
+        152
+      ],
+      "positive": [
+        116,
+        127,
+        145,
+        244
+      ]
+    },
+    "christianity": {
+      "all": [
+        170
+      ],
+      "negative": [],
+      "positive": [
+        170
+      ]
+    },
+    "cisuralian": {
+      "all": [
+        183
+      ],
+      "negative": [],
+      "positive": [
+        183
+      ]
+    },
+    "coast": {
+      "all": [
+        142
+      ],
+      "negative": [],
+      "positive": [
+        142
+      ]
+    },
+    "colombia": {
+      "all": [
+        142
+      ],
+      "negative": [],
+      "positive": [
+        142
+      ]
+    },
+    "columbia": {
+      "all": [
+        7
+      ],
+      "negative": [
+        7
+      ],
+      "positive": []
+    },
+    "comedy": {
+      "all": [
+        24,
+        39,
+        41,
+        65,
+        94,
+        178,
+        211,
+        225
+      ],
+      "negative": [
+        225
+      ],
+      "positive": [
+        24,
+        39,
+        41,
+        65,
+        94,
+        178,
+        211
+      ]
+    },
+    "comedy-drama": {
+      "all": [
+        126,
+        139,
+        167,
+        221
+      ],
+      "negative": [],
+      "positive": [
+        126,
+        139,
+        167,
+        221
+      ]
+    },
+    "comic": {
+      "all": [
+        131
+      ],
+      "negative": [],
+      "positive": [
+        131
+      ]
+    },
+    "coming-of-age": {
+      "all": [
+        94,
+        155,
+        206
+      ],
+      "negative": [],
+      "positive": [
+        94,
+        155,
+        206
+      ]
+    },
+    "common": {
+      "all": [
+        142,
+        237
+      ],
+      "negative": [],
+      "positive": [
+        142,
+        237
+      ]
+    },
+    "comoro": {
+      "all": [
+        180
+      ],
+      "negative": [],
+      "positive": [
+        180
+      ]
+    },
+    "computing": {
+      "all": [
+        25,
+        84
+      ],
+      "negative": [
+        25
+      ],
+      "positive": [
+        84
+      ]
+    },
+    "conflict": {
+      "all": [
+        89,
+        249
+      ],
+      "negative": [
+        249
+      ],
+      "positive": [
+        89
+      ]
+    },
+    "contemporary": {
+      "all": [
+        1
+      ],
+      "negative": [
+        1
+      ],
+      "positive": []
+    },
+    "creature": {
+      "all": [
+        1
+      ],
+      "negative": [],
+      "positive": [
+        1
+      ]
+    },
+    "cricket": {
+      "all": [
+        36,
+        138
+      ],
+      "negative": [
+        36
+      ],
+      "positive": [
+        138
+      ]
+    },
+    "crime": {
+      "all": [
+        2,
+        3,
+        48,
+        112,
+        198
+      ],
+      "negative": [],
+      "positive": [
+        2,
+        3,
+        48,
+        112,
+        198
+      ]
+    },
+    "criminal": {
+      "all": [
+        179
+      ],
+      "negative": [],
+      "positive": [
+        179
+      ]
+    },
+    "critical": {
+      "all": [
+        170
+      ],
+      "negative": [],
+      "positive": [
+        170
+      ]
+    },
+    "crop": {
+      "all": [
+        13,
+        128
+      ],
+      "negative": [],
+      "positive": [
+        13,
+        128
+      ]
+    },
+    "crowd": {
+      "all": [
+        190
+      ],
+      "negative": [
+        190
+      ],
+      "positive": []
+    },
+    "cuba": {
+      "all": [
+        140
+      ],
+      "negative": [],
+      "positive": [
+        140
+      ]
+    },
+    "cultural": {
+      "all": [
+        17
+      ],
+      "negative": [],
+      "positive": [
+        17
+      ]
+    },
+    "cyberpunk": {
+      "all": [
+        84
+      ],
+      "negative": [],
+      "positive": [
+        84
+      ]
+    },
+    "death": {
+      "all": [
+        16
+      ],
+      "negative": [],
+      "positive": [
+        16
+      ]
+    },
+    "debut": {
+      "all": [
+        49,
+        123
+      ],
+      "negative": [],
+      "positive": [
+        49,
+        123
+      ]
+    },
+    "demon": {
+      "all": [
+        92
+      ],
+      "negative": [],
+      "positive": [
+        92
+      ]
+    },
+    "des": {
+      "all": [
+        86,
+        184
+      ],
+      "negative": [],
+      "positive": [
+        86,
+        184
+      ]
+    },
+    "described": {
+      "all": [
+        44,
+        61,
+        73,
+        213,
+        216,
+        246
+      ],
+      "negative": [],
+      "positive": [
+        44,
+        61,
+        73,
+        213,
+        216,
+        246
+      ]
+    },
+    "desert": {
+      "all": [
+        74,
+        234
+      ],
+      "negative": [
+        74,
+        234
+      ],
+      "positive": [
+        74,
+        234
+      ]
+    },
+    "dhaka": {
+      "all": [
+        3
+      ],
+      "negative": [],
+      "positive": [
+        3
+      ]
+    },
+    "dinosaur": {
+      "all": [
+        14
+      ],
+      "negative": [],
+      "positive": [
+        14
+      ]
+    },
+    "disability": {
+      "all": [
+        47
+      ],
+      "negative": [],
+      "positive": [
+        47
+      ]
+    },
+    "disaster": {
+      "all": [
+        149
+      ],
+      "negative": [
+        149
+      ],
+      "positive": []
+    },
+    "disease": {
+      "all": [
+        103
+      ],
+      "negative": [],
+      "positive": [
+        103
+      ]
+    },
+    "disorder": {
+      "all": [
+        103
+      ],
+      "negative": [],
+      "positive": [
+        103
+      ]
+    },
+    "disraeli": {
+      "all": [
+        144
+      ],
+      "negative": [],
+      "positive": [
+        144
+      ]
+    },
+    "documentary": {
+      "all": [
+        45,
+        208
+      ],
+      "negative": [],
+      "positive": [
+        45,
+        208
+      ]
+    },
+    "doesn't": {
+      "all": [
+        179
+      ],
+      "negative": [],
+      "positive": [
+        179
+      ]
+    },
+    "dominica": {
+      "all": [
+        80
+      ],
+      "negative": [],
+      "positive": [
+        80
+      ]
+    },
+    "dostoyevsky": {
+      "all": [
+        141
+      ],
+      "negative": [],
+      "positive": [
+        141
+      ]
+    },
+    "drama": {
+      "all": [
+        12,
+        32,
+        48,
+        85,
+        126,
+        172,
+        206,
+        220,
+        243,
+        253
+      ],
+      "negative": [
+        220
+      ],
+      "positive": [
+        12,
+        32,
+        48,
+        85,
+        126,
+        172,
+        206,
+        243,
+        253
+      ]
+    },
+    "dramatic": {
+      "all": [
+        174
+      ],
+      "negative": [],
+      "positive": [
+        174
+      ]
+    },
+    "dreyfus": {
+      "all": [
+        85
+      ],
+      "negative": [],
+      "positive": [
+        85
+      ]
+    },
+    "earth": {
+      "all": [
+        138
+      ],
+      "negative": [],
+      "positive": [
+        138
+      ]
+    },
+    "east": {
+      "all": [
+        72
+      ],
+      "negative": [],
+      "positive": [
+        72
+      ]
+    },
+    "eastern": {
+      "all": [
+        27,
+        35,
+        129,
+        134,
+        188
+      ],
+      "negative": [],
+      "positive": [
+        27,
+        35,
+        129,
+        134,
+        188
+      ]
+    },
+    "economic": {
+      "all": [
+        118
+      ],
+      "negative": [],
+      "positive": [
+        118
+      ]
+    },
+    "ecuadorian": {
+      "all": [
+        157
+      ],
+      "negative": [],
+      "positive": [
+        157
+      ]
+    },
+    "edible": {
+      "all": [
+        21,
+        156
+      ],
+      "negative": [],
+      "positive": [
+        21,
+        156
+      ]
+    },
+    "edna": {
+      "all": [
+        87
+      ],
+      "negative": [],
+      "positive": [
+        87
+      ]
+    },
+    "either": {
+      "all": [
+        125
+      ],
+      "negative": [],
+      "positive": [
+        125
+      ]
+    },
+    "endemic": {
+      "all": [
+        7,
+        18,
+        58,
+        97,
+        130,
+        150
+      ],
+      "negative": [],
+      "positive": [
+        7,
+        18,
+        58,
+        97,
+        130,
+        150
+      ]
+    },
+    "epistemology": {
+      "all": [
+        173
+      ],
+      "negative": [],
+      "positive": [
+        173
+      ]
+    },
+    "era": {
+      "all": [
+        122
+      ],
+      "negative": [],
+      "positive": [
+        122
+      ]
+    },
+    "ericale": {
+      "all": [
+        156
+      ],
+      "negative": [],
+      "positive": [
+        156
+      ]
+    },
+    "ernest": {
+      "all": [
+        71
+      ],
+      "negative": [],
+      "positive": [
+        71
+      ]
+    },
+    "erotic": {
+      "all": [
+        166,
+        243
+      ],
+      "negative": [],
+      "positive": [
+        166,
+        243
+      ]
+    },
+    "eudicot": {
+      "all": [
+        59
+      ],
+      "negative": [],
+      "positive": [
+        59
+      ]
+    },
+    "europe": {
+      "all": [
+        28,
+        51,
+        105,
+        128,
+        134,
+        143,
+        154,
+        164,
+        180,
+        207
+      ],
+      "negative": [
+        28,
+        51
+      ],
+      "positive": [
+        105,
+        128,
+        134,
+        143,
+        154,
+        164,
+        180,
+        207
+      ]
+    },
+    "event": {
+      "all": [
+        170
+      ],
+      "negative": [],
+      "positive": [
+        170
+      ]
+    },
+    "extinct": {
+      "all": [
+        23,
+        44,
+        102,
+        245
+      ],
+      "negative": [],
+      "positive": [
+        23,
+        44,
+        102,
+        245
+      ]
+    },
+    "family": {
+      "all": [
+        143
+      ],
+      "negative": [],
+      "positive": [
+        143
+      ]
+    },
+    "fantasy": {
+      "all": [
+        1,
+        22,
+        39,
+        45,
+        56,
+        94,
+        139,
+        148,
+        167,
+        210
+      ],
+      "negative": [
+        1
+      ],
+      "positive": [
+        22,
+        39,
+        45,
+        56,
+        94,
+        139,
+        148,
+        167,
+        210
+      ]
+    },
+    "fantasy-comedy": {
+      "all": [
+        39
+      ],
+      "negative": [
+        39
+      ],
+      "positive": []
+    },
+    "farley": {
+      "all": [
+        123
+      ],
+      "negative": [],
+      "positive": [
+        123
+      ]
+    },
+    "fauna": {
+      "all": [
+        18,
+        33,
+        43,
+        58,
+        62,
+        64,
+        69,
+        72,
+        105,
+        109,
+        130,
+        180,
+        187,
+        194,
+        202,
+        228
+      ],
+      "negative": [
+        64,
+        109,
+        202
+      ],
+      "positive": [
+        18,
+        33,
+        43,
+        58,
+        62,
+        64,
+        69,
+        72,
+        105,
+        130,
+        180,
+        187,
+        194,
+        228
+      ]
+    },
+    "fiber": {
+      "all": [
+        233
+      ],
+      "negative": [],
+      "positive": [
+        233
+      ]
+    },
+    "fiction": {
+      "all": [
+        11,
+        16,
+        24,
+        49,
+        67,
+        68,
+        79,
+        84,
+        89,
+        122,
+        126,
+        151,
+        176,
+        181,
+        195,
+        209,
+        214,
+        238,
+        247
+      ],
+      "negative": [
+        11,
+        176
+      ],
+      "positive": [
+        16,
+        24,
+        49,
+        67,
+        68,
+        79,
+        84,
+        89,
+        122,
+        126,
+        151,
+        176,
+        181,
+        195,
+        209,
+        214,
+        238,
+        247
+      ]
+    },
+    "find": {
+      "all": [
+        173
+      ],
+      "negative": [],
+      "positive": [
+        173
+      ]
+    },
+    "fish": {
+      "all": [
+        62,
+        111,
+        142,
+        218
+      ],
+      "negative": [
+        62
+      ],
+      "positive": [
+        62,
+        111,
+        142,
+        218
+      ]
+    },
+    "flightless": {
+      "all": [
+        136
+      ],
+      "negative": [
+        136
+      ],
+      "positive": []
+    },
+    "flora": {
+      "all": [
+        7,
+        15,
+        35,
+        42,
+        74,
+        80,
+        97,
+        98,
+        101,
+        104,
+        113,
+        121,
+        134,
+        145,
+        147,
+        150,
+        152,
+        160,
+        175,
+        184,
+        188,
+        219,
+        226,
+        227,
+        230,
+        233,
+        239
+      ],
+      "negative": [
+        74,
+        98,
+        113,
+        134,
+        145,
+        147,
+        152
+      ],
+      "positive": [
+        7,
+        15,
+        35,
+        42,
+        74,
+        80,
+        97,
+        101,
+        104,
+        113,
+        121,
+        134,
+        150,
+        160,
+        175,
+        184,
+        188,
+        219,
+        226,
+        227,
+        230,
+        233,
+        239
+      ]
+    },
+    "folklore": {
+      "all": [
+        63
+      ],
+      "negative": [],
+      "positive": [
+        63
+      ]
+    },
+    "found": {
+      "all": [
+        0,
+        28,
+        91,
+        95,
+        108,
+        142,
+        153,
+        189
+      ],
+      "negative": [],
+      "positive": [
+        0,
+        28,
+        91,
+        95,
+        108,
+        142,
+        153,
+        189
+      ]
+    },
+    "frank": {
+      "all": [
+        106
+      ],
+      "negative": [],
+      "positive": [
+        106
+      ]
+    },
+    "freshwater": {
+      "all": [
+        9
+      ],
+      "negative": [],
+      "positive": [
+        9
+      ]
+    },
+    "friendship": {
+      "all": [
+        138
+      ],
+      "negative": [],
+      "positive": [
+        138
+      ]
+    },
+    "fruit": {
+      "all": [
+        162
+      ],
+      "negative": [],
+      "positive": [
+        162
+      ]
+    },
+    "futuristic": {
+      "all": [
+        204
+      ],
+      "negative": [],
+      "positive": [
+        204
+      ]
+    },
+    "fyodor": {
+      "all": [
+        141
+      ],
+      "negative": [],
+      "positive": [
+        141
+      ]
+    },
+    "gandhi": {
+      "all": [
+        76
+      ],
+      "negative": [],
+      "positive": [
+        76
+      ]
+    },
+    "garden": {
+      "all": [
+        35,
+        129
+      ],
+      "negative": [],
+      "positive": [
+        35,
+        129
+      ]
+    },
+    "genera": {
+      "all": [
+        15,
+        59,
+        156,
+        175,
+        227
+      ],
+      "negative": [],
+      "positive": [
+        15,
+        59,
+        156,
+        175,
+        227
+      ]
+    },
+    "genocide": {
+      "all": [
+        55
+      ],
+      "negative": [],
+      "positive": [
+        55
+      ]
+    },
+    "genus": {
+      "all": [
+        174
+      ],
+      "negative": [],
+      "positive": [
+        174
+      ]
+    },
+    "geography": {
+      "all": [
+        17
+      ],
+      "negative": [],
+      "positive": [
+        17
+      ]
+    },
+    "germany": {
+      "all": [
+        195
+      ],
+      "negative": [],
+      "positive": [
+        195
+      ]
+    },
+    "ghana": {
+      "all": [
+        189
+      ],
+      "negative": [],
+      "positive": [
+        189
+      ]
+    },
+    "gothic": {
+      "all": [
+        125
+      ],
+      "negative": [],
+      "positive": [
+        125
+      ]
+    },
+    "graphic": {
+      "all": [
+        215
+      ],
+      "negative": [],
+      "positive": [
+        215
+      ]
+    },
+    "grenada": {
+      "all": [
+        42,
+        80
+      ],
+      "negative": [],
+      "positive": [
+        42,
+        80
+      ]
+    },
+    "group": {
+      "all": [
+        8
+      ],
+      "negative": [],
+      "positive": [
+        8
+      ]
+    },
+    "guadeloupe": {
+      "all": [
+        26,
+        88,
+        231
+      ],
+      "negative": [],
+      "positive": [
+        26,
+        88,
+        231
+      ]
+    },
+    "guanajuato": {
+      "all": [
+        185
+      ],
+      "negative": [],
+      "positive": [
+        185
+      ]
+    },
+    "guerrero": {
+      "all": [
+        185
+      ],
+      "negative": [],
+      "positive": [
+        185
+      ]
+    },
+    "guinea": {
+      "all": [
+        33,
+        97,
+        147
+      ],
+      "negative": [],
+      "positive": [
+        33,
+        97,
+        147
+      ]
+    },
+    "guizhou": {
+      "all": [
+        101
+      ],
+      "negative": [],
+      "positive": [
+        101
+      ]
+    },
+    "gulf": {
+      "all": [
+        142
+      ],
+      "negative": [],
+      "positive": [
+        142
+      ]
+    },
+    "handel": {
+      "all": [
+        119
+      ],
+      "negative": [],
+      "positive": [
+        119
+      ]
+    },
+    "harper": {
+      "all": [
+        67
+      ],
+      "negative": [],
+      "positive": [
+        67
+      ]
+    },
+    "have": {
+      "all": [
+        237
+      ],
+      "negative": [],
+      "positive": [
+        237
+      ]
+    },
+    "headline": {
+      "all": [
+        8
+      ],
+      "negative": [],
+      "positive": [
+        8
+      ]
+    },
+    "hemiptera": {
+      "all": [
+        23
+      ],
+      "negative": [],
+      "positive": [
+        23
+      ]
+    },
+    "henry": {
+      "all": [
+        119
+      ],
+      "negative": [],
+      "positive": [
+        119
+      ]
+    },
+    "historical": {
+      "all": [
+        107,
+        122,
+        181
+      ],
+      "negative": [],
+      "positive": [
+        107,
+        122,
+        181
+      ]
+    },
+    "history": {
+      "all": [
+        57,
+        122
+      ],
+      "negative": [],
+      "positive": [
+        57,
+        122
+      ]
+    },
+    "holocene": {
+      "all": [
+        187
+      ],
+      "negative": [],
+      "positive": [
+        187
+      ]
+    },
+    "horror": {
+      "all": [
+        41,
+        63,
+        93,
+        137
+      ],
+      "negative": [],
+      "positive": [
+        41,
+        63,
+        93,
+        137
+      ]
+    },
+    "horse": {
+      "all": [
+        53
+      ],
+      "negative": [
+        53
+      ],
+      "positive": []
+    },
+    "hover-fly": {
+      "all": [
+        174
+      ],
+      "negative": [],
+      "positive": [
+        174
+      ]
+    },
+    "iceland": {
+      "all": [
+        195
+      ],
+      "negative": [],
+      "positive": [
+        195
+      ]
+    },
+    "idriess": {
+      "all": [
+        251
+      ],
+      "negative": [],
+      "positive": [
+        251
+      ]
+    },
+    "independent": {
+      "all": [
+        139,
+        143
+      ],
+      "negative": [],
+      "positive": [
+        139,
+        143
+      ]
+    },
+    "india": {
+      "all": [
+        98,
+        198,
+        228
+      ],
+      "negative": [
+        98
+      ],
+      "positive": [
+        198,
+        228
+      ]
+    },
+    "indo-china": {
+      "all": [
+        219
+      ],
+      "negative": [],
+      "positive": [
+        219
+      ]
+    },
+    "indochina": {
+      "all": [
+        216
+      ],
+      "negative": [],
+      "positive": [
+        216
+      ]
+    },
+    "indonesia": {
+      "all": [
+        43,
+        62,
+        219
+      ],
+      "negative": [
+        62
+      ],
+      "positive": [
+        43,
+        219
+      ]
+    },
+    "insect": {
+      "all": [
+        43,
+        105
+      ],
+      "negative": [],
+      "positive": [
+        43,
+        105
+      ]
+    },
+    "invertebrate": {
+      "all": [
+        69
+      ],
+      "negative": [],
+      "positive": [
+        69
+      ]
+    },
+    "involve": {
+      "all": [
+        179
+      ],
+      "negative": [],
+      "positive": [
+        179
+      ]
+    },
+    "ion": {
+      "all": [
+        251
+      ],
+      "negative": [],
+      "positive": [
+        251
+      ]
+    },
+    "ireland": {
+      "all": [
+        240
+      ],
+      "negative": [],
+      "positive": [
+        240
+      ]
+    },
+    "island": {
+      "all": [
+        4,
+        58,
+        69,
+        73,
+        80,
+        88,
+        90,
+        103,
+        153,
+        160,
+        197
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        58,
+        69,
+        73,
+        80,
+        88,
+        90,
+        103,
+        153,
+        160,
+        197
+      ]
+    },
+    "jame": {
+      "all": [
+        135
+      ],
+      "negative": [],
+      "positive": [
+        135
+      ]
+    },
+    "jiangsu": {
+      "all": [
+        101
+      ],
+      "negative": [],
+      "positive": [
+        101
+      ]
+    },
+    "joyce": {
+      "all": [
+        135
+      ],
+      "negative": [],
+      "positive": [
+        135
+      ]
+    },
+    "judaism": {
+      "all": [
+        29
+      ],
+      "negative": [
+        29
+      ],
+      "positive": []
+    },
+    "killer": {
+      "all": [
+        93
+      ],
+      "negative": [
+        93
+      ],
+      "positive": []
+    },
+    "king": {
+      "all": [
+        172
+      ],
+      "negative": [],
+      "positive": [
+        172
+      ]
+    },
+    "kingdom": {
+      "all": [
+        237
+      ],
+      "negative": [],
+      "positive": [
+        237
+      ]
+    },
+    "kitt": {
+      "all": [
+        42
+      ],
+      "negative": [],
+      "positive": [
+        42
+      ]
+    },
+    "knopf": {
+      "all": [
+        186
+      ],
+      "negative": [],
+      "positive": [
+        186
+      ]
+    },
+    "language": {
+      "all": [
+        67,
+        161
+      ],
+      "negative": [
+        161
+      ],
+      "positive": [
+        67
+      ]
+    },
+    "lao": {
+      "all": [
+        216
+      ],
+      "negative": [],
+      "positive": [
+        216
+      ]
+    },
+    "large": {
+      "all": [
+        174
+      ],
+      "negative": [],
+      "positive": [
+        174
+      ]
+    },
+    "late": {
+      "all": [
+        14
+      ],
+      "negative": [],
+      "positive": [
+        14
+      ]
+    },
+    "legendary": {
+      "all": [
+        1
+      ],
+      "negative": [],
+      "positive": [
+        1
+      ]
+    },
+    "lepidoptera": {
+      "all": [
+        180
+      ],
+      "negative": [],
+      "positive": [
+        180
+      ]
+    },
+    "les": {
+      "all": [
+        86,
+        184
+      ],
+      "negative": [],
+      "positive": [
+        86,
+        184
+      ]
+    },
+    "lgbt": {
+      "all": [
+        132,
+        203,
+        238
+      ],
+      "negative": [],
+      "positive": [
+        132,
+        203,
+        238
+      ]
+    },
+    "life": {
+      "all": [
+        153
+      ],
+      "negative": [],
+      "positive": [
+        153
+      ]
+    },
+    "los": {
+      "all": [
+        203
+      ],
+      "negative": [],
+      "positive": [
+        203
+      ]
+    },
+    "macaronesia": {
+      "all": [
+        218
+      ],
+      "negative": [],
+      "positive": [
+        218
+      ]
+    },
+    "magic": {
+      "all": [
+        125
+      ],
+      "negative": [],
+      "positive": [
+        125
+      ]
+    },
+    "magnoliid": {
+      "all": [
+        15
+      ],
+      "negative": [],
+      "positive": [
+        15
+      ]
+    },
+    "mah": {
+      "all": [
+        211
+      ],
+      "negative": [],
+      "positive": [
+        211
+      ]
+    },
+    "mahatma": {
+      "all": [
+        76
+      ],
+      "negative": [],
+      "positive": [
+        76
+      ]
+    },
+    "malesia": {
+      "all": [
+        147
+      ],
+      "negative": [
+        147
+      ],
+      "positive": []
+    },
+    "mammal": {
+      "all": [
+        26,
+        81,
+        82,
+        236
+      ],
+      "negative": [
+        82
+      ],
+      "positive": [
+        26,
+        81,
+        236
+      ]
+    },
+    "mariana": {
+      "all": [
+        160
+      ],
+      "negative": [],
+      "positive": [
+        160
+      ]
+    },
+    "marine": {
+      "all": [
+        27,
+        69
+      ],
+      "negative": [],
+      "positive": [
+        27,
+        69
+      ]
+    },
+    "marriage": {
+      "all": [
+        50
+      ],
+      "negative": [],
+      "positive": [
+        50
+      ]
+    },
+    "martinique": {
+      "all": [
+        42,
+        86,
+        184
+      ],
+      "negative": [],
+      "positive": [
+        42,
+        86,
+        184
+      ]
+    },
+    "mathematic": {
+      "all": [
+        54
+      ],
+      "negative": [],
+      "positive": [
+        54
+      ]
+    },
+    "mcmeel": {
+      "all": [
+        205
+      ],
+      "negative": [],
+      "positive": [
+        205
+      ]
+    },
+    "medicinal": {
+      "all": [
+        134,
+        182
+      ],
+      "negative": [],
+      "positive": [
+        134,
+        182
+      ]
+    },
+    "medicine": {
+      "all": [
+        234,
+        255
+      ],
+      "negative": [],
+      "positive": [
+        234,
+        255
+      ]
+    },
+    "meropidae": {
+      "all": [
+        246
+      ],
+      "negative": [],
+      "positive": [
+        246
+      ]
+    },
+    "mexico": {
+      "all": [
+        59,
+        113,
+        175,
+        202,
+        245
+      ],
+      "negative": [
+        113
+      ],
+      "positive": [
+        59,
+        175,
+        202,
+        245
+      ]
+    },
+    "middle": {
+      "all": [
+        72,
+        223,
+        232
+      ],
+      "negative": [],
+      "positive": [
+        72,
+        223,
+        232
+      ]
+    },
+    "military": {
+      "all": [
+        122
+      ],
+      "negative": [
+        122
+      ],
+      "positive": []
+    },
+    "miyabe": {
+      "all": [
+        10
+      ],
+      "negative": [],
+      "positive": [
+        10
+      ]
+    },
+    "miyuki": {
+      "all": [
+        10
+      ],
+      "negative": [],
+      "positive": [
+        10
+      ]
+    },
+    "moldova": {
+      "all": [
+        230
+      ],
+      "negative": [],
+      "positive": [
+        230
+      ]
+    },
+    "monotypic": {
+      "all": [
+        21,
+        59,
+        95,
+        175
+      ],
+      "negative": [],
+      "positive": [
+        21,
+        59,
+        95,
+        175
+      ]
+    },
+    "morocco": {
+      "all": [
+        95
+      ],
+      "negative": [],
+      "positive": [
+        95
+      ]
+    },
+    "moth": {
+      "all": [
+        180
+      ],
+      "negative": [],
+      "positive": [
+        180
+      ]
+    },
+    "mowat": {
+      "all": [
+        123
+      ],
+      "negative": [],
+      "positive": [
+        123
+      ]
+    },
+    "musical": {
+      "all": [
+        114,
+        225
+      ],
+      "negative": [],
+      "positive": [
+        114,
+        225
+      ]
+    },
+    "myanmar": {
+      "all": [
+        98,
+        152
+      ],
+      "negative": [],
+      "positive": [
+        98,
+        152
+      ]
+    },
+    "mystery": {
+      "all": [
+        106
+      ],
+      "negative": [],
+      "positive": [
+        106
+      ]
+    },
+    "native": {
+      "all": [
+        234,
+        255
+      ],
+      "negative": [],
+      "positive": [
+        234,
+        255
+      ]
+    },
+    "nd-millennium": {
+      "all": [
+        186
+      ],
+      "negative": [],
+      "positive": [
+        186
+      ]
+    },
+    "nearctic": {
+      "all": [
+        121,
+        188
+      ],
+      "negative": [],
+      "positive": [
+        121,
+        188
+      ]
+    },
+    "neo-noir": {
+      "all": [
+        12
+      ],
+      "negative": [],
+      "positive": [
+        12
+      ]
+    },
+    "neognathae": {
+      "all": [
+        212
+      ],
+      "negative": [
+        212
+      ],
+      "positive": []
+    },
+    "nepal": {
+      "all": [
+        104,
+        145
+      ],
+      "negative": [],
+      "positive": [
+        104,
+        145
+      ]
+    },
+    "netherland": {
+      "all": [
+        4,
+        83
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        83
+      ]
+    },
+    "nevis": {
+      "all": [
+        42
+      ],
+      "negative": [],
+      "positive": [
+        42
+      ]
+    },
+    "new": {
+      "all": [
+        19,
+        33,
+        97,
+        147,
+        187,
+        236
+      ],
+      "negative": [],
+      "positive": [
+        19,
+        33,
+        97,
+        147,
+        187,
+        236
+      ]
+    },
+    "nicobar": {
+      "all": [
+        73
+      ],
+      "negative": [],
+      "positive": [
+        73
+      ]
+    },
+    "non": {
+      "all": [
+        48,
+        63,
+        68,
+        84,
+        122,
+        169,
+        181,
+        221,
+        238
+      ],
+      "negative": [],
+      "positive": [
+        48,
+        63,
+        68,
+        84,
+        122,
+        169,
+        181,
+        221,
+        238
+      ]
+    },
+    "non-erotic": {
+      "all": [
+        137
+      ],
+      "negative": [],
+      "positive": [
+        137
+      ]
+    },
+    "non-fiction": {
+      "all": [
+        20,
+        30,
+        54,
+        55,
+        190
+      ],
+      "negative": [],
+      "positive": [
+        20,
+        30,
+        54,
+        55,
+        190
+      ]
+    },
+    "non-psychological": {
+      "all": [
+        17
+      ],
+      "negative": [],
+      "positive": [
+        17
+      ]
+    },
+    "non-samurai": {
+      "all": [
+        168
+      ],
+      "negative": [],
+      "positive": [
+        168
+      ]
+    },
+    "non-war": {
+      "all": [
+        192
+      ],
+      "negative": [],
+      "positive": [
+        192
+      ]
+    },
+    "north": {
+      "all": [
+        35,
+        51,
+        69,
+        81,
+        102,
+        162,
+        183,
+        239
+      ],
+      "negative": [],
+      "positive": [
+        35,
+        51,
+        69,
+        81,
+        102,
+        162,
+        183,
+        239
+      ]
+    },
+    "northeast": {
+      "all": [
+        64
+      ],
+      "negative": [
+        64
+      ],
+      "positive": []
+    },
+    "northeastern": {
+      "all": [
+        113,
+        129
+      ],
+      "negative": [
+        113,
+        129
+      ],
+      "positive": []
+    },
+    "northern": {
+      "all": [
+        160
+      ],
+      "negative": [],
+      "positive": [
+        160
+      ]
+    },
+    "novel": {
+      "all": [
+        1,
+        2,
+        8,
+        10,
+        11,
+        22,
+        25,
+        34,
+        50,
+        52,
+        56,
+        71,
+        77,
+        78,
+        87,
+        89,
+        92,
+        100,
+        103,
+        119,
+        120,
+        123,
+        125,
+        132,
+        135,
+        137,
+        144,
+        146,
+        149,
+        151,
+        157,
+        159,
+        166,
+        176,
+        192,
+        198,
+        201,
+        209,
+        211,
+        215,
+        220,
+        242,
+        249,
+        250,
+        251,
+        254
+      ],
+      "negative": [
+        249,
+        250
+      ],
+      "positive": [
+        1,
+        2,
+        8,
+        10,
+        11,
+        22,
+        25,
+        34,
+        50,
+        52,
+        56,
+        71,
+        77,
+        78,
+        87,
+        89,
+        92,
+        100,
+        103,
+        119,
+        120,
+        123,
+        125,
+        132,
+        135,
+        137,
+        144,
+        146,
+        149,
+        151,
+        157,
+        159,
+        166,
+        176,
+        192,
+        198,
+        201,
+        209,
+        211,
+        215,
+        220,
+        242,
+        249,
+        250,
+        251,
+        254
+      ]
+    },
+    "novella": {
+      "all": [
+        40,
+        47
+      ],
+      "negative": [],
+      "positive": [
+        40,
+        47
+      ]
+    },
+    "o'brien": {
+      "all": [
+        87,
+        240
+      ],
+      "negative": [],
+      "positive": [
+        87,
+        240
+      ]
+    },
+    "ocean": {
+      "all": [
+        31,
+        69,
+        165,
+        218,
+        244
+      ],
+      "negative": [],
+      "positive": [
+        31,
+        69,
+        165,
+        218,
+        244
+      ]
+    },
+    "oceania": {
+      "all": [
+        18,
+        163,
+        229
+      ],
+      "negative": [],
+      "positive": [
+        18,
+        163,
+        229
+      ]
+    },
+    "oceanian": {
+      "all": [
+        62
+      ],
+      "negative": [],
+      "positive": [
+        62
+      ]
+    },
+    "odd-toed": {
+      "all": [
+        154
+      ],
+      "negative": [],
+      "positive": [
+        154
+      ]
+    },
+    "odyssey": {
+      "all": [
+        135
+      ],
+      "negative": [],
+      "positive": [
+        135
+      ]
+    },
+    "oman": {
+      "all": [
+        0
+      ],
+      "negative": [],
+      "positive": [
+        0
+      ]
+    },
+    "only": {
+      "all": [
+        0,
+        95,
+        189
+      ],
+      "negative": [],
+      "positive": [
+        0,
+        95,
+        189
+      ]
+    },
+    "opera": {
+      "all": [
+        79
+      ],
+      "negative": [],
+      "positive": [
+        79
+      ]
+    },
+    "orchid": {
+      "all": [
+        98,
+        101,
+        116,
+        133,
+        152
+      ],
+      "negative": [],
+      "positive": [
+        98,
+        101,
+        116,
+        133,
+        152
+      ]
+    },
+    "oregon": {
+      "all": [
+        214
+      ],
+      "negative": [],
+      "positive": [
+        214
+      ]
+    },
+    "organised": {
+      "all": [
+        198
+      ],
+      "negative": [],
+      "positive": [
+        198
+      ]
+    },
+    "originating": {
+      "all": [
+        13
+      ],
+      "negative": [],
+      "positive": [
+        13
+      ]
+    },
+    "ostrovsky": {
+      "all": [
+        5
+      ],
+      "negative": [],
+      "positive": [
+        5
+      ]
+    },
+    "palearctic": {
+      "all": [
+        64,
+        180,
+        227
+      ],
+      "negative": [],
+      "positive": [
+        64,
+        180,
+        227
+      ]
+    },
+    "paleognathae": {
+      "all": [
+        136
+      ],
+      "negative": [],
+      "positive": [
+        136
+      ]
+    },
+    "paleotropical": {
+      "all": [
+        145
+      ],
+      "negative": [
+        145
+      ],
+      "positive": []
+    },
+    "pampanga": {
+      "all": [
+        155
+      ],
+      "negative": [],
+      "positive": [
+        155
+      ]
+    },
+    "panama": {
+      "all": [
+        133
+      ],
+      "negative": [],
+      "positive": [
+        133
+      ]
+    },
+    "pantropical": {
+      "all": [
+        147
+      ],
+      "negative": [
+        147
+      ],
+      "positive": []
+    },
+    "paraguay": {
+      "all": [
+        13
+      ],
+      "negative": [],
+      "positive": [
+        13
+      ]
+    },
+    "paranormal": {
+      "all": [
+        1
+      ],
+      "negative": [],
+      "positive": [
+        1
+      ]
+    },
+    "parastacidae": {
+      "all": [
+        109
+      ],
+      "negative": [],
+      "positive": [
+        109
+      ]
+    },
+    "parrot": {
+      "all": [
+        46
+      ],
+      "negative": [],
+      "positive": [
+        46
+      ]
+    },
+    "passeriforme": {
+      "all": [
+        33
+      ],
+      "negative": [],
+      "positive": [
+        33
+      ]
+    },
+    "peninsula": {
+      "all": [
+        153
+      ],
+      "negative": [],
+      "positive": [
+        153
+      ]
+    },
+    "pennsylvanian": {
+      "all": [
+        183
+      ],
+      "negative": [],
+      "positive": [
+        183
+      ]
+    },
+    "performing": {
+      "all": [
+        179
+      ],
+      "negative": [],
+      "positive": [
+        179
+      ]
+    },
+    "period": {
+      "all": [
+        252
+      ],
+      "negative": [],
+      "positive": [
+        252
+      ]
+    },
+    "peru": {
+      "all": [
+        38
+      ],
+      "negative": [],
+      "positive": [
+        38
+      ]
+    },
+    "philippine": {
+      "all": [
+        116,
+        219
+      ],
+      "negative": [
+        219
+      ],
+      "positive": [
+        116
+      ]
+    },
+    "pinniped": {
+      "all": [
+        165
+      ],
+      "negative": [],
+      "positive": [
+        165
+      ]
+    },
+    "plant": {
+      "all": [
+        4,
+        35,
+        83,
+        95,
+        129,
+        134,
+        153,
+        156,
+        160,
+        182,
+        189,
+        233,
+        234,
+        237
+      ],
+      "negative": [],
+      "positive": [
+        4,
+        35,
+        83,
+        95,
+        129,
+        134,
+        153,
+        156,
+        160,
+        182,
+        189,
+        233,
+        234,
+        237
+      ]
+    },
+    "platycercini": {
+      "all": [
+        46
+      ],
+      "negative": [],
+      "positive": [
+        46
+      ]
+    },
+    "play": {
+      "all": [
+        52
+      ],
+      "negative": [],
+      "positive": [
+        52
+      ]
+    },
+    "podicipediforme": {
+      "all": [
+        61
+      ],
+      "negative": [],
+      "positive": [
+        61
+      ]
+    },
+    "political": {
+      "all": [
+        3,
+        11,
+        170
+      ],
+      "negative": [],
+      "positive": [
+        3,
+        11,
+        170
+      ]
+    },
+    "portugal": {
+      "all": [
+        227
+      ],
+      "negative": [],
+      "positive": [
+        227
+      ]
+    },
+    "potatoe": {
+      "all": [
+        13
+      ],
+      "negative": [],
+      "positive": [
+        13
+      ]
+    },
+    "pregnancy": {
+      "all": [
+        222
+      ],
+      "negative": [],
+      "positive": [
+        222
+      ]
+    },
+    "prehistoric": {
+      "all": [
+        28,
+        200,
+        207,
+        252
+      ],
+      "negative": [
+        28
+      ],
+      "positive": [
+        200,
+        207,
+        252
+      ]
+    },
+    "press": {
+      "all": [
+        240
+      ],
+      "negative": [],
+      "positive": [
+        240
+      ]
+    },
+    "procellariiforme": {
+      "all": [
+        14
+      ],
+      "negative": [],
+      "positive": [
+        14
+      ]
+    },
+    "psephotellus": {
+      "all": [
+        46
+      ],
+      "negative": [],
+      "positive": [
+        46
+      ]
+    },
+    "psychology": {
+      "all": [
+        190
+      ],
+      "negative": [
+        190
+      ],
+      "positive": [
+        190
+      ]
+    },
+    "publishing": {
+      "all": [
+        8,
+        205
+      ],
+      "negative": [],
+      "positive": [
+        8,
+        205
+      ]
+    },
+    "puffin": {
+      "all": [
+        213
+      ],
+      "negative": [],
+      "positive": [
+        213
+      ]
+    },
+    "quintana": {
+      "all": [
+        83,
+        86
+      ],
+      "negative": [],
+      "positive": [
+        83,
+        86
+      ]
+    },
+    "racing": {
+      "all": [
+        53
+      ],
+      "negative": [
+        53
+      ],
+      "positive": []
+    },
+    "raymond": {
+      "all": [
+        71
+      ],
+      "negative": [],
+      "positive": [
+        71
+      ]
+    },
+    "realism": {
+      "all": [
+        125
+      ],
+      "negative": [],
+      "positive": [
+        125
+      ]
+    },
+    "realm": {
+      "all": [
+        33,
+        62,
+        121,
+        188
+      ],
+      "negative": [],
+      "positive": [
+        33,
+        62,
+        121,
+        188
+      ]
+    },
+    "region": {
+      "all": [
+        74
+      ],
+      "negative": [
+        74
+      ],
+      "positive": []
+    },
+    "related": {
+      "all": [
+        238
+      ],
+      "negative": [],
+      "positive": [
+        238
+      ]
+    },
+    "religious": {
+      "all": [
+        16
+      ],
+      "negative": [],
+      "positive": [
+        16
+      ]
+    },
+    "reptile": {
+      "all": [
+        28,
+        102,
+        117,
+        200,
+        223
+      ],
+      "negative": [
+        28
+      ],
+      "positive": [
+        102,
+        117,
+        200,
+        223
+      ]
+    },
+    "republic": {
+      "all": [
+        140
+      ],
+      "negative": [],
+      "positive": [
+        140
+      ]
+    },
+    "richardson": {
+      "all": [
+        119
+      ],
+      "negative": [],
+      "positive": [
+        119
+      ]
+    },
+    "rime": {
+      "all": [
+        12
+      ],
+      "negative": [],
+      "positive": [
+        12
+      ]
+    },
+    "rodent": {
+      "all": [
+        66
+      ],
+      "negative": [],
+      "positive": [
+        66
+      ]
+    },
+    "romance": {
+      "all": [
+        1,
+        155,
+        247
+      ],
+      "negative": [],
+      "positive": [
+        1,
+        155,
+        247
+      ]
+    },
+    "romanced": {
+      "all": [
+        220
+      ],
+      "negative": [],
+      "positive": [
+        220
+      ]
+    },
+    "romantic": {
+      "all": [
+        169,
+        241
+      ],
+      "negative": [],
+      "positive": [
+        169,
+        241
+      ]
+    },
+    "roo": {
+      "all": [
+        83,
+        86
+      ],
+      "negative": [],
+      "positive": [
+        83,
+        86
+      ]
+    },
+    "russia": {
+      "all": [
+        134
+      ],
+      "negative": [
+        134
+      ],
+      "positive": []
+    },
+    "rwanda": {
+      "all": [
+        82
+      ],
+      "negative": [],
+      "positive": [
+        82
+      ]
+    },
+    "sahara": {
+      "all": [
+        153
+      ],
+      "negative": [],
+      "positive": [
+        153
+      ]
+    },
+    "saint": {
+      "all": [
+        42
+      ],
+      "negative": [],
+      "positive": [
+        42
+      ]
+    },
+    "sainte": {
+      "all": [
+        86,
+        184
+      ],
+      "negative": [],
+      "positive": [
+        86,
+        184
+      ]
+    },
+    "salvadorian": {
+      "all": [
+        111
+      ],
+      "negative": [],
+      "positive": [
+        111
+      ]
+    },
+    "samoa": {
+      "all": [
+        236
+      ],
+      "negative": [],
+      "positive": [
+        236
+      ]
+    },
+    "satirical": {
+      "all": [
+        159
+      ],
+      "negative": [],
+      "positive": [
+        159
+      ]
+    },
+    "savage": {
+      "all": [
+        153
+      ],
+      "negative": [],
+      "positive": [
+        153
+      ]
+    },
+    "science": {
+      "all": [
+        24,
+        79,
+        84,
+        89,
+        126,
+        176,
+        195,
+        209,
+        214
+      ],
+      "negative": [
+        176
+      ],
+      "positive": [
+        24,
+        79,
+        84,
+        89,
+        126,
+        195,
+        209,
+        214
+      ]
+    },
+    "sequel": {
+      "all": [
+        89
+      ],
+      "negative": [],
+      "positive": [
+        89
+      ]
+    },
+    "serial": {
+      "all": [
+        93
+      ],
+      "negative": [
+        93
+      ],
+      "positive": []
+    },
+    "sery": {
+      "all": [
+        40,
+        92
+      ],
+      "negative": [],
+      "positive": [
+        40,
+        92
+      ]
+    },
+    "sexuality": {
+      "all": [
+        137,
+        238
+      ],
+      "negative": [],
+      "positive": [
+        137,
+        238
+      ]
+    },
+    "shorebird": {
+      "all": [
+        212
+      ],
+      "negative": [],
+      "positive": [
+        212
+      ]
+    },
+    "short": {
+      "all": [
+        158,
+        178
+      ],
+      "negative": [],
+      "positive": [
+        158,
+        178
+      ]
+    },
+    "shot": {
+      "all": [
+        143,
+        155,
+        210,
+        214
+      ],
+      "negative": [],
+      "positive": [
+        143,
+        155,
+        210,
+        214
+      ]
+    },
+    "shrub": {
+      "all": [
+        255
+      ],
+      "negative": [],
+      "positive": [
+        255
+      ]
+    },
+    "silent": {
+      "all": [
+        85,
+        217
+      ],
+      "negative": [],
+      "positive": [
+        85,
+        217
+      ]
+    },
+    "sinaloa": {
+      "all": [
+        113
+      ],
+      "negative": [],
+      "positive": [
+        113
+      ]
+    },
+    "slasher": {
+      "all": [
+        41
+      ],
+      "negative": [],
+      "positive": [
+        41
+      ]
+    },
+    "slovenia": {
+      "all": [
+        124
+      ],
+      "negative": [],
+      "positive": [
+        124
+      ]
+    },
+    "social": {
+      "all": [
+        190
+      ],
+      "negative": [],
+      "positive": [
+        190
+      ]
+    },
+    "society": {
+      "all": [
+        78,
+        196
+      ],
+      "negative": [],
+      "positive": [
+        78,
+        196
+      ]
+    },
+    "somoa": {
+      "all": [
+        236
+      ],
+      "negative": [],
+      "positive": [
+        236
+      ]
+    },
+    "sonoran": {
+      "all": [
+        74,
+        234
+      ],
+      "negative": [
+        234
+      ],
+      "positive": [
+        74
+      ]
+    },
+    "south": {
+      "all": [
+        9,
+        81,
+        91,
+        99,
+        102,
+        117,
+        127,
+        182,
+        194,
+        210,
+        223,
+        232,
+        239,
+        253
+      ],
+      "negative": [],
+      "positive": [
+        9,
+        81,
+        91,
+        99,
+        102,
+        117,
+        127,
+        182,
+        194,
+        210,
+        223,
+        232,
+        239,
+        253
+      ]
+    },
+    "southeast": {
+      "all": [
+        43,
+        62,
+        105,
+        228,
+        233
+      ],
+      "negative": [],
+      "positive": [
+        43,
+        62,
+        105,
+        228,
+        233
+      ]
+    },
+    "southeastern": {
+      "all": [
+        108,
+        191
+      ],
+      "negative": [],
+      "positive": [
+        108,
+        191
+      ]
+    },
+    "southern": {
+      "all": [
+        35
+      ],
+      "negative": [
+        35
+      ],
+      "positive": []
+    },
+    "southwest": {
+      "all": [
+        83
+      ],
+      "negative": [],
+      "positive": [
+        83
+      ]
+    },
+    "soviet": {
+      "all": [
+        141
+      ],
+      "negative": [],
+      "positive": [
+        141
+      ]
+    },
+    "space": {
+      "all": [
+        79
+      ],
+      "negative": [],
+      "positive": [
+        79
+      ]
+    },
+    "speculative": {
+      "all": [
+        11,
+        176,
+        247
+      ],
+      "negative": [
+        11
+      ],
+      "positive": [
+        176,
+        247
+      ]
+    },
+    "specy": {
+      "all": [
+        9,
+        83,
+        189
+      ],
+      "negative": [],
+      "positive": [
+        9,
+        83,
+        189
+      ]
+    },
+    "speech": {
+      "all": [
+        53
+      ],
+      "negative": [],
+      "positive": [
+        53
+      ]
+    },
+    "sport": {
+      "all": [
+        36,
+        53
+      ],
+      "negative": [],
+      "positive": [
+        36,
+        53
+      ]
+    },
+    "stalking": {
+      "all": [
+        179
+      ],
+      "negative": [],
+      "positive": [
+        179
+      ]
+    },
+    "state": {
+      "all": [
+        7,
+        21,
+        27,
+        35,
+        129,
+        177,
+        188,
+        191
+      ],
+      "negative": [
+        35,
+        129,
+        177
+      ],
+      "positive": [
+        7,
+        21,
+        27,
+        188,
+        191
+      ]
+    },
+    "stephen": {
+      "all": [
+        172
+      ],
+      "negative": [],
+      "positive": [
+        172
+      ]
+    },
+    "sub-saharan": {
+      "all": [
+        82
+      ],
+      "negative": [
+        82
+      ],
+      "positive": []
+    },
+    "sudan": {
+      "all": [
+        104
+      ],
+      "negative": [],
+      "positive": [
+        104
+      ]
+    },
+    "superhero": {
+      "all": [
+        178
+      ],
+      "negative": [],
+      "positive": [
+        178
+      ]
+    },
+    "supernatural": {
+      "all": [
+        41,
+        63,
+        208
+      ],
+      "negative": [],
+      "positive": [
+        41,
+        63,
+        208
+      ]
+    },
+    "suriname": {
+      "all": [
+        133
+      ],
+      "negative": [],
+      "positive": [
+        133
+      ]
+    },
+    "survival": {
+      "all": [
+        115
+      ],
+      "negative": [],
+      "positive": [
+        115
+      ]
+    },
+    "switzerland": {
+      "all": [
+        195
+      ],
+      "negative": [],
+      "positive": [
+        195
+      ]
+    },
+    "tabasco": {
+      "all": [
+        231
+      ],
+      "negative": [],
+      "positive": [
+        231
+      ]
+    },
+    "tamaulipa": {
+      "all": [
+        121
+      ],
+      "negative": [],
+      "positive": [
+        121
+      ]
+    },
+    "tasmania": {
+      "all": [
+        150
+      ],
+      "negative": [],
+      "positive": [
+        150
+      ]
+    },
+    "technology": {
+      "all": [
+        25
+      ],
+      "negative": [],
+      "positive": [
+        25
+      ]
+    },
+    "teen": {
+      "all": [
+        93,
+        155,
+        161,
+        221
+      ],
+      "negative": [],
+      "positive": [
+        93,
+        155,
+        161,
+        221
+      ]
+    },
+    "television": {
+      "all": [
+        92
+      ],
+      "negative": [],
+      "positive": [
+        92
+      ]
+    },
+    "tetrapod": {
+      "all": [
+        223
+      ],
+      "negative": [],
+      "positive": [
+        223
+      ]
+    },
+    "textbook": {
+      "all": [
+        96,
+        118
+      ],
+      "negative": [],
+      "positive": [
+        96,
+        118
+      ]
+    },
+    "thriller": {
+      "all": [
+        3,
+        32,
+        169,
+        195,
+        224,
+        241
+      ],
+      "negative": [],
+      "positive": [
+        3,
+        32,
+        169,
+        195,
+        224,
+        241
+      ]
+    },
+    "tibet": {
+      "all": [
+        72
+      ],
+      "negative": [],
+      "positive": [
+        72
+      ]
+    },
+    "toothed": {
+      "all": [
+        252
+      ],
+      "negative": [],
+      "positive": [
+        252
+      ]
+    },
+    "traditional": {
+      "all": [
+        234,
+        255
+      ],
+      "negative": [],
+      "positive": [
+        234,
+        255
+      ]
+    },
+    "tree": {
+      "all": [
+        59,
+        80,
+        86,
+        88,
+        90,
+        108,
+        140,
+        145,
+        147,
+        153,
+        177,
+        184,
+        185,
+        188,
+        191,
+        197,
+        231,
+        244
+      ],
+      "negative": [
+        177
+      ],
+      "positive": [
+        59,
+        80,
+        86,
+        88,
+        90,
+        108,
+        140,
+        145,
+        147,
+        153,
+        177,
+        184,
+        185,
+        188,
+        191,
+        197,
+        231,
+        244
+      ]
+    },
+    "trilogy": {
+      "all": [
+        209
+      ],
+      "negative": [],
+      "positive": [
+        209
+      ]
+    },
+    "tropical": {
+      "all": [
+        162
+      ],
+      "negative": [],
+      "positive": [
+        162
+      ]
+    },
+    "turkey": {
+      "all": [
+        57
+      ],
+      "negative": [],
+      "positive": [
+        57
+      ]
+    },
+    "turtle": {
+      "all": [
+        200
+      ],
+      "negative": [],
+      "positive": [
+        200
+      ]
+    },
+    "ulysse": {
+      "all": [
+        135
+      ],
+      "negative": [],
+      "positive": [
+        135
+      ]
+    },
+    "ungulate": {
+      "all": [
+        154
+      ],
+      "negative": [],
+      "positive": [
+        154
+      ]
+    },
+    "united": {
+      "all": [
+        7,
+        21,
+        27,
+        35,
+        129,
+        177,
+        188,
+        191,
+        237
+      ],
+      "negative": [
+        35,
+        129,
+        177
+      ],
+      "positive": [
+        7,
+        21,
+        27,
+        188,
+        191,
+        237
+      ]
+    },
+    "universe": {
+      "all": [
+        115
+      ],
+      "negative": [],
+      "positive": [
+        115
+      ]
+    },
+    "urban": {
+      "all": [
+        115
+      ],
+      "negative": [],
+      "positive": [
+        115
+      ]
+    },
+    "used": {
+      "all": [
+        234,
+        255
+      ],
+      "negative": [],
+      "positive": [
+        234,
+        255
+      ]
+    },
+    "venezuela": {
+      "all": [
+        182
+      ],
+      "negative": [],
+      "positive": [
+        182
+      ]
+    },
+    "vertebrate": {
+      "all": [
+        82
+      ],
+      "negative": [],
+      "positive": [
+        82
+      ]
+    },
+    "victoria": {
+      "all": [
+        91
+      ],
+      "negative": [],
+      "positive": [
+        91
+      ]
+    },
+    "vietnam": {
+      "all": [
+        127,
+        130
+      ],
+      "negative": [],
+      "positive": [
+        127,
+        130
+      ]
+    },
+    "virgin": {
+      "all": [
+        58
+      ],
+      "negative": [],
+      "positive": [
+        58
+      ]
+    },
+    "visitation": {
+      "all": [
+        249
+      ],
+      "negative": [],
+      "positive": [
+        249
+      ]
+    },
+    "war": {
+      "all": [
+        55,
+        71,
+        89,
+        107,
+        249,
+        254
+      ],
+      "negative": [
+        55,
+        249
+      ],
+      "positive": [
+        71,
+        89,
+        107,
+        254
+      ]
+    },
+    "washington": {
+      "all": [
+        7
+      ],
+      "negative": [],
+      "positive": [
+        7
+      ]
+    },
+    "wedekind": {
+      "all": [
+        106
+      ],
+      "negative": [],
+      "positive": [
+        106
+      ]
+    },
+    "west": {
+      "all": [
+        75
+      ],
+      "negative": [
+        75
+      ],
+      "positive": []
+    },
+    "western": {
+      "all": [
+        28,
+        65,
+        97,
+        114,
+        142,
+        153,
+        177,
+        239,
+        244
+      ],
+      "negative": [
+        177
+      ],
+      "positive": [
+        28,
+        65,
+        97,
+        114,
+        142,
+        153,
+        177,
+        239,
+        244
+      ]
+    },
+    "whale": {
+      "all": [
+        252
+      ],
+      "negative": [],
+      "positive": [
+        252
+      ]
+    },
+    "windward": {
+      "all": [
+        88,
+        197
+      ],
+      "negative": [],
+      "positive": [
+        88,
+        197
+      ]
+    },
+    "without": {
+      "all": [
+        53
+      ],
+      "negative": [],
+      "positive": [
+        53
+      ]
+    },
+    "work": {
+      "all": [
+        5,
+        106,
+        141,
+        172,
+        214
+      ],
+      "negative": [],
+      "positive": [
+        5,
+        106,
+        141,
+        172,
+        214
+      ]
+    },
+    "yen": {
+      "all": [
+        211
+      ],
+      "negative": [],
+      "positive": [
+        211
+      ]
+    },
+    "yugoslavia": {
+      "all": [
+        226
+      ],
+      "negative": [
+        226
+      ],
+      "positive": []
+    },
+    "yunnan": {
+      "all": [
+        127
+      ],
+      "negative": [
+        127
+      ],
+      "positive": []
+    }
+  },
+  "schema_version": "ic006-saved-answer-workload-v1"
+}

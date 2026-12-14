@@ -1,0 +1,44 @@
+{
+ "proof": "ingest -> query -> diff through the actual UI data path: TWO separate positive lists (one criterion each) plus a distinct exclusions list, user-labeled workspace keys",
+ "executed": "2026-12-13T14:44Z against exact r18 engine package boot 8051",
+ "release": "r18",
+ "workspace_label": "weekend-spots",
+ "inputs": {
+  "list_a_v1": "Cafe Luna | open-late\nPho Binh | open-late\nSushi Go | open-early",
+  "list_b": "Cafe Luna | budget-low\nPho Binh | budget-low\nNew Place | budget-low\nA | budget-high",
+  "exclusions": "Sushi Go | ruled-out",
+  "list_a_v2_edit": "Cafe Luna | open-late\nNew Place | open-late\nSushi Go | open-early",
+  "scenario": "list B already contains New Place (budget-low); the single v2 edit of list A adds New Place (open-late) and removes Pho Binh \u2014 one list edited, exactly the daily-use flow",
+  "path_note": "three separate ingest calls with distinct input_ids, exactly as the UI composes them \u2014 not one combined pipe source"
+ },
+ "base": {
+  "status": "ok",
+  "matches": [
+   "item:sb-weekend-spots-cafe-luna-f1dcabba",
+   "item:sb-weekend-spots-pho-binh-573aa045"
+  ],
+  "note": "exactly the items satisfying open-late AND budget-low AND not ruled-out; exclusion edge participates in the same unified evaluation; New Place correctly absent in v1 (not yet open-late), Sushi Go correctly absent (ruled out)"
+ },
+ "diff_after_list_update": {
+  "change_summary": "1 entered, 1 left, 1 retained.",
+  "added_count": 1,
+  "lost_count": 1,
+  "retained_count": 1,
+  "complete": true,
+  "retained_proof_status": "changed",
+  "why_exact": "Pho Binh dropped because editing list A withdrew its open-late row; New Place entered because it now satisfies both positive criteria; Cafe Luna is retained \u2014 and its proof_status is honestly CHANGED, not unchanged: the v2 re-extraction re-derives its supporting rows under a new source version, so the proof identity (source_version-bearing fingerprint) differs even though answer membership is stable. membership retention and proof identity are distinct facts and the diff reports them distinctly."
+ },
+ "key_facts": [
+  "user workspace label is IN the entity keys: attribute:sb-weekend-spots-attr-open-late-e0567c46",
+  "attribute ids hash-suffix any lossy transformation: collision-safe by construction",
+  "diff computed over full match sets with negative_hits classification, not display slices",
+  "update semantics: withdraw old source rows + add new facts as overlay, never mutation of stored truth",
+  "diff completeness propagates from both sides coverage.complete",
+  "retained entities report proof_status changed when re-extracted source rows carry new versions \u2014 exact retained-change verification, never a blanket unchanged claim"
+ ],
+ "disclosed_bounds": [
+  "pipe-shaped criteria rows are accepted at any length; prose under 20 characters rejects text_too_short",
+  "exclusion of criteria is withdrawal-based; negative-only scratch facts are outside the current fact model"
+ ],
+ "verdict": "PASS"
+}

@@ -1,0 +1,112 @@
+{
+  "custody_archive_sha256": "28cc40e160fe08bbf328bb6c87b63fb57c10587febbbe22a8b95ca91b212cc5e",
+  "files": {
+    "ACQUISITION.md": {
+      "bytes": 1741,
+      "sha256": "a155c614f00cb956b5e652c26bedd0f0c9fb0ae085e69f3a393dfc2ef34b7053"
+    },
+    "PREDECLARATION-untouched-cohort.md": {
+      "bytes": 30375,
+      "sha256": "7ea38d85d1e52b87af0a83c61a22e0337a6a7a3b18ba6ec0db53b9761dae185c"
+    },
+    "README.md": {
+      "bytes": 4062,
+      "sha256": "5ca55a9290edf12c3f61826fbd675e33ddf065b0429bbcc40947c37b8cab5ecc"
+    },
+    "data/answer-subset-150.ids.txt": {
+      "bytes": 3519,
+      "sha256": "6b118c6e9c59c22537c83eee7eb946c9abe3b4b394bd2bad5e9b6bc87c966996"
+    },
+    "export_frozen_compact.py": {
+      "bytes": 5084,
+      "sha256": "73dde32cc3d4bad22d834bd100e4c73eb0711644f30e2512965f9a32a1418851"
+    },
+    "freeze_manifest.py": {
+      "bytes": 2000,
+      "sha256": "618d9ed44a5249f2b1b6df6e576e66e13115f3c558d9171676a37a8cdfdd2192"
+    },
+    "frozen/corpus_content_ids.txt": {
+      "bytes": 1371500,
+      "sha256": "1b76ac8383cc79488989745aba3e05d37109b07a921242b59ab60eaf847e7f91"
+    },
+    "frozen/frozen-export-manifest.json": {
+      "bytes": 1903,
+      "sha256": "d358d38c7e932b367c719a3d85b6d90c834170d2a92a75e2424c48ad6fb60476"
+    },
+    "frozen/musique-qrels.acab57dffe7cba6ef4e1c119dbe4073f64d6e1c917c49ff546de40894de6cb80.npz": {
+      "bytes": 12097,
+      "sha256": "acab57dffe7cba6ef4e1c119dbe4073f64d6e1c917c49ff546de40894de6cb80"
+    },
+    "frozen/musique-question-contexts.b1f1f6185362569a66fa4bf01cf9d22db63168a393c199c00b697febbd5baf80.npz": {
+      "bytes": 89002,
+      "sha256": "b1f1f6185362569a66fa4bf01cf9d22db63168a393c199c00b697febbd5baf80"
+    },
+    "frozen/musique-rankings-top100.473a04ddf88d1ec82053db24af3433da5cc33d6d966d81a0845642011200a27f.npz": {
+      "bytes": 13932019,
+      "sha256": "473a04ddf88d1ec82053db24af3433da5cc33d6d966d81a0845642011200a27f"
+    },
+    "frozen/query_ids.json": {
+      "bytes": 61764,
+      "sha256": "233438ecb6e9008733ba0f8b24f23b6009faa1ced8f96463eea5216ae79c6584"
+    },
+    "musique_common.py": {
+      "bytes": 10443,
+      "sha256": "23f60fd0fedcf3f7b579e23d5d0ea419b2f23b5367381d69fd23fc9430ff315a"
+    },
+    "reader_blocked_status.py": {
+      "bytes": 1306,
+      "sha256": "8ba619725810aa104ad4e7d5b70590c01ca88dcb3cbcc2aa0cbd6d38e1bffc1b"
+    },
+    "results/MUSIQUE-UNTOUCHED-RETRIEVAL-REPORT.md": {
+      "bytes": 12145,
+      "sha256": "ea3ffea586dac3240592f61406b205d0e4c9fb0b84c8698d7b90db74152e4b34"
+    },
+    "results/input-validation-full.json": {
+      "bytes": 1239,
+      "sha256": "97919296da9fae21ac30c59b9b68c9ce94bc941f8c06007b59cb1b3d9e3a9288"
+    },
+    "results/postretrieval-code-audit.json": {
+      "bytes": 2192,
+      "sha256": "17048c6dd7c3e2b912397e95953d6f8b860ad27351d3763801fe82d601b1da71"
+    },
+    "results/preexecution-freeze.json": {
+      "bytes": 2890,
+      "sha256": "1e7097850f5457af87edcf4b5e8f65f417e06323c0aefef45dd0052d9ddb8ad1"
+    },
+    "results/retrieval-metrics.json": {
+      "bytes": 11678,
+      "sha256": "c5feea68b93ef79e8958bb6e7593f3001705ef6d36faa7ebe2daf2f39880868c"
+    },
+    "results/retrieval-metrics.perquery.jsonl": {
+      "bytes": 4345830,
+      "sha256": "48550e2fe3d9bcd9a979f63b56e3218367783fd388dffeccb1142722813ff3c9"
+    },
+    "run_retrieval.py": {
+      "bytes": 19734,
+      "sha256": "3defb22d0cb9b2928a3eafa712f7176df6506c2730637d7c6dc8ac598a665786"
+    },
+    "score_retrieval.py": {
+      "bytes": 8183,
+      "sha256": "e68c933f313ecf40d0bca7a93d280de1e1bca56d771cc61c2da53716c51bfee0"
+    },
+    "smoke_transfer.py": {
+      "bytes": 1430,
+      "sha256": "07af28def01f669d7b50c810dcc47f86b55fe82bf312ddca080fc215ef52b710"
+    },
+    "validate_inputs.py": {
+      "bytes": 1369,
+      "sha256": "341021f70cdc67292b8ff183f8c16aa6e53b9578702baedf4051507b6c5ef133"
+    },
+    "verify_frozen.py": {
+      "bytes": 9668,
+      "sha256": "6f611c25677a28cdc2cb2407e9722ba4d1be6a9efb021b0f61793e7168438815"
+    }
+  },
+  "full_regeneration": "see README; requires public inputs/network and writes multi-GB artifacts",
+  "generated_utc": "2026-12-13T16:42:34Z",
+  "headline": "No broad graph win; graph slightly but significantly underperforms primary normsum hybrid. Small graph-specific positive retained.",
+  "lightweight_verify": "make -f benchmark/Makefile musique-verify-frozen",
+  "reader_lane": "blocked machine-readable status; no answer accuracy claimed",
+  "schema_version": "musique-repo-manifest-v1",
+  "test_access": "none"
+}

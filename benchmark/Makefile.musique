@@ -1,0 +1,39 @@
+# MuSiQue untouched-cohort frozen retrieval evaluation. Validation/dev only; test stays sealed.
+REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+PYTHON ?= $(shell if [ -x "$(REPO_ROOT)/benchmark/.venv/bin/python" ]; then echo "$(REPO_ROOT)/benchmark/.venv/bin/python"; else echo python3; fi)
+MUSIQUE_DIR := $(REPO_ROOT)/benchmark/musique
+MUSIQUE_INPUT_DIR ?= $(REPO_ROOT)/benchmark/musique-inputs  # populated per benchmark/musique/ACQUISITION.md
+MUSIQUE_OFFICIAL ?= $(MUSIQUE_INPUT_DIR)/musique_ans_v1.0_dev.jsonl  # official dev download per ACQUISITION.md
+MUSIQUE_QUERIES ?= $(MUSIQUE_INPUT_DIR)/musique-dev-inference-queries.jsonl
+MUSIQUE_OUT ?= $(REPO_ROOT)/benchmark/benchmark-out/musique-untouched-v1
+HOTPOTQA_PILOT_DIR ?= $(REPO_ROOT)/benchmark/hotpotqa
+
+.PHONY: musique-validate musique-smoke musique-freeze musique-retrieval musique-score eval
+
+musique-validate:
+	$(PYTHON) "$(MUSIQUE_DIR)/validate_inputs.py" \
+	  --input-dir "$(MUSIQUE_INPUT_DIR)" --official-jsonl "$(MUSIQUE_OFFICIAL)" \
+	  --out "$(MUSIQUE_OUT)/input-validation-full.json" --queries-out "$(MUSIQUE_QUERIES)"
+
+musique-smoke:
+	HOTPOTQA_PILOT_DIR="$(HOTPOTQA_PILOT_DIR)" $(PYTHON) "$(MUSIQUE_DIR)/smoke_transfer.py"
+
+musique-freeze: musique-validate musique-smoke
+	$(PYTHON) "$(MUSIQUE_DIR)/freeze_manifest.py" \
+	  --repo-root "$(REPO_ROOT)" --input-dir "$(MUSIQUE_INPUT_DIR)" \
+	  --official-jsonl "$(MUSIQUE_OFFICIAL)" --queries-jsonl "$(MUSIQUE_QUERIES)" \
+	  --out "$(MUSIQUE_OUT)/preexecution-freeze.json"
+
+musique-retrieval: musique-freeze
+	$(PYTHON) "$(MUSIQUE_DIR)/run_retrieval.py" \
+	  --input-dir "$(MUSIQUE_INPUT_DIR)" --queries-jsonl "$(MUSIQUE_QUERIES)" \
+	  --outdir "$(MUSIQUE_OUT)/run"
+
+musique-score:
+	$(PYTHON) "$(MUSIQUE_DIR)/score_retrieval.py" \
+	  --run-dir "$(MUSIQUE_OUT)/run" --input-dir "$(MUSIQUE_INPUT_DIR)" \
+	  --official-jsonl "$(MUSIQUE_OFFICIAL)" --out "$(MUSIQUE_OUT)/retrieval-metrics.json"
+
+# Current adjudicated eval scope: retrieval only. No reader or live LLM calls.
+eval: musique-retrieval musique-score
+	@echo "MuSiQue frozen retrieval eval complete; see $(MUSIQUE_OUT)/retrieval-metrics.json"

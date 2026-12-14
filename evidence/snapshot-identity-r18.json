@@ -1,0 +1,6 @@
+{
+ "manifest_sha256": "863e98851daad42463904018ef3d5cba5e9066b4c9be9323ad48da8fc82c6ba5",
+ "files": 500,
+ "bytes": 52072640,
+ "construction": "sorted relpath, update(relpath utf8 + NUL + bytes + NUL)"
+}

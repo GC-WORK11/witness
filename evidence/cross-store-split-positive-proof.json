@@ -1,0 +1,14 @@
+{
+ "test": "split positive conjunction: fincher-directed (catalog-only evidence) AND uhls-wrote (scratch-only evidence) on the same item film:fight-club",
+ "construction": "scratch corroboration written through the production SelfGraph insert.text path (identical to ingest-unseen) with source user-pasted-uhls-fc, honestly labeled",
+ "result": {
+  "status": "ok", "fight_club_present": true,
+  "directed_sources": ["20thcenturystudios-fight-club", "catalog-quest-3580"],
+  "wrote_sources": ["user-pasted-uhls-fc"],
+  "cross_store": {"scratch_facts_harvested": 1, "scratch_participated": true, "semantics": "unified-evidence single evaluation"},
+  "true_split_positive": true
+ },
+ "failure_propagation": "with a malformed residue row in scratch, the same query returned complete=false with unverified_conditions naming the scratch scan failure and cross_store.scratch_error — never a silently complete catalog-only answer",
+ "negative_scratch_note": "exclusion in this engine is withdrawal-based and proven separately; scratch-resident negative facts are outside the current fact model — disclosed, not fabricated",
+ "verdict": "PASS"
+}

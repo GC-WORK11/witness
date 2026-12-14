@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "witness-graph-sdk"
+version = "0.1.0"
+description = "Graph retrieval and incremental answer repair SDK over SelfGraph/HydraDB"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "selfgraph>=0.3.0",
+    "pydantic>=2",
+    "neo4j>=5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "build"]
+
+[tool.setuptools.packages.find]
+include = ["witness*"]
+
+[tool.setuptools.package-data]
+witness = ["libwitness_native.so"]

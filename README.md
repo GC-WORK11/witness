@@ -1,0 +1,79 @@
+# Witness
+
+**Graph retrieval and incremental answer repair.** Witness ingests your sources into a versioned knowledge graph with exact provenance — every fact carries its quote, character offsets, and source version. When one fact is corrected or retracted, Witness computes exactly which saved answers become wrong, which survive and why, which new answers surface — and undo restores everything byte-identically.
+
+Vector retrieval finds text that looks relevant. It cannot tell you which answers depended on a fact that stopped being true.
+
+## Install
+
+```bash
+# CRITICAL: never `pip install witness-sdk` — that PyPI name belongs to an unrelated
+# third-party telemetry package. The distribution is witness-graph-sdk, installed
+# from the local wheel or checkout only:
+pip install ./witness-sdk  # local checkout (distribution: witness-graph-sdk)
+```
+
+Requires a running [HydraDB](https://github.com/hydra-db/hydradb) (or compatible bolt endpoint) and [SelfGraph](https://github.com/hydra-db/selfgraph) 0.3+. No vector index required. No fixed catalog — start from an empty namespace with your own schema.
+
+## Cache contract
+
+`impact` caches per-collection baselines for speed. Freshness is exact only for mutations mediated
+by the same client instance: cross-instance writes are not detectable through the store (no atomic
+cross-instance revision exists in the HydraDB dialect). Shared-writer deployments must construct
+`WitnessClient(..., baseline_cache=False)`. The oracle validation (on by default) verifies that the
+selective rerun set is rerun-all-equivalent — it compares each collection's before/after diff against
+the selective prediction and reports any mismatch. It does not detect cross-instance staleness of a
+cached baseline, because the same cached baseline feeds both sides of that comparison; disabling the
+cache is the only correct mode for shared-writer deployments.
+
+## 60-second quickstart
+
+```bash
+export WITNESS_TOKEN_FILE=/path/to/auth-token
+python -m witness.quickstart
+```
+
+Ingests three sentences through a toy domain adapter, runs a typed query with an exclusion, corrects one fact, shows the unseen winner that surfaces in the affected saved query, and undoes it — printing and asserting before/after/undo at each step. See [witness-sdk/docs/quickstart.md](witness-sdk/docs/quickstart.md) for the full contract.
+
+## What the SDK gives you
+
+- `ingest_text` / `ingest_extraction` / `ingest_record` — stream or batch with provenance; deterministic ids; idempotent upserts (re-ingesting identical input creates no duplicate edges)
+- `execute` — typed conjunctive/disjunctive queries with exact proof paths: assertion ids, quotes, character offsets, source versions
+- `impact` — correct or retract any assertion/evidence/source and compute affected saved queries: lost answers, **unseen winners** (answers that newly qualify, e.g. when an exclusion loses support), surviving alternatives, proof-only changes — validated against an independent full-rerun oracle, never false-clean
+- undo — inverse overlay restores the baseline exactly
+- a C++20 native engine (versioned C ABI) with three wired entry points inside real requests: `wn_intersect` (positive-constraint posting intersections in `execute`), `wn_select_affected` (dependency-based affected-query selection in `impact`), `wn_support_delta` (entity-level added/lost deltas in difference computation). Exclusion handling is Python-side; no native call is implied beyond these three. Disable with `WITNESS_NATIVE=0`; a missing or ABI-mismatched library raises rather than silently substituting
+
+Domain extraction is pluggable (`witness.extraction.TypedExtractor`); film-credit and clinical-trial adapters ship in `witness.adapters` as reference implementations.
+
+## Reference applications
+
+- **Recut** — film-credit editor: dispute a credit, see which collections go wrong and why, undo
+- **First Call** — clinical-trial prerequisites: paste a registry link, get exact-support eligibility facts
+
+## Benchmark reproduction
+
+Reproduce the published numbers below (requires Python 3.11+ and the `zstd` CLI):
+
+```bash
+# one-time setup: creates benchmark/.venv with the pinned dependency tree (needs network):
+make -f benchmark/Makefile.hotpotqa-reproduce setup-python
+# then, with no network or GPU required:
+make eval
+```
+
+`make eval` validates frozen-ranking custody byte-exactly and recomputes the published metrics from the frozen per-query payloads for both benchmarks — dense-only, hybrid graph-off, and graph-on arms are all scored, with paired bootstrap intervals and per-query win/loss/tie counts (unclustered raw-count semantics, labeled in the output). The reader/answer lane emits machine-readable blocked status rather than a fabricated accuracy number. Full regeneration from raw public inputs (network + CPU, multi-GB) is documented in `benchmark/`.
+
+Results as observed, published without framing. All numbers are nDCG@10 in percent on the same scale.
+
+**How each number was produced — read this before the table.** HotpotQA's scored generation pipeline is standalone Python operating on frozen local ranking artifacts: the graph intervention was computed by deterministic re-scoring code, not by querying a live database. Separately, a real HydraDB/SelfGraph bounded-prefix replay — `benchmark/hotpotqa/hydra_alpha075d1k_replay.py` — re-executed the intervention through actual HydraDB reads over local text and reproduced the frozen rankings exactly (5,447/5,447 byte-identical, zero mismatches; proof, exact two-run lineage, and artifact hashes in [`evidence/hydra-replay/INDEX.md`](evidence/hydra-replay/INDEX.md) (the α=.75 depth1000 hybrid+graph receipt — distinct from the dense+graph experiment in [`evidence/hydra-scale-full-report.md`](evidence/hydra-scale-full-report.md))). The installed-SDK incremental repair path is a different test again: it exercises the shipped wheel end-to-end against live HydraDB (see the package harness). MuSiQue's generation backend is the same standalone-Python scored-generation pattern over its frozen rankings, with the same frozen-input custody discipline.
+
+| benchmark cohort | graph-armed nDCG@10 (%) | strongest hybrid (%) | dense-only (%) | verdict |
+|---|---|---|---|---|
+| MuSiQue-Ans dev (2,417, untouched, post-freeze selection) | 59.75 | 59.90 | 55.23 | **no broad graph win** — small significant gain only over matched slot controls |
+| HotpotQA dev (5,447, selection-contaminated) | 75.78 | 75.07 | 72.33 | large positive, but dev informed design iteration — mechanism demonstration, not clean generalization |
+
+[`benchmark/`](benchmark/) contains the deterministic harnesses: pinned public inputs, strict scoring, freeze audit, predeclarations, failure ledgers, and the full reports including the negative results that are part of the honest record. Test splits remain sealed.
+
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

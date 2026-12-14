@@ -1,0 +1,13 @@
+Witness — graph retrieval and incremental answer repair SDK
+Copyright 2026 Govinda Chauhan and contributors
+
+This product includes software developed for the HydraDB hackathon ("Prove It", December 2026).
+
+Built on:
+- SelfGraph (https://github.com/hydra-db/selfgraph) — Apache-2.0
+- HydraDB (https://github.com/hydra-db/hydradb) — see upstream license
+
+Raw benchmark inputs (not redistributed; fetched by pinned instructions in benchmark/; derived frozen verification evidence is vendored where documented):
+- BEIR HotpotQA — see benchmark/hotpotqa/FETCH_INPUTS.md for source and license
+- QUEST — see benchmark/quest/README.md
+- TREC Clinical Trials 2022 — NIST usage agreement applies

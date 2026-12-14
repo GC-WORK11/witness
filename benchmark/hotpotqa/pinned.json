@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "corpus_rows": 5233329,
+    "positive_qrels_per_query": 2,
+    "qrels_positive_pairs": {
+      "dev": 10894,
+      "test": 14810,
+      "train": 170000
+    },
+    "queries": {
+      "dev": 5447,
+      "test": 7405,
+      "train": 85000
+    }
+  },
+  "dataset": {
+    "config": "hotpotqa",
+    "license_note": "verify dataset/license terms before redistribution; this harness fetches public inputs and does not redistribute corpus text or embeddings",
+    "name": "CohereLabs/beir-embed-english-v3",
+    "revision": "f018922a46a51388348a307ec2fef28019a33026"
+  },
+  "derived_cache_sha256": {
+    "corpus_embeddings_float32_npy": "48bc10948031ee1a41cfb88cabbd2d6863e5254d69370f3da9eae91f890065e4",
+    "corpus_id_map_jsonl": "672578c9a0436844c2de9ff04008a91f2cdd27d426981632aa33dc4039d020dd"
+  },
+  "frozen_output_sha256": {
+    "anserini_train_bm25": "cedd8cc5c9988969279edb535535920c76bb079a202138aa5e2bce06630593e3",
+    "dense_dev_top100": "f465c445b7ced1d09c9355ebd2441fdbd9ec58f4a24c47108bf2755631d508d6",
+    "dense_train_top100": "7265637e359d3266680ac43d33b3e402c8da9250ed523d3ecf061f0bc0bd8200",
+    "fusion_dev_top100": "329981d5a516613c79affc666cf02e111426a97db269e1c6471a649a280b9a95",
+    "fusion_train_top100": "6ec76873840983a7e7a48e9943ea2536324d296e1d14e2191828defa29714672"
+  },
+  "input_sha256": {
+    "corpus/0000.parquet": "6462fc6e8349973a744bfd55e297d4f9f7008810cb0f9de918c6360893d624f7",
+    "corpus/0001.parquet": "177e1ddf749554d9bed2b684fa4a4c224f2af574a5af0ec573eea72a10afa0bd",
+    "corpus/0002.parquet": "fa91f45cd0658187b820605b027961db9943d84b709c4ff42233e73b3cda224d",
+    "corpus/0003.parquet": "93004a92651cd257ff61b8f44be2517c2b0277fb5fb32656ea8dc6acfc7a18fc",
+    "corpus/0004.parquet": "4487d87e34fb28f450dd41d6f359fb55afd392d1d4a5c252ab49263d74d9f9b1",
+    "corpus/0005.parquet": "48d3181044f29bf4ffecd519851de14f0b3ce60e7c67db5b50889b3747d510f4",
+    "qrels/dev.parquet": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439",
+    "qrels/train.parquet": "7f1a975882326fd1fc5cc1c997560b2e745b0e816653976ab48829642d3e5a9b",
+    "queries/dev.parquet": "3bf94e909f9c2d069e422dcba5d34d03a2c8d99530aa0cbfb81c1029cf2cb1b4",
+    "queries/train.parquet": "00ee23b7ded32894a385ee61b6f113a49d1c9ce55ab5540185d1985304542240"
+  },
+  "no_test_policy": "test parquet/qrels are intentionally absent from acquisition defaults and forbidden by the reproduction entry points",
+  "schema_version": "ic006-hotpotqa-benchmark-pins-v1",
+  "split_policy": "dev reproduction only; train optional for non-test diagnostics; test inputs are never fetched, opened, retrieved, or scored by this harness"
+}

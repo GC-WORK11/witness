@@ -1,0 +1,20 @@
+{
+  "probe": "legacy-v3-migration",
+  "generated_at": "2026-12-13T17:46:59Z",
+  "checks": {
+    "migration_copies_v3_to_v4": {
+      "pass": true,
+      "v4_present": true
+    },
+    "accept_backs_up_migrated_baseline": {
+      "pass": true,
+      "backup_present": true
+    },
+    "undo_accept_restores_migrated_bytexact": {
+      "pass": true,
+      "restored_rawA": "Nightowl Books"
+    },
+    "zero_js_errors": true
+  },
+  "summary": "4/4 migration checks pass"
+}

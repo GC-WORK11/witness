@@ -1,0 +1,14 @@
+{
+  "name": "Prove It : the HydraDB Hackathon",
+  "description": "Prove It, the HydraDB Hackathon: build on SelfGraph, pick an industry, beat vector RAG on a public benchmark.",
+  "startDate": "2026-12-13T09:00:00.000+05:30",
+  "endDate": "2026-12-15T09:00:00.000+05:30",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "url": "https://luma.com/hlswhrnt"
+}
+start_at ['"2026-12-13T03:30:00.000Z"', '"2026-12-13T03:30:00.000Z"', 'null']
+end_at ['"2026-12-15T03:30:00.000Z"', 'null']
+timezone ['"Asia/Kolkata"', 'null', '"Asia/Kolkata"', '"Asia/Kolkata"', '"Asia/Kolkata"']
+location_type ['"discord"']
+name ['"Prove It : the HydraDB Hackathon"', '"Online Event"', '"Arinjay Wyawhare"', '"Arinjay Wyawhare"', '"General Admission"']

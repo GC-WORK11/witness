@@ -1,0 +1,17 @@
+{
+ "deployment_meta": {
+  "deployment": "vercel-serverless-sidecar",
+  "cold_start_ms": 408,
+  "bolt_port": 56182,
+  "fc_store": "dedicated-read-write-scratch"
+ },
+ "graph_node_readyz": "",
+ "graph_node_version_error": "HTTP Error 404: Not Found",
+ "bundled_graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+ "graph_node_identity": "v0.5.0 commit 58390740c6d7f0b2f572b5c0c0170ef59da4a3c5 (build receipt evidence/gpu-replication-receipts.md)",
+ "snapshot_store_bytes": 70968943,
+ "namespaces": {
+  "catalog": "witness-demo-v7 (read-only snapshot)",
+  "firstcall": "dedicated read-write scratch (fresh per cold start)"
+ }
+}

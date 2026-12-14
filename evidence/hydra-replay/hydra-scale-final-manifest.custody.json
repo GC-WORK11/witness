@@ -1,0 +1,8 @@
+{
+ "artifact": "hydra-scale-final-manifest (dense+graph full-dev replay)",
+ "raw_sha256": "f775abb66313528da92cf68dd82af0585c3322cc0693e5867877685192d2b3c6",
+ "public_derivative_sha256": "9d735193b5a820ab71b6df49002d7e38a20b98077f6aa595cc5ac6a44fc2a7dc",
+ "transformation": "absolute machine paths replaced with <measurement-workspace> placeholders; no other fields altered",
+ "note": "raw bytes retained in measurement custody, not published, because they embed private machine paths",
+ "fields_rewritten": 20
+}

@@ -1,0 +1,26 @@
+{
+  "documents_member": "tmp/documents.jsonl",
+  "inputs": [
+    {
+      "name": "documents.zip",
+      "path": "/home/ubuntu/repos/witness/data/quest/documents.zip",
+      "reused": true,
+      "sha256": "e9f14fdf9398a0270468c0b8761c0a56a05ccde639c685c2c39e2a3e5ffb910f"
+    },
+    {
+      "name": "train.jsonl",
+      "path": "/home/ubuntu/repos/witness/data/quest/train.jsonl",
+      "reused": false,
+      "sha256": "45143cc66b378426eef60f7f22765f4d21c10cd9ccd13f6adac6447f06fdbdca"
+    },
+    {
+      "name": "val.jsonl",
+      "path": "/home/ubuntu/repos/witness/data/quest/val.jsonl",
+      "reused": false,
+      "sha256": "7d23798af2d85460941743b1c4ab35a2edeafa7bb3e92479398e8d5f88a44da1"
+    }
+  ],
+  "schema_version": "quest-public-input-pins-v1",
+  "test_downloaded": false,
+  "test_policy": "sealed; not fetched by this target"
+}

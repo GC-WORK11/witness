@@ -1,0 +1,5 @@
+topics_root topics topics 50
+root_text_start 
+first_topic_keys topic {'number': '1'}  A 19-year-old male came to clinic with some sexual concern.  He recently engaged in a relationship and is worried about the satisfaction of
+qrel_rows 35394 grades Counter({'0': 28419, '2': 3939, '1': 3036})
+topics_in_qrels 50

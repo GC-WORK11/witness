@@ -1,0 +1,206 @@
+{
+  "inserts": {
+    "seed-a": {
+      "entities": 2,
+      "relations": 1,
+      "warnings": [],
+      "tiers": {
+        "extraction": "custom",
+        "resolution": "default",
+        "contradiction": "warn"
+      },
+      "source_version": "sv:96c79d9c7080c39ac127cef3"
+    },
+    "seed-b": {
+      "entities": 2,
+      "relations": 1,
+      "warnings": [],
+      "tiers": {
+        "extraction": "custom",
+        "resolution": "default",
+        "contradiction": "warn"
+      },
+      "source_version": "sv:13b836c529ce9d9991154a8c"
+    },
+    "candidate-c1": {
+      "entities": 3,
+      "relations": 3,
+      "warnings": [],
+      "tiers": {
+        "extraction": "custom",
+        "resolution": "default",
+        "contradiction": "warn"
+      },
+      "source_version": "sv:8e0090feb9a1b149cc74b23e"
+    },
+    "candidate-c2": {
+      "entities": 2,
+      "relations": 1,
+      "warnings": [],
+      "tiers": {
+        "extraction": "custom",
+        "resolution": "default",
+        "contradiction": "warn"
+      },
+      "source_version": "sv:181b9fd1fe0b8c5f52fc9d73"
+    },
+    "candidate-d": {
+      "entities": 4,
+      "relations": 3,
+      "warnings": [],
+      "tiers": {
+        "extraction": "custom",
+        "resolution": "default",
+        "contradiction": "warn"
+      },
+      "source_version": "sv:4563add2fff64f0896535a8f"
+    }
+  },
+  "raw_edges": [
+    {
+      "from_id": "sv:13b836c529ce9d9991154a8c",
+      "etype": "HAS_CHUNK",
+      "to_id": "sv:13b836c529ce9d9991154a8c:chunk:0",
+      "fa": "sv:13b836c529ce9d9991154a8c",
+      "tb": "sv:13b836c529ce9d9991154a8c:chunk:0"
+    },
+    {
+      "from_id": "person:jon-lake",
+      "etype": "APPEARED_IN",
+      "to_id": "film:cedar-moon",
+      "fa": "person:jon-lake",
+      "tb": "film:cedar-moon"
+    },
+    {
+      "from_id": "person:jon-lake",
+      "etype": "APPEARED_IN",
+      "to_id": "film:quiet-bay",
+      "fa": "person:jon-lake",
+      "tb": "film:quiet-bay"
+    },
+    {
+      "from_id": "person:jon-lake",
+      "etype": "APPEARED_IN",
+      "to_id": "film:delta-light",
+      "fa": "person:jon-lake",
+      "tb": "film:delta-light"
+    },
+    {
+      "from_id": "sv:8e0090feb9a1b149cc74b23e",
+      "etype": "HAS_CHUNK",
+      "to_id": "sv:8e0090feb9a1b149cc74b23e:chunk:0",
+      "fa": "sv:8e0090feb9a1b149cc74b23e",
+      "tb": "sv:8e0090feb9a1b149cc74b23e:chunk:0"
+    },
+    {
+      "from_id": "sv:181b9fd1fe0b8c5f52fc9d73",
+      "etype": "HAS_CHUNK",
+      "to_id": "sv:181b9fd1fe0b8c5f52fc9d73:chunk:0",
+      "fa": "sv:181b9fd1fe0b8c5f52fc9d73",
+      "tb": "sv:181b9fd1fe0b8c5f52fc9d73:chunk:0"
+    },
+    {
+      "from_id": "source:seed-a",
+      "etype": "HAS_VERSION",
+      "to_id": "sv:96c79d9c7080c39ac127cef3",
+      "fa": "source:seed-a",
+      "tb": "sv:96c79d9c7080c39ac127cef3"
+    },
+    {
+      "from_id": "person:nia-park",
+      "etype": "DIRECTED",
+      "to_id": "film:delta-light",
+      "fa": "person:nia-park",
+      "tb": "film:delta-light"
+    },
+    {
+      "from_id": "person:mira-vale",
+      "etype": "DIRECTED",
+      "to_id": "film:cedar-moon",
+      "fa": "person:mira-vale",
+      "tb": "film:cedar-moon"
+    },
+    {
+      "from_id": "person:mira-vale",
+      "etype": "WROTE",
+      "to_id": "film:cedar-moon",
+      "fa": "person:mira-vale",
+      "tb": "film:cedar-moon"
+    },
+    {
+      "from_id": "person:mira-vale",
+      "etype": "DIRECTED",
+      "to_id": "film:amber-road",
+      "fa": "person:mira-vale",
+      "tb": "film:amber-road"
+    },
+    {
+      "from_id": "person:mira-vale",
+      "etype": "WROTE",
+      "to_id": "film:delta-light",
+      "fa": "person:mira-vale",
+      "tb": "film:delta-light"
+    },
+    {
+      "from_id": "sv:96c79d9c7080c39ac127cef3",
+      "etype": "HAS_CHUNK",
+      "to_id": "sv:96c79d9c7080c39ac127cef3:chunk:0",
+      "fa": "sv:96c79d9c7080c39ac127cef3",
+      "tb": "sv:96c79d9c7080c39ac127cef3:chunk:0"
+    },
+    {
+      "from_id": "sv:4563add2fff64f0896535a8f",
+      "etype": "HAS_CHUNK",
+      "to_id": "sv:4563add2fff64f0896535a8f:chunk:0",
+      "fa": "sv:4563add2fff64f0896535a8f",
+      "tb": "sv:4563add2fff64f0896535a8f:chunk:0"
+    },
+    {
+      "from_id": "source:candidate-c1",
+      "etype": "HAS_VERSION",
+      "to_id": "sv:8e0090feb9a1b149cc74b23e",
+      "fa": "source:candidate-c1",
+      "tb": "sv:8e0090feb9a1b149cc74b23e"
+    },
+    {
+      "from_id": "source:candidate-c2",
+      "etype": "HAS_VERSION",
+      "to_id": "sv:181b9fd1fe0b8c5f52fc9d73",
+      "fa": "source:candidate-c2",
+      "tb": "sv:181b9fd1fe0b8c5f52fc9d73"
+    },
+    {
+      "from_id": "source:candidate-d",
+      "etype": "HAS_VERSION",
+      "to_id": "sv:4563add2fff64f0896535a8f",
+      "fa": "source:candidate-d",
+      "tb": "sv:4563add2fff64f0896535a8f"
+    },
+    {
+      "from_id": "source:seed-b",
+      "etype": "HAS_VERSION",
+      "to_id": "sv:13b836c529ce9d9991154a8c",
+      "fa": "source:seed-b",
+      "tb": "sv:13b836c529ce9d9991154a8c"
+    }
+  ],
+  "intersection": [
+    {
+      "film_id": "film:cedar-moon",
+      "film": "Cedar Moon",
+      "director_id": "person:mira-vale",
+      "actor_id": "person:jon-lake",
+      "director_fact": "relation:8fcd763294f80320d8e4e007",
+      "actor_fact": "relation:4fda39e0a35e6359e0344a20"
+    }
+  ],
+  "retrieval": {
+    "context": "SOURCE | Mira Vale wrote and directed Cedar Moon. Jon Lake appeared in Cedar Moon.\nSOURCE | Cedar Moon was directed by Mira Vale.\nGRAPH | Mira Vale -[WROTE]-> Cedar Moon\nGRAPH | Jon Lake -[APPEARED_IN]-> Cedar Moon\nGRAPH | Mira Vale -[DIRECTED]-> Cedar Moon\nGRAPH | Mira Vale -[WROTE]-> Delta Light\nGRAPH | Jon Lake -[APPEARED_IN]-> Delta Light\nGRAPH | Jon Lake -[APPEARED_IN]-> Quiet Bay\nGRAPH | Mira Vale -[DIRECTED]-> Amber Road\nGRAPH | Nia Park -[DIRECTED]-> Delta Light\nGRAPH | Cedar Moon [Film]\nGRAPH | Mira Vale [Person]\nGRAPH | Jon Lake [Person]\nGRAPH | Delta Light [Film]\nGRAPH | Amber Road [Film]\nGRAPH | Quiet Bay [Film]\nGRAPH | Nia Park [Person]",
+    "tiers": {
+      "seeds": "bm25",
+      "traversal": "bfs",
+      "rerank": "off"
+    }
+  },
+  "errors": []
+}

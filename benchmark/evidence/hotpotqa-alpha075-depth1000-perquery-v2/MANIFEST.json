@@ -1,0 +1,105 @@
+{
+  "clean_room_proof": {
+    "ndcg10_percent": {
+      "alpha075_depth1000_graph_off": 75.07458921228172,
+      "alpha075_depth1000_graph_on": 75.78390034416695
+    },
+    "path": "clean-room-proof/clean-proof.json",
+    "procedure": "fresh extraction, new Python 3.11 venv, pinned public requirements, pip check, score.py boots=2000",
+    "recomputed_sha256": "e6d5696cf699f4da5c72ab4840f64d4423c0aa5cee7fc7ca951174008d0082a1",
+    "sha256": "838734bb79b28b9be280661048c062bbf5195862b8f944680c1a25f1b8ae2e2e",
+    "verdict": "PASS"
+  },
+  "created_at": "2026-12-13T13:50:45Z",
+  "expected_metrics_ndcg10_percent": {
+    "alpha075_depth1000_graph_off": 75.07458921228172,
+    "alpha075_depth1000_graph_on": 75.78390034416695,
+    "dense_cohere_embed_english_v3": 72.32705932421408,
+    "semantics": "exact recomputation equality within float tolerance; verification fails if any arm diverges",
+    "tolerance": 1e-09
+  },
+  "files": [
+    {
+      "bytes": 1232,
+      "path": "README.md",
+      "sha256": "b5ab15781687c146da48a667b2da6defa5534fbff880cfd82ffe9baa07d8212a"
+    },
+    {
+      "bytes": 52722616,
+      "path": "alpha075-depth1000-graph-off-ranks.jsonl",
+      "queries": 5447,
+      "rank_count_distribution": {
+        "100": 5447
+      },
+      "rows": 544700,
+      "sha256": "ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524",
+      "valid_5447x100": true
+    },
+    {
+      "bytes": 45394786,
+      "path": "alpha075-depth1000-graph-on-ranks.jsonl",
+      "queries": 5447,
+      "rank_count_distribution": {
+        "100": 5447
+      },
+      "rows": 544700,
+      "sha256": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36",
+      "valid_5447x100": true
+    },
+    {
+      "bytes": 201527,
+      "path": "hotpotqa-dev-qrels.parquet",
+      "sha256": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439"
+    },
+    {
+      "bytes": 29,
+      "path": "requirements.txt",
+      "sha256": "fd5a217b6d9c6fbc0033103764de134a0ec718c61a4c0c77f3f5ac41259fa7cc"
+    },
+    {
+      "bytes": 6366,
+      "path": "score.py",
+      "sha256": "d1a3981dc6552dee6c6ce6fbf303aae92d0a1d799e9b09e7804efa156174f87a"
+    },
+    {
+      "bytes": 3708,
+      "path": "validate_inputs.py",
+      "sha256": "8507c4d1f3d7d605bef3cb944383e82ab3ff582240c408ee2ab3adf390c12a17"
+    }
+  ],
+  "fusion_arm": "normsum alpha=0.75 using depth-1000 dense Cohere + BM25 inputs, final top100; alpha075d1k legacy label",
+  "model_label_correction": "dense retrieval uses precomputed Cohere embed-english-v3 vectors from CohereLabs/beir-embed-english-v3 revision f018922a46a51388348a307ec2fef28019a33026. Any legacy artifact/report label dense_bge or BGE is a naming error; it never meant BGE. Correct label: dense_cohere_embed_english_v3.",
+  "policy": {
+    "qrels_in_generation_paths": false,
+    "test_accessed": false
+  },
+  "qrels": {
+    "bytes": 201527,
+    "path": "hotpotqa-dev-qrels.parquet",
+    "role": "scoring custody only; never generation",
+    "sha256": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439"
+  },
+  "recompute_example": "python score.py --qrels hotpotqa-dev-qrels.parquet --out recomputed.json --boots 2000 --ranking alpha075-depth1000-graph-off-ranks.jsonl --label alpha075_depth1000_graph_off --ranking alpha075-depth1000-graph-on-ranks.jsonl --label alpha075_depth1000_graph_on",
+  "requirements": {
+    "path": "requirements.txt",
+    "python": ">=3.11",
+    "sha256": "fd5a217b6d9c6fbc0033103764de134a0ec718c61a4c0c77f3f5ac41259fa7cc"
+  },
+  "schema_version": "hotpotqa-alpha075-depth1000-perquery-verification-v2",
+  "scorer": {
+    "path": "score.py",
+    "sha256": "81ca5c441aaf9cd4b7ba1257c85d2266aff16f17835c0f0e2b79e22d3aca9e72"
+  },
+  "source_artifact_hashes": {
+    "alpha075_depth1000_fusion_rows_sha256": "ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524",
+    "bm25_depth1000_rows_sha256": "7289a8eaf252fc2991593a1b6e450b364c72d940bd24a1a7e2872c48f99e7c9c",
+    "dense_depth1000_rows_sha256": "0f8c0a8bdc78fe74780d8fdc3cabdcc13b70d24d04a366f52e9e3d645d0d97c2",
+    "graph_off_original_path": "benchmark-out/fulldev/graph/run-rankings-alpha075d1k_baseline_copy.jsonl",
+    "graph_on_original_path": "benchmark-out/fulldev/graph/run-rankings-alpha075d1k_independent_graph.rankconsistent.jsonl"
+  },
+  "split": "HotpotQA dev only; test sealed",
+  "validator": {
+    "path": "validate_inputs.py",
+    "sha256": "8507c4d1f3d7d605bef3cb944383e82ab3ff582240c408ee2ab3adf390c12a17"
+  }
+}

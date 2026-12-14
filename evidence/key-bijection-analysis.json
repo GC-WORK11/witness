@@ -1,0 +1,67 @@
+{
+ "patterns": {
+  "other": 3914,
+  "hyphen-strip": 1861,
+  "trailing-punct": 596,
+  "whitespace/hyphen-punct": 568
+ },
+ "collisions": 677,
+ "examples": {
+  "other": [
+   "desc-phrase:merican silent romantic-comedy",
+   "desc-phrase:merican silent romantic comedy"
+  ],
+  "hyphen-strip": [
+   "desc:goldwyn",
+   "desc:goldwyn-"
+  ],
+  "trailing-punct": [
+   "topic:film:",
+   "topic:film"
+  ],
+  "whitespace/hyphen-punct": [
+   "setting:the near-future",
+   "setting:the near future"
+  ]
+ },
+ "independent_verification_round10": {
+  "method": "selfgraph entity_id applied empirically to every pinned-export facet key; identical within-doc duplicates deduped first (they are exact duplicates, not collisions)",
+  "export_sha256": "7cab629f12af06034a4aaa32f10e9d8213d0052eca2799a094f92efdf81d1db0",
+  "result": {
+   "conflated_edges": 664,
+   "docs_affected": 654,
+   "collision_groups": 663,
+   "export_edges_total": 2983891,
+   "docs_total": 325505
+  },
+  "b_audit_claim": {
+   "edges": 665,
+   "docs": 655
+  },
+  "delta": "exactly 1 in both counts; consistent with B counting one within-doc exact-duplicate as a collision. Magnitude, mechanism (trailing punctuation variants e.g. setting:england) vs setting:england) and boundedness confirmed independently.",
+  "examples": [
+   [
+    4593,
+    [
+     "setting:england)",
+     "setting:england"
+    ]
+   ],
+   [
+    8331,
+    [
+     "geo:zaragoza\"",
+     "geo:zaragoza"
+    ]
+   ],
+   [
+    11933,
+    [
+     "setting:tomorrowland)",
+     "setting:tomorrowland"
+    ]
+   ]
+  ],
+  "verified_at": "2026-12-13T15:00+05:30"
+ }
+}

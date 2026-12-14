@@ -1,0 +1,32 @@
+== https://storage.googleapis.com/gresearch/quest/train.jsonl
+HTTP/2 200 
+content-length: 3462682
+last-modified: Fri, 03 Feb 2023 20:50:22 GMT
+etag: "4c85f5c3d2259ebfc335549f0225c45c"
+content-type: application/octet-stream
+== https://storage.googleapis.com/gresearch/quest/val.jsonl
+HTTP/2 200 
+content-length: 906861
+last-modified: Fri, 03 Feb 2023 20:50:02 GMT
+etag: "b41ca130bd00633b6675fa6a1ce1acca"
+content-type: application/octet-stream
+== https://storage.googleapis.com/gresearch/quest/test.jsonl
+HTTP/2 200 
+content-length: 5033415
+last-modified: Fri, 03 Feb 2023 20:45:19 GMT
+etag: "be573587ffde4c7600c8155c9afd7454"
+content-type: application/octet-stream
+== https://storage.googleapis.com/gresearch/quest/documents.zip
+HTTP/2 200 
+content-type: application/octet-stream
+last-modified: Wed, 16 Oct 2024 18:00:49 GMT
+etag: "9e5ac018d1339579b3f7f96ea0852981"
+content-length: 347366614
+== https://parl.ai/downloads/wikimovies/wikimovies.tar.gz
+HTTP/2 302 
+content-length: 0
+HTTP/2 200 
+content-type: application/x-tar
+content-length: 57070041
+last-modified: Thu, 17 Jan 2019 18:48:18 GMT
+etag: "3d70b04d15fa9ddb64502509b52f42de-7"

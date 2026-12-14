@@ -1,0 +1,28 @@
+bytes 125233
+Dec True
+December False
+HydraDB True
+SelfGraph True
+hackathon True
+09:00 True
+2026 True
+hlswhrnt True
+MARKER " href="/apple-touch-icon.png" data-next-head=""/><title data-next-head="">Prove It : the HydraDB Hackathon · Luma</title><meta name="description" content="Prove It, the HydraDB Hackathon: build on SelfGraph, pick an industry, beat vecto
+MARKER a public benchmark." data-next-head=""/><meta property="og:title" content="Prove It : the HydraDB Hackathon · Luma" data-next-head=""/><meta property="og:description" content="Prove It, the HydraDB Hackathon: build on SelfGraph, pick an 
+MARKER ummary_large_image" data-next-head=""/><meta name="twitter:title" content="Prove It : the HydraDB Hackathon · Luma" data-next-head=""/><meta name="twitter:description" content="Prove It, the HydraDB Hackathon: build on SelfGraph, pick an
+MARKER over,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/3s/7d2deca9-d9c9-46ee-8c92-3972249e0142.png" data-next-head=""/><meta name="twitter:image" content="https://images.lumacdn.com/cdn-cgi/image/format=a
+MARKER over,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/3s/7d2deca9-d9c9-46ee-8c92-3972249e0142.png" data-next-head=""/><meta name="apple-itunes-app" content="app-id=1546150895, app-argument=luma://event/e
+MARKER @id":"https://luma.com/hlswhrnt","url":"https://luma.com/hlswhrnt","name":"Prove It : the HydraDB Hackathon","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location
+MARKER ver,dpr=1,anim=false,background=white,quality=75,width=1200,height=630/event-social/3s/7d2deca9-d9c9-46ee-8c92-3972249e0142.png"],"description":"Prove It, the HydraDB Hackathon: build on SelfGraph, pick an industry, beat vector RAG o
+MARKER n a public benchmark.","startDate":"2026-12-13T09:00:00.000+05:30","endDate":"2026-12-15T09:00:00.000+05:30","organizer":[{"@type":"Person","name":"Arinjay Wyawhare","url":"https://luma.com/user/usr-gWudydZVLMECvGB","image":"https://c
+MARKER er){.global-footer-content.jsx-2041689992 a:hover{color:var(--secondary-color-alpha);text-decoration:none}}.global-footer-content.jsx-2041689992 a.logo{margin-top:-.5rem;margin-left:-.5rem;padding-top:1rem;padding-right:.75rem}@media
+MARKER /uploads/lq/77364ff9-c309-4c23-8bc2-78b65a5a8468.png" alt="Cover Image for Prove It : the HydraDB Hackathon" fetchPriority="auto" loading="eager" srcSet="https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,background=whi
+MARKER /uploads/lq/77364ff9-c309-4c23-8bc2-78b65a5a8468.png" alt="Cover Image for Prove It : the HydraDB Hackathon" fetchPriority="high" loading="eager" srcSet="https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,background=whi
+MARKER x-385187311 min-width-0"><h1 class="jsx-385187311 title text-primary mb-0">Prove It : the HydraDB Hackathon</h1></div></div><div class="hosts"><div class="flex-center gap-2 text-tinted"><div style="--size:1.125rem;--cutout-avatar-percent
+MARKER 33e2304d4 content"><div class="spark-content" dir="auto"><p class="">​<span>Prove It, the HydraDB Hackathon: build on SelfGraph, pick an industry, beat vector RAG on a public benchmark.</span></p></div></div></div><div class="event-page-
+MARKER nt_type":"independent","hide_rsvp":false,"location_type":"discord","name":"Prove It : the HydraDB Hackathon","one_to_one":true,"recurrence_id":null,"show_guest_list":true,"social_image_url":"https://images.lumacdn.com/event-social/3s/7d2
+MARKER deca9-d9c9-46ee-8c92-3972249e0142.png","start_at":"2026-12-13T03:30:00.000Z","timezone":"Asia/Kolkata","url":"hlswhrnt","user_api_id":"usr-gWud
+MARKER 5-dcbc3f8e9a2e.jpg","bio_short":"I like building things \n1x global buildathon winner\n3× hackathon winner","first_name":"Gowtham","last_name":"Jayavarapu","instagram_handle":null,"is_verified":false,"linkedin_handle":"/in/gowtham-jayavara
+MARKER over_video":null,"social_image":{"cdn_url":"https://images.lumacdn.com/event-social/3s/7d2deca9-d9c9-46ee-8c92-3972249e0142.png","width":1200,"height":630,"mime_type":"image/png"},"social_video":null,"sessions":[],"ticket_types":[{"a
+MARKER abled":false}],"featured_infos":[],"categories":[{"api_id":"cat-ai","description":"Join a hackathon, learn about LLMs and prompt engineering, or connect with other AI practitioners.","event_count":1962,"hero_image_desktop_url":"https://ima
+MARKER on_mirror":{"type":"doc","content":[{"type":"paragraph","content":[{"text":"Prove It, the HydraDB Hackathon: build on SelfGraph, pick an industry, beat vector RAG on a public benchmark.","type":"text"}]}]},"eth_address_requirement":null,

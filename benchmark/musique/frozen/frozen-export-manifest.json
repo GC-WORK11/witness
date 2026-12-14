@@ -1,0 +1,75 @@
+{
+  "arms": [
+    "dense",
+    "lexical",
+    "normsum",
+    "rrf",
+    "random",
+    "graph",
+    "randomslot",
+    "continuation"
+  ],
+  "corpus_count": 21100,
+  "depth100_rows_per_query": {
+    "continuation": {
+      "max": 100,
+      "min": 100
+    },
+    "dense": {
+      "max": 100,
+      "min": 100
+    },
+    "graph": {
+      "max": 100,
+      "min": 100
+    },
+    "lexical": {
+      "max": 100,
+      "min": 100
+    },
+    "normsum": {
+      "max": 100,
+      "min": 100
+    },
+    "random": {
+      "max": 100,
+      "min": 100
+    },
+    "randomslot": {
+      "max": 100,
+      "min": 100
+    },
+    "rrf": {
+      "max": 100,
+      "min": 100
+    }
+  },
+  "files": {
+    "corpus_content_ids.txt": {
+      "bytes": 1371500,
+      "sha256": "1b76ac8383cc79488989745aba3e05d37109b07a921242b59ab60eaf847e7f91"
+    },
+    "musique-qrels.acab57dffe7cba6ef4e1c119dbe4073f64d6e1c917c49ff546de40894de6cb80.npz": {
+      "bytes": 12097,
+      "sha256": "acab57dffe7cba6ef4e1c119dbe4073f64d6e1c917c49ff546de40894de6cb80"
+    },
+    "musique-question-contexts.b1f1f6185362569a66fa4bf01cf9d22db63168a393c199c00b697febbd5baf80.npz": {
+      "bytes": 89002,
+      "sha256": "b1f1f6185362569a66fa4bf01cf9d22db63168a393c199c00b697febbd5baf80"
+    },
+    "musique-rankings-top100.473a04ddf88d1ec82053db24af3433da5cc33d6d966d81a0845642011200a27f.npz": {
+      "bytes": 13932019,
+      "sha256": "473a04ddf88d1ec82053db24af3433da5cc33d6d966d81a0845642011200a27f"
+    },
+    "query_ids.json": {
+      "bytes": 61764,
+      "sha256": "233438ecb6e9008733ba0f8b24f23b6009faa1ced8f96463eea5216ae79c6584"
+    }
+  },
+  "max_support": 4,
+  "query_count": 2417,
+  "schema_version": "musique-frozen-verification-v1",
+  "sentinel": 65535,
+  "source": "compact lossless score/rank export from custody raw JSONL rankings; score values are the exact float64 values parsed by the original scorer",
+  "test_access": "none"
+}

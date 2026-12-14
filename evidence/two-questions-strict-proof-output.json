@@ -1,0 +1,23 @@
+{
+ "baseline": {
+  "q1_status": "ok",
+  "q2_status": "ok",
+  "fc_in_q1": true,
+  "fc_in_q2": true
+ },
+ "after_update": {
+  "q1_fc_present": true,
+  "q1_proof_changed": true,
+  "q1_carries_overlay_version": true,
+  "q2_fc_present": false,
+  "q2_status": "ok",
+  "q2_errors": [],
+  "q2_complete": true
+ },
+ "undo": {
+  "q1_exact": true,
+  "q2_exact": true
+ },
+ "failures": [],
+ "verdict": "PASS"
+}

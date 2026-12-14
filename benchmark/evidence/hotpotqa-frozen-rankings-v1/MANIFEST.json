@@ -1,0 +1,85 @@
+{
+ "created_epoch": 1797178970.108958,
+ "entrypoints": {
+  "custody_validation": "make -f benchmark/Makefile.hotpotqa-reproduce hotpotqa-verify-frozen-rankings",
+  "lightweight_rescoring": "see benchmark/evidence/hotpotqa-frozen-rankings-v1/README.md score.py command"
+ },
+ "files": [
+  {
+   "bytes": 3982,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/README.md",
+   "role": "usage_documentation",
+   "sha256": "3c20126029a7f809c2fd4b89f8b2e145a9de205ac6f592b8099210d1da2dc708"
+  },
+  {
+   "bytes": 52722616,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/alpha075-depth1000-graph-off-final-top100.sha256-ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524.jsonl",
+   "role": "final_top100_ranking_alpha075_depth1000_graph_off_hybrid_fusion",
+   "sha256": "ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524"
+  },
+  {
+   "bytes": 45394786,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/alpha075-depth1000-graph-on-final-top100.sha256-7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36.jsonl",
+   "role": "final_top100_ranking_alpha075_depth1000_graph_on",
+   "sha256": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36"
+  },
+  {
+   "bytes": 803198247,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/alpha075-depth1000-true-control-pool.sha256-eb2cd322fd37098497e46851b69cfc6dbbd92a1b97877e502f8e44062f8b1d54.jsonl",
+   "role": "full_depth1000_control_pool_construction_custody_not_new_arm",
+   "sha256": "eb2cd322fd37098497e46851b69cfc6dbbd92a1b97877e502f8e44062f8b1d54"
+  },
+  {
+   "bytes": 52600483,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/dense-cohere-embed-english-v3-dev-top100.sha256-7b7a7c52934dcddfc921d4f650552a79b15666cfa2773ba71b6b644caef3a1e0.jsonl",
+   "role": "final_top100_ranking_dense_cohere_embed_english_v3",
+   "sha256": "7b7a7c52934dcddfc921d4f650552a79b15666cfa2773ba71b6b644caef3a1e0"
+  },
+  {
+   "bytes": 201527,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/hotpotqa-dev-qrels.sha256-64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439.parquet",
+   "role": "dev_qrels_scoring_custody_only",
+   "sha256": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439"
+  },
+  {
+   "bytes": 29,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/requirements.txt",
+   "role": "pinned_python_requirements",
+   "sha256": "fd5a217b6d9c6fbc0033103764de134a0ec718c61a4c0c77f3f5ac41259fa7cc"
+  },
+  {
+   "bytes": 6366,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/score.py",
+   "role": "strict_lightweight_rescorer",
+   "sha256": "81ca5c441aaf9cd4b7ba1257c85d2266aff16f17835c0f0e2b79e22d3aca9e72"
+  },
+  {
+   "bytes": 4929,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/validate_frozen_rankings.py",
+   "role": "frozen_artifact_custody_validator",
+   "sha256": "e9c471a747158b5c897d49910134a617fc2a8c40a0ab4c65b798f651b8d11eae"
+  },
+  {
+   "bytes": 3708,
+   "path": "benchmark/evidence/hotpotqa-frozen-rankings-v1/validate_inputs.py",
+   "role": "scorer_input_validator",
+   "sha256": "8507c4d1f3d7d605bef3cb944383e82ab3ff582240c408ee2ab3adf390c12a17"
+  },
+  {
+   "bytes": 11645,
+   "path": "benchmark/Makefile.hotpotqa-reproduce",
+   "role": "makefile_with_lightweight_frozen_rankings_validation_target",
+   "sha256": "ee822b607c9f591b61dc58df0c63e21611ef65c07d4af33d0a41301b9b72f7bd"
+  }
+ ],
+ "policy": {
+  "control_pool_not_independent_final_arm": true,
+  "dev_only": true,
+  "measurements_regenerated": false,
+  "new_arms_created": false,
+  "qrels_scoring_custody_only": true,
+  "test_accessed": false
+ },
+ "schema_version": "hotpotqa-frozen-rankings-manifest-v1",
+ "status": "frozen_exact_copies"
+}

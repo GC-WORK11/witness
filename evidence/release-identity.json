@@ -1,0 +1,64 @@
+{
+ "release": "r18",
+ "generated": "2026-12-13T14:26:16Z",
+ "supersedes": "r17 (withdrawn: stale public tree, harness bypass, rollback leak, empty-store identity)",
+ "wheel_sha256": "ae8213b5e4924a737deb5ea2ec3e23273bb0b46cda7406bc5a776e195d48920d",
+ "wheel_file": "witness_graph_sdk-0.1.0-py3-none-linux_x86_64.whl",
+ "bundled_sdk_file_hashes": {
+  "__init__.py": "8dbef7fd5a2fb3aea5f7e0f827886628c4c816d7023559e2af0ef8ba0933fe16",
+  "adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "adapters/films/__init__.py": "181fa46cec71550f7ad053453aa05f320f75885be788a8d38722b5468a08d8d0",
+  "adapters/films/credits.py": "f36e3ff5568c70629f366566949b478a5b73964933fa773a1d3053aaa4d31fa6",
+  "adapters/trials/__init__.py": "2be422da7ecaa38d52ac61c57332730a110a46bfa67a4112ac6e950eb2b45381",
+  "adapters/trials/prereq.py": "9485fac0ff7228c686e250d21d29e274c18cc756a3fb132f088c958c41c64c60",
+  "client.py": "625e168ec6c9894066fc05ae75441d7704c90e6fa474cedc8f1a2eb1cbd82e01",
+  "extraction.py": "73cb077a21ddb959a39adec3093860fc77c537fc99bf8eebbe0b70478f579f59",
+  "libwitness_native.so": "bef64f8f18c0ef8826707e840a83ef5b3ef0399284defe538c4937ebc36383b4",
+  "maintenance.py": "1f0434cde035e36af8c2f12e4a5cb7f181e8ea519ec9bab12cd0e40561237eea",
+  "native.py": "d85fc89bd13b0cbacb3bf3782ce345dce2b3b1e29202cee7c6bdbc237eebbbd3",
+  "queryparse.py": "6d3c851e9e66cef522e229e195ba91a103bbc6dad29ccc3b6fd0ea5cf70cffb8",
+  "quickstart.py": "6b0fa1593c773b267df69a9b8dea900382dfdc18f6234dae5d1b4e30054add34"
+ },
+ "snapshot_manifest_sha256": "863e98851daad42463904018ef3d5cba5e9066b4c9be9323ad48da8fc82c6ba5",
+ "snapshot_files": 500,
+ "snapshot_bytes": 52072640,
+ "apps_ui_tar_sha256_prefix": "b729b6df675888f3",
+ "engine_correctness_commits": [
+  "655846d",
+  "a539b62"
+ ],
+ "canonical_harness": {
+  "pass": 13,
+  "fail": 0,
+  "untested": 1,
+  "js_errors": 0,
+  "taps": 29,
+  "default_routes": true,
+  "query_params": 0,
+  "served_bytes_sha256_16": {
+   "app.js": "6641c4dc2870acc5",
+   "api-client.js": "a6e6784029c28599",
+   "witness.js": "7a5b728111c41671",
+   "index.html": "3d164b251ca81a28",
+   "app.html": "16cc996cf88b0386",
+   "config.js": "0db1cd35e269f34b"
+  },
+  "untested_detail": "honest-error-repair-thelma: corpus extraction does not produce the false credit, premise genuinely absent"
+ },
+ "runtime_proof": {
+  "verdict": "pass",
+  "semantics": "true cold absent -> live-fetched ingest -> exact readback, same id/title/version",
+  "cold_id": "NCT00000145",
+  "first_status": "empty",
+  "first_live_fetch": true,
+  "second_status": "empty",
+  "second_live_fetch": false,
+  "second_served_from_write": true,
+  "title": "Age-Related Eye Disease Study (AREDS)",
+  "distinct_from_harness_warm_id": true
+ },
+ "cold_id_protocol": "runtime proof NCT00000145, warm harness NCT00000102, reserved harness cold NCT00000730",
+ "python_requirement": "app runtime Python>=3.11 (fastapi 0.168.0/uvicorn 0.56.0 requires-python); SDK-only wheel 3.10+",
+ "graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+ "graph_node_version": "v0.5.0 (bundled)"
+}

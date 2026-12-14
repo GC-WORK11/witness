@@ -1,0 +1,63 @@
+{
+  "chain_confirmation_crosscheck": {
+    "ndcg10_direction": "graph-off 75.074589 -> graph-on 75.783900",
+    "rows_per_ranking": "5447x100"
+  },
+  "created_at": "2026-12-13T13:54:14Z",
+  "expected_metrics_percent": {
+    "alpha075_depth1000_graph_off": {
+      "ndcg10": 75.07458921228172
+    },
+    "alpha075_depth1000_graph_on": {
+      "ndcg10": 75.78390034416695
+    }
+  },
+  "input_hashes": {
+    "alpha075-depth1000-graph-off-ranks.jsonl": "ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524",
+    "alpha075-depth1000-graph-on-ranks.jsonl": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36",
+    "hotpotqa-dev-qrels.parquet": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439",
+    "requirements.txt": "fd5a217b6d9c6fbc0033103764de134a0ec718c61a4c0c77f3f5ac41259fa7cc",
+    "score.py": "81ca5c441aaf9cd4b7ba1257c85d2266aff16f17835c0f0e2b79e22d3aca9e72",
+    "validate_inputs.py": "8507c4d1f3d7d605bef3cb944383e82ab3ff582240c408ee2ab3adf390c12a17"
+  },
+  "manifest_note": "proof ran against the pre-proof MANIFEST; the final MANIFEST only adds clean-room-proof metadata and does not alter scorer, validator, requirements, rankings, or qrels",
+  "metrics_percent": {
+    "alpha075_depth1000_graph_off": {
+      "coverage10": 54.92931889113274,
+      "coverage100": 71.10335964751239,
+      "coverage2": 32.07270056912061,
+      "ndcg10": 75.07458921228172,
+      "recall10": 75.81237378373416,
+      "recall100": 85.0009179364788,
+      "recall2": 62.49311547640903
+    },
+    "alpha075_depth1000_graph_on": {
+      "coverage10": 58.674499724619054,
+      "coverage100": 74.88525794015054,
+      "coverage2": 32.07270056912061,
+      "ndcg10": 75.78390034416695,
+      "recall10": 77.74004038920506,
+      "recall100": 86.92858454194969,
+      "recall2": 62.49311547640903
+    }
+  },
+  "output": {
+    "bytes": 6354,
+    "path": "recomputed.json",
+    "sha256": "e6d5696cf699f4da5c72ab4840f64d4423c0aa5cee7fc7ca951174008d0082a1"
+  },
+  "pip_check": "No broken requirements found.",
+  "pip_freeze_sha256": "0d49cae4930765ed74f4fa3380c457baa33567c175f083a723c5b6f0826c58d6",
+  "procedure": [
+    "extracted staging tar into a fresh directory",
+    "created a new Python 3.11 venv",
+    "installed only requirements.txt from the extracted payload using the public index",
+    "ran pip check",
+    "ran score.py with both rankings, dev qrels, boots=2000"
+  ],
+  "python_version": "Python 3.11.18",
+  "schema_version": "alpha075-depth1000-clean-room-proof-v1",
+  "score_run_log_sha256": "85f07fab758e2e4d22cc68ab91cfd48584862bae7b48bc662b500237cddc85b9",
+  "test_accessed": false,
+  "verdict": "PASS: clean-directory pinned-requirements recompute completed with exact expected ndcg10 values and intact input custody"
+}

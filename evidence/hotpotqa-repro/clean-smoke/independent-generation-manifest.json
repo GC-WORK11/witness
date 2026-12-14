@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "anserini_topics_dev_tsv": {
+      "bytes": 160,
+      "path": "<CLEAN_ROOT>/benchmark/benchmark-out/hotpotqa-smoke/independent/anserini-topics/dev.tsv",
+      "sha256": "843fd69ba289624cace195ddd5871c8339bbfb379a10a78c4adac6f30714a797"
+    },
+    "canonical_dev_query_order_jsonl": {
+      "bytes": 320,
+      "path": "<CLEAN_ROOT>/benchmark/benchmark-out/hotpotqa-smoke/independent/canonical-dev-query-order.jsonl",
+      "sha256": "c7944954b2f139d40000f79302913e58b3be67b8f423a32d035f112399d3b77a"
+    },
+    "corpus_lowered_pickle": {
+      "bytes": 133774,
+      "path": "<CLEAN_ROOT>/benchmark/benchmark-out/hotpotqa-smoke/independent/independent-corpus-lowered.pkl",
+      "sha256": "6a5ddfd44a5eee6023db10df4fe16a79bd6358d471ad9230af1738cb2762f930"
+    },
+    "edgeinfo_jsonl": {
+      "bytes": 9735,
+      "path": "<CLEAN_ROOT>/benchmark/benchmark-out/hotpotqa-smoke/independent/independent-edgeinfo.jsonl.zst",
+      "sha256": "a14629c8dbdef5851b2d50a26522f6188b8b623cc3957807547c94de13e201bf"
+    },
+    "graph_adjacency_pickle": {
+      "bytes": 66687,
+      "path": "<CLEAN_ROOT>/benchmark/benchmark-out/hotpotqa-smoke/independent/independent-edges-adj.pkl",
+      "sha256": "aef6efdfe55743e7aa75e844702434a733cf9693eeb2091a35b79b075a4fb81e"
+    }
+  },
+  "assembly_script_sha256": "a0351599e91c5a02e0e7a40a12f797a37b5a0e5ba02c15285bbc25706fbdc84f",
+  "canonical_corpus_order": "shard filename order, then parquet row-group order, then row order",
+  "canonical_query_order": "dev parquet row order",
+  "edge_count": 1200,
+  "forward_key_contiguous_per_source": true,
+  "input_sha256": {
+    "queries_dev_parquet": "c3f9ef41f67658a2be05f6b45a4d8a5843216476dc24455f0564fcf84965d06c",
+    "scan_summary": {
+      "edges": 1200,
+      "null_rows": 0,
+      "quote_mismatches": 0,
+      "row_groups_done": 6,
+      "rows": 600,
+      "schema_version": "ic006-hotpotqa-independent-scan-summary-v1",
+      "seconds": 0.02986646199860843
+    }
+  },
+  "lowercase_transform": "title.lower() + \" \" + text.lower() exactly, Unicode/Python str.lower semantics, no tokenization or normalization beyond lowercase",
+  "max_fwd_order_key": 1,
+  "max_rev_order_key": 1,
+  "no_qrels_used_in_generation": true,
+  "quote_validation": "generation scan required text[span_start:span_end] == surface for every edge; scan-summary mismatch count is zero; reverse entries are derived only from those validated forward edge rows",
+  "reverse_key_contiguous_per_target": true,
+  "schema_version": "ic006-hotpotqa-independent-generation-manifest-v1",
+  "seconds": 0.07174336499883793,
+  "source_count": 600,
+  "target_count": 600,
+  "test_accessed": false,
+  "unique_directed_src_dst_edges": 1200
+}

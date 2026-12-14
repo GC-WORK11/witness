@@ -1,0 +1,194 @@
+{
+  "arms": [
+    {
+      "cluster_bootstrap": {
+        "coverage10": {
+          "bootstrap_mean": 0.549012887075993,
+          "ci95_high": 0.5627292736610419,
+          "ci95_low": 0.5348966026587888
+        },
+        "coverage100": {
+          "bootstrap_mean": 0.7106003864750214,
+          "ci95_high": 0.7228141072740631,
+          "ci95_low": 0.6993954936801612
+        },
+        "coverage2": {
+          "bootstrap_mean": 0.3205365487824407,
+          "ci95_high": 0.3335158817086528,
+          "ci95_low": 0.30727173318753415
+        },
+        "ndcg10": {
+          "bootstrap_mean": 0.750794934944103,
+          "ci95_high": 0.757703077362992,
+          "ci95_low": 0.7441429171254341
+        },
+        "recall10": {
+          "bootstrap_mean": 0.7578791123034387,
+          "ci95_high": 0.7653436236677692,
+          "ci95_low": 0.750413831156888
+        },
+        "recall100": {
+          "bootstrap_mean": 0.8499726924709291,
+          "ci95_high": 0.8565521043925749,
+          "ci95_low": 0.8433166943982252
+        },
+        "recall2": {
+          "bootstrap_mean": 0.624954815125089,
+          "ci95_high": 0.6325432999088423,
+          "ci95_low": 0.6170525542080117
+        }
+      },
+      "integrity": {
+        "bad_row_count": 0,
+        "bad_rows_first20": [],
+        "queries_with_duplicate_docs": 0,
+        "rank_count_distribution": {
+          "100": 5447
+        },
+        "validation": "passed"
+      },
+      "label": "alpha075_depth1000_graph_off",
+      "metrics_fraction": {
+        "coverage10": 0.5492931889113274,
+        "coverage100": 0.7110335964751239,
+        "coverage2": 0.32072700569120616,
+        "ndcg10": 0.7507458921228173,
+        "recall10": 0.7581237378373417,
+        "recall100": 0.8500091793647879,
+        "recall2": 0.6249311547640903
+      },
+      "metrics_percent": {
+        "coverage10": 54.92931889113274,
+        "coverage100": 71.10335964751239,
+        "coverage2": 32.07270056912061,
+        "ndcg10": 75.07458921228172,
+        "recall10": 75.81237378373416,
+        "recall100": 85.0009179364788,
+        "recall2": 62.49311547640903
+      },
+      "ranking_sha256": "ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524"
+    },
+    {
+      "cluster_bootstrap": {
+        "coverage10": {
+          "bootstrap_mean": 0.586436743685067,
+          "ci95_high": 0.599559552211415,
+          "ci95_low": 0.5728763589460106
+        },
+        "coverage100": {
+          "bootstrap_mean": 0.7484790095553339,
+          "ci95_high": 0.7597449908925319,
+          "ci95_low": 0.7376328325393917
+        },
+        "coverage2": {
+          "bootstrap_mean": 0.3205365487824407,
+          "ci95_high": 0.3335158817086528,
+          "ci95_low": 0.30727173318753415
+        },
+        "ndcg10": {
+          "bootstrap_mean": 0.7578701439507382,
+          "ci95_high": 0.7646367254639465,
+          "ci95_low": 0.7513284043328173
+        },
+        "recall10": {
+          "bootstrap_mean": 0.7771738293895335,
+          "ci95_high": 0.7847639876070712,
+          "ci95_low": 0.7697901325478645
+        },
+        "recall100": {
+          "bootstrap_mean": 0.8692847192993911,
+          "ci95_high": 0.8753454947484798,
+          "ci95_low": 0.8629194938565927
+        },
+        "recall2": {
+          "bootstrap_mean": 0.624954815125089,
+          "ci95_high": 0.6325432999088423,
+          "ci95_low": 0.6170525542080117
+        }
+      },
+      "integrity": {
+        "bad_row_count": 0,
+        "bad_rows_first20": [],
+        "queries_with_duplicate_docs": 0,
+        "rank_count_distribution": {
+          "100": 5447
+        },
+        "validation": "passed"
+      },
+      "label": "alpha075_depth1000_graph_on",
+      "metrics_fraction": {
+        "coverage10": 0.5867449972461906,
+        "coverage100": 0.7488525794015054,
+        "coverage2": 0.32072700569120616,
+        "ndcg10": 0.7578390034416695,
+        "recall10": 0.7774004038920507,
+        "recall100": 0.8692858454194969,
+        "recall2": 0.6249311547640903
+      },
+      "metrics_percent": {
+        "coverage10": 58.674499724619054,
+        "coverage100": 74.88525794015054,
+        "coverage2": 32.07270056912061,
+        "ndcg10": 75.78390034416695,
+        "recall10": 77.74004038920506,
+        "recall100": 86.92858454194969,
+        "recall2": 62.49311547640903
+      },
+      "ranking_sha256": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36"
+    }
+  ],
+  "cluster_count": 4930,
+  "cluster_size_max": 6,
+  "paired": {
+    "alpha075_depth1000_graph_off__minus__alpha075_depth1000_graph_on": {
+      "coverage10": {
+        "ci95_high": -0.031928480204342274,
+        "ci95_low": -0.04289886820007302,
+        "declaration": "significant",
+        "mean_diff": -0.03745180833486317
+      },
+      "coverage100": {
+        "ci95_high": -0.032091479158981924,
+        "ci95_low": -0.043406593406593405,
+        "declaration": "significant",
+        "mean_diff": -0.03781898292638153
+      },
+      "coverage2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "ndcg10": {
+        "ci95_high": -0.006079671168547627,
+        "ci95_low": -0.008118127042979146,
+        "declaration": "significant",
+        "mean_diff": -0.007093111318852263
+      },
+      "recall10": {
+        "ci95_high": -0.01645220588235294,
+        "ci95_low": -0.022185551888522184,
+        "declaration": "significant",
+        "mean_diff": -0.019276666054709013
+      },
+      "recall100": {
+        "ci95_high": -0.016648270787343634,
+        "ci95_low": -0.022131147540983605,
+        "declaration": "significant",
+        "mean_diff": -0.019276666054709013
+      },
+      "recall2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      }
+    }
+  },
+  "precommitment": "primary nDCG@10; secondary recall@2/10/100 and all-gold support coverage@2/10/100; clustered paired intervals",
+  "primary_metric": "ndcg10_fraction; multiply by 100 for BEIR percentage convention",
+  "qrel_queries": 5447,
+  "qrels_sha256": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439",
+  "seconds": 6.0046679973602295,
+  "seconds_semantics": "scoring/validation/bootstrap wall time for this scorer process only; retrieval time is measured separately"
+}

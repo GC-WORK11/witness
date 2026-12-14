@@ -1,0 +1,93 @@
+{
+  "anchors": 10768,
+  "docs": 60305,
+  "edge_rows_accessed_sum_over_queries": 95723,
+  "edge_scan": {
+    "explicit_rows_found": 92270,
+    "rows_scanned": 23267121,
+    "seconds": 93.83459198099808
+  },
+  "endpoint_verification": {
+    "anchors": 10768,
+    "bad": 0,
+    "max_attempts": 1
+  },
+  "examined_candidates_sum_over_queries": 81735,
+  "full": {
+    "mismatches": 0,
+    "queries": 5447,
+    "same_evidence": 5447,
+    "same_rankings": 5447,
+    "same_status": 5447,
+    "sha256": {
+      "evidence": "e9b8108995c834b72067323bbe625de1c835ae6309a50452107c919bc234e7df",
+      "mismatches": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parity": "a8a4af405a9f5ab4cc1223fc1e376f447577471cfb499aec865833fc2850a171",
+      "rankconsistent_rankings": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36",
+      "raw_rankings": "18760577adbfe4cdb06e5bc9d00a42e384776095470e574d90616e031215b8df"
+    }
+  },
+  "graph": {
+    "corpus_sha256": "27a4fd9b4612be2b7540b38ccd9e72a5c242ab828dc82922b607280d3107f306",
+    "graph_sha256": "545e8d02f1c305359bfa4f2153f5a664ef408c077e4d6906c10b7e6e7bd1a53c",
+    "order_key_source": "independent generation: explicit fwd/rev keys read from generated edgeinfo artifact",
+    "type": "independent no-qrels generated graph/corpus"
+  },
+  "ingest": {
+    "edge_rows": 92270,
+    "errors": [],
+    "node_rows": 60305,
+    "relation_dedup": 0,
+    "seconds": 136.942573291999
+  },
+  "input": {
+    "description": "alpha075 depth-1000 dev top100 baseline input for this replay; exact path/hash govern",
+    "path": "<measurement-workspace>/measurement-protocol/benchmark-out/fulldev/normsum-alpha075-d1000-top100.topk.jsonl",
+    "sha256": "ee9d828769de8afad48bbf21fef158ddb047b203179d5d89c06269ed489f6524"
+  },
+  "lane": "independent",
+  "limitations": [
+    "graph adjacency is actual HydraDB readback through exact SelfGraph serialization; corpus lowered text remains a local artifact used by fetch()",
+    "minimal sufficient bounded-24 edge prefix union is ingested, not the full corpus mention graph",
+    "edge existence verified by endpoint scans, not edge-id equality"
+  ],
+  "namespace": "hpqa-alpha075d1k-portable-check",
+  "order_contract": "mention-order-v1 explicit fwd_order_key/rev_order_key on every edge",
+  "order_validation_counts": {
+    "duplicates": 0,
+    "missing": 0,
+    "schema_bad": 0
+  },
+  "pinned_reference": {
+    "actual_rankconsistent_sha256": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36",
+    "evidence_semantic_check": {
+      "first20": [],
+      "mismatch_count": 0,
+      "ok": true,
+      "queries": 5447
+    },
+    "expected_rankconsistent_sha256": "7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36",
+    "rankconsistent_sha_exact": true,
+    "reference_evidence_sha256": "0f53a1ae52d615fc761c2e3033a1960182479661a5dc53910394b02652cc93b6"
+  },
+  "queries_not_scanning": 1894,
+  "queries_scanning": 3553,
+  "queries_total": 5447,
+  "sample150": {
+    "mismatches": 0,
+    "queries": 150,
+    "same_evidence": 150,
+    "same_rankings": 150,
+    "same_status": 150,
+    "sha256": {
+      "evidence": "32f8383e00bb99d636b16a51c4314dd401cb1f6afefba79e4170f229126a0770",
+      "mismatches": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parity": "78c2a6d71e5454a27d26cb1822f20f9e24d0fdcb004cb635d634c2509a4b69b6",
+      "rankconsistent_rankings": "a320ed60ea91c90c9f3e0860750a01862887fb71edc288ab7c7b670da63e4acb",
+      "raw_rankings": "41f58e9f3e7beef941f3636a9c1aae779070285a97aca646ccdd5584a2addb21"
+    }
+  },
+  "schema_version": "childd-hydra-v6-fusion-order-scale-v1",
+  "seconds_total": 494.37953923999885,
+  "unique_directed_edges": 92270
+}

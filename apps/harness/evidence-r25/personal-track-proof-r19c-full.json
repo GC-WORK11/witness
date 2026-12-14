@@ -1,0 +1,219 @@
+{
+  "harness": "personal-track-harness-r19c.py",
+  "package_sha256": "2d1013a9f7ec4853dbc7eef2bb085cdd9cdd4703775007d26193c678d697af1a",
+  "package_sha256_provenance": "operator-supplied at runtime",
+  "engine": "r19c exact bytes (fba2605+23d3b16: collision-safe identity, overlay scope preservation, whole-study collapse honesty)",
+  "generated_at": "2026-12-13T17:57:51Z",
+  "base": "http://127.0.0.1:8021",
+  "checks": {
+    "fanout_gt64_exact_count_label": true,
+    "fanout_no_false_truncation_wording": true,
+    "fanout_tail_beyond_slice_rendered": true,
+    "reference_intersection_fully_named": {
+      "pass": true,
+      "missing": []
+    },
+    "exclusions_disclosed_exact_rows": true,
+    "raw_textarea_hash_matches_input": true,
+    "beyond_slice_loss_named": true,
+    "beyond_slice_addition_named": true,
+    "newly_excluded_class_distinct": true,
+    "excluded_not_called_positive_loss": true,
+    "undo_accept_offered": true,
+    "undo_accept_restores_bytexact_hash": true,
+    "return_visit_prefill_nonempty": true,
+    "recut_answer_present": true,
+    "recut_genuine_discovery_pick": {
+      "pass": true,
+      "note": "Seven must lead as a genuine discovery \u2014 neither input film"
+    },
+    "recut_hero_not_input_film_contradiction": {
+      "pass": true,
+      "detail": "no contradiction detected"
+    },
+    "recut_fincher_two_citations_withdrawable": {
+      "pass": true,
+      "directed_button_count": 3
+    },
+    "recut_multicited_pair_present": {
+      "pass": true,
+      "pair_buttons": 2
+    },
+    "recut_withdrawal_survivor_precise": {
+      "pass": true,
+      "excerpt": "survives \u2014 one other source still credits this exact fact: \u201cdirected by David Fincher\u201d (20thcenturystudios-fight-club) \u2014 genuinely distinct from the withdrawn one \u2014 and Seven (1995 film) was never in question.\n\nUndo \u2014 put the credit back\nWhy Fight Club survives \u2014 the exact remain"
+    },
+    "recut_saved_impact_surfaces": {
+      "pass": true,
+      "note": "saved search impact or per-film consequence copy after withdrawal"
+    },
+    "recut_undo_present": true,
+    "recut_withdrawal_direction2_survivor": {
+      "pass": true,
+      "excerpt": "survives \u2014 one other source still credits this exact fact: \u201cdirected by David Fincher\u201d (catalog-quest-3580) \u2014 genuinely distinct from the withdrawn one \u2014 and Seven (1995 film) was never in question.\n\nUndo \u2014 put the credit back\nWhy Fight Club survives \u2014 the exact remaining proof\n\n"
+    },
+    "recut_undo_restores_withdrawable_citations": {
+      "pass": true,
+      "count": 3
+    },
+    "recut_no_coercion_control_on_cast": {
+      "pass": true,
+      "note": "cast question must NOT offer the writing/directing toggle \u2014 offering it is the coercion defect"
+    },
+    "control_seen_actual_match_excluded": {
+      "pass": true,
+      "note": "Fight Club IS a match for directed\u00d7directed and was marked seen \u2014 it must not appear in the rendered results"
+    },
+    "control_toggle_present_distinct_labels": {
+      "pass": true,
+      "labels": [
+        "directed it",
+        "wrote it"
+      ]
+    },
+    "control_role_edit_distinct_before_after": {
+      "pass": true,
+      "note": "recap must name wrote after the edit, directed before"
+    },
+    "control_what_changed_not_undefined": {
+      "pass": true,
+      "excerpt": "What changed \u2014 one word, exactly: David Fincher now wrote it (was directed it)\n\nnothing still matches \u00b7 nothing entered \u00b7 dropped out (3): Alien 3, Seven (1995 film), Zodiac (film) \u00b7 (1 already-seen film also left the raw answer \u2014 invisible to you by your own exclusion, never counted above)\n\ndirected it\nwrote it\nInspector\nAfter edit: 0 results."
+    },
+    "control_exact_visible_loss_set": {
+      "pass": true,
+      "expected": [
+        "Alien 3",
+        "Seven (1995 film)",
+        "Zodiac (film)"
+      ],
+      "named_in_summary": [
+        "Alien 3",
+        "Seven (1995 film)",
+        "Zodiac (film)"
+      ],
+      "zone": "What changed \u2014 one word, exactly: David Fincher now wrote it (was directed it)\n\nnothing still matches \u00b7 nothing entered \u00b7 dropped out (3): Alien 3, Seven (1995 film), Zodiac (film) \u00b7 (1 already-seen film also left the raw answer \u2014 invisible to you by your own exclusion, never counted above)\n\ndirected it\nwrote it\nInspector\nAfter edit: 0 results."
+    },
+    "control_undo_edit_restores_directed": {
+      "pass": true,
+      "note": "toggling back restores the directed question"
+    },
+    "fc_scoped_prompt": true,
+    "fc_scoped_question_exact": true,
+    "fc_no_whole_study_inflation": true,
+    "zero_js_errors": true
+  },
+  "steps": [
+    {
+      "step": "v1-fanout",
+      "rows_a": 86,
+      "rows_b": 86,
+      "reference_count": 70,
+      "excerpt": "STILL WORKS \u2014 SATISFIES BOTH, EXACTLY:\n\nShared Place 01\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cShared Place 01 | open when I'm free\u201d \u00b7 \u201cShared Place 01 | in my budget\u201d\n\nShared Place 02\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cShared Place 02 | open when I'"
+    },
+    {
+      "step": "v2-edit-beyond-slice",
+      "idx": 10227,
+      "excerpt": "WHAT CHANGED SINCE YOUR SAVED LISTS \u2014 ENGINE-COMPARED EXACTLY\n\nstill works: 69 \u2014 Shared Place 01, Shared Place 02, Shared Place 03, Shared Place 04, Shared Place 07, Shared Place 08, Shared Place 09, Shared Place 10, Shared Place 11, Shared Place 12, Shared Place 13, Shared Place 14, Shared Place 15, Shared Place 16, Shared Place 17, Shared Place 18, Shared Place 19, Shared Place 20, Shared Place 21, Shared Place 22, Shared Place 23, Shared Place 24, Shared Place 25, Shared Place 26, Shared Plac"
+    },
+    {
+      "step": "v3-newly-excluded",
+      "excerpt": "STILL WORKS \u2014 SATISFIES BOTH, EXACTLY:\n\nLate Addition\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cLate Addition | open when I'm free\u201d \u00b7 \u201cLate Addition | in my budget\u201d\n\nShared Place 01\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cShared Place 01 | open when I'm free\u201d \u00b7 \u201cShared Place 01 | in my budget\u201d\n\nShared Place 02\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cShared Place 02 | open when I'm free\u201d \u00b7 \u201cShared Place 02 | in my budget\u201d\n\nShared Place 03\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cShared Place 03 | open when I'm "
+    },
+    {
+      "step": "undo-accept",
+      "restored_hash": "fe31733d0cb179d6ccbc8156fed2e9be4ee3a4745e397372a55fe51b2ae25f6a"
+    },
+    {
+      "step": "return-visit",
+      "prefill_sha256": "fe31733d0cb179d6ccbc8156fed2e9be4ee3a4745e397372a55fe51b2ae25f6a"
+    },
+    {
+      "step": "recut-answer",
+      "excerpt": "\u2190 all apps\nRecut\n\nOne film each. We find the one neither of you knew you wanted.\n\nTwo of us\nCorrections\nEditorial brief\nA film you love\nwhat you loved about it\nwhoever directed it\nwhoever wrote it\nsomeone in the cast\n\nin the catalog \u2014 Thelma & Louise\n\nA film they love\nwhat they loved about it\nwhoever directed it\nwhoever wrote it\nsomeone in the cast\n\nin the catalog \u2014 Fight Club\n\nalready seen together \u2014 we won't suggest these (optional, commas between titles)\nFind our movie\n\nBrad Pitt stars in it."
+    },
+    {
+      "step": "recut-save-search",
+      "button_state": "Save this search \u2014 track what credit changes do to it"
+    },
+    {
+      "step": "recut-withdrawal-1",
+      "survivor_copy": true
+    },
+    {
+      "step": "recut-withdrawal-2",
+      "survivor_copy": true
+    },
+    {
+      "step": "recut-cast-no-toggle",
+      "control_absent": true
+    },
+    {
+      "step": "recut-seen-note",
+      "note": "positive control runs as separate pass below"
+    },
+    {
+      "step": "control-api-traffic",
+      "calls": [
+        {
+          "url": "catalog/resolve",
+          "status": 200
+        },
+        {
+          "url": "catalog/resolve",
+          "status": 200
+        },
+        {
+          "url": "catalog/resolve",
+          "status": 200
+        },
+        {
+          "url": "catalog/credits",
+          "status": 200
+        },
+        {
+          "url": "catalog/resolve",
+          "status": 200
+        },
+        {
+          "url": "catalog/credits",
+          "status": 200
+        },
+        {
+          "url": "catalog/resolve",
+          "status": 200
+        },
+        {
+          "url": "query/diff",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "critA": "open when I'm free",
+    "critB": "in my budget",
+    "outCrit": "already tried",
+    "listA_v1_sha256": "fe31733d0cb179d6ccbc8156fed2e9be4ee3a4745e397372a55fe51b2ae25f6a",
+    "listB_v1_sha256": "6e1bba5118b87ec6de2e617e1a2c84d2dd403b2ffd08699439a07a624b33a2bb",
+    "listOut_v1_sha256": "84539c5c11aa17e52ae0542c647c89357ad64c192a3caaa779c02a71c01a2365",
+    "listA_v1": "Shared Place 01\nShared Place 02\nShared Place 03\nShared Place 04\nShared Place 05\nShared Place 06\nShared Place 07\nShared Place 08\nShared Place 09\nShared Place 10\nShared Place 11\nShared Place 12\nShared Place 13\nShared Place 14\nShared Place 15\nShared Place 16\nShared Place 17\nShared Place 18\nShared Place 19\nShared Place 20\nShared Place 21\nShared Place 22\nShared Place 23\nShared Place 24\nShared Place 25\nShared Place 26\nShared Place 27\nShared Place 28\nShared Place 29\nShared Place 30\nShared Place 31\nShared Place 32\nShared Place 33\nShared Place 34\nShared Place 35\nShared Place 36\nShared Place 37\nShared Place 38\nShared Place 39\nShared Place 40\nShared Place 41\nShared Place 42\nShared Place 43\nShared Place 44\nShared Place 45\nShared Place 46\nShared Place 47\nShared Place 48\nShared Place 49\nShared Place 50\nShared Place 51\nShared Place 52\nShared Place 53\nShared Place 54\nShared Place 55\nShared Place 56\nShared Place 57\nShared Place 58\nShared Place 59\nShared Place 60\nShared Place 61\nShared Place 62\nShared Place 63\nShared Place 64\nShared Place 65\nShared Place 66\nShared Place 67\nShared Place 68\nShared Place 69\nShared Place 70\nShared Place 71\nShared Place 72\nAlpha Only 01\nAlpha Only 02\nAlpha Only 03\nAlpha Only 04\nAlpha Only 05\nAlpha Only 06\nAlpha Only 07\nAlpha Only 08\nAlpha Only 09\nAlpha Only 10\nAlpha Only 11\nAlpha Only 12\nAlpha Only 13\nAlpha Only 14",
+    "listB_v1": "Shared Place 01\nShared Place 02\nShared Place 03\nShared Place 04\nShared Place 05\nShared Place 06\nShared Place 07\nShared Place 08\nShared Place 09\nShared Place 10\nShared Place 11\nShared Place 12\nShared Place 13\nShared Place 14\nShared Place 15\nShared Place 16\nShared Place 17\nShared Place 18\nShared Place 19\nShared Place 20\nShared Place 21\nShared Place 22\nShared Place 23\nShared Place 24\nShared Place 25\nShared Place 26\nShared Place 27\nShared Place 28\nShared Place 29\nShared Place 30\nShared Place 31\nShared Place 32\nShared Place 33\nShared Place 34\nShared Place 35\nShared Place 36\nShared Place 37\nShared Place 38\nShared Place 39\nShared Place 40\nShared Place 41\nShared Place 42\nShared Place 43\nShared Place 44\nShared Place 45\nShared Place 46\nShared Place 47\nShared Place 48\nShared Place 49\nShared Place 50\nShared Place 51\nShared Place 52\nShared Place 53\nShared Place 54\nShared Place 55\nShared Place 56\nShared Place 57\nShared Place 58\nShared Place 59\nShared Place 60\nShared Place 61\nShared Place 62\nShared Place 63\nShared Place 64\nShared Place 65\nShared Place 66\nShared Place 67\nShared Place 68\nShared Place 69\nShared Place 70\nShared Place 71\nShared Place 72\nBeta Only 01\nBeta Only 02\nBeta Only 03\nBeta Only 04\nBeta Only 05\nBeta Only 06\nBeta Only 07\nBeta Only 08\nBeta Only 09\nBeta Only 10\nBeta Only 11\nBeta Only 12\nBeta Only 13\nBeta Only 14",
+    "listOut_v1": "Shared Place 05\nShared Place 06",
+    "listA_v2": "Shared Place 01\nShared Place 02\nShared Place 03\nShared Place 04\nShared Place 05\nShared Place 06\nShared Place 07\nShared Place 08\nShared Place 09\nShared Place 10\nShared Place 11\nShared Place 12\nShared Place 13\nShared Place 14\nShared Place 15\nShared Place 16\nShared Place 17\nShared Place 18\nShared Place 19\nShared Place 20\nShared Place 21\nShared Place 22\nShared Place 23\nShared Place 24\nShared Place 25\nShared Place 26\nShared Place 27\nShared Place 28\nShared Place 29\nShared Place 30\nShared Place 31\nShared Place 32\nShared Place 33\nShared Place 34\nShared Place 35\nShared Place 36\nShared Place 37\nShared Place 38\nShared Place 39\nShared Place 40\nShared Place 41\nShared Place 42\nShared Place 43\nShared Place 44\nShared Place 45\nShared Place 46\nShared Place 47\nShared Place 48\nShared Place 49\nShared Place 50\nShared Place 51\nShared Place 52\nShared Place 53\nShared Place 54\nShared Place 55\nShared Place 56\nShared Place 57\nShared Place 58\nShared Place 59\nShared Place 60\nShared Place 61\nShared Place 62\nShared Place 63\nShared Place 64\nShared Place 65\nShared Place 66\nShared Place 67\nShared Place 68\nShared Place 69\nShared Place 71\nShared Place 72\nAlpha Only 01\nAlpha Only 02\nAlpha Only 03\nAlpha Only 04\nAlpha Only 05\nAlpha Only 06\nAlpha Only 07\nAlpha Only 08\nAlpha Only 09\nAlpha Only 10\nAlpha Only 11\nAlpha Only 12\nAlpha Only 13\nAlpha Only 14\nLate Addition",
+    "listB_v2": "Shared Place 01\nShared Place 02\nShared Place 03\nShared Place 04\nShared Place 05\nShared Place 06\nShared Place 07\nShared Place 08\nShared Place 09\nShared Place 10\nShared Place 11\nShared Place 12\nShared Place 13\nShared Place 14\nShared Place 15\nShared Place 16\nShared Place 17\nShared Place 18\nShared Place 19\nShared Place 20\nShared Place 21\nShared Place 22\nShared Place 23\nShared Place 24\nShared Place 25\nShared Place 26\nShared Place 27\nShared Place 28\nShared Place 29\nShared Place 30\nShared Place 31\nShared Place 32\nShared Place 33\nShared Place 34\nShared Place 35\nShared Place 36\nShared Place 37\nShared Place 38\nShared Place 39\nShared Place 40\nShared Place 41\nShared Place 42\nShared Place 43\nShared Place 44\nShared Place 45\nShared Place 46\nShared Place 47\nShared Place 48\nShared Place 49\nShared Place 50\nShared Place 51\nShared Place 52\nShared Place 53\nShared Place 54\nShared Place 55\nShared Place 56\nShared Place 57\nShared Place 58\nShared Place 59\nShared Place 60\nShared Place 61\nShared Place 62\nShared Place 63\nShared Place 64\nShared Place 65\nShared Place 66\nShared Place 67\nShared Place 68\nShared Place 69\nShared Place 71\nShared Place 72\nBeta Only 01\nBeta Only 02\nBeta Only 03\nBeta Only 04\nBeta Only 05\nBeta Only 06\nBeta Only 07\nBeta Only 08\nBeta Only 09\nBeta Only 10\nBeta Only 11\nBeta Only 12\nBeta Only 13\nBeta Only 14\nLate Addition",
+    "listOut_v3": "Shared Place 05\nShared Place 06\nShared Place 10",
+    "rows_a_v1": 86,
+    "rows_b_v1": 86,
+    "expected_intersection_v1_count": 70,
+    "reference_note": "independent reference = shared names minus exclusions, computed in-harness without any engine data",
+    "rawA_v1_captured_sha256": "fe31733d0cb179d6ccbc8156fed2e9be4ee3a4745e397372a55fe51b2ae25f6a"
+  },
+  "served_hashes": {
+    "witness.js": "3015777503983f2ec2eaf98baed2bb9fd2f9b24c4d8c7dad3227079ca8940726",
+    "index.html": "15b1ba0059e4afab1c61bf18c747513bce6941b8fcd1336ef2291cde684ee714",
+    "app.js": "4a9f9d3c82ade802463f6b15c41feab916187b2c50079b3959bd4c83228d03f9",
+    "api-client.js": "792c12e39be3316c7d9c908836d4eb026ded85e3e4e134baf72b5cc0f565c209"
+  },
+  "js_errors": [],
+  "summary": "34/34 checks pass"
+}

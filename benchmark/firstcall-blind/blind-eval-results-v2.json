@@ -1,0 +1,166 @@
+{
+ "timestamp": "2026-12-13T12:24:09Z",
+ "base": "http://127.0.0.1:8021",
+ "cases": [
+  {
+   "nct_id": "NCT00000102",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": false
+  },
+  {
+   "nct_id": "NCT00000145",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": false
+  },
+  {
+   "nct_id": "NCT00000219",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": true
+  },
+  {
+   "nct_id": "NCT00000310",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": true
+  },
+  {
+   "nct_id": "NCT00000422",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": true
+  },
+  {
+   "nct_id": "NCT00000588",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": true
+  },
+  {
+   "nct_id": "NCT00000730",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": true
+  },
+  {
+   "nct_id": "NCT00000951",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": []
+   },
+   "system_status": "empty",
+   "extracted_links": [],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "abstention": "honest",
+   "live_fetch_performed": true
+  },
+  {
+   "nct_id": "NCT00323622",
+   "ground_truth": {
+    "exists": true,
+    "nct_refs_in_criteria": [
+     "NCT00197041"
+    ]
+   },
+   "system_status": "ok",
+   "extracted_links": [
+    "NCT00197041"
+   ],
+   "false_positive_claims": [],
+   "missed_links": [],
+   "live_fetch_performed": false
+  },
+  {
+   "nct_id": "NCT99999999",
+   "ground_truth": {
+    "exists": false,
+    "http": 404
+   },
+   "system_status": "not_found",
+   "extracted_links": [],
+   "truth_unavailable": true
+  },
+  {
+   "nct_id": "NCT123",
+   "ground_truth": {
+    "exists": null,
+    "malformed_input": true
+   },
+   "system_status": "failed",
+   "extracted_links": [],
+   "truth_unavailable": true
+  },
+  {
+   "nct_id": "not-an-id",
+   "ground_truth": {
+    "exists": null,
+    "malformed_input": true
+   },
+   "system_status": "failed",
+   "extracted_links": [],
+   "truth_unavailable": true
+  }
+ ],
+ "totals": {
+  "cases": 12,
+  "clause_exact": 9,
+  "false_positive_claims": 0,
+  "missed_links": 0,
+  "honest_abstentions": 8,
+  "wrong_verdicts": 0,
+  "actionable_copy": 0,
+  "freshness_violations": 0
+ }
+}

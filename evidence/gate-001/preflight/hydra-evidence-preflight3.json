@@ -1,0 +1,62 @@
+{
+  "evidence_nodes": [
+    {
+      "evidence_id": "evidence:e10a9958abddc783ce969df3",
+      "target_id": "relation:447d7fd4e3c3e0996136500f",
+      "source_id": "candidate-d",
+      "source_version": "sv:4563add2fff64f0896535a8f",
+      "chunk_id": null,
+      "quote": "Mira Vale wrote Delta Light",
+      "start_offset": 31,
+      "end_offset": 58,
+      "doc": "{\"created_at\": \"2026-12-12T15:40:49.240099+00:00\", \"id\": \"evidence:e10a9958abddc783ce969df3\", \"ns\": \"preflight3\", \"target_id\": \"relation:447d7fd4e3c3e0996136500f\", \"source_id\": \"candidate-d\", \"source_version\": \"sv:4563add2fff64f0896535a8f\", \"chunk_id\": null, \"quote\": \"Mira Vale wrote Delta Light\", \"start_offset\": 31, \"end_offset\": 58, \"confidence\": null}"
+    },
+    {
+      "evidence_id": "evidence:69568b41190bcd80e00d809c",
+      "target_id": "relation:4fda39e0a35e6359e0344a20",
+      "source_id": "candidate-c1",
+      "source_version": "sv:8e0090feb9a1b149cc74b23e",
+      "chunk_id": null,
+      "quote": "Jon Lake appeared in Cedar Moon",
+      "start_offset": 41,
+      "end_offset": 72,
+      "doc": "{\"created_at\": \"2026-12-12T15:40:49.041959+00:00\", \"id\": \"evidence:69568b41190bcd80e00d809c\", \"ns\": \"preflight3\", \"target_id\": \"relation:4fda39e0a35e6359e0344a20\", \"source_id\": \"candidate-c1\", \"source_version\": \"sv:8e0090feb9a1b149cc74b23e\", \"chunk_id\": null, \"quote\": \"Jon Lake appeared in Cedar Moon\", \"start_offset\": 41, \"end_offset\": 72, \"confidence\": null}"
+    },
+    {
+      "evidence_id": "evidence:49920f724e581580e1184dd7",
+      "target_id": "relation:8fcd763294f80320d8e4e007",
+      "source_id": "candidate-c1",
+      "source_version": "sv:8e0090feb9a1b149cc74b23e",
+      "chunk_id": null,
+      "quote": "Mira Vale wrote and directed Cedar Moon",
+      "start_offset": 0,
+      "end_offset": 39,
+      "doc": "{\"created_at\": \"2026-12-12T15:40:49.041959+00:00\", \"id\": \"evidence:49920f724e581580e1184dd7\", \"ns\": \"preflight3\", \"target_id\": \"relation:8fcd763294f80320d8e4e007\", \"source_id\": \"candidate-c1\", \"source_version\": \"sv:8e0090feb9a1b149cc74b23e\", \"chunk_id\": null, \"quote\": \"Mira Vale wrote and directed Cedar Moon\", \"start_offset\": 0, \"end_offset\": 39, \"confidence\": null}"
+    },
+    {
+      "evidence_id": "evidence:651a1b587a9ae55faefba0b9",
+      "target_id": "relation:8fcd763294f80320d8e4e007",
+      "source_id": "candidate-c2",
+      "source_version": "sv:181b9fd1fe0b8c5f52fc9d73",
+      "chunk_id": null,
+      "quote": "Cedar Moon was directed by Mira Vale",
+      "start_offset": 0,
+      "end_offset": 36,
+      "doc": "{\"created_at\": \"2026-12-12T15:40:49.121868+00:00\", \"id\": \"evidence:651a1b587a9ae55faefba0b9\", \"ns\": \"preflight3\", \"target_id\": \"relation:8fcd763294f80320d8e4e007\", \"source_id\": \"candidate-c2\", \"source_version\": \"sv:181b9fd1fe0b8c5f52fc9d73\", \"chunk_id\": null, \"quote\": \"Cedar Moon was directed by Mira Vale\", \"start_offset\": 0, \"end_offset\": 36, \"confidence\": null}"
+    },
+    {
+      "evidence_id": "evidence:43ecbb7cfe55790e6116094d",
+      "target_id": "relation:a09882feb3f279c338e48b0b",
+      "source_id": "candidate-d",
+      "source_version": "sv:4563add2fff64f0896535a8f",
+      "chunk_id": null,
+      "quote": "Jon Lake appeared in Delta Light",
+      "start_offset": 60,
+      "end_offset": 92,
+      "doc": "{\"created_at\": \"2026-12-12T15:40:49.240099+00:00\", \"id\": \"evidence:43ecbb7cfe55790e6116094d\", \"ns\": \"preflight3\", \"target_id\": \"relation:a09882feb3f279c338e48b0b\", \"source_id\": \"candidate-d\", \"source_version\": \"sv:4563add2fff64f0896535a8f\", \"chunk_id\": null, \"quote\": \"Jon Lake appeared in Delta Light\", \"start_offset\": 60, \"end_offset\": 92, \"confidence\": null}"
+    }
+  ],
+  "evidence_count": {
+    "error": "StoreError: HydraDB query failed: OpenCypher query is not supported yet: property values support integer, float, boolean, and string literals"
+  }
+}

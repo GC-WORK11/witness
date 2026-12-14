@@ -1,0 +1,59 @@
+{
+  "derived_input_sha256": {
+    "duplicate_titles_json": "16aeed2e5281bfd5e015605a70f28535801b291b2157a497e542f1a9516782ca",
+    "facets_jsonl": "7cab629f12af06034a4aaa32f10e9d8213d0052eca2799a094f92efdf81d1db0",
+    "train_quarantined_jsonl": "9ca38a80d5198a9d03ac84aedbead12bc8ff6093e9bfbb32f605837c41800bb9",
+    "trainq_direct_candidates256": "dcac484ca7e388582dd2d0e178e719910d84aade016a9875ecb1ab135fde77cb",
+    "trainq_inputs_jsonl": "56bd0e3715d428e44e37e0139c75254b8f4f140b44739c0b1cb99be652748bff",
+    "trainq_logic_candidates256": "a50a506e18ada9f311c8b4af1f8fce0226976031814247823ef3617022988263",
+    "trainq_witness_execplans_iter9": "8b240a8f01564a2cbfa25a8739082002356b2cfee16cbba16e7152541dcd3080",
+    "val_direct_candidates256": "5125ae4ae67a746de6bdeaaf9402413edb13cf3763d55256ac2f9006578fbfcb",
+    "val_inputs_jsonl": "f0fd5f6abf8d26b03f006f4d4ad3c238f3b7df6b247b7c70b046937fe7c090da",
+    "val_logic_candidates256": "14f087f3c928a1349e803771d04193109c966bf370ceac156b4998742f64c789",
+    "val_witness_execplans_iter9": "575a65177867a3bb143bacf9310d060cc24964d468674a39ce2455d06498970c"
+  },
+  "effect_and_losses": {
+    "absolute_performance_warning": "0.11213386827066894 is low absolute validation macro F1; fallback is 0.07906074315183197. Prior validation-contaminated cascade measurements and graph-only non-wins remain negative context, not overwritten by this train-frozen result.",
+    "cascade_minus_fallback_signed_delta_f1": 0.03307312511883698,
+    "graph_only_caveat": "standalone graph-only weighted/uncapped arms did not significantly beat the optimistic hybrid control in the validation audit; this cascade is a hybrid fallback system, not proof of standalone graph superiority."
+  },
+  "expected_cascade": {
+    "cap": 29,
+    "threshold": 0.9,
+    "train_selected_mean_f1": 0.0943768684659463,
+    "tuning_manifest_sha256_reference": "2308fe403db879e677fe85703e63889ac85024fcf1f4c6fac08d72c0a4406e14",
+    "validation_f1": 0.11213386827066894,
+    "validation_fallback_rows": 166,
+    "validation_pred_sha256": "041b5851fd0c47c321b39fb1f79ee78fa6a72b871073b77a9864b054fb271694",
+    "validation_rows": 323,
+    "validation_rows_sha256": "3986c7049fa358288ad6b9057381710f6182cd274976331f59dff14ed123ecf1"
+  },
+  "expected_fallback": {
+    "frozen_config": {
+      "answer_k": 14,
+      "depth": 256,
+      "logic_weight": 0.75,
+      "rrf_k": 40.0
+    },
+    "manifest_sha256_reference": "987ea7f8d7612e38abee3591e957fdcfce2c4b6d044fc4e4250c0a34d61dd1e1",
+    "trainq_f1": 0.08160753193293985,
+    "validation_f1": 0.07906074315183197,
+    "validation_pred_sha256": "f6edccfd4c8c1c12279a8fc9cfb2345a8e74e65a86055539a289e12cbe99b43c",
+    "validation_rows_sha256": "80b9d839496ff5e06af0e14a5577ad0e2ba52986e6c28615850d21e23cc6c7dd"
+  },
+  "inference_policy": "no paid inference, provider inference, local neural inference, or test access",
+  "official_inputs_sha256": {
+    "documents_zip": "e9f14fdf9398a0270468c0b8761c0a56a05ccde639c685c2c39e2a3e5ffb910f",
+    "train_jsonl": "45143cc66b378426eef60f7f22765f4d21c10cd9ccd13f6adac6447f06fdbdca",
+    "val_jsonl": "7d23798af2d85460941743b1c4ab35a2edeafa7bb3e92479398e8d5f88a44da1"
+  },
+  "regenerated_export": {
+    "note": "deterministic regeneration via benchmark/quest/extract_facets_portable.py; legacy facets_jsonl pin 7cab62 is retained as the original frozen artifact hash. a reproduced export is valid only if the raw bytes match the deterministic pin AND the ordered semantic digest matches; legacy byte-exact artifacts remain valid under the original pin.",
+    "ordered_semantic_sha256": "fa20dffdd55fd8931d8bef9edaef6e6ff2a08aa5ac2df42019842de981df53aa",
+    "raw_sha256": "6622914a6a8dcff96109e8ddfdedd8534960ee796c96c62ef37c435bd5db28e1"
+  },
+  "same_llm_parity": "absent/blocked; no same-LLM parity claim is made",
+  "schema_version": "quest-trainfrozen-cascade-pins-v1",
+  "split_custody": "validation only for evaluation; quarantined train only for selection; test split sealed and never fetched/accessed",
+  "timing_policy": "any runtime timings are harness diagnostics only, not product speed claims; cached in-memory QUEST numbers must not be mixed with installed-SDK/HydraDB repair timings"
+}

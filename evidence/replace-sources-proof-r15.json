@@ -1,0 +1,10 @@
+{
+ "test": "A+B -> A+C replace_sources correctness on catalog-quest-3580 (Fight Club)",
+ "B_before": {"entity": "person:jared-leto", "role": "cast", "film": "film:fight-club", "status": "ok", "sources": ["catalog-quest-3580"], "note": "single-source, positively established"},
+ "B_after": {"status": "ok", "errors": [], "coverage_complete": true, "fight_club_present": false},
+ "A_after": {"entity": "person:david-fincher", "supports": ["20thcenturystudios-fight-club|fetch-2026-12-13 (original survives)", "catalog-quest-3580|overlay:ab-ac:catalog-quest-3580 (replacement new-version survives withdrawal)"], "original_catalog_version_absent": true},
+ "C_new": {"entity": "person:jim-uhls", "role": "wrote", "quote": "written by Jim Uhls", "offsets": [53, 72]},
+ "undo_exact_canonical_proof": true,
+ "verdict": "PASS",
+ "engine_commit": "r15 respin"
+}

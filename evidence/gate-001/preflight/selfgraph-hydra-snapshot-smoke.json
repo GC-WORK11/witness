@@ -1,0 +1,37 @@
+{
+  "export": {
+    "rows": 78,
+    "seconds": 0.347674662999907,
+    "first": {
+      "kind": "snapshot",
+      "version": 1,
+      "namespace": "preflight3"
+    },
+    "last": {
+      "kind": "end",
+      "nodes": 53,
+      "edges": 23
+    }
+  },
+  "source_rows": [
+    {
+      "film_id": "film:cedar-moon",
+      "relation_id": "relation:8fcd763294f80320d8e4e007",
+      "current": true
+    }
+  ],
+  "import": {
+    "written": {
+      "nodes": 53,
+      "edges": 23
+    },
+    "seconds": 0.1382717330000105
+  },
+  "copy_rows": [
+    {
+      "film_id": "film:cedar-moon",
+      "relation_id": "relation:8fcd763294f80320d8e4e007",
+      "current": true
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "fetched": {
+  "20thcenturystudios-fight-club": {
+   "url": "https://www.20thcenturystudios.com/movies/fight-club",
+   "html_sha256": "892bbd5c242273b5efcb23f6154ced75bf685627d61aa6e140111e78a179429f",
+   "fetch_date": "2026-12-13",
+   "excerpt": "In this provocative drama co-starring Brad Pitt and Edward Norton and directed by David Fincher, a disaffected man and his charismatic friend organize brutal, bare-knuckle boxing matches.",
+   "excerpt_sha256": "2249742681b6a3c766ebbe514683b554336ec042965df3b58297d068995c66d7"
+  },
+  "miramax-pulp-fiction": {
+   "url": "https://www.miramax.com/movie/pulp-fiction/",
+   "html_sha256": "f75da8c2beb5761d076448051bac1665bea1b536ebc9e26c14647c19f19aa3ac",
+   "fetch_date": "2026-12-13",
+   "excerpt": "Directed by Quentin Tarantino. With John Travolta, Samuel L Jackson, Harvey Keitel, Bruce Willis, Uma Thurman, Tim Roth, Ving Rhames, Quentin Tarantino, Christopher Walken, Eric Stoltz and Amanda Plummer.",
+   "excerpt_sha256": "f0554c97589d900e2c4df91899a511cab032f1d2bed18e9c485d8a489191c3a9"
+  }
+ },
+ "ingested": [
+  {
+   "rid": "relation:b37a2919b5dd3142f0800231",
+   "evidence_id": "evidence:40735d8f0ff1703aa3f7e314",
+   "source_id": "20thcenturystudios-fight-club",
+   "quote": "co-starring Brad Pitt",
+   "span": [
+    26,
+    47
+   ]
+  },
+  {
+   "rid": "relation:9f70bbd4cf610d2dd006aeaf",
+   "evidence_id": "evidence:e35d614c445c3462358fb5a8",
+   "source_id": "20thcenturystudios-fight-club",
+   "quote": "Edward Norton",
+   "span": [
+    52,
+    65
+   ]
+  },
+  {
+   "rid": "relation:12bad1b7ff80296dba21f2a3",
+   "evidence_id": "evidence:ed5aca2081b287f33a28fc24",
+   "source_id": "20thcenturystudios-fight-club",
+   "quote": "directed by David Fincher",
+   "span": [
+    70,
+    95
+   ]
+  },
+  {
+   "rid": "relation:7c5330f9f25eb2f567a24106",
+   "evidence_id": "evidence:63866c240288a8b056a02348",
+   "source_id": "miramax-pulp-fiction",
+   "quote": "Directed by Quentin Tarantino",
+   "span": [
+    0,
+    29
+   ]
+  },
+  {
+   "rid": "relation:ed78e8028d3b86d6b09607ce",
+   "evidence_id": "evidence:8312b207625c823b12db907d",
+   "source_id": "miramax-pulp-fiction",
+   "quote": "John Travolta",
+   "span": [
+    36,
+    49
+   ]
+  },
+  {
+   "rid": "relation:c709dfd18084bcbd6c486b72",
+   "evidence_id": "evidence:87cbe0284532936b4ee470a8",
+   "source_id": "miramax-pulp-fiction",
+   "quote": "Samuel L Jackson",
+   "span": [
+    51,
+    67
+   ]
+  }
+ ],
+ "skipped_existing_support": []
+}

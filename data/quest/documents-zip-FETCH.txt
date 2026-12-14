@@ -1,0 +1,1 @@
+documents.zip removed from tree (fetch: https://storage.googleapis.com/gresearch/quest/documents.zip per benchmark/quest/README.md)

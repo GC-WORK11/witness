@@ -1,0 +1,10 @@
+{
+  "documents": 100,
+  "completed": 100,
+  "errors": [],
+  "total_seconds": 6.6009773479997875,
+  "docs_per_second": 15.149271801440397,
+  "insert_ms_p50": 63.918772999954854,
+  "insert_ms_p95": 72.69064599995545,
+  "insert_ms_max": 224.87368600013724
+}

@@ -1,0 +1,2 @@
+recursive-include native/src *.cpp *.h
+include setup.py

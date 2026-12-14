@@ -1,0 +1,4 @@
+handoff-002 delivery receipts
+child B 77ce8b3939e944458faea25fbd721978 sent_at 1797089167 status running url https://app.devin.ai/sessions/77ce8b3939e944458faea25fbd721978
+child C 1fb5f36841cf4ac3928eb149eddf3cf5 sent_at 1797089168 status running url https://app.devin.ai/sessions/1fb5f36841cf4ac3928eb149eddf3cf5
+attachment https://app.devin.ai/attachments/235eab49-b539-4cac-9720-487dbf68df72/Witness-Recut-First-Call-v2.1.zip

@@ -1,0 +1,350 @@
+{
+  "arms": [
+    {
+      "cluster_bootstrap": {
+        "coverage10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "coverage100": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "coverage2": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "ndcg10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall100": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall2": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        }
+      },
+      "integrity": {
+        "bad_row_count": 0,
+        "bad_rows_first20": [],
+        "queries_with_duplicate_docs": 0,
+        "rank_count_distribution": {
+          "100": 4
+        },
+        "validation": "passed"
+      },
+      "label": "fusion",
+      "metrics_fraction": {
+        "coverage10": 0.0,
+        "coverage100": 0.0,
+        "coverage2": 0.0,
+        "ndcg10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall2": 0.0
+      },
+      "metrics_percent": {
+        "coverage10": 0.0,
+        "coverage100": 0.0,
+        "coverage2": 0.0,
+        "ndcg10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall2": 0.0
+      },
+      "ranking_sha256": "de448728e7d31ae3079a938c8fb6f956fc31c2a12975d2fddca042938d342c2a"
+    },
+    {
+      "cluster_bootstrap": {
+        "coverage10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "coverage100": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "coverage2": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "ndcg10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall100": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall2": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        }
+      },
+      "integrity": {
+        "bad_row_count": 0,
+        "bad_rows_first20": [],
+        "queries_with_duplicate_docs": 0,
+        "rank_count_distribution": {
+          "100": 4
+        },
+        "validation": "passed"
+      },
+      "label": "graph",
+      "metrics_fraction": {
+        "coverage10": 0.0,
+        "coverage100": 0.0,
+        "coverage2": 0.0,
+        "ndcg10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall2": 0.0
+      },
+      "metrics_percent": {
+        "coverage10": 0.0,
+        "coverage100": 0.0,
+        "coverage2": 0.0,
+        "ndcg10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall2": 0.0
+      },
+      "ranking_sha256": "aeebf80d48fd7f846c75509dd229e23543fc343a29d789a940aa80f968e0df11"
+    },
+    {
+      "cluster_bootstrap": {
+        "coverage10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "coverage100": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "coverage2": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "ndcg10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall10": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall100": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        },
+        "recall2": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0
+        }
+      },
+      "integrity": {
+        "bad_row_count": 0,
+        "bad_rows_first20": [],
+        "queries_with_duplicate_docs": 0,
+        "rank_count_distribution": {
+          "100": 4
+        },
+        "validation": "passed"
+      },
+      "label": "deepcontrol",
+      "metrics_fraction": {
+        "coverage10": 0.0,
+        "coverage100": 0.0,
+        "coverage2": 0.0,
+        "ndcg10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall2": 0.0
+      },
+      "metrics_percent": {
+        "coverage10": 0.0,
+        "coverage100": 0.0,
+        "coverage2": 0.0,
+        "ndcg10": 0.0,
+        "recall10": 0.0,
+        "recall100": 0.0,
+        "recall2": 0.0
+      },
+      "ranking_sha256": "f8cd6678913a1adccd24faae149145a92cc73be74ea111933d3dcd3db34ab74c"
+    }
+  ],
+  "cluster_count": 1,
+  "cluster_size_max": 4,
+  "paired": {
+    "fusion__minus__deepcontrol": {
+      "coverage10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "coverage100": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "coverage2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "ndcg10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall100": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      }
+    },
+    "fusion__minus__graph": {
+      "coverage10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "coverage100": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "coverage2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "ndcg10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall100": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      }
+    },
+    "graph__minus__deepcontrol": {
+      "coverage10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "coverage100": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "coverage2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "ndcg10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall10": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall100": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      },
+      "recall2": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "declaration": "inconclusive",
+        "mean_diff": 0.0
+      }
+    }
+  },
+  "precommitment": "primary nDCG@10; secondary recall@2/10/100 and all-gold support coverage@2/10/100; clustered paired intervals",
+  "primary_metric": "ndcg10_fraction; multiply by 100 for BEIR percentage convention",
+  "qrel_queries": 4,
+  "qrels_sha256": "5bb869ca2ed361853c138fccd5511d8351cb75b088126be02c88599c5aee8c5f",
+  "seconds": 0.12448573112487793,
+  "seconds_semantics": "scoring/validation/bootstrap wall time for this scorer process only; retrieval time is measured separately"
+}

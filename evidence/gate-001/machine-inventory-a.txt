@@ -1,0 +1,20 @@
+timestamp_utc=2026-12-12T15:50:17Z
+hostname=devin-box
+os=Ubuntu 22.04.5 LTS
+kernel=6.8.0-1060-aws
+cpu_cores=32
+cpu_model=Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+load=0.06 0.08 0.05 1/1024 4798
+mem_total=125Gi mem_available=123Gi
+df_/=497G total 483G free
+gpu_system_note=T4 provisioned but NVIDIA driver not installed; nvidia-smi unavailable; no driver change because no local neural inference
+nvidia_smi=unavailable
+python_system=Python 3.10.12
+python311=Python 3.11.18
+node24=v24.22.2
+docker=Docker version 29.9.2, build a82e528
+docker_containers=1 images=1 driver=overlayfs cpus=32 mem=135065161728
+git=git version 2.56.0
+network_github=0deffbc91d262b34048e55af75ed08c80fab4449
+network_storage=200
+parallelism_note=32 cores and about 125Gi RAM support parallel parsing/replay, but HydraDB write lease means writes must be measured and controlled; no GPU inference planned

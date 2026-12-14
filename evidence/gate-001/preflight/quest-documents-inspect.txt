@@ -1,0 +1,6 @@
+members ['tmp/documents.jsonl']
+member tmp/documents.jsonl compressed 347366426 uncompressed 942807745
+sample_keys ['text', 'title'] title Actrius
+sample_keys ['text', 'title'] title Army of Darkness
+sample_keys ['text', 'title'] title The Birth of a Nation
+lines 325505 distinct_titles 325427 bytes 942807745 sha256 1f96b620b165aa49d82ab05715ba6c8ec8d3631e3c04bcfaee3f41872f9ca623

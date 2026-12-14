@@ -1,0 +1,54 @@
+{
+ "failures": [],
+ "scratch": "/tmp/hydra-live",
+ "api_port": 8021,
+ "node_pids": [
+  120784,
+  120852
+ ],
+ "api_listener_pid": 120782,
+ "pinned_graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+ "nodes": [
+  {
+   "pid": 120784,
+   "comm": "ld-linux-x86-64",
+   "cmdline_shape": "ld-linux --library-path <pkg>/hydra/lib <pkg>/hydra/graph-node",
+   "ppid": 120782,
+   "graph_node_in_maps": true,
+   "graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+   "local_path": "/tmp/hydra-live/store",
+   "bolt_addr": "127.0.0.1:33466",
+   "listening_ports": [
+    33466,
+    34466,
+    35466
+   ]
+  },
+  {
+   "pid": 120852,
+   "comm": "ld-linux-x86-64",
+   "cmdline_shape": "ld-linux --library-path <pkg>/hydra/lib <pkg>/hydra/graph-node",
+   "ppid": 120782,
+   "graph_node_in_maps": true,
+   "graph_node_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+   "local_path": "/tmp/hydra-live/fc/store",
+   "bolt_addr": "127.0.0.1:33566",
+   "listening_ports": [
+    33566,
+    34566,
+    35566
+   ]
+  }
+ ],
+ "bolt_base_ports": [
+  33466,
+  33566
+ ],
+ "health": {
+  "status": "ok",
+  "schema_version": "ic-006",
+  "snapshot_id": "witness-demo-v7",
+  "engine": "hydradb-selfgraph"
+ },
+ "status": "PASS"
+}

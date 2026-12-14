@@ -1,0 +1,387 @@
+{
+  "clean_smoke_evidence": {
+    "readme": "evidence/clean-smoke/README.md",
+    "runtime_summary_sha256_before_path_sanitization": "0a7d232aa6995b83a447ad40484fca160c4a18f1fe2a282ff03ae30a7f60db0a",
+    "sanitized_summary_sha256": "171a6ebcbdbf3258626cfdccfd7e181a8578cf42fd80fa391c707a67cea12667",
+    "seconds": 7.014832496643066,
+    "steps": 19,
+    "substitution_exercise": "2 graph and 2 deep-control substitutions for each of 4 synthetic queries",
+    "synthetic_only": true
+  },
+  "created_epoch": 1797157903.9496894,
+  "dependency_manifest": {
+    "anserini_fatjar_sha256": "2fd149f56449de22993be8cd4dca6a77c78898c35422a0725ed03cccf71cd821",
+    "java": "Java 17 for Anserini",
+    "pyserini_wheel_sha256": "d807cfd8ea7c6e24b6f7ecd3f80d7dac64698b039abfc65ca10d194f6d49bd0b",
+    "python_requirements": "benchmark/requirements.txt"
+  },
+  "files": [
+    {
+      "bytes": 6614,
+      "path": "benchmark/Makefile.hotpotqa-reproduce",
+      "sha256": "3da017af7b72ec9bea474f609165c4dbd60b028da1de1025ae043ab27909edc1"
+    },
+    {
+      "bytes": 450,
+      "path": "benchmark/README-hotpotqa-integration.md",
+      "sha256": "3c9ae6e4a08cc51c2b08767819bf98905447ac0ad26d47ae6363dfb25aa35508"
+    },
+    {
+      "bytes": 11342,
+      "path": "benchmark/hotpotqa/HOTPOTQA_REPRODUCE.md",
+      "sha256": "34ddafc32ffeb90f190da33fa82ba952604e70a5e83e2d26b0dd1942083a7763"
+    },
+    {
+      "bytes": 4815,
+      "path": "benchmark/hotpotqa/acquire_hotpotqa_inputs.py",
+      "sha256": "c38a3eb22b4c2d70ca9081c013998b0659eca9c7461abfacf4259dcd5f90b68b"
+    },
+    {
+      "bytes": 6980,
+      "path": "benchmark/hotpotqa/assemble_independent_graph.py",
+      "sha256": "a0351599e91c5a02e0e7a40a12f797a37b5a0e5ba02c15285bbc25706fbdc84f"
+    },
+    {
+      "bytes": 3690,
+      "path": "benchmark/hotpotqa/audit_independent_edges.py",
+      "sha256": "49afd5bfa147e51613d8583c27c75b52e764ad637315d67a1f72d78b600e0d22"
+    },
+    {
+      "bytes": 7496,
+      "path": "benchmark/hotpotqa/build_calibrated_deep_fusion.py",
+      "sha256": "bb38cee0e47508a98612f4b397f11248ad911c96f0de8417a93a0d79f70b84fe"
+    },
+    {
+      "bytes": 3323,
+      "path": "benchmark/hotpotqa/build_dense_cache.py",
+      "sha256": "1e23aa417fd3ac96ed898e10219497585a446104ad3bd468290ddf53ab3606c2"
+    },
+    {
+      "bytes": 4910,
+      "path": "benchmark/hotpotqa/build_matched_slot_sensitivity.py",
+      "sha256": "0f758b7d5a6da69a8a543346e72623464aa4695ac941b620db6dff451c9ad8d8"
+    },
+    {
+      "bytes": 2000,
+      "path": "benchmark/hotpotqa/convert_anserini_trec_exact.py",
+      "sha256": "a4e042aa8dec29642c4079901c9f0e58b687a3001f631ebcc530a9c2da71571f"
+    },
+    {
+      "bytes": 1447,
+      "path": "benchmark/hotpotqa/convert_anserini_trec_to_topk.py",
+      "sha256": "0e663968df3d472317af221f12f8f33b5d11c941946bc238851f2ffb83392999"
+    },
+    {
+      "bytes": 2478,
+      "path": "benchmark/hotpotqa/corpus_client.py",
+      "sha256": "2cc5383fca3efbc2123cd8c0990045501a4b77c6137c2f8bf35aadd5aae39dfb"
+    },
+    {
+      "bytes": 3022,
+      "path": "benchmark/hotpotqa/fuse_rankings.py",
+      "sha256": "faf3d31ed5fea041331ef3fdd32c01e702a831bc723320206383238563bdc0f0"
+    },
+    {
+      "bytes": 9577,
+      "path": "benchmark/hotpotqa/generate_independent_graph.py",
+      "sha256": "26517c0b93ccceca3519f3d1c66b2bc1e8de279ba98b4a9a4d95f26eec6b95e2"
+    },
+    {
+      "bytes": 463,
+      "path": "benchmark/hotpotqa/index_anserini_exact.sh",
+      "sha256": "bd9881b1b2b19f622f60d26cb8e2b93083fce714b82819801b24872255d1ae2d"
+    },
+    {
+      "bytes": 719,
+      "path": "benchmark/hotpotqa/make_rankconsistent.py",
+      "sha256": "677fd8a98b8c7c594df685368ce158ee005175e82359ffa9fc6a664f658edbb5"
+    },
+    {
+      "bytes": 2720,
+      "path": "benchmark/hotpotqa/make_smoke_inputs.py",
+      "sha256": "b9aff68e96e3f8f5ed65fa830d227a79185f8c12ac61683bd39bffd5fc6d6db9"
+    },
+    {
+      "bytes": 6343,
+      "path": "benchmark/hotpotqa/pilot.py",
+      "sha256": "fd84ed04199699d4fe805f44c7df7f4357664cd757716c9ea00acb1c31130d9c"
+    },
+    {
+      "bytes": 8463,
+      "path": "benchmark/hotpotqa/pilot_v4.py",
+      "sha256": "1c22518f55757664afe35746acf8a57e5c65ceef550d132963a8ecea847036ff"
+    },
+    {
+      "bytes": 5292,
+      "path": "benchmark/hotpotqa/pilot_v5.py",
+      "sha256": "56b92bb3127f0de048d97f5a4ab28fac5d19f44a45cd7f0f2f6f9cba6430b8d1"
+    },
+    {
+      "bytes": 2647,
+      "path": "benchmark/hotpotqa/pinned.json",
+      "sha256": "df4bee37ac3d378daffd77367713beace1fd3aec6e021af24b37789c9d9c6a42"
+    },
+    {
+      "bytes": 2074,
+      "path": "benchmark/hotpotqa/prepare_anserini.py",
+      "sha256": "df2da30ce48fc8f752020092e748434fedcc55601b9d524c003e48b3e9f749f1"
+    },
+    {
+      "bytes": 2556,
+      "path": "benchmark/hotpotqa/prepare_anserini_runtime.py",
+      "sha256": "f2492295171c03232590d447d4ff675f6197f6529d2192bc69cf30dc0d61b9b4"
+    },
+    {
+      "bytes": 5481,
+      "path": "benchmark/hotpotqa/retrieve_dense.py",
+      "sha256": "3f300ac9bfb133d392e0bcd38e2521b17682b15e3ee96ebf1ffbbe29cd09bda3"
+    },
+    {
+      "bytes": 898,
+      "path": "benchmark/hotpotqa/run_anserini_exact.sh",
+      "sha256": "ccc2843ab35ed94f2bbc91a8309a6c7f254afe845b8c43092b08db8b9fb2f6b2"
+    },
+    {
+      "bytes": 1004,
+      "path": "benchmark/hotpotqa/run_anserini_search.sh",
+      "sha256": "ac88b4190ad2918f217d072e829ee4a8c7219e441a4036defb58069c19c23de7"
+    },
+    {
+      "bytes": 9568,
+      "path": "benchmark/hotpotqa/run_deep_control.py",
+      "sha256": "1efd771cc903eb111129a5327e95e341658f6946fc78c3b35aebe9439e0c52f4"
+    },
+    {
+      "bytes": 1739,
+      "path": "benchmark/hotpotqa/run_dense_parallel.sh",
+      "sha256": "f539db9564f6fd03a23df72a05a4df1d432b137c7512693c55d44ccefeffad18"
+    },
+    {
+      "bytes": 5501,
+      "path": "benchmark/hotpotqa/run_independent_intervention.py",
+      "sha256": "96c90705d7254df2b9287263d91192ea877d7c3de3e0fc7a124d8491270b747a"
+    },
+    {
+      "bytes": 6366,
+      "path": "benchmark/hotpotqa/score.py",
+      "sha256": "81ca5c441aaf9cd4b7ba1257c85d2266aff16f17835c0f0e2b79e22d3aca9e72"
+    },
+    {
+      "bytes": 2371,
+      "path": "benchmark/hotpotqa/score_pytrec.py",
+      "sha256": "9f2b8039b26c8885d40f6e396c02e9d1ba18fba2d863687a3adbe35f2aa264b6"
+    },
+    {
+      "bytes": 7481,
+      "path": "benchmark/hotpotqa/smoke_reproduce.py",
+      "sha256": "918ec7fafc626e1d2cfaada061140f8076b74a4eb1fa25526cf463ccde28e4a7"
+    },
+    {
+      "bytes": 5123,
+      "path": "benchmark/hotpotqa/smoke_test.py",
+      "sha256": "e6dec7f2996c01dadfbf78597902b70fbea7b0027979f9d7177264bdcba00adc"
+    },
+    {
+      "bytes": 1184,
+      "path": "benchmark/hotpotqa/truncate_topk.py",
+      "sha256": "1847ce30503edc65d60db08a86610663baf4ab1d982ad32771c833d28aa6c4c9"
+    },
+    {
+      "bytes": 3182,
+      "path": "benchmark/hotpotqa/validate_deepcontrol.py",
+      "sha256": "bada8c32ecdccdbe01f251025e36b2bbe07fee796f8081dbd9171412939ac1f8"
+    },
+    {
+      "bytes": 4103,
+      "path": "benchmark/hotpotqa/validate_graph_intervention.py",
+      "sha256": "d8f2982c5c346bbb47836c4e49e4e48906e5808cc4d9db9bef00d70d7f778f45"
+    },
+    {
+      "bytes": 3708,
+      "path": "benchmark/hotpotqa/validate_inputs.py",
+      "sha256": "8507c4d1f3d7d605bef3cb944383e82ab3ff582240c408ee2ab3adf390c12a17"
+    },
+    {
+      "bytes": 1284,
+      "path": "benchmark/hotpotqa/validate_ranking.py",
+      "sha256": "976cc55c6ca54ecd35e897982faeb654b9c00badcb287a713c6f60679231af14"
+    },
+    {
+      "bytes": 129,
+      "path": "benchmark/requirements.txt",
+      "sha256": "0db32f36138b21ba63dbac006463efda17b2df7f63839a11bec0efdc601d9cf6"
+    },
+    {
+      "bytes": 1610,
+      "path": "evidence/clean-smoke/README.md",
+      "sha256": "006365e1544154f497ba5afa89bc1a98f8a8410489c641d805c4394c5f72e6a2"
+    },
+    {
+      "bytes": 570,
+      "path": "evidence/clean-smoke/deepcontrol-validation.json",
+      "sha256": "aeb89853f73f58156846e77f94f74ac6bf17e44220c91c153589fbafe7ccfec7"
+    },
+    {
+      "bytes": 2705,
+      "path": "evidence/clean-smoke/independent-generation-manifest.json",
+      "sha256": "0321b3e32a65375aaf5436772a8c51fc590af4bab138473781f558d375757dfb"
+    },
+    {
+      "bytes": 409,
+      "path": "evidence/clean-smoke/logs/00-make-smoke-inputs.log",
+      "sha256": "19760b896c27718e8eeee81f0177afb243c07eee392850390363c65abccf0ba4"
+    },
+    {
+      "bytes": 2627,
+      "path": "evidence/clean-smoke/logs/00a-acquisition-dry-run-no-test.log",
+      "sha256": "5f0243c068e32bb1be73f5432fa7b55e753e4d501f845abd44082c7dc12e4f74"
+    },
+    {
+      "bytes": 1028,
+      "path": "evidence/clean-smoke/logs/01-build-dense-cache.log",
+      "sha256": "a0ea694148291c20059c2f0d4089868acc163916643f6476c8f0faec7e32aa67"
+    },
+    {
+      "bytes": 628,
+      "path": "evidence/clean-smoke/logs/02-retrieve-dense500.log",
+      "sha256": "14b38f955d0536c4acaf1f78990f0648b2f489ad46e987d1b4d58f8eb98378e0"
+    },
+    {
+      "bytes": 581,
+      "path": "evidence/clean-smoke/logs/03-generate-independent-graph.log",
+      "sha256": "7bf24c305972c8f3a01abe5702ca93ef3116f17894cf96a96fa62ade064a4df0"
+    },
+    {
+      "bytes": 796,
+      "path": "evidence/clean-smoke/logs/04-assemble-independent-graph.log",
+      "sha256": "4e93b04a14c5a4e7500efa946e6edc3f75e075d1db51d8a9b6c346ddcadf8ba5"
+    },
+    {
+      "bytes": 216,
+      "path": "evidence/clean-smoke/logs/04a-deepcontrol-adapter-selftest.log",
+      "sha256": "85afe1f0abd069c6f3d993d8cf05933b6bfa0758d3e8346723a3f4d3eb8bbfae"
+    },
+    {
+      "bytes": 706,
+      "path": "evidence/clean-smoke/logs/05-prepare-anserini-runtime.log",
+      "sha256": "70a3a76b63159ac0ce0b21fe04b502b807d368d7e219ea1f9ef29f547466ba79"
+    },
+    {
+      "bytes": 6263,
+      "path": "evidence/clean-smoke/logs/06-index-anserini.log",
+      "sha256": "15861ca0d2d79496c8440515cf7e7337b24b8b01841f1beff8dd46b360a88c56"
+    },
+    {
+      "bytes": 2165,
+      "path": "evidence/clean-smoke/logs/07-search-bm25-500.log",
+      "sha256": "484e9fef67a02411e98d4deb8e53709feeab77d4085f2ee567ad7c79892745b9"
+    },
+    {
+      "bytes": 459,
+      "path": "evidence/clean-smoke/logs/08-truncate-dense100.log",
+      "sha256": "3d799d7e6675aa7d753ef364a96edeef1c228caea7e512e3c72f8951d940f56c"
+    },
+    {
+      "bytes": 457,
+      "path": "evidence/clean-smoke/logs/09-truncate-bm25-100.log",
+      "sha256": "361f4eef0fd19b817df752c544e52d2c63a64fca4cef1e0025d19f68841ae692"
+    },
+    {
+      "bytes": 604,
+      "path": "evidence/clean-smoke/logs/10-fuse-normsum100.log",
+      "sha256": "419bfe0dc2ba6887b05e6f97df7b68d7be6f5d5a59486def69bfe1aca0ff5e97"
+    },
+    {
+      "bytes": 1658,
+      "path": "evidence/clean-smoke/logs/11-independent-interventions.log",
+      "sha256": "d3d5c3d6620726be3b96af1ecd0719a0f5470245960784425284e80f601496db"
+    },
+    {
+      "bytes": 859,
+      "path": "evidence/clean-smoke/logs/12-calibrated-deepfusion.log",
+      "sha256": "e95b69734038d61a19f7badc857a131a64238a172570f872803464f496a8d80b"
+    },
+    {
+      "bytes": 962,
+      "path": "evidence/clean-smoke/logs/13-deepcontrol.log",
+      "sha256": "998bc85d02f3b5bd3f4ec9091d1e0df5a225239f94e530869d945af3c8847925"
+    },
+    {
+      "bytes": 709,
+      "path": "evidence/clean-smoke/logs/14-validate-deepcontrol.log",
+      "sha256": "ed031e0a42ac34027cc349f923fcc22a9eee2210d1e2193660c015519af4ef8d"
+    },
+    {
+      "bytes": 1376,
+      "path": "evidence/clean-smoke/logs/15-matched-slot-sensitivity.log",
+      "sha256": "fc8df5ddc5c6678f51d2054b4ccda45bf20a5efdcd6f411017a287da8dcdd5fb"
+    },
+    {
+      "bytes": 1400,
+      "path": "evidence/clean-smoke/logs/16-strict-score.log",
+      "sha256": "ffc1e9ebbba57ec0376e296c709f6c8ff79c74143181a851f7e76b638be5008e"
+    },
+    {
+      "bytes": 239,
+      "path": "evidence/clean-smoke/smoke-driver.log",
+      "sha256": "ea8814fd862f7335faea88d1135b518a9a2a6a82cef17579cd8320abf5608050"
+    },
+    {
+      "bytes": 8743,
+      "path": "evidence/clean-smoke/smoke-metrics.json",
+      "sha256": "f34a0d3bf71d25f2e230dff0fd1c671d533cfbde2e63cee19c8e212edcbf258a"
+    },
+    {
+      "bytes": 17399,
+      "path": "evidence/clean-smoke/smoke-summary.json",
+      "sha256": "171a6ebcbdbf3258626cfdccfd7e181a8578cf42fd80fa391c707a67cea12667"
+    }
+  ],
+  "integration_instructions": [
+    "Copy benchmark/ into the repository root, merging with the existing benchmark directory.",
+    "Either invoke benchmark/Makefile.hotpotqa-reproduce directly with make -f or include it from the existing benchmark/Makefile.",
+    "Do not commit benchmark/benchmark-out or data public inputs/derived artifacts.",
+    "Run setup-python, then hotpotqa-reproduce-smoke for bounded validation or hotpotqa-acquire plus hotpotqa-reproduce-full-dev for the full dev lane."
+  ],
+  "no_new_sessions": true,
+  "no_public_actions": true,
+  "pinned_negative_results": {
+    "deepcontrol_deficits": {
+      "independentmatched_queries": 264,
+      "v6matched_queries": 267
+    },
+    "deepcontrol_minus_frozen_fusion_ci95": [
+      -0.0606,
+      0.0203
+    ],
+    "deepcontrol_minus_frozen_fusion_ndcg10_pp": -0.0199,
+    "matched_slot_graph_truncation_cost": {
+      "coverage10_pp": 0.477327,
+      "ndcg10_pp": 0.087834,
+      "recall10_pp": 0.238663
+    },
+    "v5_randomtail_minus_dense_ndcg10_pp": -0.3107,
+    "v5_shuffled_minus_dense_ndcg10_pp": -0.0876,
+    "v6_randomtail_minus_fusion_ndcg10_pp": -0.0903,
+    "v6_shuffled_minus_fusion_ndcg10_pp": -0.0736
+  },
+  "purpose": "repo-ready HotpotQA dev reproduction overlay: acquisition, no-qrels independent generation, exact retrieval/fusion, deep control, sensitivity, validation, strict scoring, make targets, and bounded clean smoke evidence",
+  "qrels_isolation": "dev qrels are scoring custody only; generation scripts do not read qrels and clean smoke keeps qrels outside the generation input tree",
+  "recording": false,
+  "resource_timing_reference": {
+    "anserini_index_seconds": 90,
+    "anserini_search_seconds": 22,
+    "assembly_seconds": 400.85204571200006,
+    "deepfusion_seconds": 114.13046040699965,
+    "dense500_cpu_seconds": 425.5458867549896,
+    "dense_cache_seconds": 170.82560062408447,
+    "disk_recommendation": "at least 50GB free after acquisition; 100GB safer",
+    "input_download": "network-dependent; 11GB compressed public parquet input",
+    "machine": "Ubuntu pilot machine, 32 CPU cores, 128GB RAM, Tesla T4 present but full reproduction path is CPU-only",
+    "mention_scan_seconds": 31.85303461700005,
+    "title_map_seconds": 66.48294157600003
+  },
+  "schema_version": "ic006-hotpotqa-reproduce-integration-manifest-v1",
+  "split_policy": "dev-only reproduction; train optional/off by default; test files are never downloaded/opened/retrieved/scored",
+  "test_accessed": false
+}

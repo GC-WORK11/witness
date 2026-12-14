@@ -1,0 +1,55 @@
+{
+  "writer_actor": [
+    {
+      "film_id": "film:cedar-moon",
+      "film": "Cedar Moon",
+      "writer_fact": "relation:4c1f1d8cf5ce13970321d15b",
+      "actor_fact": "relation:4fda39e0a35e6359e0344a20"
+    },
+    {
+      "film_id": "film:delta-light",
+      "film": "Delta Light",
+      "writer_fact": "relation:447d7fd4e3c3e0996136500f",
+      "actor_fact": "relation:a09882feb3f279c338e48b0b"
+    }
+  ],
+  "director_docs": [
+    {
+      "film_id": "film:amber-road",
+      "relation_id": "relation:ace08daa1519727288965530",
+      "doc": "{\"id\": \"relation:ace08daa1519727288965530\", \"ns\": \"preflight2\", \"revision\": 1, \"is_current\": true, \"created_at\": \"2026-12-12T15:38:58.975405+00:00\", \"event_time\": null, \"properties_json\": \"{}\", \"source_count\": 1, \"invalidated_at\": null, \"invalidated_by\": null, \"invalidated_known_at\": null}"
+    },
+    {
+      "film_id": "film:cedar-moon",
+      "relation_id": "relation:8fcd763294f80320d8e4e007",
+      "doc": "{\"id\": \"relation:8fcd763294f80320d8e4e007\", \"ns\": \"preflight2\", \"revision\": 1, \"is_current\": true, \"created_at\": \"2026-12-12T15:38:59.246033+00:00\", \"event_time\": null, \"properties_json\": \"{}\", \"source_count\": 2, \"invalidated_at\": null, \"invalidated_by\": null, \"invalidated_known_at\": null}"
+    }
+  ],
+  "chunks": [
+    {
+      "source_version": "sv:13b836c529ce9d9991154a8c",
+      "chunk_id": "sv:13b836c529ce9d9991154a8c:chunk:0",
+      "doc": "{\"id\": \"sv:13b836c529ce9d9991154a8c:chunk:0\", \"ns\": \"preflight2\", \"index\": 0, \"text\": \"Jon Lake appeared in Quiet Bay.\", \"start_offset\": 0, \"end_offset\": 31}"
+    },
+    {
+      "source_version": "sv:181b9fd1fe0b8c5f52fc9d73",
+      "chunk_id": "sv:181b9fd1fe0b8c5f52fc9d73:chunk:0",
+      "doc": "{\"id\": \"sv:181b9fd1fe0b8c5f52fc9d73:chunk:0\", \"ns\": \"preflight2\", \"index\": 0, \"text\": \"Cedar Moon was directed by Mira Vale.\", \"start_offset\": 0, \"end_offset\": 37}"
+    },
+    {
+      "source_version": "sv:4563add2fff64f0896535a8f",
+      "chunk_id": "sv:4563add2fff64f0896535a8f:chunk:0",
+      "doc": "{\"id\": \"sv:4563add2fff64f0896535a8f:chunk:0\", \"ns\": \"preflight2\", \"index\": 0, \"text\": \"Nia Park directed Delta Light. Mira Vale wrote Delta Light. Jon Lake appeared in Delta Light.\", \"start_offset\": 0, \"end_offset\": 93}"
+    },
+    {
+      "source_version": "sv:8e0090feb9a1b149cc74b23e",
+      "chunk_id": "sv:8e0090feb9a1b149cc74b23e:chunk:0",
+      "doc": "{\"id\": \"sv:8e0090feb9a1b149cc74b23e:chunk:0\", \"ns\": \"preflight2\", \"index\": 0, \"text\": \"Mira Vale wrote and directed Cedar Moon. Jon Lake appeared in Cedar Moon.\", \"start_offset\": 0, \"end_offset\": 73}"
+    },
+    {
+      "source_version": "sv:96c79d9c7080c39ac127cef3",
+      "chunk_id": "sv:96c79d9c7080c39ac127cef3:chunk:0",
+      "doc": "{\"id\": \"sv:96c79d9c7080c39ac127cef3:chunk:0\", \"ns\": \"preflight2\", \"index\": 0, \"text\": \"Mira Vale directed Amber Road.\", \"start_offset\": 0, \"end_offset\": 30}"
+    }
+  ]
+}

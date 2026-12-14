@@ -1,0 +1,119 @@
+{
+  "steps": [
+    {
+      "name": "initial",
+      "before": [
+        {
+          "film_id": "film:cedar-moon",
+          "relation_id": "relation:8fcd763294f80320d8e4e007",
+          "source_count": 2
+        }
+      ],
+      "after": [
+        {
+          "film_id": "film:cedar-moon",
+          "relation_id": "relation:8fcd763294f80320d8e4e007",
+          "source_count": 2
+        }
+      ]
+    },
+    {
+      "name": "replace c2 omitting director; c1 support survives",
+      "before": [
+        {
+          "film_id": "film:cedar-moon",
+          "relation_id": "relation:8fcd763294f80320d8e4e007",
+          "source_count": 2
+        }
+      ],
+      "insert": {
+        "source_version": "sv:ab5e75c509e2b0335cd42731",
+        "relations": 0,
+        "warnings": [],
+        "source_diff": {
+          "kept": [],
+          "added": [],
+          "retired": []
+        }
+      },
+      "after": [
+        {
+          "film_id": "film:cedar-moon",
+          "relation_id": "relation:8fcd763294f80320d8e4e007",
+          "source_count": 1
+        }
+      ]
+    },
+    {
+      "name": "replace c1 omitting director; final support expires",
+      "before": [
+        {
+          "film_id": "film:cedar-moon",
+          "relation_id": "relation:8fcd763294f80320d8e4e007",
+          "source_count": 1
+        }
+      ],
+      "insert": {
+        "source_version": "sv:262d46d87029d515c4d7a241",
+        "relations": 2,
+        "warnings": [
+          "fact_retired_by_source"
+        ],
+        "source_diff": {
+          "kept": [
+            "relation:4c1f1d8cf5ce13970321d15b",
+            "relation:4fda39e0a35e6359e0344a20"
+          ],
+          "added": [],
+          "retired": [
+            "relation:8fcd763294f80320d8e4e007"
+          ]
+        }
+      },
+      "after": []
+    },
+    {
+      "name": "restore c1 with director; support returns",
+      "before": [],
+      "insert": {
+        "source_version": "sv:8e0090feb9a1b149cc74b23e",
+        "relations": 3,
+        "warnings": [],
+        "source_diff": {
+          "kept": [
+            "relation:4c1f1d8cf5ce13970321d15b",
+            "relation:4fda39e0a35e6359e0344a20"
+          ],
+          "added": [
+            "relation:8fcd763294f80320d8e4e007"
+          ],
+          "retired": []
+        }
+      },
+      "after": [
+        {
+          "film_id": "film:cedar-moon",
+          "relation_id": "relation:8fcd763294f80320d8e4e007",
+          "source_count": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "relation_history": [
+    {
+      "relation_id": "relation:8fcd763294f80320d8e4e007",
+      "revision": 1,
+      "is_current": false,
+      "invalidated_at": "2026-12-12T15:42:16.404244+00:00",
+      "invalidated_by": "sv:262d46d87029d515c4d7a241"
+    },
+    {
+      "relation_id": "relation:8fcd763294f80320d8e4e007",
+      "revision": 2,
+      "is_current": true,
+      "invalidated_at": null,
+      "invalidated_by": null
+    }
+  ]
+}

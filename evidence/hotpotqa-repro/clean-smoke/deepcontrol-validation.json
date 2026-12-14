@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "substituted_deepcontrol": 4
+  },
+  "error_count": 0,
+  "errors_first20": [],
+  "ok": true,
+  "schema_version": "ic006-hotpotqa-deepcontrol-mechanical-validation-v1",
+  "sha256": {
+    "baseline": "de448728e7d31ae3079a938c8fb6f956fc31c2a12975d2fddca042938d342c2a",
+    "evidence": "87e4c8116df8e057acb4f8eaa3facca3599733799ca9d4853f7e1e4c8a4cf3a0",
+    "pool": "86d8050a6d4428defad9d993da10c778fb16806173185e1a74b684fdf5105b24",
+    "rankconsistent": "f8cd6678913a1adccd24faae149145a92cc73be74ea111933d3dcd3db34ab74c"
+  },
+  "unmatched_queries": 0
+}

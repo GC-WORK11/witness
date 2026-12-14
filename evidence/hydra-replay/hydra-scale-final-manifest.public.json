@@ -1,0 +1,392 @@
+{
+  "base_manifest": {
+    "bytes": 2607,
+    "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-manifest.json",
+    "sha256": "434d9e1e3e621888c350edc848317e95a5a019ad82714f1c883df47ffdf1b574"
+  },
+  "created_unix": 1797146194,
+  "endpoint_verification": {
+    "anchors": 11063,
+    "bad": 0,
+    "max_attempts": 1
+  },
+  "ingest": {
+    "edge_rows": 95558,
+    "errors": [],
+    "node_rows": 62186,
+    "relation_dedup": 0,
+    "seconds": 222.46363776399994
+  },
+  "inputs": {
+    "corpus_lowered": {
+      "bytes": 1602646168,
+      "path": "<measurement-workspace>/witness-chain/hotpotqa/corpus-lowered.pkl",
+      "sha256": "868294e2447af13123ae9e17e03d602674a9b0ab6ed34c1d136e5355bd8a8632"
+    },
+    "edges2_adj": {
+      "bytes": 992028555,
+      "path": "<measurement-workspace>/witness-chain/hotpotqa/edges2-adj.pkl",
+      "sha256": "a66f2e3022e7c41797407fc262bc4f6a48eb35d45c8a1c4e48f0d1d4952cf73e"
+    },
+    "gpu_dense_top100": {
+      "bytes": 52599826,
+      "path": "<measurement-workspace>/repos/witness-child-d/artifacts/gpu/torchvec2-dev-full.topk.jsonl",
+      "sha256": "edbe742ffa273ab96db6148306bf7235caae74009528d1d95706b945d422d150"
+    },
+    "hydradb_graph_node": {
+      "bytes": 121736392,
+      "path": "<measurement-workspace>/repos/witness-child-d/hydra-portable/graph-node",
+      "sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2"
+    },
+    "qrels_dev": {
+      "bytes": 201527,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/qrels/dev.parquet",
+      "sha256": "64160cccaccbd85b374a5c06d1f60e93f1f833098d7ff24720f58dc6af5bc439"
+    }
+  },
+  "limitations": [
+    "graph adjacency is actual HydraDB readback; corpus lowered text remains the frozen local proxy artifact",
+    "minimal sufficient bounded-24 edge prefix union is ingested, not the full corpus mention graph",
+    "explicit order keys for the legacy frozen artifact are recovered at migration time because the original extraction did not persist them; production writers should emit the same keys by construction",
+    "edge existence verified by endpoint scans, not edge-id equality",
+    "strict scoring uses rank-consistent synthetic scores because raw inserted rows serialize score 0.0; raw rows are preserved separately",
+    "the T4 was not used in this phase because the dense retrieval input is already exact-validated and the intervention is pure graph; no local neural inference was run",
+    "an auxiliary unanchored namespace-wide edge export scan hit HydraDB 30s query timeout; the proof itself used endpoint-anchored scans as required"
+  ],
+  "order_validation_counts": {
+    "duplicates": 0,
+    "missing": 0,
+    "schema_bad": 0
+  },
+  "outputs": {
+    "edgeinfo_write_set": {
+      "bytes": 12043755,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-edgeinfo.jsonl",
+      "sha256": "5f9fd0fed812cc747ca0011339bbf5daffd01eea8178642f1f43710f7537845f"
+    },
+    "full_evidence": {
+      "bytes": 881386,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-full-evidence.jsonl",
+      "sha256": "7f101514fb68a5f76f160af86180844fc4b70f5b1468cb5e30fc73c4b6060222"
+    },
+    "full_mismatch_log": {
+      "bytes": 0,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-full-mismatch-log.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full_parity": {
+      "bytes": 1242977,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-full-parity.jsonl",
+      "sha256": "e3a0511f9cab77bd3ca0fe95e0f106c0d7f3d7a7b8b3b5a1f9595c572115fb7a"
+    },
+    "full_rankconsistent_rankings": {
+      "bytes": 45389128,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-full-rankings-rankconsistent.jsonl",
+      "sha256": "849496c09c6cc533febbdc8f099773e748b4dcf30b864309872230615d44ef73"
+    },
+    "full_raw_rankings": {
+      "bytes": 52551394,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-full-rankings-raw.jsonl",
+      "sha256": "8e55370fcd6a1b01849aad1fa4545efe5473984b66c2429969c3e2a212c51ad4"
+    },
+    "plan": {
+      "bytes": 1267,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-plan.json",
+      "sha256": "f5c9bfd61a9458d116ae6de6c46bc6a21c719b7417b8adbce6a856cc0a7e3d3f"
+    },
+    "run_log": {
+      "bytes": 11249,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-run.log",
+      "sha256": "1e0861f5f9e42f6af14ec092c0c8a8e79381a0c6814c4d695c771f0ce7c58979"
+    },
+    "score_log": {
+      "bytes": 2058,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-score.log",
+      "sha256": "e2e2f977669f9e8aad4d1520f32b8c9998c208436ffc3818c2b50f40a284f2ef"
+    },
+    "strict_metrics": {
+      "bytes": 33838,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra-scale-strict-metrics.json",
+      "sha256": "a9e574d5531820632ea57ddfa0b0e4ff6583372565eceb9c90ea53013354967d"
+    }
+  },
+  "result": {
+    "full_exact_evidence": 5447,
+    "full_exact_rankings": 5447,
+    "full_exact_status": 5447,
+    "mismatch_rows": 0,
+    "queries": 5447,
+    "rankconsistent_byte_identical_to_proxy": true,
+    "sample150_exact_evidence": 150,
+    "sample150_exact_rankings": 150,
+    "sample150_exact_status": 150,
+    "semantic_evidence_mismatches_vs_prior_proxy_file": 0
+  },
+  "scale": {
+    "anchors": 11063,
+    "docs": 62186,
+    "edge_rows_accessed_sum_over_queries": 98889,
+    "examined_candidates_sum_over_queries": 85814,
+    "queries_not_scanning": 1731,
+    "queries_scanning": 3716,
+    "queries_total": 5447,
+    "unique_directed_edges": 95558
+  },
+  "schema_version": "childd-hydra-order-scale-final-manifest-v1",
+  "scripts": {
+    "export_scale_edgeinfo": {
+      "bytes": 1120,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/export_scale_edgeinfo.py",
+      "sha256": "3971bc2660652d7652bdec9a022b2685a9d42747161a5953981eb32ed652e6e9"
+    },
+    "hydra_scale_actual_read": {
+      "bytes": 14325,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/hydra_scale_actual_read.py",
+      "sha256": "7e9d48315092aa5b146b60e77835ec45485239c0d672a01efb9f704614263775"
+    },
+    "plan_hydra_scale": {
+      "bytes": 5125,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/plan_hydra_scale.py",
+      "sha256": "349be4a60e7bf0c9e3a65fd4364aac42af06d7ac3675133cfd11ea64a4be1a51"
+    },
+    "score_hydra_scale": {
+      "bytes": 944,
+      "path": "<measurement-workspace>/repos/witness-child-d/intervention/score_hydra_scale.sh",
+      "sha256": "6eb87203bb5735276faae9a302a4bdeb32e8e7b6b2b3378131a024e4bad83c4a"
+    }
+  },
+  "seconds_total": 530.0741546480003,
+  "strict_metrics_summary": {
+    "comparisons": {
+      "hydra_graph_actual__minus__densegpu": {
+        "coverage10": {
+          "ci95_high": 0.05413837401358047,
+          "ci95_low": 0.041413583655438985,
+          "declaration": "significant",
+          "mean_diff": 0.047549109601615513
+        },
+        "coverage100": {
+          "ci95_high": 0.05377340997589468,
+          "ci95_low": 0.041252302025782686,
+          "declaration": "significant",
+          "mean_diff": 0.047365522305856445
+        },
+        "coverage2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "ndcg10": {
+          "ci95_high": 0.009860924559583116,
+          "ci95_low": 0.007445311646843294,
+          "declaration": "significant",
+          "mean_diff": 0.008655896573459554
+        },
+        "recall10": {
+          "ci95_high": 0.026865945351182835,
+          "ci95_low": 0.020235467255334805,
+          "declaration": "significant",
+          "mean_diff": 0.023499173857169042
+        },
+        "recall100": {
+          "ci95_high": 0.026874769117103806,
+          "ci95_low": 0.020235467255334805,
+          "declaration": "significant",
+          "mean_diff": 0.023499173857169042
+        },
+        "recall2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        }
+      },
+      "hydra_graph_actual__minus__densegpu_graph_proxy": {
+        "coverage10": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "coverage100": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "coverage2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "ndcg10": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "recall10": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "recall100": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "recall2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        }
+      },
+      "hydra_graph_actual__minus__densegpu_randomtail": {
+        "coverage10": {
+          "ci95_high": 0.059339054226766476,
+          "ci95_low": 0.04711468224981739,
+          "declaration": "significant",
+          "mean_diff": 0.053056728474389525
+        },
+        "coverage100": {
+          "ci95_high": 0.05953693495038589,
+          "ci95_low": 0.04768812330009066,
+          "declaration": "significant",
+          "mean_diff": 0.05360749036166701
+        },
+        "coverage2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "ndcg10": {
+          "ci95_high": 0.011162269086080688,
+          "ci95_low": 0.008964684900348914,
+          "declaration": "significant",
+          "mean_diff": 0.010031743731162335
+        },
+        "recall10": {
+          "ci95_high": 0.03040786598689002,
+          "ci95_low": 0.024280740333516584,
+          "declaration": "significant",
+          "mean_diff": 0.027262713420231344
+        },
+        "recall100": {
+          "ci95_high": 0.030369961347321922,
+          "ci95_low": 0.024159470880029395,
+          "declaration": "significant",
+          "mean_diff": 0.027262713420231233
+        },
+        "recall2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        }
+      },
+      "hydra_graph_actual__minus__densegpu_shuffled": {
+        "coverage10": {
+          "ci95_high": 0.05734701355807988,
+          "ci95_low": 0.04503844745514463,
+          "declaration": "significant",
+          "mean_diff": 0.051037268221039045
+        },
+        "coverage100": {
+          "ci95_high": 0.057336508518043595,
+          "ci95_low": 0.04489646325820048,
+          "declaration": "significant",
+          "mean_diff": 0.051037268221039156
+        },
+        "coverage2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        },
+        "ndcg10": {
+          "ci95_high": 0.010695208082113493,
+          "ci95_low": 0.008414359522257891,
+          "declaration": "significant",
+          "mean_diff": 0.009531538665673023
+        },
+        "recall10": {
+          "ci95_high": 0.02913155001832173,
+          "ci95_low": 0.02278155428991365,
+          "declaration": "significant",
+          "mean_diff": 0.025885808702037827
+        },
+        "recall100": {
+          "ci95_high": 0.029076186970923814,
+          "ci95_low": 0.022735606894022736,
+          "declaration": "significant",
+          "mean_diff": 0.025885808702037827
+        },
+        "recall2": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0
+        }
+      },
+      "hydra_graph_actual__minus__fusion": {
+        "coverage10": {
+          "ci95_high": 0.01903367496339678,
+          "ci95_low": 0.0016414371694327922,
+          "declaration": "significant",
+          "mean_diff": 0.010097301266752345
+        },
+        "coverage100": {
+          "ci95_high": 0.030616008852821838,
+          "ci95_low": 0.014016967908520842,
+          "declaration": "significant",
+          "mean_diff": 0.022397650082614295
+        },
+        "coverage2": {
+          "ci95_high": -0.028033935817041684,
+          "ci95_low": -0.04203216374269006,
+          "declaration": "significant",
+          "mean_diff": -0.035065173489994494
+        },
+        "ndcg10": {
+          "ci95_high": -0.010934201310998303,
+          "ci95_low": -0.016018561058478903,
+          "declaration": "significant",
+          "mean_diff": -0.013460901349067633
+        },
+        "recall10": {
+          "ci95_high": 0.006449235304956698,
+          "ci95_low": -0.0028587237181851716,
+          "declaration": "inconclusive",
+          "mean_diff": 0.0016522856618321757
+        },
+        "recall100": {
+          "ci95_high": 0.013592946362968405,
+          "ci95_low": 0.004781169547627804,
+          "declaration": "significant",
+          "mean_diff": 0.009087571140077078
+        },
+        "recall2": {
+          "ci95_high": -0.019775570272259013,
+          "ci95_low": -0.027722413480703027,
+          "declaration": "significant",
+          "mean_diff": -0.02368276115292811
+        }
+      }
+    },
+    "hydra_graph_actual": {
+      "coverage10": 54.672296677069944,
+      "coverage100": 72.57205801358546,
+      "coverage2": 28.217367358178812,
+      "ndcg10": 73.19264898156003,
+      "recall10": 75.3166880851845,
+      "recall100": 85.57003855333211,
+      "recall2": 59.74848540480999
+    }
+  }
+}

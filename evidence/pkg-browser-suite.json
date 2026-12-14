@@ -1,0 +1,55 @@
+{
+ "base": "http://127.0.0.1:8021",
+ "surfaces": {
+  "landing": {
+   "title": "Witness \u2014 verifiable answers, repairable evidence",
+   "status": "rendered"
+  },
+  "recut-app": {
+   "status": "rendered",
+   "api_calls": 0,
+   "sample": "Witness\n\nAnswers you can check \u2014 every one shows exactly where it came from.\n\nRecut\nMovie night, settled. One film each in \u2014 a new one out, with the e"
+  }
+ },
+ "skipped": [
+  "witness.js deep flows delegated to C harness",
+  "mobile widths delegated to C"
+ ],
+ "console_errors": [],
+ "backend_evidence": {
+  "recut_first_calls": [],
+  "/v1/deployment-meta": {
+   "deployment": "vercel-serverless-sidecar",
+   "cold_start_ms": 408,
+   "bolt_port": 56182,
+   "fc_store": "dedicated-read-write-scratch"
+  }
+ },
+ "skipped_count": 2,
+ "deep_flow_checks": {
+  "timestamp": "2025-12-13T16:05+05:30",
+  "firstcall_main_flow": "PASS \u2014 verified example select + Find the first question renders cross-study prerequisite question (NCT07179380) through real UI; api call firstcall/prerequisites 200; zero js errors",
+  "firstcall_arbitrary_nct": "present in ordinary dropdown (\"Any other study \u2014 paste its registry link or NCT number\") \u2014 not diagnostics-only",
+  "ui_copy_flags_outstanding": [
+   "\"One phone call instead of ten\" copy present in 2 places (chain says omit \u2014 C lane)",
+   "Editions (diagnostic) tab visible in default recut view (chain says move diagnostics \u2014 C lane)"
+  ]
+ },
+ "impact_contract_verified": {
+  "timestamp": "2026-12-13T16:12+05:30",
+  "endpoint": "/v1/maintenance/impact on witness-demo-v7",
+  "test": "withdraw_assertions [relation:c92ffa57c75a115d23614606] (Brad Pitt APPEARED_IN Inglourious Basterds)",
+  "result": "affected: recut-tarantino-pitt-directed before ok -> after empty, lost film with decisive_assertions attribution, complete true, zero oracle mismatches",
+  "demo_path": "this is the exact one-edit one-visible-answer-change moment for the walkthrough video"
+ },
+ "backend_identity_evidence_round10": {
+  "graph_node_binary_sha256": "fc11d93e316fb38393c78ff1dab6882fa660e07458e0e94871d99256dc4e07a2",
+  "graph_node_processes_rss": "109474 50.2539MB\n109542 40.1367MB",
+  "listening_ports": "127.0.0.1:8021",
+  "api_index_py_sha16": "0f4d852f01aec00f",
+  "sdk_client_py_sha16": "7a66fd544ba30124",
+  "static_app_html_sha16": "be6af8bb259d41e0",
+  "note": "graph-node admin serves readyz but has no /version endpoint; binary identity is by sha256 + build receipt (v0.5.0 commit 58390740c6d7f0b2f572b5c0c0170ef59da4a3c5)",
+  "capture_time": "2026-12-13T14:50+05:30"
+ }
+}

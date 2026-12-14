@@ -1,0 +1,69 @@
+{
+  "proof": "personal-list flow \u2014 high fanout, edits, undo, exclusion \u2014 through the actual UI on default routes",
+  "package_context": "r19-equivalent stack: r18 engine bytes + consolidated UI in packaged public tree; served hashes included",
+  "base": "http://127.0.0.1:8021",
+  "generated_at": "2026-12-13T15:35:00Z",
+  "steps": [
+    {
+      "step": "load",
+      "note": "default route, zero query params"
+    },
+    {
+      "step": "initial-run",
+      "rows_a": 34,
+      "rows_b": 30,
+      "shared_intersection": [
+        "Nightowl Books",
+        "Cedar Bakery",
+        "Green Plate",
+        "Riverside Pool",
+        "Granite Climbing Gym",
+        "Blue Door Cafe"
+      ],
+      "excerpt": "STILL WORKS \u2014 SATISFIES BOTH, EXACTLY:\n\nBlue Door Cafe\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cBlue Door Cafe | open when I'm free\u201d \u00b7 \u201cBlue Door Cafe | in my budget\u201d\n\nCedar Bakery\n\nsatisfies open when I'm free and in my budget \u2014 exact rows: \u201cCedar Bakery | open when I'm free\u201d \u00b7 \u201cCedar Bakery | in my budget\u201d\n\nGranite Climbing Gym\n\nsatisfies open when I'm free and in my budget "
+    },
+    {
+      "step": "edit-delta-v2",
+      "excerpt": "WHAT CHANGED SINCE YOUR SAVED LISTS \u2014 ENGINE-COMPARED EXACTLY\n\nstill works: 4 \u2014 Blue Door Cafe, Granite Climbing Gym, Nightowl Books, Riverside Pool\ndropped out: 2 \u2014 Cedar Bakery, Green Plate \u2014 no longer satisfies both \u2014 compare the two lists' rows to see exactly which criterion it lost\nstill works, but the proof changed: 4 \u2014 Blue Door Cafe, Granite Climbing Gym, Nightowl Books, Riverside Pool \u2014 the rows holding them up are not the same rows as before\nnewly appeared: 1 \u2014 Night Market\n\nUndo \u2014 restore the saved lists Keep these as my new baseline"
+    },
+    {
+      "step": "undo-accept",
+      "restored": true
+    },
+    {
+      "step": "undo-edit",
+      "restored_v2": true
+    },
+    {
+      "step": "return-visit",
+      "prefill_match": true
+    }
+  ],
+  "checks": {
+    "initial_intersection_shared_present": [
+      "Nightowl Books",
+      "Cedar Bakery",
+      "Green Plate",
+      "Riverside Pool",
+      "Granite Climbing Gym",
+      "Blue Door Cafe"
+    ],
+    "initial_exclusion_disclosed_exact_rows": true,
+    "delta_dropped_cedar": true,
+    "delta_appeared_nightmarket": true,
+    "accept_control_present": true,
+    "undo_control_present": true,
+    "undo_accept_offered": true,
+    "undo_accept_restores_v1_bytexact": true,
+    "undo_edit_restores_v2_not_v1": true,
+    "return_visit_prefill_bytexact": true,
+    "zero_js_errors": true
+  },
+  "served_hashes": {
+    "witness.js": "fc402d4042e7d7011856dba459acb8ee61ae3ec731adc93f40d06d5579bf3916",
+    "index.html": "27c4aff2ba7c89f526e57e4715a617d9174dad88f038027739503d6c278715cf",
+    "app.js": "1b16cb64f90941fa02ccac8ce9d5d8990367ac9a1a54bb266cddbfebd09ff327"
+  },
+  "js_errors": [],
+  "summary": "11/11 checks pass"
+}

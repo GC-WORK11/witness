@@ -1,0 +1,49 @@
+{
+  "amendments": "validation-only shallow lexical correction before scoring; scorer memory refactor before scoring; audit status/subset wording corrections before scoring; failure-ledger label correction after first scoring with numerical metrics unchanged; no ranking algorithm/arm/budget/metric/acceptance change",
+  "files": {
+    "benchmark/Makefile.musique": {
+      "bytes": 1913,
+      "sha256": "2b9e815f0694a4cb154f0fb8b2568694b00eb6379b9f7c0149ba131f61f93ef6"
+    },
+    "benchmark/PREDECLARATION-untouched-cohort.md": {
+      "bytes": 30375,
+      "sha256": "7ea38d85d1e52b87af0a83c61a22e0337a6a7a3b18ba6ec0db53b9761dae185c"
+    },
+    "benchmark/musique/data/answer-subset-150.ids.txt": {
+      "bytes": 3519,
+      "sha256": "6b118c6e9c59c22537c83eee7eb946c9abe3b4b394bd2bad5e9b6bc87c966996"
+    },
+    "benchmark/musique/freeze_manifest.py": {
+      "bytes": 2000,
+      "sha256": "618d9ed44a5249f2b1b6df6e576e66e13115f3c558d9171676a37a8cdfdd2192"
+    },
+    "benchmark/musique/musique_common.py": {
+      "bytes": 10443,
+      "sha256": "23f60fd0fedcf3f7b579e23d5d0ea419b2f23b5367381d69fd23fc9430ff315a"
+    },
+    "benchmark/musique/run_retrieval.py": {
+      "bytes": 19734,
+      "sha256": "3defb22d0cb9b2928a3eafa712f7176df6506c2730637d7c6dc8ac598a665786"
+    },
+    "benchmark/musique/score_retrieval.py": {
+      "bytes": 8183,
+      "sha256": "e68c933f313ecf40d0bca7a93d280de1e1bca56d771cc61c2da53716c51bfee0"
+    },
+    "benchmark/musique/smoke_transfer.py": {
+      "bytes": 1430,
+      "sha256": "07af28def01f669d7b50c810dcc47f86b55fe82bf312ddca080fc215ef52b710"
+    },
+    "benchmark/musique/validate_inputs.py": {
+      "bytes": 1369,
+      "sha256": "341021f70cdc67292b8ff183f8c16aa6e53b9578702baedf4051507b6c5ef133"
+    }
+  },
+  "final_metrics_sha256": "c5feea68b93ef79e8958bb6e7593f3001705ef6d36faa7ebe2daf2f39880868c",
+  "original_preexecution_freeze_file_sha256": "1e7097850f5457af87edcf4b5e8f65f417e06323c0aefef45dd0052d9ddb8ad1",
+  "outcome_scoring_complete": true,
+  "outcome_scoring_started": true,
+  "ranking_executed": true,
+  "schema_version": "musique-postretrieval-code-audit-v1",
+  "test_access": "none",
+  "timestamp_utc": "2026-12-13T16:27:02Z"
+}

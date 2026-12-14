@@ -1,0 +1,23 @@
+0.5.0: Pulling from hydra-db/hydradb
+9208a54ceced: Pulling fs layer
+6e53a6bb143e: Pulling fs layer
+26538842dfbf: Pulling fs layer
+fa17b9d3aa08: Pulling fs layer
+ef2cb320695c: Pulling fs layer
+44136fa355b3: Download complete
+26538842dfbf: Download complete
+9208a54ceced: Download complete
+ef2cb320695c: Download complete
+bb76c25df79f: Download complete
+1409a303f26c: Download complete
+26538842dfbf: Pull complete
+fa17b9d3aa08: Download complete
+6e53a6bb143e: Download complete
+6e53a6bb143e: Pull complete
+fa17b9d3aa08: Pull complete
+ef2cb320695c: Pull complete
+9208a54ceced: Pull complete
+Digest: sha256:6edb164cfe06015443bbc67003c68ee5e04e42b2d4f088779867ff1654b9bc0b
+Status: Downloaded newer image for ghcr.io/hydra-db/hydradb:0.5.0
+ghcr.io/hydra-db/hydradb:0.5.0
+id=sha256:6edb164cfe06015443bbc67003c68ee5e04e42b2d4f088779867ff1654b9bc0b digest=ghcr.io/hydra-db/hydradb@sha256:6edb164cfe06015443bbc67003c68ee5e04e42b2d4f088779867ff1654b9bc0b created=2026-11-20T03:45:50.139000478Z size=673980461

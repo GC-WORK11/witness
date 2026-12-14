@@ -1,0 +1,21 @@
+{
+ "exact": 65,
+ "total": 66,
+ "mismatched": 1,
+ "unknown": 0,
+ "details": [
+  {
+   "idx": 120211,
+   "missing": [
+    "desc:all-"
+   ],
+   "extra": [
+    "desc:all"
+   ],
+   "counts": [
+    10,
+    10
+   ]
+  }
+ ]
+}

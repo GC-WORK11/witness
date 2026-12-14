@@ -1,0 +1,84 @@
+{
+  "schema_version": "ic006-benchmark-freeze-audit-v2",
+  "status": "incomplete_until_graph_code_and_final_freeze_inputs_are_supplied",
+  "checks": [
+    {
+      "id": "hotpotqa-input-pins",
+      "status": "pass",
+      "evidence": "hotpotqa/pinned.json contains public revision and observed SHA256 pins"
+    },
+    {
+      "id": "hotpotqa-smoke",
+      "status": "pass",
+      "evidence": "synthetic smoke test passes after clean archive extraction"
+    },
+    {
+      "id": "quest-smoke",
+      "status": "pass",
+      "evidence": "synthetic mirror scorer smoke test passes after clean archive extraction"
+    },
+    {
+      "id": "rank-serialization-validator",
+      "status": "pass",
+      "evidence": "validate_ranking.py and make_rankconsistent.py included; original v5 flaw documented"
+    },
+    {
+      "id": "scorer-input-enforcement",
+      "status": "pass",
+      "evidence": "score.py and score_pytrec.py share validate_inputs.py; identical qrels/run query universe, unique qrels pairs/ranked docs, exactly 100 canonical rows, finite monotone scores, lexical exact-tie order are hard failures"
+    },
+    {
+      "id": "scorer-negative-smoke-tests",
+      "status": "pass",
+      "evidence": "synthetic smoke covers dropped query, duplicate qrels pair, duplicate ranked doc, nonfinite score, score inversion, and exact tie crossing rank 10"
+    },
+    {
+      "id": "official-pytrec-crosscheck",
+      "status": "pass_with_optional_dependency",
+      "evidence": "score_pytrec.py validates rank/tie serialization then passes synthetic rank-derived scores so pytrec_eval deterministically executes intended order; dense/BM25/fusion metric math crosschecked externally to within 2e-15"
+    },
+    {
+      "id": "test-custody",
+      "status": "pass_so_far",
+      "evidence": "no test retrieval/scoring/tuning performed in this lane"
+    },
+    {
+      "id": "make-eval-entrypoint",
+      "status": "pass_for_dev_only",
+      "evidence": "benchmark/Makefile eval-hotpotqa-dev target scores dense/fusion dev with strict validation; test remains excluded"
+    },
+    {
+      "id": "graph-generation-reproducibility",
+      "status": "blocked_missing_file",
+      "required_owner": "A",
+      "evidence": "full graph generation cannot be independently reproduced until pilot.py and pilot_v4.py plus exact graph construction inputs are supplied"
+    },
+    {
+      "id": "negative-results",
+      "status": "pass",
+      "evidence": "NEGATIVE_RESULTS.md records major losses/caveats"
+    },
+    {
+      "id": "pilot-py-audit",
+      "status": "blocked_missing_file",
+      "required_owner": "A",
+      "evidence": "pilot.py is imported by pilot_v5.py but not present in B lane"
+    },
+    {
+      "id": "pilot-v4-py-audit",
+      "status": "blocked_missing_file",
+      "required_owner": "A",
+      "evidence": "pilot_v4.py is imported by pilot_v5.py but not present in B lane"
+    },
+    {
+      "id": "fusion-intervention-comparison",
+      "status": "pending_preregistered_single_run",
+      "evidence": "frozen fusion dev top100 supplied; exactly one pre-registered run is acceptable if coordinator proceeds, with no parameter iteration"
+    },
+    {
+      "id": "final-test-release",
+      "status": "not_released",
+      "evidence": "test remains sealed"
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+ "backend_base": "http://127.0.0.1:8021",
+ "store_label": "HydraDB graph-node sidecar (v0.5.0 fc11d93e) \u2014 snapshot witness-demo-v7 reconciled",
+ "flows": {
+  "positive-noncanonical-three-films": "PASS",
+  "positive-noncanonical-seven-discovery": "PASS",
+  "negative-unseen-pair-honest-empty": "PASS",
+  "never-cataloged-no-guess": "PASS",
+  "edition-wrong-sibling-discrimination": "PASS",
+  "edition-disambiguation-choice-made": "PASS",
+  "edition-terminal-proof-exact-entity": "PASS",
+  "edition-challenge-on-proof": "PASS",
+  "character-names-absent-real-cast-retained": "PASS",
+  "edition-scoped-challenge-no-bleed": "PASS",
+  "saved-search-impact-propagation": "PASS",
+  "backend-wiring-all-endpoints-same-base": "PASS",
+  "same-film-evidence-vs-assertion": "PASS",
+  "fc-unseen-typed-verification": "PASS"
+ },
+ "failures": [],
+ "backend_health": {
+  "status": "ok",
+  "schema_version": "ic-006",
+  "snapshot_id": "witness-demo-v7",
+  "engine": "hydradb-selfgraph"
+ },
+ "interaction_counts": {
+  "taps": 28,
+  "types": 24,
+  "total_taps": 28,
+  "total_type_actions": 24
+ },
+ "browser_response_source_ids": [
+  "catalog-quest-1906",
+  "catalog-quest-2479"
+ ],
+ "browser_response_predicates": [
+  "APPEARED_IN",
+  "WROTE"
+ ],
+ "discovery_films": [
+  "film:inglourious-basterds",
+  "film:true-romance"
+ ],
+ "visible_source_id_match": true,
+ "seven_flow_instrumentation": {
+  "requests": [
+   {
+    "url": "query/diff",
+    "clauses": null,
+    "seeds": null
+   }
+  ],
+  "responses": [
+   {
+    "url": "query/diff",
+    "status": "ok",
+    "match_ids": [
+     "film:fight-club",
+     "film:seven-1995-film"
+    ],
+    "titles": [
+     "Fight Club",
+     "Seven (1995 film)"
+    ]
+   }
+  ],
+  "input_state": {
+   "yf": "Fight Club",
+   "tf": "Thelma & Louise",
+   "yr": "directed",
+   "tr": "cast"
+  }
+ },
+ "seven_picker_state": {
+  "offered": [
+   "Brad Pitt",
+   "Christopher McDonald",
+   "Geena Davis",
+   "Harvey Keitel",
+   "Jason Beghe",
+   "Lucinda Jenney",
+   "Marco St. John",
+   "Michael Madsen",
+   "Stephen Tobolowsky",
+   "Susan Sarandon",
+   "Timothy Carhart"
+  ],
+  "clicked": "Brad Pitt",
+  "phases": [
+   {
+    "phase": 1,
+    "offered": [
+     "Brad Pitt",
+     "Christopher McDonald",
+     "Geena Davis",
+     "Harvey Keitel",
+     "Jason Beghe",
+     "Lucinda Jenney",
+     "Marco St. John",
+     "Michael Madsen",
+     "Stephen Tobolowsky",
+     "Susan Sarandon",
+     "Timothy Carhart"
+    ]
+   }
+  ],
+  "friction": {
+   "taps": 3,
+   "types": 2
+  }
+ },
+ "seven_resolution_log": [
+  {
+   "input": "Pulp Fiction",
+   "rel": "wrote",
+   "path": "credits-solo",
+   "detail": "Quentin Tarantino",
+   "t": 1797159238403
+  },
+  {
+   "input": "Fight Club",
+   "rel": "cast",
+   "path": "credits-picker",
+   "detail": "Brad Pitt,Edward Norton,Eion Bailey,Helena Bonham Carter,Holt McCallany,Jared Leto,Meat Loaf,Peter Iacangelo,Thom Gossom",
+   "t": 1797159238511
+  },
+  {
+   "input": "Pulp Fiction",
+   "rel": "wrote",
+   "path": "credits-solo",
+   "detail": "Quentin Tarantino",
+   "t": 1797159240928
+  },
+  {
+   "input": "Fight Club",
+   "rel": "cast",
+   "path": "override-continuation",
+   "detail": "Brad Pitt",
+   "t": 1797159240928
+  },
+  {
+   "input": "Fight Club",
+   "rel": "directed",
+   "path": "credits-solo",
+   "detail": "David Fincher",
+   "t": 1797159248919
+  },
+  {
+   "input": "Thelma & Louise",
+   "rel": "cast",
+   "path": "credits-picker",
+   "detail": "Brad Pitt,Christopher McDonald,Geena Davis,Harvey Keitel,Jason Beghe,Lucinda Jenney,Marco St. John,Michael Madsen,Stephe",
+   "t": 1797159249044
+  },
+  {
+   "input": "Fight Club",
+   "rel": "directed",
+   "path": "credits-solo",
+   "detail": "David Fincher",
+   "t": 1797159249288
+  },
+  {
+   "input": "Thelma & Louise",
+   "rel": "cast",
+   "path": "override-continuation",
+   "detail": "Brad Pitt",
+   "t": 1797159249288
+  }
+ ],
+ "seven_exact_card": {
+  "present": true,
+  "all_card_entities": [
+   "film:seven-1995-film",
+   "film:fight-club"
+  ],
+  "has_proof_content": true
+ },
+ "seven_in_corpus_probe": true,
+ "seven_discovery": "Seven (1995 film) discovered from Fight Club + Thelma & Louise seeds",
+ "never_cataloged_teeth": {
+  "not_in_catalog_stated": true,
+  "public_record_checked": true,
+  "no_fabricated_credits": true,
+  "no_match_fabricated": true
+ },
+ "edition_side_1943_persons": [
+  "Charlotte Thiele",
+  "E.F. F\u00fcrbringer",
+  "Franz Schafheitlin",
+  "Fritz B\u00f6ttger",
+  "Hans Nielsen",
+  "Herbert Tiede",
+  "Hermann Brix",
+  "Jolly Bohnert",
+  "Karl Meixner",
+  "Karl Sch\u00f6nb\u00f6ck",
+  "Kirsten Heiberg",
+  "Lieselott Klinger",
+  "Monika Burg",
+  "Otto Wernicke",
+  "Sepp Rist",
+  "Sybille Schmitz",
+  "Theo Shall",
+  "Theodor Loos"
+ ],
+ "edition_side_1997_persons": [
+  "Bernard Hill",
+  "Bill Paxton",
+  "Billy Zane",
+  "Danny Nucci",
+  "David Warner",
+  "Frances Fisher",
+  "Gloria Stuart",
+  "Jason Barry",
+  "Kate Winslet",
+  "Kathy Bates",
+  "Leonardo DiCaprio",
+  "Suzy Amis",
+  "Victor Garber"
+ ],
+ "edition_final_query_seeds": [
+  {
+   "label": "Bill Paxton",
+   "kind": "person",
+   "role": "cast",
+   "seed_id": "person:bill-paxton"
+  },
+  {
+   "label": "Bernard Hill",
+   "kind": "person",
+   "role": "cast",
+   "seed_id": "person:bernard-hill"
+  }
+ ],
+ "charname_picker_offered": [
+  "Brad Pitt",
+  "Christopher McDonald",
+  "Geena Davis",
+  "Harvey Keitel",
+  "Jason Beghe",
+  "Lucinda Jenney",
+  "Marco St. John",
+  "Michael Madsen",
+  "Stephen Tobolowsky",
+  "Susan Sarandon",
+  "Timothy Carhart"
+ ],
+ "charname_api": {
+  "character_names": {
+   "Thelma": {
+    "status": "clarify",
+    "matches": []
+   },
+   "Louise": {
+    "status": "clarify",
+    "matches": []
+   },
+   "Harry Potter": {
+    "status": "clarify",
+    "matches": []
+   }
+  },
+  "real_cast": {
+   "Geena Davis": {
+    "status": "ok",
+    "matches": [
+     "film:a-league-of-their-own",
+     "film:hero-1992-film",
+     "film:thelma-louise"
+    ]
+   },
+   "Susan Sarandon": {
+    "status": "ok",
+    "matches": [
+     "film:cats-dogs",
+     "film:enchanted-film",
+     "film:the-january-man",
+     "film:thelma-louise"
+    ]
+   },
+   "Daniel Radcliffe": {
+    "status": "ok",
+    "matches": [
+     "film:harry-potter-and-the-deathly-hallows-part-1",
+     "film:harry-potter-and-the-deathly-hallows-part-2",
+     "film:harry-potter-and-the-order-of-the-phoenix-film",
+     "film:harry-potter-and-the-prisoner-of-azkaban-film"
+    ]
+   }
+  }
+ },
+ "edition_isolation": {
+  "withdraw_6615": {
+   "tiede": [
+    "empty",
+    []
+   ],
+   "paxton": [
+    "ok",
+    [
+     "film:apollo-13-film",
+     "film:magnificent-desolation-walking-on-the-moon-3d",
+     "film:titanic-1997-film"
+    ]
+   ]
+  },
+  "withdraw_181": {
+   "paxton": [
+    "ok",
+    [
+     "film:apollo-13-film",
+     "film:magnificent-desolation-walking-on-the-moon-3d"
+    ]
+   ],
+   "tiede": [
+    "ok",
+    [
+     "film:titanic-1943-film"
+    ]
+   ]
+  }
+ },
+ "shortlist_impact": {
+  "save_btn": true,
+  "baseline_ib": true,
+  "baseline_tr": true,
+  "shortlist_rendered": true,
+  "challenge_found": true,
+  "ib_wrong": true,
+  "tr_surviving": true,
+  "impact_txt": "Your saved searches\n\nQuentin Tarantino \u00d7 Brad Pitt \u00b7 2 matches saved\n\nInglourious Basterds \u00b7 True Romance\n\nwould become wrong: Inglourious Basterds \u2014 nothing else in the catalog holds them up once this credit is withdrawn\n\nstill matches: Tr"
+ },
+ "js_errors": [],
+ "browser_request_origins": [
+  "http://127.0.0.1:8021"
+ ],
+ "browser_endpoints_hit": [
+  "/v1/catalog",
+  "/v1/query",
+  "/v1/sources"
+ ],
+ "same_film_survival_teeth": {
+  "skipped": false,
+  "interface": "api",
+  "baseline_entity_exact": "film:fight-club",
+  "assertion": "relation:12bad1b7ff80296dba21f2a3",
+  "evidence_withdrawn": "evidence:c975c5879f1446c39466669b",
+  "before_support_ids": [
+   "evidence:c975c5879f1446c39466669b",
+   "evidence:ed5aca2081b287f33a28fc24"
+  ],
+  "before_support_sources": [
+   "20thcenturystudios-fight-club",
+   "catalog-quest-3580"
+  ],
+  "responses_valid": {
+   "evidence": true,
+   "assertion": true,
+   "undo": true
+  },
+  "same_film_survives_one_evidence_withdrawn": true,
+  "surviving_support_ids": [
+   "evidence:ed5aca2081b287f33a28fc24"
+  ],
+  "exact_survivors_match": true,
+  "same_film_gone_assertion_withdrawn": true,
+  "undo_restores_canonical_proof": true
+ },
+ "fc_unseen_checks": {
+  "positive_pair": {
+   "target_present": true,
+   "exact_support": true,
+   "offsets_shown": true
+  },
+  "bogus_honest": {
+   "honest_unknown": true,
+   "no_question_fabricated": true
+  },
+  "stale_rejected": {
+   "no_stale_edge": true,
+   "final_is_bogus": true
+  },
+  "never_seeded_registry": {
+   "live_check_stated": true,
+   "labeled_unknown_not_negative": true,
+   "no_unbacked_negative_claim": true,
+   "no_fabricated_question": true
+  }
+ },
+ "flow_interfaces": {
+  "positive-noncanonical-three-films": "ui",
+  "positive-noncanonical-seven-discovery": "ui",
+  "negative-unseen-pair-honest-empty": "ui",
+  "never-cataloged-no-guess": "ui",
+  "edition-wrong-sibling-discrimination": "ui",
+  "edition-disambiguation-choice-made": "ui",
+  "edition-terminal-proof-exact-entity": "ui",
+  "edition-challenge-on-proof": "ui",
+  "character-names-absent-real-cast-retained": "mixed (ui picker + api invariant)",
+  "edition-scoped-challenge-no-bleed": "api",
+  "saved-search-impact-propagation": "ui",
+  "backend-wiring-all-endpoints-same-base": "ui+network",
+  "same-film-evidence-vs-assertion": "api",
+  "fc-unseen-typed-verification": "ui"
+ }
+}

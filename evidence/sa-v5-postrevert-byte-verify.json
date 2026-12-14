@@ -1,0 +1,8 @@
+{
+ "exact": 66,
+ "total": 66,
+ "mismatched": 0,
+ "details": [],
+ "method": "store-visible HAS_FACET from_id set vs entity_id(Facet, key) set derived from pinned export; post inverse-op revert",
+ "interpretation": "66/66 exact at the facet-id level: the inverse-op revert restores the exact pre-mutation deterministic store state for every mutated doc. The comparison is entity_id-based, so the documented ingest-normalization collisions (e.g. desc:all- vs desc:all canonicalizing to one id) are invisible here BY CONSTRUCTION \u2014 that loss predates the experiment and is identical before and after; it is measured separately in key-bijection-analysis.json (664 edges/654 docs). The v4 scan-based comparison (65/66, doc 120211) compared reconstructed key NAMES against raw export keys, surfacing the pre-existing collision as a false experiment artifact; this v5 comparison is the correct framing for revert fidelity. The v4 artifact is retained unchanged."
+}

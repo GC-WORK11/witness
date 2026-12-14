@@ -1,0 +1,11 @@
+{
+  "workers": 4,
+  "documents_per_worker": 25,
+  "completed": 100,
+  "errors": [],
+  "total_seconds": 7.296686034999993,
+  "docs_per_second": 13.704851698473838,
+  "insert_ms_p50": 70.72812999990674,
+  "insert_ms_p95": 980.9329780000553,
+  "insert_ms_max": 3176.2542579999717
+}

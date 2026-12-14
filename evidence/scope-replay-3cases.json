@@ -1,0 +1,28 @@
+{
+  "replay": "3-real-scope-cases",
+  "method": "direct extraction replay through witness.adapters.trials.prereq on the exact registry clauses",
+  "cases": [
+    {
+      "nct": "NCT07105709",
+      "expected_scope": "the Treatment Period",
+      "actual_scope": "the Treatment Period",
+      "verbatim": "Completion of the Treatment Period in the parent study (NCT06079190).",
+      "verdict": "PASS"
+    },
+    {
+      "nct": "NCT00323622",
+      "expected_scope": "Visit 7, Month 21 of 104297",
+      "actual_scope": "Visit 7, Month 21 of 104297",
+      "verbatim": "Completion of Visit 7, Month 21 of 104297 (NCT= NCT00197041).",
+      "verdict": "PASS"
+    },
+    {
+      "nct": "NCT00000000",
+      "expected_scope": null,
+      "actual_scope": null,
+      "verbatim": "Completed the parent study (NCT00123456).",
+      "verdict": "PASS"
+    }
+  ],
+  "overall": "PASS"
+}

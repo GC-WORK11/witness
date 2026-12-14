@@ -1,0 +1,29 @@
+{
+  "ambiguous_title_support_refs": 895,
+  "ambiguous_title_unique_support_refs": 778,
+  "content_ids_unique": 21100,
+  "ctx_exact_title_text": 48315,
+  "ctx_passage_identity_exact": 48315,
+  "ctx_rows": 48315,
+  "duplicate_exact_support_within_query_total": 0,
+  "errors": [],
+  "eval_dense_suffix_maxabs_diff": 0.0,
+  "nqueries": 2417,
+  "passages": 21100,
+  "ranking_executed": false,
+  "schema_version": "musique-treehop-input-validation-v1",
+  "seconds": 1.9139268398284912,
+  "sha256": {
+    "eval_content_dense": "22f6b4edb1e5955b0db5546a6a26236c985aa3184258e7c7ee90cc676de8ed6b",
+    "eval_dense": "96800aa64203050d41b6effd8366ff59d4d95c6dd96e9fab3895aadbb171649c",
+    "eval_passages": "d755bbb3c1c09f4102b20bf3e2ad90902101001d1832c7f582a56e9b102dfeee",
+    "index_faiss": "b5aa97d04d7b4506dea449b174867d9489522e5e4a8dd49c29f154884bb6d89e",
+    "index_meta_faiss": "11098711b1638b1143a413939dbf8cb593df867e4554a6a2d8069ba036334e85",
+    "official_dev_jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+    "processed_dev_jsonl": "98b38ef2d3590bef7f1bdc480c96679d76f0b317d3cea2092e53cd869ea9ed45"
+  },
+  "support_refs": 6404,
+  "test_access": "none",
+  "title_unique_support_refs": 6287,
+  "valid": true
+}

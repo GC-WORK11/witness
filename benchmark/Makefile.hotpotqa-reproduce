@@ -1,0 +1,164 @@
+# HotpotQA dev reproduction targets. Standalone use:
+#   make -f benchmark/Makefile.hotpotqa-reproduce hotpotqa-reproduce-smoke
+# Exact full-dev verification use:
+#   make -f benchmark/Makefile.hotpotqa-reproduce hotpotqa-reproduce-full-dev
+# Paths are repo-relative and overridable. Test inputs are never acquired or opened.
+
+REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+PYTHON_BIN ?= $(shell command -v python3.11 2>/dev/null || command -v python3 2>/dev/null)
+PY ?= $(REPO_ROOT)/benchmark/.venv/bin/python
+HP := $(REPO_ROOT)/benchmark/hotpotqa
+HOTPOT_BASE ?= $(REPO_ROOT)/data/beir-cohere/hotpotqa-src/hotpotqa
+HOTPOT_OUT ?= $(REPO_ROOT)/benchmark/benchmark-out/hotpotqa
+HOTPOT_INPUT_MANIFEST ?= $(HOTPOT_OUT)/input-manifest.json
+ANSERINI_RUNTIME ?= $(HOTPOT_OUT)/anserini-runtime
+ANSERINI_JAR ?= $(ANSERINI_RUNTIME)/anserini-0.25.0-fatjar.jar
+PYSERINI_WHEEL ?=
+WORKERS ?= 16
+BLAS_THREADS ?= 16
+SEARCH_THREADS ?= 8
+BOOTS ?= 2000
+HYDRA_TOKEN_PATH ?=
+HYDRA_BOLT_URL ?=
+HYDRA_NAMESPACE ?= hpqa-alpha075d1k-replay
+
+.PHONY: setup-python hotpotqa-acquire hotpotqa-reproduce-smoke hotpotqa-generate-full-dev hotpotqa-reproduce-full-dev hotpotqa-verify-alpha075-perquery hotpotqa-verify-frozen-rankings hotpotqa-hydra-alpha075d1k-replay benchmark-custody-check eval
+.DELETE_ON_ERROR:
+
+setup-python:
+	$(PYTHON_BIN) -c 'import sys; assert sys.version_info >= (3,11), "benchmark reproduction requires Python 3.11+"'
+	$(PYTHON_BIN) -m venv "$(REPO_ROOT)/benchmark/.venv"
+	"$(REPO_ROOT)/benchmark/.venv/bin/pip" install --no-cache-dir -r "$(REPO_ROOT)/benchmark/requirements.txt"
+	"$(REPO_ROOT)/benchmark/.venv/bin/pip" check
+
+hotpotqa-acquire: $(HOTPOT_INPUT_MANIFEST)
+$(HOTPOT_INPUT_MANIFEST):
+	$(PY) "$(HP)/acquire_hotpotqa_inputs.py" --dest "$(HOTPOT_BASE)" --manifest "$@"
+
+$(ANSERINI_RUNTIME)/manifest.json:
+	mkdir -p "$(ANSERINI_RUNTIME)"
+	if [ -n "$(PYSERINI_WHEEL)" ]; then \
+	  $(PY) "$(HP)/prepare_anserini_runtime.py" --out "$(ANSERINI_JAR)" --manifest "$@" --wheel "$(PYSERINI_WHEEL)"; \
+	else \
+	  $(PY) "$(HP)/prepare_anserini_runtime.py" --out "$(ANSERINI_JAR)" --manifest "$@"; \
+	fi
+
+$(HOTPOT_OUT)/dense-cache/manifest.json: $(HOTPOT_INPUT_MANIFEST)
+	$(PY) "$(HP)/build_dense_cache.py" --base "$(HOTPOT_BASE)" --out "$(HOTPOT_OUT)/dense-cache"
+
+$(HOTPOT_OUT)/dense-dev-top1000.config.json: $(HOTPOT_OUT)/dense-cache/manifest.json
+	$(PY) "$(HP)/retrieve_dense.py" --split dev --base "$(HOTPOT_BASE)" --cache "$(HOTPOT_OUT)/dense-cache" --out-prefix "$(HOTPOT_OUT)/dense-dev-top1000" --query-block 64 --topk 1000 --blas-threads $(BLAS_THREADS)
+
+$(HOTPOT_OUT)/independent/scan-summary.json: $(HOTPOT_INPUT_MANIFEST)
+	$(PY) "$(HP)/generate_independent_graph.py" --base "$(HOTPOT_BASE)" --out "$(HOTPOT_OUT)/independent" --workers $(WORKERS)
+
+$(HOTPOT_OUT)/independent/independent-generation-manifest.json: $(HOTPOT_OUT)/independent/scan-summary.json
+	$(PY) "$(HP)/assemble_independent_graph.py" --base "$(HOTPOT_BASE)" --out "$(HOTPOT_OUT)/independent"
+
+$(HOTPOT_OUT)/anserini-index.stamp: $(HOTPOT_OUT)/independent/independent-generation-manifest.json $(ANSERINI_RUNTIME)/manifest.json
+	bash "$(HP)/index_anserini_exact.sh" "$(HOTPOT_OUT)/independent/anserini-collection" "$(HOTPOT_OUT)/anserini-index" 8 "$(ANSERINI_JAR)"
+	printf '{"ok":true,"note":"completion stamp only"}\n' > "$@"
+
+$(HOTPOT_OUT)/bm25-dev-top1000.convert.json: $(HOTPOT_OUT)/anserini-index.stamp
+	bash "$(HP)/run_anserini_exact.sh" "$(HOTPOT_OUT)/anserini-index" "$(HOTPOT_OUT)/independent/anserini-topics/dev.tsv" "$(HOTPOT_OUT)/bm25-dev-top1000" 1000 $(SEARCH_THREADS) "$(ANSERINI_JAR)"
+
+# Dense final answer list: exact dense retrieval happens at depth1000; the answer-list
+# truncation happens only after retrieval/scoring is complete.
+$(HOTPOT_OUT)/dense-dev-top100.topk.jsonl: $(HOTPOT_OUT)/dense-dev-top1000.config.json
+	$(PY) "$(HP)/truncate_topk.py" "$(HOTPOT_OUT)/dense-dev-top1000.topk.jsonl" "$@" --topk 100
+
+# Correct alpha=.75 depth-1000 construction: normalize over the full depth-1000
+# dense/BM25 inputs, then choose the final top100. Never truncate to top100 first.
+$(HOTPOT_OUT)/normsum-alpha075-d1000-top100.config.json: $(HOTPOT_OUT)/dense-dev-top1000.config.json $(HOTPOT_OUT)/bm25-dev-top1000.convert.json
+	$(PY) "$(HP)/fuse_rankings.py" --dense "$(HOTPOT_OUT)/dense-dev-top1000.topk.jsonl" --bm25 "$(HOTPOT_OUT)/bm25-dev-top1000.topk.jsonl" --method normsum --param 0.75 --topk 100 --out-prefix "$(HOTPOT_OUT)/normsum-alpha075-d1000-top100"
+
+# Full-depth fused order used only for the same-depth lexical control pool.
+$(HOTPOT_OUT)/normsum-alpha075-d1000-top1000.config.json: $(HOTPOT_OUT)/dense-dev-top1000.config.json $(HOTPOT_OUT)/bm25-dev-top1000.convert.json
+	$(PY) "$(HP)/fuse_rankings.py" --dense "$(HOTPOT_OUT)/dense-dev-top1000.topk.jsonl" --bm25 "$(HOTPOT_OUT)/bm25-dev-top1000.topk.jsonl" --method normsum --param 0.75 --topk 1000 --out-prefix "$(HOTPOT_OUT)/normsum-alpha075-d1000-top1000"
+
+$(HOTPOT_OUT)/alpha075-d1000-control-pool.jsonl.config.json: $(HOTPOT_OUT)/normsum-alpha075-d1000-top1000.config.json
+	$(PY) "$(HP)/build_true_deep_control_pool.py" --full-fusion "$(HOTPOT_OUT)/normsum-alpha075-d1000-top1000.topk.jsonl" --out "$(HOTPOT_OUT)/alpha075-d1000-control-pool.jsonl"
+
+$(HOTPOT_OUT)/intervention/run-config-densecohereembedenglishv3top100.json: $(HOTPOT_OUT)/dense-dev-top100.topk.jsonl $(HOTPOT_OUT)/independent/independent-generation-manifest.json
+	mkdir -p "$(HOTPOT_OUT)/intervention"
+	$(PY) "$(HP)/run_independent_intervention.py" "$(HOTPOT_OUT)/independent/independent-edges-adj.pkl" "$(HOTPOT_OUT)/independent/independent-corpus-lowered.pkl" "$(HOTPOT_BASE)" "$(HOTPOT_OUT)/intervention/run" "$(HOTPOT_OUT)/dense-dev-top100.topk.jsonl" densecohereembedenglishv3top100
+
+$(HOTPOT_OUT)/intervention/run-config-alpha075d1k.json: $(HOTPOT_OUT)/normsum-alpha075-d1000-top100.config.json $(HOTPOT_OUT)/independent/independent-generation-manifest.json
+	mkdir -p "$(HOTPOT_OUT)/intervention"
+	$(PY) "$(HP)/run_independent_intervention.py" "$(HOTPOT_OUT)/independent/independent-edges-adj.pkl" "$(HOTPOT_OUT)/independent/independent-corpus-lowered.pkl" "$(HOTPOT_BASE)" "$(HOTPOT_OUT)/intervention/run" "$(HOTPOT_OUT)/normsum-alpha075-d1000-top100.topk.jsonl" alpha075d1k
+
+$(HOTPOT_OUT)/intervention/control-config-alpha075d1k_deepcontrol.json: $(HOTPOT_OUT)/alpha075-d1000-control-pool.jsonl.config.json $(HOTPOT_OUT)/intervention/run-config-alpha075d1k.json
+	$(PY) "$(HP)/run_deep_control.py" "$(HOTPOT_BASE)" "$(HOTPOT_OUT)/independent/independent-corpus-lowered.pkl" "$(HOTPOT_OUT)/normsum-alpha075-d1000-top100.topk.jsonl" "$(HOTPOT_OUT)/alpha075-d1000-control-pool.jsonl" "$(HOTPOT_OUT)/intervention/run-evidence-alpha075d1k_independent_graph.jsonl" "$(HOTPOT_OUT)/intervention/control" alpha075d1k_deepcontrol
+
+$(HOTPOT_OUT)/intervention/matched-slot-sensitivity-config.json: $(HOTPOT_OUT)/intervention/control-config-alpha075d1k_deepcontrol.json
+	$(PY) "$(HP)/build_matched_slot_sensitivity.py" --baseline "$(HOTPOT_OUT)/normsum-alpha075-d1000-top100.topk.jsonl" --graph-evidence "$(HOTPOT_OUT)/intervention/run-evidence-alpha075d1k_independent_graph.jsonl" --control-evidence "$(HOTPOT_OUT)/intervention/control-evidence-alpha075d1k_deepcontrol.jsonl" --label alpha075d1k --outdir "$(HOTPOT_OUT)/intervention"
+
+$(HOTPOT_OUT)/alpha075d1k-metrics.json: $(HOTPOT_OUT)/intervention/matched-slot-sensitivity-config.json $(HOTPOT_OUT)/intervention/run-config-densecohereembedenglishv3top100.json $(HOTPOT_INPUT_MANIFEST)
+	$(PY) "$(HP)/score.py" --qrels "$(HOTPOT_BASE)/qrels/dev.parquet" \
+	  --ranking "$(HOTPOT_OUT)/intervention/run-rankings-densecohereembedenglishv3top100_baseline_copy.jsonl" --label densecohereembedenglishv3top100_graph_off_exactcopy \
+	  --ranking "$(HOTPOT_OUT)/intervention/run-rankings-densecohereembedenglishv3top100_independent_graph.rankconsistent.jsonl" --label densecohereembedenglishv3top100_graph_on \
+	  --ranking "$(HOTPOT_OUT)/intervention/run-rankings-alpha075d1k_baseline_copy.jsonl" --label alpha075d1k_graph_off_exactcopy \
+	  --ranking "$(HOTPOT_OUT)/intervention/run-rankings-alpha075d1k_independent_graph.rankconsistent.jsonl" --label alpha075d1k_graph_on \
+	  --ranking "$(HOTPOT_OUT)/intervention/control-rankings-alpha075d1k_deepcontrol.rankconsistent.jsonl" --label alpha075d1k_deepcontrol_primary \
+	  --ranking "$(HOTPOT_OUT)/intervention/sensitivity-alpha075d1k-graph-matchedslot.rankconsistent.jsonl" --label alpha075d1k_graph_matchedslot \
+	  --ranking "$(HOTPOT_OUT)/intervention/sensitivity-alpha075d1k-deepcontrol-matchedslot.rankconsistent.jsonl" --label alpha075d1k_deepcontrol_matchedslot \
+	  --out "$@" --boots $(BOOTS)
+
+$(HOTPOT_OUT)/alpha075d1k-output-verification.json: $(HOTPOT_OUT)/alpha075d1k-metrics.json
+	$(PY) "$(HP)/verify_alpha075d1k_outputs.py" --outdir "$(HOTPOT_OUT)" --metrics "$(HOTPOT_OUT)/alpha075d1k-metrics.json" > "$@.tmp"
+	mv "$@.tmp" "$@"
+
+$(HOTPOT_OUT)/same-llm-status.json:
+	mkdir -p "$(HOTPOT_OUT)"
+	$(PY) "$(HP)/write_same_llm_status.py" --out "$@"
+
+hotpotqa-generate-full-dev: $(HOTPOT_OUT)/alpha075d1k-metrics.json
+
+hotpotqa-reproduce-full-dev: $(HOTPOT_OUT)/alpha075d1k-output-verification.json
+
+# Fresh-clone evaluation entry point: regenerates every retrieval-effect number in the
+# strict metrics artifact and verifies the bundled per-query payload. Hydra replay is
+# separate because it requires an external service endpoint/token.
+# custody first: warm decompressed caches must never mask missing compressed custody
+# artifacts. the benchmark inventory (SHA256SUMS.benchmark at the extraction root, shipped in
+# the evidence overlay archive) pins every compressed blob; a missing or corrupted artifact
+# fails eval before any metric is recomputed. when the file is absent the check is skipped —
+# a bare git checkout has no custody overlay, but a distributed bundle always does.
+benchmark-custody-check:
+	@if [ -f "$(REPO_ROOT)/SHA256SUMS.benchmark" ]; then \
+	  echo "custody: verifying benchmark evidence inventory"; \
+	  (cd "$(REPO_ROOT)" && sha256sum -c --quiet SHA256SUMS.benchmark) || { echo "custody FAILED: benchmark evidence inventory incomplete or corrupted — re-extract the evidence overlay" >&2; exit 2; }; \
+	  echo "custody: inventory complete"; \
+	else \
+	  echo "custody: SHA256SUMS.benchmark absent (bare checkout) — skipping inventory check"; \
+	fi
+
+eval: benchmark-custody-check hotpotqa-reproduce-full-dev hotpotqa-verify-alpha075-perquery $(HOTPOT_OUT)/same-llm-status.json
+
+hotpotqa-verify-frozen-rankings:
+	$(PY) "$(REPO_ROOT)/benchmark/evidence/hotpotqa-frozen-rankings-v1/validate_frozen_rankings.py" --root "$(REPO_ROOT)/benchmark/evidence/hotpotqa-frozen-rankings-v1" --out "$(HOTPOT_OUT)/frozen-rankings-validation.json"
+
+hotpotqa-verify-alpha075-perquery:
+	$(PY) "$(HP)/verify_perquery_payload.py" --payload "$(REPO_ROOT)/benchmark/evidence/hotpotqa-alpha075-depth1000-perquery-v2" --python "$(PY)" --out "$(HOTPOT_OUT)/alpha075-perquery-payload-verification.json" --boots $(BOOTS)
+
+# Real HydraDB replay. The target deliberately does not fabricate a service: start a
+# HydraDB-compatible bolt endpoint separately and pass HYDRA_TOKEN_PATH/HYDRA_BOLT_URL.
+$(HOTPOT_OUT)/hydra-alpha075d1k/hydra-alpha075d1k-manifest.json: $(HOTPOT_OUT)/intervention/run-config-alpha075d1k.json
+	@test -n "$(HYDRA_TOKEN_PATH)" || (echo "HYDRA_TOKEN_PATH is required for real HydraDB replay" >&2; exit 2)
+	@test -n "$(HYDRA_BOLT_URL)" || (echo "HYDRA_BOLT_URL is required for real HydraDB replay" >&2; exit 2)
+	mkdir -p "$(HOTPOT_OUT)/hydra-alpha075d1k"
+	$(PY) "$(HP)/hydra_alpha075d1k_replay.py" --namespace "$(HYDRA_NAMESPACE)" --outprefix "$(HOTPOT_OUT)/hydra-alpha075d1k/hydra-alpha075d1k" \
+	  --input-ranking "$(HOTPOT_OUT)/normsum-alpha075-d1000-top100.topk.jsonl" \
+	  --reference-evidence "$(HOTPOT_OUT)/intervention/run-evidence-alpha075d1k_independent_graph.jsonl" \
+	  --expected-rank-sha 7470189a6608f8313de4ef85a0f7d1ced12d935970412cd40bea02d257835c36 \
+	  --graph-adj "$(HOTPOT_OUT)/independent/independent-edges-adj.pkl" \
+	  --graph-corpus "$(HOTPOT_OUT)/independent/independent-corpus-lowered.pkl" \
+	  --edgeinfo "$(HOTPOT_OUT)/independent/independent-edgeinfo.jsonl.zst" \
+	  --query-order "$(HOTPOT_OUT)/independent/canonical-dev-query-order.jsonl" \
+	  --sample-qids "$(HP)/hydra-sample150-qids.json" \
+	  --token-path "$(HYDRA_TOKEN_PATH)" --bolt-url "$(HYDRA_BOLT_URL)"
+
+hotpotqa-hydra-alpha075d1k-replay: $(HOTPOT_OUT)/hydra-alpha075d1k/hydra-alpha075d1k-manifest.json
+
+hotpotqa-reproduce-smoke:
+	$(PY) "$(HP)/smoke_reproduce.py" --repo-root "$(REPO_ROOT)" --out benchmark/benchmark-out/hotpotqa-smoke $(if $(PYSERINI_WHEEL),--wheel "$(PYSERINI_WHEEL)",)

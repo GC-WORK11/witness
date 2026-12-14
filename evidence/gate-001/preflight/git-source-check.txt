@@ -1,0 +1,27 @@
+$ git ls-remote hydradb
+0deffbc91d262b34048e55af75ed08c80fab4449	HEAD
+7bf77ac75c78aecf4dad11bb85499c4b9c9ff6cd	refs/tags/v0.1.0
+02a40025d2d57e97ab2754c8256219cdbfeab379	refs/tags/v0.1.1
+4265d7deffdec1499f534d44a908943ff6f6fefc	refs/tags/v0.2.0
+9ab74896e27868bd926b9e72e108555facbf2705	refs/tags/v0.2.0^{}
+47fdcae55e09fec6e70d86973723653451884c7c	refs/tags/v0.3.0
+0283b42fdf3d5c6e22dc9720445d131a16949104	refs/tags/v0.3.0^{}
+916637477f3f34766b4905b270bd4292109d77e6	refs/tags/v0.4.0
+58390740c6d7f0b2f572b5c0c0170ef59da4a3c5	refs/tags/v0.5.0
+$ git ls-remote selfgraph
+935488f9bc9a1b4a50607c0c171e27c86206b22a	HEAD
+13c8cd36191e35e5f9aa1b9b1a1f25a5f39a7f38	refs/tags/ts-v0.0.3
+c7606baa2bca3c4b4afe3ad753c7218cd1f1e08c	refs/tags/ts-v0.0.4
+e363c7e8876ad3387fb1cd5d18618ce95b0f47f6	refs/tags/ts-v0.1.0
+168d6c65ae425a3c13324446ed54eed6d7251444	refs/tags/ts-v0.2.0
+8124bee74334e9a5555afa52ce2d05ffc93b89d4	refs/tags/ts-v0.2.1
+0d1b7a4bfdb78100acbe4561e4a9d792754a46e4	refs/tags/ts-v0.2.2
+b85526aa0dcb6b3d140ac1f68db503bd08c4e051	refs/tags/ts-v0.3.0
+00678c34a795ca74643a8ff62c203c27818ceba4	refs/tags/v0.0.2
+13c8cd36191e35e5f9aa1b9b1a1f25a5f39a7f38	refs/tags/v0.0.3
+c7606baa2bca3c4b4afe3ad753c7218cd1f1e08c	refs/tags/v0.0.4
+e363c7e8876ad3387fb1cd5d18618ce95b0f47f6	refs/tags/v0.1.0
+168d6c65ae425a3c13324446ed54eed6d7251444	refs/tags/v0.2.0
+8124bee74334e9a5555afa52ce2d05ffc93b89d4	refs/tags/v0.2.1
+0d1b7a4bfdb78100acbe4561e4a9d792754a46e4	refs/tags/v0.2.2
+b85526aa0dcb6b3d140ac1f68db503bd08c4e051	refs/tags/v0.3.0

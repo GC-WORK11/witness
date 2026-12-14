@@ -1,0 +1,114 @@
+# QUEST train-frozen cascade reproduction targets. Validation only; test stays sealed.
+REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+PYTHON ?= python3
+QUEST_TF_DIR := $(REPO_ROOT)/benchmark/quest/trainfrozen
+QUEST_TF_OUT ?= $(REPO_ROOT)/benchmark/benchmark-out/quest/trainfrozen
+QUEST_TF_INPUTS ?=
+
+.PHONY: quest-trainfrozen-smoke quest-trainfrozen-full quest-trainfrozen-verify quest-trainfrozen-clean quest-trainfrozen-reproduce sdk-repair-small sdk-repair-scale sdk-repair-all
+
+quest-trainfrozen-smoke:
+	$(PYTHON) "$(QUEST_TF_DIR)/smoke_trainfrozen.py"
+
+quest-trainfrozen-clean:
+	rm -rf "$(QUEST_TF_OUT)"
+
+# Chained clean reproduction: generate/validate pinned inputs, then run the full
+# train-frozen workload against that self-contained input directory.
+quest-trainfrozen-reproduce:
+	$(MAKE) -f "$(lastword $(MAKEFILE_LIST))" quest-trainfrozen-clean PYTHON="$(PYTHON)" QUEST_TF_OUT="$(QUEST_TF_OUT)"
+	$(MAKE) -f "$(lastword $(MAKEFILE_LIST))" quest-trainfrozen-inputs PYTHON="$(PYTHON)" QUEST_TF_OUT="$(QUEST_TF_OUT)" QUEST_TF_RAW="$(QUEST_TF_RAW)" QUEST_TF_INPUT_WORK="$(QUEST_TF_INPUT_WORK)" QUEST_TF_QDUP_INDEX="$(QUEST_TF_QDUP_INDEX)"
+	$(MAKE) -f "$(lastword $(MAKEFILE_LIST))" quest-trainfrozen-full PYTHON="$(PYTHON)" QUEST_TF_OUT="$(QUEST_TF_OUT)" QUEST_TF_INPUTS="$(QUEST_TF_INPUT_WORK)"
+
+quest-trainfrozen-full:
+	test -n "$(QUEST_TF_INPUTS)" || (echo "set QUEST_TF_INPUTS to the pinned input directory; see benchmark/quest/trainfrozen/README.md" >&2; exit 2)
+	$(PYTHON) "$(QUEST_TF_DIR)/freeze_trainfallback.py" \
+	  --train-direct "$(QUEST_TF_INPUTS)/quest-trainq-qdup-direct-candidates256.jsonl" \
+	  --train-logic "$(QUEST_TF_INPUTS)/quest-trainq-qdup-logic-candidates256.jsonl" \
+	  --val-direct "$(QUEST_TF_INPUTS)/quest-val-qdup-direct-candidates256.jsonl" \
+	  --val-logic "$(QUEST_TF_INPUTS)/quest-val-qdup-logic-candidates256.jsonl" \
+	  --train-gold "$(QUEST_TF_INPUTS)/train-quarantined.jsonl" \
+	  --val-gold "$(QUEST_TF_INPUTS)/val.jsonl" \
+	  --out-prefix "$(QUEST_TF_OUT)/quest-qdup-hybrid-trainfrozen-fallback"
+	$(PYTHON) "$(QUEST_TF_DIR)/tune_cascade_trainfrozen.py" \
+	  --facets "$(QUEST_TF_INPUTS)/quest-facets-v1.jsonl" \
+	  --duplicates "$(QUEST_TF_INPUTS)/quest-duplicate-titles.json" \
+	  --train-plans "$(QUEST_TF_INPUTS)/quest-trainq-witness-execplans-iter9.jsonl" \
+	  --train-gold "$(QUEST_TF_INPUTS)/train-quarantined.jsonl" \
+	  --val-plans "$(QUEST_TF_INPUTS)/quest-val-witness-execplans-iter9.jsonl" \
+	  --val-gold "$(QUEST_TF_INPUTS)/val.jsonl" \
+	  --train-control-rows "$(QUEST_TF_OUT)/quest-qdup-hybrid-trainfrozen-fallback-trainq.rows.json" \
+	  --val-control-rows "$(QUEST_TF_OUT)/quest-qdup-hybrid-trainfrozen-fallback-val.rows.json" \
+	  --out-prefix "$(QUEST_TF_OUT)/quest-iter9-witnesscap-trainfrozen-tunedfallback"
+	$(PYTHON) "$(QUEST_TF_DIR)/verify_reproduction.py" \
+	  --inputs "$(QUEST_TF_INPUTS)" --out "$(QUEST_TF_OUT)" \
+	  --report "$(QUEST_TF_OUT)/verification.json"
+	$(PYTHON) "$(REPO_ROOT)/benchmark/quest/score.py" \
+	  --gold "$(QUEST_TF_INPUTS)/val.jsonl" \
+	  --pred "$(QUEST_TF_OUT)/quest-iter9-witnesscap-trainfrozen-tunedfallback-val.pred.jsonl" \
+	  --out "$(QUEST_TF_OUT)/quest-iter9-witnesscap-trainfrozen-official-mirror.metrics.json"
+
+quest-trainfrozen-verify:
+	test -n "$(QUEST_TF_INPUTS)" || (echo "set QUEST_TF_INPUTS" >&2; exit 2)
+	$(PYTHON) "$(QUEST_TF_DIR)/verify_reproduction.py" --inputs "$(QUEST_TF_INPUTS)" --out "$(QUEST_TF_OUT)" --report "$(QUEST_TF_OUT)/verification.json"
+
+# Installed-SDK/HydraDB repair benchmarks. These require an already-installed witness SDK
+# wheel in PYTHON's environment and a live HydraDB backend. The scripts fail closed if
+# dynamic wheel/file provenance or backend process provenance cannot be bound.
+SDK_REPAIR_BOLT ?= bolt://127.0.0.1:7687
+SDK_REPAIR_TOKEN_FILE ?= /home/ubuntu/hydradb-local/auth-token.user
+SDK_REPAIR_CONTAINER ?= hydradb-verify
+SDK_REPAIR_STORE ?= /home/ubuntu/hydradb-local/store
+SDK_REPAIR_OUT ?= $(REPO_ROOT)/benchmark/benchmark-out/sdk-repair
+SDK_REPAIR_NAMESPACE ?= sdk-repair-benchmark-$(shell date +%Y%m%d%H%M%S)
+SDK_REPAIR_SCALE_NAMESPACE ?= sdk-repair-scale-benchmark-$(shell date +%Y%m%d%H%M%S)
+
+sdk-repair-small:
+	$(PYTHON) "$(REPO_ROOT)/benchmark/sdk-repair/run_sdk_repair_benchmark.py" \
+	  --namespace "$(SDK_REPAIR_NAMESPACE)-small" --bolt "$(SDK_REPAIR_BOLT)" \
+	  --token-file "$(SDK_REPAIR_TOKEN_FILE)" --container "$(SDK_REPAIR_CONTAINER)" \
+	  --expected-store "$(SDK_REPAIR_STORE)" \
+	  --out "$(SDK_REPAIR_OUT)/sdk-repair-benchmark-report.json"
+
+sdk-repair-scale:
+	$(PYTHON) "$(REPO_ROOT)/benchmark/sdk-repair/run_sdk_repair_benchmark_scale.py" \
+	  --namespace "$(SDK_REPAIR_SCALE_NAMESPACE)-scale" --bolt "$(SDK_REPAIR_BOLT)" \
+	  --token-file "$(SDK_REPAIR_TOKEN_FILE)" --container "$(SDK_REPAIR_CONTAINER)" \
+	  --expected-store "$(SDK_REPAIR_STORE)" \
+	  --out "$(SDK_REPAIR_OUT)/sdk-repair-scale-report.json"
+
+sdk-repair-all: sdk-repair-small sdk-repair-scale
+
+# Optional end-to-end input generation. This is expensive because it extracts facets and
+# builds/searches a duplicate-excluded Tantivy index. It uses validation/train only.
+QUEST_TF_RAW ?= $(REPO_ROOT)/data/quest
+QUEST_TF_INPUT_WORK ?= $(QUEST_TF_OUT)/inputs
+QUEST_TF_QDUP_INDEX ?= $(QUEST_TF_OUT)/index/quest-tantivy-qdup
+
+quest-trainfrozen-inputs:
+	mkdir -p "$(QUEST_TF_RAW)" "$(QUEST_TF_INPUT_WORK)"
+	test -f "$(QUEST_TF_RAW)/train.jsonl" || curl -L --fail -o "$(QUEST_TF_RAW)/train.jsonl" "https://storage.googleapis.com/gresearch/quest/train.jsonl"
+	test -f "$(QUEST_TF_RAW)/val.jsonl" || curl -L --fail -o "$(QUEST_TF_RAW)/val.jsonl" "https://storage.googleapis.com/gresearch/quest/val.jsonl"
+	test -f "$(QUEST_TF_RAW)/documents.zip" || curl -L --fail -o "$(QUEST_TF_RAW)/documents.zip" "https://storage.googleapis.com/gresearch/quest/documents.zip"
+	test "$$(sha256sum "$(QUEST_TF_RAW)/train.jsonl" | cut -d' ' -f1)" = "45143cc66b378426eef60f7f22765f4d21c10cd9ccd13f6adac6447f06fdbdca"
+	test "$$(sha256sum "$(QUEST_TF_RAW)/val.jsonl" | cut -d' ' -f1)" = "7d23798af2d85460941743b1c4ab35a2edeafa7bb3e92479398e8d5f88a44da1"
+	test "$$(sha256sum "$(QUEST_TF_RAW)/documents.zip" | cut -d' ' -f1)" = "e9f14fdf9398a0270468c0b8761c0a56a05ccde639c685c2c39e2a3e5ffb910f"
+	cp "$(QUEST_TF_RAW)/train.jsonl" "$(QUEST_TF_INPUT_WORK)/train.jsonl"
+	cp "$(QUEST_TF_RAW)/val.jsonl" "$(QUEST_TF_INPUT_WORK)/val.jsonl"
+	$(PYTHON) "$(QUEST_TF_DIR)/prepare_train_custody.py" --train "$(QUEST_TF_RAW)/train.jsonl" --val "$(QUEST_TF_RAW)/val.jsonl" --out-dir "$(QUEST_TF_INPUT_WORK)"
+	$(PYTHON) "$(QUEST_TF_DIR)/generate_execplans.py" "$(QUEST_TF_INPUT_WORK)/quest-train-quarantined.inputs.jsonl" "$(QUEST_TF_INPUT_WORK)/quest-trainq-witness-execplans-iter9.jsonl" --expected-sha256 8b240a8f01564a2cbfa25a8739082002356b2cfee16cbba16e7152541dcd3080
+	$(PYTHON) "$(QUEST_TF_DIR)/generate_execplans.py" "$(QUEST_TF_INPUT_WORK)/quest-val.inputs.jsonl" "$(QUEST_TF_INPUT_WORK)/quest-val-witness-execplans-iter9.jsonl" --expected-sha256 575a65177867a3bb143bacf9310d060cc24964d468674a39ce2455d06498970c
+	$(PYTHON) "$(REPO_ROOT)/benchmark/quest/extract_facets_portable.py" --documents-zip "$(QUEST_TF_RAW)/documents.zip" --out "$(QUEST_TF_INPUT_WORK)/quest-facets-v1.jsonl"
+	$(PYTHON) "$(REPO_ROOT)/benchmark/quest/trainfrozen/generate_duplicate_titles.py" "$(QUEST_TF_INPUT_WORK)/quest-facets-v1.jsonl" "$(QUEST_TF_INPUT_WORK)/quest-duplicate-titles.json"
+	$(PYTHON) "$(QUEST_TF_DIR)/quest_tantivy_bm25.py" build "$(QUEST_TF_QDUP_INDEX)" "$(QUEST_TF_RAW)/documents.zip" --threads 8 --duplicates-json "$(QUEST_TF_INPUT_WORK)/quest-duplicate-titles.json"
+	set -e; for SPLIT in trainq val; do \
+	  if [ "$$SPLIT" = trainq ]; then IN=quest-train-quarantined.inputs.jsonl; GOLD="$(QUEST_TF_INPUT_WORK)/train-quarantined.jsonl"; PREFIX=quest-trainq; else IN=quest-val.inputs.jsonl; GOLD="$(QUEST_TF_INPUT_WORK)/val.jsonl"; PREFIX=quest-val; fi; \
+	  $(PYTHON) "$(QUEST_TF_DIR)/quest_bm25_ic003.py" "$(QUEST_TF_QDUP_INDEX)" "$(QUEST_TF_INPUT_WORK)/$$IN" "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-directbm25" --limit 128 --answer-size 20 --mode stop --title-boost 0; \
+	  $(PYTHON) "$(QUEST_TF_DIR)/join_gold_retrieval.py" --retrieval-prefix "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-directbm25" --gold "$$GOLD" --out-prefix "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-directbm25"; \
+	  $(PYTHON) "$(QUEST_TF_DIR)/quest_logic_bm25_ic003.py" "$(QUEST_TF_QDUP_INDEX)" "$(QUEST_TF_INPUT_WORK)/$$IN" "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-logicbm25" --limit 512 --answer-size 20 --mode stop --title-boost 0 --combine rrf; \
+	  $(PYTHON) "$(QUEST_TF_DIR)/join_gold_retrieval.py" --retrieval-prefix "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-logicbm25" --gold "$$GOLD" --out-prefix "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-logicbm25"; \
+	  $(PYTHON) "$(QUEST_TF_DIR)/quest_stat_hybrid_control.py" strip "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-directbm25.rows.json" "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-direct-candidates256.jsonl" --depth 256; \
+	  $(PYTHON) "$(QUEST_TF_DIR)/quest_stat_hybrid_control.py" strip "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-logicbm25.rows.json" "$(QUEST_TF_INPUT_WORK)/$$PREFIX-qdup-logic-candidates256.jsonl" --depth 256; \
+	done
+	$(PYTHON) "$(QUEST_TF_DIR)/verify_input_pins.py" --inputs "$(QUEST_TF_INPUT_WORK)" --report "$(QUEST_TF_INPUT_WORK)/input-pin-verification.json"
+	@echo "generation complete and pinned-input verification passed"
