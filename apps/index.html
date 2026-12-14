@@ -70,14 +70,14 @@
 <main>
   <nav style="display:flex; gap:0.5rem; margin-top:0.8rem" aria-label="Witness apps">
     <a href="app.html#recut" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font-size:0.85rem">Recut — what should we watch</a>
-    <a href="app.html#firstcall" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font-size:0.85rem">First Call — what to ask the study team</a>
+    <a href="#playground" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font-size:0.85rem">The Playground — break a fact, watch it heal</a>
   </nav>
   <p style="font-size:0.85rem; margin:0.6rem 0 0; text-align:right"><a href="verdict/verdict-difference.html" style="color:var(--teal)">the verdict difference — confident prose vs proof, side by side</a></p>
   <h1>Witness</h1>
   <p class="tagline">Answers you can check. Every claim carries <strong>the exact lines it came from</strong> — retract one line below and watch precisely what breaks, what survives, and what newly appears. Then undo.</p>
 
-  <h2>See it repair itself — your own two sources</h2>
-  <p style="font-size:0.92rem; color:var(--soft)">Paste two short film write-ups. Witness extracts the credits, connects the people, shows the exact lines. Then <strong>tap any extracted credit to retract exactly it</strong> — the answer re-derives live: what is removed, what survives on its own evidence, what newly surfaces. Tap again to undo. Nothing is staged: every step runs through the same engine the SDK ships.</p>
+  <h2 id="playground">The Correction Playground — your own two sources, live</h2>
+  <p style="font-size:0.92rem; color:var(--soft)">This is an experiment, not a demo: paste any two short film write-ups — yours, a review, anything. Witness extracts the credits live, builds the fact graph in front of you, and connects the people. Then play god: <strong>tap any edge in the constellation or any extracted credit to retract exactly that fact</strong> — and watch the answer re-derive in real time: what breaks, what survives on its own evidence, what newly surfaces. Tap again to undo. Tap any node or edge to open its receipt — the exact bytes it came from. Nothing is staged, nothing hardcoded: every step runs live through the same engine the SDK ships. ChatGPT cannot do this — it cannot even tell you which fact inside it is wrong.</p>
 
   <div class="srcbox">
     <label for="src-a-title">source A — title</label>
@@ -233,11 +233,11 @@ if __name__ == '__main__':
   <h2>Two reference apps, one package</h2>
   <div class="applist">
     <a href="app.html#recut" id="link-recut"><strong>Recut</strong><span>Movie night for two — one film out, exact reasons why. Consumer face of the same verifiable retrieval.</span></a>
-    <a href="app.html#firstcall" id="link-fc"><strong>First Call</strong><span>Clinical-trial registry navigation for families — verified prerequisite links, read-aloud questions, never medical advice.</span></a>
+    <a href="#playground" id="link-pg"><strong>The Correction Playground</strong><span>Paste anything — facts extract live into the constellation. Break one, watch every dependent answer repair in milliseconds. Undo. The correction primitive no chatbot has.</span></a>
   </div>
 
   <h2>Evidence and scope</h2>
-  <p style="font-size:0.92rem">What this is: retrieval over a graph of exactly-cited facts, with assertion-level repair — withdraw one credit and the answer re-derives with zero re-extraction and zero collateral. What it is not: a vector-similarity search, a chatbot, or a source of truth — the sources are. The personal-lists surface above is domain-independent — any criteria rows you paste. The write-up demo and Recut are honestly scoped to the film-credit extractor shipped in the repository; First Call demonstrates the same contract over ClinicalTrials.gov records.</p>
+  <p style="font-size:0.92rem">What this is: retrieval over a graph of exactly-cited facts, with assertion-level repair — withdraw one credit and the answer re-derives with zero re-extraction and zero collateral. What it is not: a vector-similarity search, a chatbot, or a source of truth — the sources are. The personal-lists surface above is domain-independent — any criteria rows you paste. The playground and Recut are honestly scoped to the film-credit extractor shipped in the repository — the same assertion-receipt contract generalizes to any domain the extractor covers.</p>
 
   <footer>
     Witness — verifiable search. Every rendered claim on this page is reproducible through the benchmark harness in the repository.
