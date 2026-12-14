@@ -18,10 +18,10 @@
     // on a phone, making labels illegible — a tall layout keeps fonts near true size
     const cw = container.clientWidth || window.innerWidth || 720;
     if (cw < 520) { G.W = 360; G.H = 520; G.portrait = true; } else { G.W = 720; G.H = 340; G.portrait = false; }
-    const svg = el("svg", { viewBox: `0 0 ${G.W} ${G.H}`, width: "100%", style: "display:block;border-radius:12px;background:radial-gradient(ellipse at 50% 40%, #1a1611 0%, #0d0b08 70%);margin:0.9rem 0 0.4rem" });
+    const svg = el("svg", { viewBox: `0 0 ${G.W} ${G.H}`, width: "100%", style: "display:block;border-radius:12px;background:linear-gradient(160deg, #f9f5ec 0%, #f3edde 100%);border:1px solid #d9d1c1;margin:0.9rem 0 0.4rem" });
     svg.innerHTML = `<defs>
-      <radialGradient id="wg-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e8b96f" stop-opacity="0.9"/><stop offset="100%" stop-color="#e8b96f" stop-opacity="0"/></radialGradient>
-      <radialGradient id="wg-glow-teal" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7fd4c1" stop-opacity="0.85"/><stop offset="100%" stop-color="#7fd4c1" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wg-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8a4b12" stop-opacity="0.35"/><stop offset="100%" stop-color="#8a4b12" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wg-glow-teal" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#14554c" stop-opacity="0.3"/><stop offset="100%" stop-color="#14554c" stop-opacity="0"/></radialGradient>
     </defs>`;
     G.edgeLayer = el("g", {}); G.nodeLayer = el("g", {}); G.fxLayer = el("g", {});
     svg.appendChild(G.edgeLayer); svg.appendChild(G.nodeLayer); svg.appendChild(G.fxLayer);
@@ -82,6 +82,10 @@
       if (!a || !b || !e.el) continue;
       e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y);
       e.el.setAttribute("x2", b.x); e.el.setAttribute("y2", b.y);
+      if (e.hit) {
+        e.hit.setAttribute("x1", a.x); e.hit.setAttribute("y1", a.y);
+        e.hit.setAttribute("x2", b.x); e.hit.setAttribute("y2", b.y);
+      }
       if (e.label) {
         e.label.setAttribute("x", (a.x + b.x) / 2); e.label.setAttribute("y", (a.y + b.y) / 2 - 4);
       }
@@ -113,6 +117,8 @@
   }
 
   const api = {
+    onEdgeClick: null,
+    onNodeClick: null,
     mount,
     build(facts) {
       if (!G.svg) return;
@@ -134,11 +140,13 @@
             const g = el("g", { transform: `translate(${n.x},${n.y}) scale(0)`, style: "transition:none" });
             const glowR = kind === "film" ? 34 : 26;
             const glow = el("circle", { r: glowR, fill: kind === "film" ? "url(#wg-glow)" : "url(#wg-glow-teal)", opacity: 0, class: "wg-noglow" });
-            const c = el("circle", { r: kind === "film" ? 15 : 11, fill: kind === "film" ? "#241d13" : "#16211d", stroke: kind === "film" ? "#e8b96f" : "#7fd4c1", "stroke-width": 1.6 });
+            const c = el("circle", { r: kind === "film" ? 15 : 11, fill: kind === "film" ? "#fbf7ee" : "#f4efe3", stroke: kind === "film" ? "#8a4b12" : "#1b1a17", "stroke-width": 1.8 });
             const fs = G.portrait ? "12" : "10.5";
-            const t = el("text", { y: kind === "film" ? 32 : 27, "text-anchor": "middle", fill: "#c9b896", "font-size": fs, "font-family": "inherit" });
+            const t = el("text", { y: kind === "film" ? 32 : 27, "text-anchor": "middle", fill: "#1b1a17", "font-size": fs, "font-family": "inherit" });
             const lim = G.portrait ? 18 : 20;
             t.textContent = nameOf(id).length > lim ? nameOf(id).slice(0, lim - 1) + "…" : nameOf(id);
+            g.style.cursor = "pointer";
+            g.addEventListener("click", () => { if (api.onNodeClick) api.onNodeClick(id); });
             g.appendChild(glow); g.appendChild(c); g.appendChild(t);
             n.g = g; n.glow = glow; n.circle = c;
             G.nodes.set(id, n);
@@ -146,11 +154,13 @@
             i++;
           }
         }
-        const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#e8b96f" : f.type === "WROTE" ? "#c9a2e8" : "#7fd4c1", "stroke-width": 1.6, opacity: 0.62 });
-        const lab = el("text", { "text-anchor": "middle", fill: "#8a7d63", "font-size": G.portrait ? "9.5" : "8.5" });
+        const hitEl = el("line", { stroke: "rgba(0,0,0,0)", "stroke-width": 16, style: "cursor:pointer" });
+        hitEl.addEventListener("click", () => { if (api.onEdgeClick) api.onEdgeClick(f.id); });
+        const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#8a4b12" : f.type === "WROTE" ? "#5c4a7a" : "#14554c", "stroke-width": 1.7, opacity: 0.75, "stroke-linecap": "round" });
+        const lab = el("text", { "text-anchor": "middle", fill: "#6b5f4a", "font-size": G.portrait ? "9.5" : "8.5" });
         lab.textContent = f.type === "APPEARED_IN" ? "cast" : f.type.toLowerCase();
-        G.edgeLayer.appendChild(edgeEl); G.edgeLayer.appendChild(lab);
-        G.edges.set(f.id, { id: f.id, from: f.from_id, to: f.to_id, el: edgeEl, label: lab, type: f.type });
+        G.edgeLayer.appendChild(hitEl); G.edgeLayer.appendChild(edgeEl); G.edgeLayer.appendChild(lab);
+        G.edges.set(f.id, { id: f.id, from: f.from_id, to: f.to_id, el: edgeEl, hit: hitEl, label: lab, type: f.type });
       }
       // staggered bloom
       const bloom = () => {
@@ -174,7 +184,7 @@
       const n = G.nodes.get(nodeId);
       if (!n || !G.svg) return;
       n.circle.setAttribute("stroke-width", 3);
-      const ring = el("circle", { cx: n.x, cy: n.y, r: 8, fill: "none", stroke: "#7fd4c1", "stroke-width": 1.6, opacity: 0.75 });
+      const ring = el("circle", { cx: n.x, cy: n.y, r: 8, fill: "none", stroke: "#8a4b12", "stroke-width": 1.8, opacity: 0.8 });
       G.fxLayer.appendChild(ring);
       G.rings.push({ el: ring, t0: performance.now(), dur: 1100, maxR: 42 });
       const upd = () => { ring.setAttribute("cx", n.x); ring.setAttribute("cy", n.y); if (G.rings.find((r) => r.el === ring)) requestAnimationFrame(upd); };
@@ -189,7 +199,7 @@
         if (!e) continue;
         const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
         if (!a || !b) continue;
-        const dot = el("circle", { r: 4.5, fill: "#ffe9c4", cx: a.x, cy: a.y });
+        const dot = el("circle", { r: 4.5, fill: "#8a4b12", cx: a.x, cy: a.y });
         G.fxLayer.appendChild(dot);
         G.photons.push({ el: dot, edge: fid, t0: performance.now() + k * 260, dur: 900 });
         e.el.setAttribute("stroke-width", 2.6);
@@ -251,7 +261,7 @@
       e.el.setAttribute("stroke-width", 1.8);
       const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
       if (a && b) {
-        const dot = el("circle", { r: 4, fill: "#a8e6cf", cx: a.x, cy: a.y });
+        const dot = el("circle", { r: 4, fill: "#14554c", cx: a.x, cy: a.y });
         G.fxLayer.appendChild(dot);
         G.photons.push({ el: dot, edge: fid, t0: performance.now(), dur: 700 });
         setTimeout(() => dot.remove(), 900);

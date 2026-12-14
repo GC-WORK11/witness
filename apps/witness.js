@@ -84,6 +84,8 @@
     if (window.WitGraph && $("evidence-graph")) {
       if (!$("evidence-graph").querySelector("svg")) window.WitGraph.mount($("evidence-graph"));
       window.WitGraph.build(state.facts);
+      window.WitGraph.onEdgeClick = showReceipt;
+      window.WitGraph.onNodeClick = showEntityReceipts;
     }
   });
 
@@ -125,6 +127,76 @@
         if (state.selection.length === 2) renderShapeChoice();
       })
     );
+  }
+
+
+  // ---- receipt inspector: tap any edge or node in the constellation to open its receipt ----
+  function ensureInspectorDom() {
+    if (document.getElementById("wg-inspector")) return;
+    const st = document.createElement("style");
+    st.textContent = `
+      #wg-inspector { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 60;
+        width: min(30rem, calc(100vw - 24px)); background: #fbf7ee; border: 1px solid #d9d1c1; border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(27,26,23,0.18); padding: 0.8rem 0.9rem; font-size: 0.9rem; color: #1b1a17;
+        font-family: var(--sans, system-ui); }
+      #wg-inspector .wg-close { position: absolute; top: 6px; right: 10px; background: none; border: none;
+        font-size: 1.1rem; cursor: pointer; color: #6b5f4a; }
+      #wg-inspector .wg-kind { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4b12; margin: 0 0 0.2rem; }
+      #wg-inspector .wg-assert { font-family: var(--serif, Georgia, serif); font-size: 1.05rem; margin: 0 0 0.35rem; }
+      #wg-inspector blockquote { margin: 0.3rem 0; padding: 0.35rem 0.6rem; border-left: 2px solid #8a4b12;
+        background: #f4efe3; font-style: italic; color: #45413a; font-size: 0.86rem; }
+      #wg-inspector .wg-meta { font-size: 0.75rem; color: #6b5f4a; margin: 0.25rem 0 0; }
+      #wg-inspector .wg-retracted { color: #8a4b12; font-weight: 600; }
+    `;
+    document.head.appendChild(st);
+    const card = document.createElement("div");
+    card.id = "wg-inspector";
+    card.style.display = "none";
+    document.body.appendChild(card);
+  }
+
+  function openInspector(html) {
+    ensureInspectorDom();
+    const card = document.getElementById("wg-inspector");
+    card.innerHTML = `<button class="wg-close" aria-label="close">×</button>` + html;
+    card.style.display = "block";
+    card.querySelector(".wg-close").addEventListener("click", () => { card.style.display = "none"; });
+  }
+
+  function relPhrase(t) {
+    return t === "APPEARED_IN" ? "appears in" : t === "DIRECTED" ? "directed" : t === "WROTE" ? "wrote" : String(t).toLowerCase();
+  }
+
+  function showReceipt(fid) {
+    const f = (state.facts || []).find((x) => x.id === fid);
+    if (!f) return;
+    const ev = (f.evidence || [])[0] || {};
+    const src = (state.sources || [])[f.srcIdx] || {};
+    const retracted = (state.withdrawn || []).includes(fid);
+    openInspector(`
+      <p class="wg-kind">receipt — ${esc(f.type)}</p>
+      <p class="wg-assert">${esc(nameOf(f.from_id))} ${esc(relPhrase(f.type))} ${esc(nameOf(f.to_id))}${retracted ? ' <span class="wg-retracted">— retracted</span>' : ""}</p>
+      ${ev.quote ? `<blockquote>“${esc(ev.quote)}”</blockquote>` : ""}
+      <p class="wg-meta">exact bytes [${ev.start_offset ?? "?"}:${ev.end_offset ?? "?"}) · source: ${esc(src.title || "visitor-supplied")}</p>
+      <p class="wg-meta">this is the whole point — every assertion carries the exact passage it came from. tap the fact card in the list below to retract or restore it.</p>
+    `);
+  }
+
+  function showEntityReceipts(nid) {
+    const rel = (state.facts || []).filter((x) => x.from_id === nid || x.to_id === nid);
+    if (!rel.length) return;
+    const rows = rel.slice(0, 6).map((f) => {
+      const ev = (f.evidence || [])[0] || {};
+      const retracted = (state.withdrawn || []).includes(f.id);
+      return `<p class="wg-assert" style="font-size:0.95rem;margin:0.15rem 0">${esc(nameOf(f.from_id))} ${esc(relPhrase(f.type))} ${esc(nameOf(f.to_id))}${retracted ? ' <span class="wg-retracted">— retracted</span>' : ""}</p>
+        ${ev.quote ? `<blockquote>“${esc(ev.quote)}”</blockquote>` : ""}`;
+    }).join("");
+    openInspector(`
+      <p class="wg-kind">entity — everything the graph knows</p>
+      <p class="wg-assert">${esc(nameOf(nid))}</p>
+      ${rows}
+      <p class="wg-meta">${rel.length} assertion${rel.length === 1 ? "" : "s"} touch this entity — each with its own receipt.</p>
+    `);
   }
 
   // keyboard parity: interactive fact-cards and chips activate with Enter or Space through the
