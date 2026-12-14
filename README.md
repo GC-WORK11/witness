@@ -85,6 +85,16 @@ The graph signal survives the strongest non-graph pipeline: a cross-encoder re-r
 
 [`benchmark/`](benchmark/) contains the deterministic harnesses: pinned public inputs, strict scoring, freeze audit, predeclarations, failure ledgers, and the full reports including the negative results that are part of the honest record. Test splits remain sealed.
 
+## SDK cascade stage
+
+`witness.rerank.CrossEncoder` — the cross-encoder re-ranking stage from the measured cascade, as a first-class SDK API (torch/transformers optional at inference time only):
+
+```python
+from witness.rerank import CrossEncoder
+ce = CrossEncoder()                      # bge-reranker-v2-m3, GPU auto-detect
+ranked = ce.rerank(query, candidates)    # candidates: [(doc_id, passage_text)]
+```
+
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
