@@ -4,6 +4,8 @@
 
 Vector retrieval finds text that looks relevant. It cannot tell you which answers depended on a fact that stopped being true.
 
+**Measured correction economics** ([benchmark/churn-cost](benchmark/churn-cost/README.md)): re-validating 1,000 standing answers after one correction costs vector RAG 35+ seconds of retrieval compute alone (measured exact-scan lower bound, excluding regeneration) — Witness computes exact impact in ~103 ms. **343x, and the gap grows linearly with every answer saved.** Vector systems cannot close it at any cost: the dependency structure does not exist in the paradigm.
+
 ## Install
 
 ```bash
