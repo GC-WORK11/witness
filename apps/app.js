@@ -422,6 +422,22 @@ for (const id of ["your-film", "their-film", "your-role", "their-role"]) {
   if (el) el.addEventListener("input", () => { for (const k of Object.keys(consumerOverrides)) delete consumerOverrides[k]; });
 }
 
+// cold-start honesty: the demo engine sleeps when idle; a first query can take up to a minute
+// while it wakes. after 8 seconds of waiting, say so — there is no canned fallback to swap in.
+function coldNoteAfter(el, stillWaiting, secs) {
+  return setTimeout(() => {
+    if (!stillWaiting()) return;
+    if (!el || el.querySelector(".cold-note")) return;
+    if (!el.innerHTML.includes("empty-state") && el.innerHTML.trim() !== "") {
+      // no visible waiting state yet — surface one rather than annotate nothing
+      el.hidden = false;
+      if (!el.innerHTML.trim()) el.innerHTML = `<div class="empty-state">Asking the engine…</div>`;
+    }
+    el.hidden = false;
+    el.innerHTML += `<p class="src cold-note" style="margin-top:0.4rem">Still working — the demo engine sleeps when idle and this first answer can take up to a minute while it wakes. Nothing is stuck; there is no canned fallback to swap in.</p>`;
+  }, (secs || 8) * 1000);
+}
+
 let recutInflight = false;
 // recut-enter-submit: Enter inside either film input submits — one-handed keyboard flow
 ["your-film", "their-film"].forEach((fid) => {
@@ -439,6 +455,7 @@ $("recut-go").addEventListener("click", async () => {
   // a new search invalidates the old display immediately — stale results must never sit under
   // a fresh query (they mask resolution states and mislead about what was actually searched)
   $("recut-results").innerHTML = "";
+  coldNoteAfter($("recut-results"), () => recutInflight && !$("recut-results").querySelector("[data-pick]"), 8);
   const yr = { role: $("your-role").value }, tr = { role: $("their-role").value };
   // resolve each typed input to a catalog entity — never pass raw text blind.
   // order: verified credit map (film -> credited person) -> engine exact person -> engine exact film -> clarify/honest failure
@@ -1964,6 +1981,7 @@ async function renderFcLookup(id) {
   out.hidden = false;
   out.innerHTML = `<div class="empty-state"><strong>Checking ${id} against the registry graph…</strong></div>`;
   const seq = ++fcLookupSeq;
+  coldNoteAfter(out, () => seq === fcLookupSeq && out.innerHTML.includes("against the registry graph"), 8);
   let resp = null, failed = null;
   try {
     resp = await fetch(`${window.API_BASE}/v1/firstcall/prerequisites`, {
