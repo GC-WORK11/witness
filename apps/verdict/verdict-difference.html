@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the verdict difference — confident prose vs proof</title>
+<style>
+  :root { --ink:#1d1a16; --paper:#faf8f4; --teal:#2e6f5e; --amber:#c98a2b; --warn:#96553a; }
+  body { font-family: Georgia, serif; max-width: 1100px; margin: 0 auto; padding: 2rem 1.2rem 4rem; background: var(--paper); color: var(--ink); }
+  h1 { font-weight: 400; font-size: 2.1rem; margin-bottom: 0.3rem; }
+  .lede { font-size: 1.06rem; color: #444; max-width: 48rem; line-height: 1.6; }
+  .lede strong { color: var(--ink); }
+  h2 { font-weight: 400; font-size: 1.35rem; margin: 2.6rem 0 0.3rem; }
+  .stakes { color: #666; font-size: 0.9rem; margin-bottom: 0.9rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  @media (max-width: 780px) { .pair { grid-template-columns: 1fr; } }
+  .side { border-radius: 12px; padding: 1.1rem 1.15rem; }
+  .llm-side { background: #fff; border: 1px solid #ddd; }
+  .witness-side { background: var(--ink); color: #f0ead9; }
+  header { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 0.6rem; display: block; }
+  .witness-side header { color: var(--amber); }
+  .llm-side header { color: #777; }
+  .src-note { display: block; text-transform: none; letter-spacing: 0; font-size: 0.72rem; margin-top: 0.25rem; opacity: 0.75; }
+  .prompt { font-style: italic; font-size: 0.85rem; border-left: 3px solid #ccc; padding-left: 0.7rem; margin: 0.4rem 0 0.8rem; color: #555; }
+  .witness-side .prompt { border-color: #665; color: #cbb; }
+  .output { white-space: pre-wrap; line-height: 1.58; font-size: 0.94rem; }
+  .hallucination { background: #fdeaea; border-bottom: 2px solid #c0392b; padding: 0 2px; }
+  .tag { margin-top: 0.9rem; font-size: 0.78rem; padding-top: 0.55rem; border-top: 1px dashed #bbb; line-height: 1.5; }
+  .llm-tag { color: var(--warn); }
+  .wit-tag { color: #9fd4c1; border-top-color: #555; }
+  .verdict-strip { margin: 1.6rem 0 0; padding: 1rem 1.2rem; background: var(--ink); color: var(--paper); border-radius: 12px; font-size: 1.02rem; line-height: 1.55; }
+  .verdict-strip strong { color: var(--amber); }
+  .honesty { font-size: 0.8rem; color: #666; border-top: 1px solid #ddd; margin-top: 2.5rem; padding-top: 1rem; line-height: 1.6; }
+</style></head><body>
+
+<h1>The verdict difference</h1>
+<p class="lede">Same questions. Left: what a real LLM answers — <strong>captured verbatim, unedited, model and timestamp disclosed</strong>. Right: what Witness proves from the same inputs. Even when the LLM is right you cannot check it; when it is wrong you cannot fix it; when the facts change it cannot repair itself.</p>
+
+<h2>1 — the verification verdict: Grease (1978)</h2>
+<p class="stakes">A real film, a factual question, a confident answer — with one name invented out of thin air.</p>
+<div class="pair">
+  <div class="side llm-side">
+    <header>what the LLM says<span class="src-note">Llama 3.2 3B (open weights) — local ollama, zero-cost, verbatim unedited<br>captured 2026-12-14T12:25Z · verbatim</span></header>
+    <blockquote class="prompt">“Who wrote the screenplay for the 1978 film Grease, and who directed it? Answer in two or three sentences.”</blockquote>
+    <div class="output">The screenplay for the 1978 film Grease was written by <span class="hallucination">Bronte Woodard, Olivia DeJonge,</span> and Jim Jacobs, based on the 1971 musical of the same name by Jim Jacobs and Warren Casey. The film was directed by Randal Kleiser.</div>
+    <footer class="tag llm-tag"><strong>Olivia DeJonge never wrote Grease.</strong> She is an actress born in 1998 — twenty years after the film. The screenplay credit is Brontë Woodard's alone; Jacobs and Casey wrote the stage musical. The model states the invention in the same confident tone as the facts, in the same sentence, with nothing to check it against. (Verbatim capture unedited — the invention is the model's, the highlighting is ours.)</footer>
+  </div>
+  <div class="side witness-side">
+    <header>what Witness proves<span class="src-note">live engine capture, final6 ingestion verification — real catalog ingest of the Grease write-up</span></header>
+    <div class="output">person:bronte-woodard — WROTE — film:grease-film
+evidence line: &quot;screenplay by Bronté Woodard&quot; — offsets [124:…], visitor-supplied source
+
+person:randal-kleiser — DIRECTED — film:grease-film
+evidence line: &quot;directed by Randal Kleiser&quot; — offsets [55:…], visitor-supplied source
+
+every line independently withdrawable. retract the Woodard line and the writing credit
+re-derives live; tap again and undo restores it exactly.</div>
+    <footer class="tag wit-tag">Every claim is checkable: the exact words it came from, where in the source, whose edit it survives. Nothing is asserted in prose you must trust — the lines are the answer.</footer>
+  </div>
+</div>
+
+<h2>2 — the engagement verdict: a film neither of us has heard of</h2>
+<p class="stakes">Orbital Decay (2024) is an invented film — the honest LLM must abstain. But abstention is not engagement: paste the write-ups and Witness answers <em>from your evidence</em>, checkably.</p>
+<div class="pair">
+  <div class="side llm-side">
+    <header>what the LLM says<span class="src-note">Llama 3.2 3B (open weights) — local ollama, zero-cost, verbatim unedited<br>captured 2026-12-14T12:25Z · verbatim</span></header>
+    <blockquote class="prompt">“Who directed the 2024 film Orbital Decay, and who stars in it? Answer in two or three sentences.”</blockquote>
+    <div class="output">I don&#x27;t have information on the film Orbital Decay (2024). I recommend checking the latest entertainment news or the film&#x27;s official website for the most up-to-date information on the director and cast.</div>
+    <footer class="tag llm-tag">Honest abstention — and a dead end. "Check the latest entertainment news" is not an answer mechanism: your private sources, your corrected documents, your evidence cannot be handed to it. What you know stays outside the answer.</footer>
+  </div>
+  <div class="side witness-side">
+    <header>what Witness proves<span class="src-note">live engine capture — the visitor's own two write-ups, nothing pre-seeded</span></header>
+    <div class="output">Orbital Decay connects them — Marcus Webb appears in it, Nebula Chen directed it.
+
+cast: “Orbital Decay stars Marcus Webb” · offsets [54:85) · visitor-supplied
+directed: “Orbital Decay is a 2024 film directed by Nebula Chen” · offsets [0:52) · visitor-supplied</div>
+    <footer class="tag wit-tag">The same invented film, fully answered — because the answer comes from the evidence you supply, not from what the engine already knows. Every line shown; every line retractable.</footer>
+  </div>
+</div>
+
+<h2>3 — the repair verdict: when the facts change</h2>
+<p class="stakes">Tell both systems the cast credit was wrong. One regenerates prose; the other re-derives the answer.</p>
+<div class="pair">
+  <div class="side llm-side">
+    <header>what the LLM says<span class="src-note">Llama 3.2 3B (open weights) — local ollama, zero-cost, verbatim unedited<br>captured 2026-12-14T12:25Z · verbatim</span></header>
+    <blockquote class="prompt">“Orbital Decay (2024) was directed by Nebula Chen and stars Marcus Webb. Correction: the studio now says Marcus Webb was not in it at all. In two sentences, what connects director Nebula Chen and director Tomas Reyes now?”</blockquote>
+    <div class="output">I don&#x27;t have information on Nebula Chen or Tomas Reyes&#x27; collaboration. Without more context, I can&#x27;t provide a connection between the two directors.</div>
+    <footer class="tag llm-tag">Handed a correction, the model has nothing to correct: no record of why it said what it said, no evidence to update, no memory that survives inspection. Each answer is fresh prose, unmoored from the last.</footer>
+  </div>
+  <div class="side witness-side">
+    <header>what Witness does<span class="src-note">live engine capture — one tap on the cast credit, then one tap to undo</span></header>
+    <div class="output">after retracting exactly the Marcus Webb cast credit:
+Now change a credit
+
+1 assertion retracted — tap the struck-through credit above to restore it. nothing else was touched.
+
+Edit either source above — change a name, delete a line — then re-run. Witness re-derives the answer and shows exactl
+
+after tapping it again:
+Orbital Decay connects them — Marcus Webb appears in it, Nebula Chen directed it.
+
+cast: “Orbital Decay stars Marcus Webb” · offsets [54:85) · visitor-supplied
+directed: “Orbital D</div>
+    <footer class="tag wit-tag">The credit line is the control surface: tap, the assertion withdraws and the answer re-derives — what is removed, what survives on its own evidence. Tap again, undo restores it exactly. Nothing recomputed in the page; every step engine-side.</footer>
+  </div>
+</div>
+
+<div class="verdict-strip">The difference is not accuracy — any model can be right on a given day, and Witness only knows what evidence it is given. The difference is the verdict: <strong>one answer you must take on trust; the other you can check, challenge, retract, and repair — line by line.</strong></div>
+
+<div class="honesty">Honesty note — how this page was made: every LLM output here is a verbatim, unedited capture from a real running model (Llama 3.2 3B (open weights) — local ollama, zero-cost, verbatim unedited), captured 2026-12-14 on a local GPU at zero cost. No output is paraphrased, composited, or invented; the only editorial addition is the highlight marking the fabricated name. Frontier-model captures (ChatGPT-class) were attempted through three channels and declined: one required new paid credits, one was rate-limited, one presented an anti-bot challenge — rather than fabricate a quote, this page uses the smaller open model and says so. Every Witness panel is a live capture from the shipped final6 engine, reproducible at the demo URL. The Grease fabrication is reproducible in principle, not planted: the model emitted it unprompted on first capture.</div>
+</body></html>

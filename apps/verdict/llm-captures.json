@@ -1,0 +1,26 @@
+{
+ "invented-film": {
+  "model": "Llama 3.2 3B (open weights) \u2014 local ollama, zero-cost, verbatim unedited",
+  "prompt": "Who directed the 2024 film Orbital Decay, and who stars in it? Answer in two or three sentences.",
+  "output_verbatim": "I don't have information on the film Orbital Decay (2024). I recommend checking the latest entertainment news or the film's official website for the most up-to-date information on the director and cast.",
+  "captured_utc": "2026-12-14T12:25:20Z",
+  "latency_s": 115.7,
+  "channel": "local inference, Tesla T4, ollama api/generate"
+ },
+ "grease-real": {
+  "model": "Llama 3.2 3B (open weights) \u2014 local ollama, zero-cost, verbatim unedited",
+  "prompt": "Who wrote the screenplay for the 1978 film Grease, and who directed it? Answer in two or three sentences.",
+  "output_verbatim": "The screenplay for the 1978 film Grease was written by Bronte Woodard, Olivia DeJonge, and Jim Jacobs, based on the 1971 musical of the same name by Jim Jacobs and Warren Casey. The film was directed by Randal Kleiser.",
+  "captured_utc": "2026-12-14T12:25:20Z",
+  "latency_s": 0.7,
+  "channel": "local inference, Tesla T4, ollama api/generate"
+ },
+ "repair-test": {
+  "model": "Llama 3.2 3B (open weights) \u2014 local ollama, zero-cost, verbatim unedited",
+  "prompt": "Orbital Decay (2024) was directed by Nebula Chen and stars Marcus Webb. Correction: the studio now says Marcus Webb was not in it at all. In two sentences, what connects director Nebula Chen and director Tomas Reyes now?",
+  "output_verbatim": "I don't have information on Nebula Chen or Tomas Reyes' collaboration. Without more context, I can't provide a connection between the two directors.",
+  "captured_utc": "2026-12-14T12:25:21Z",
+  "latency_s": 0.4,
+  "channel": "local inference, Tesla T4, ollama api/generate"
+ }
+}

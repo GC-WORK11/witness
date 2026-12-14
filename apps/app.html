@@ -35,7 +35,9 @@
   .sandbox-banner {
     border: 1px dashed var(--warn); color: var(--warn);
     padding: 0.35rem 0.6rem; font-size: 0.78rem; border-radius: 6px; margin: 0.5rem 0;
+    overflow-wrap: anywhere; word-break: break-word;
   }
+  .sandbox-banner strong { overflow-wrap: anywhere; word-break: break-all; font-weight: 600; }
   /* entry cards */
   .entry-card {
     display: block; width: 100%; text-align: left; border: 1px solid var(--line);
@@ -45,7 +47,8 @@
   .entry-card strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; display: block; }
   .entry-card span { color: var(--muted); font-size: 0.9rem; display: block; margin-top: 0.25rem; }
   .backlink {
-    background: none; border: none; color: var(--teal); font-size: 0.85rem; cursor: pointer; padding: 0.2rem 0;
+    background: none; border: none; color: var(--teal); font-size: 0.85rem; cursor: pointer;
+    padding: 0.65rem 0.75rem 0.65rem 0; min-height: 40px; display: inline-flex; align-items: center;
   }
   /* compact paired selection */
   .seed-block { border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s2) var(--s2) var(--s1); margin-top: var(--s2); background: #fff; }
@@ -349,6 +352,7 @@
       The exact question to ask the study team — with the registry line it comes from.
       <span>for families navigating clinical trials · never medical advice</span>
     </button>
+    <p style="font-size:0.82rem; margin:0.7rem 0 0; text-align:center"><a href="verdict/verdict-difference.html" style="color:var(--teal)">the verdict difference — confident prose vs proof, side by side</a></p>
   </section>
 
   <!-- ============ RECUT ============ -->
@@ -407,8 +411,8 @@
     <label for="unseen-nct">Which study are you asking about? — its registry link or NCT number</label>
     <input type="text" id="unseen-nct" placeholder="NCT + 8 digits, or the clinicaltrials.gov study link" inputmode="text" autocomplete="off">
     <p class="src" style="margin:0.4rem 0 0">or try a verified example from this catalog:
-      <button class="chip" data-nct-fill="NCT07234032" style="min-height:32px">NCT07234032</button>
-      <button class="chip" data-nct-fill="NCT07105709" style="min-height:32px">NCT07105709</button>
+      <button class="chip" data-nct-fill="NCT07234032" style="min-height:44px;padding:0.45rem 1rem">NCT07234032</button>
+      <button class="chip" data-nct-fill="NCT07105709" style="min-height:44px;padding:0.45rem 1rem">NCT07105709</button>
     </p>
     <button class="go" id="fc-go">Find the first question</button>
 

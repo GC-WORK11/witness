@@ -549,7 +549,7 @@ function challengeButtonHtml(p) {
   const liveChallengeable = ["DIRECTED", "WROTE", "APPEARED_IN"].includes(p.predicate);
   if (!liveChallengeable) return "";
   const label = "this credit looks wrong";
-  return `<button class="chip challenge-btn" data-challenge="${p.assertion_id}" data-evid="${p.evidence_id || ""}" data-supports="${p.support_count || ""}" data-source="${p.source_id}" data-sv="${p.source_version}" data-start="${p.start_offset}" data-end="${p.end_offset}" data-pred="${p.predicate}" data-excerpt="${p.excerpt.replace(/"/g, "&quot;")}" style="font-size:var(--t-caption);min-height:36px;margin-top:0.2rem">${label}</button><span class="src" style="font-size:10px">if this looks wrong — tap, or pull the line left</span>`;
+  return `<button class="chip challenge-btn" data-challenge="${p.assertion_id}" data-evid="${p.evidence_id || ""}" data-supports="${p.support_count || ""}" data-source="${p.source_id}" data-sv="${p.source_version}" data-start="${p.start_offset}" data-end="${p.end_offset}" data-pred="${p.predicate}" data-excerpt="${p.excerpt.replace(/"/g, "&quot;")}" style="font-size:var(--t-caption);min-height:44px;margin-top:0.2rem;padding:0.45rem 0.9rem">${label}</button><span class="src" style="font-size:10px">if this looks wrong — tap, or pull the line left</span>`;
 }
 
 // lazy exact-highlight loading: opening a proof panel expands the excerpt into its real context
@@ -2241,7 +2241,7 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
             return `<div class="passage" style="margin:0.5rem 0 0.2rem">“${supRow.quote}”
               <div class="src">from ${nctId}'s entry criteria on ClinicalTrials.gov · verified offsets [${supRow.start_offset}:${supRow.end_offset})${rowScope ? ` · scope: ${rowScope}` : ""}${supRow.source_version ? ` · ${supRow.source_version}` : ""}</div>
             </div>
-            <button class="chip challenge-btn" data-fc-kind="evidence" data-assertion="${e.p.assertion_id || ""}" data-evidence="${evId}" data-target="${e.target || ""}" style="font-size:var(--t-caption);min-height:36px">What if this exact citation did not hold?</button>`;
+            <button class="chip challenge-btn" data-fc-kind="evidence" data-assertion="${e.p.assertion_id || ""}" data-evidence="${evId}" data-target="${e.target || ""}" style="font-size:var(--t-caption);min-height:44px;padding:0.45rem 0.9rem">What if this exact citation did not hold?</button>`;
           }).join("")}
           <p class="src" style="margin-top:0.5rem">${(() => {
             const qq = clauseQualifier(e.sup && e.sup.quote);
@@ -2250,7 +2250,7 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
             }
             return predWording((e.p || {}).predicate).notTheSame;
           })()}</p>
-          ${e.p.assertion_id ? `<button class="chip challenge-btn" data-fc-kind="assertion" data-assertion="${e.p.assertion_id}" data-evidence="" data-target="${e.target || ""}" style="font-size:var(--t-caption);min-height:36px">What if the whole requirement — every citation of it — did not hold?</button>` : ""}
+          ${e.p.assertion_id ? `<button class="chip challenge-btn" data-fc-kind="assertion" data-assertion="${e.p.assertion_id}" data-evidence="" data-target="${e.target || ""}" style="font-size:var(--t-caption);min-height:44px;padding:0.45rem 0.9rem">What if the whole requirement — every citation of it — did not hold?</button>` : ""}
         </details>
       </div>`;
       }).join("")}

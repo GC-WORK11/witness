@@ -39,6 +39,19 @@
 
   function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
+  // cold-start honesty: if the engine is waking (Render free tier sleeps when idle), the first
+  // call can take up to a minute. say so after 5s rather than let the page look broken.
+  function coldStartNotice(el, baseHtml) {
+    el.innerHTML = baseHtml;
+    const t = setTimeout(() => {
+      if (el.querySelector(".cold-note")) return;
+      const cur = el.innerHTML;
+      if (!cur.includes("empty-state") && !cur.includes("Re-extracting")) return;
+      el.innerHTML = cur + `<p class="src cold-note" style="margin-top:0.4rem">Still working — the demo engine sleeps when idle and this first answer can take up to a minute while it wakes. Nothing is stuck; there is no canned fallback to swap in.</p>`;
+    }, 5000);
+    return t;
+  }
+
   $("extract-go").addEventListener("click", async () => {
     const out = $("demo-out");
     const srcs = [
@@ -49,7 +62,7 @@
       out.innerHTML = `<div class="empty-state">Paste both sources — extraction needs real text, not a stub.</div>`;
       return;
     }
-    out.innerHTML = `<div class="empty-state">Extracting server-side…</div>`;
+    coldStartNotice(out, `<div class="empty-state">Extracting server-side…</div>`);
     let ingests;
     try {
       ingests = await Promise.all(srcs.map((s) => post("/v1/sandbox/ingest", { text: s.text, label: "visitor-sources", title: s.title })));
@@ -372,7 +385,7 @@
       const seq = ++connectSeq;
       const stale = () => seq !== connectSeq;
       const io = $("impact-out");
-      io.innerHTML = `<p class="src">Re-extracting…</p>`;
+      coldStartNotice(io, `<p class="src">Re-extracting…</p>`);
       const srcs = state.sources.map((s) => ({ ...s, text: $(s.el).value.trim() }));
       let ingests;
       try {
@@ -733,7 +746,7 @@
       out.innerHTML = `<div class="empty-state"><strong>Both criteria and both lists are needed.</strong> Name what each list proves in your words, one name per line — nothing is assumed.</div>`;
       return;
     }
-    out.innerHTML = `<div class="empty-state">Asking the engine — extracting your rows exactly as pasted…</div>`;
+    coldStartNotice(out, `<div class="empty-state">Asking the engine — extracting your rows exactly as pasted…</div>`);
     try {
       const rowsA = composeRows(aItems, critA);
       const rowsB = composeRows(bItems, critB);

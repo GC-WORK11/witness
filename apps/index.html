@@ -72,8 +72,26 @@
     <a href="app.html#recut" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; background:var(--ink); color:var(--paper); text-decoration:none; font-size:0.85rem">Recut — what should we watch</a>
     <a href="app.html#firstcall" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font-size:0.85rem">First Call — what to ask the study team</a>
   </nav>
+  <p style="font-size:0.85rem; margin:0.6rem 0 0; text-align:right"><a href="verdict/verdict-difference.html" style="color:var(--teal)">the verdict difference — confident prose vs proof, side by side</a></p>
   <h1>Witness</h1>
   <p class="tagline">Answers you can check. Every claim carries <strong>the exact lines it came from</strong> — retract one line below and watch precisely what breaks, what survives, and what newly appears. Then undo.</p>
+
+  <h2>See it repair itself — your own two sources</h2>
+  <p style="font-size:0.92rem; color:var(--soft)">Paste two short film write-ups. Witness extracts the credits, connects the people, shows the exact lines. Then <strong>tap any extracted credit to retract exactly it</strong> — the answer re-derives live: what is removed, what survives on its own evidence, what newly surfaces. Tap again to undo. Nothing is staged: every step runs through the same engine the SDK ships.</p>
+
+  <div class="srcbox">
+    <label for="src-a-title">source A — title</label>
+    <input type="text" id="src-a-title" placeholder="the title of source A" value="">
+    <textarea id="src-a" placeholder="paste any film write-up here — yours, a review, an article. include who directed and who stars."></textarea>
+  </div>
+  <div class="srcbox">
+    <label for="src-b-title">source B — title</label>
+    <input type="text" id="src-b-title" placeholder="the title of source B" value="">
+    <textarea id="src-b" placeholder="a second write-up sharing at least one person with the first — that overlap is what witness connects."></textarea>
+  </div>
+  <button class="go" id="extract-go">Extract and connect</button>
+  <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">nothing to paste yet? <button id="load-example" style="background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:0.85rem;display:inline-block;padding:0.6rem 0.25rem;min-height:40px">load the worked example pair</button> — invented films, visibly filled in below, run through the identical path as your own text.</p>
+  <div id="demo-out"></div>
 
   <h2 id="lists">Which of your options still work? — your own two lists</h2>
   <p style="font-size:0.92rem; color:var(--soft)"><strong>Example:</strong> list A = cafés open when you're free; list B = cafés in your budget — Witness answers exactly one question: <strong>what satisfies both</strong>, with the exact lines it stands on. Change a list tomorrow: what dropped out, what appeared, what still works — line by line. Your rows are sent to the server for processing (extraction and intersection happen engine-side, never in this page); the lists themselves are stored only in this browser's local storage, never server-side — clear your browser data and they are gone. Undo restores anything.</p>
@@ -97,23 +115,6 @@
   <button class="go" id="lists-go">What still works for me?</button>
   <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">the example fills these same inputs visibly — nothing hidden, the identical path as your own lists.</p>
   <div id="lists-out"></div>
-
-  <h2>Try a live correction — your own two sources</h2>
-  <p style="font-size:0.92rem; color:var(--soft)">Paste two short film write-ups. Witness extracts the credits, connects the people, shows the exact lines. Then <strong>tap any extracted credit to retract exactly it</strong> — the answer re-derives live: what is removed, what survives on its own evidence, what newly surfaces. Tap again to undo. Nothing is staged: every step runs through the same engine the SDK ships.</p>
-
-  <div class="srcbox">
-    <label for="src-a-title">source A — title</label>
-    <input type="text" id="src-a-title" placeholder="the title of source A" value="">
-    <textarea id="src-a" placeholder="paste any film write-up here — yours, a review, an article. include who directed and who stars."></textarea>
-  </div>
-  <div class="srcbox">
-    <label for="src-b-title">source B — title</label>
-    <input type="text" id="src-b-title" placeholder="the title of source B" value="">
-    <textarea id="src-b" placeholder="a second write-up sharing at least one person with the first — that overlap is what witness connects."></textarea>
-  </div>
-  <button class="go" id="extract-go">Extract and connect</button>
-  <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">nothing to paste yet? <button id="load-example" style="background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:0.85rem;padding:0">load the worked example pair</button> — invented films, visibly filled in below, run through the identical path as your own text.</p>
-  <div id="demo-out"></div>
 
   <h2>Install</h2>
   <details id="install-details"><summary style="cursor:pointer; font-size:0.95rem; margin-top:0.4rem">Install instructions — the exact tested wheel, copy-paste ready</summary>
