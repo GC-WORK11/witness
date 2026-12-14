@@ -577,6 +577,8 @@ def overlay_error(message):
 
 
 async def build_overlay(obj: dict[str, Any] | None, store=None, ns=None):
+    if obj is not None and not isinstance(obj, dict):
+        return empty_overlay(), [overlay_error('overlay must be an object')]
     if not obj:
         return empty_overlay(), []
     overlay = Overlay(overlay_id=obj.get('overlay_id') or f'overlay-{uuid4().hex[:12]}')
@@ -1499,8 +1501,18 @@ def create_app():
 
     @app.post('/v1/catalog/resolve')
     async def catalog_resolve(body: dict[str, Any]):
-        q = (body.get('q') or '').strip()
+        raw_q = body.get('q')
+        if raw_q is not None and not isinstance(raw_q, str):
+            raise HTTPException(422, 'q must be a string')
         kind = body.get('kind')
+        if kind is not None and not isinstance(kind, str):
+            raise HTTPException(422, 'kind must be a string')
+        q = (raw_q or '').strip()
+        if any(ord(c) < 32 for c in q):
+            # control characters change input identity invisibly — rejecting them is
+            # the honest behavior, silent canonicalization is not.
+            return {'schema_version': 'ic-006', 'q': q, 'matches': [], 'status': 'invalid',
+                    'error': 'input contains control characters — rejected rather than silently normalized'}
         if not q:
             return {'schema_version': 'ic-006', 'q': q, 'matches': [], 'status': 'empty'}
         store = state['store']
@@ -1947,7 +1959,10 @@ def create_app():
 
     @app.post('/v1/firstcall/prerequisites')
     async def firstcall_prerequisites(body: dict[str, Any]):
-        nct = (body.get('nct_id') or '').strip().upper()
+        raw_nct = body.get('nct_id')
+        if raw_nct is not None and not isinstance(raw_nct, str):
+            return {'status': 'failed', 'errors': [{'code': 'bad_request', 'message': 'nct_id must be a string — nothing was checked', 'retryable_hint': False}]}
+        nct = (raw_nct or '').strip().upper()
         if not nct:
             return {'status': 'failed', 'errors': [{'code': 'bad_request', 'message': 'nct_id required', 'retryable_hint': False}]}
         if not re.fullmatch(r'NCT\d{8}', nct):
@@ -2327,7 +2342,12 @@ def create_app():
 
     @app.post('/v1/maintenance/impact')
     async def post_impact(body: dict[str, Any]):
-        requested = body.get('collection_ids') or [c['collection_id'] for c in saved_collections()]
+        raw_ids = body.get('collection_ids')
+        if raw_ids is not None:
+            if not isinstance(raw_ids, list) or not all(isinstance(x, str) for x in raw_ids):
+                raise HTTPException(422, 'collection_ids must be a list of strings')
+        # explicit empty list means exactly none — absence (null) means all saved.
+        requested = [c['collection_id'] for c in saved_collections()] if raw_ids is None else raw_ids
         coll = [c for c in saved_collections() if c['collection_id'] in requested]
         if not coll:
             raise HTTPException(404, 'no known collection_id')
