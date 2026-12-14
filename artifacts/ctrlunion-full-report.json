@@ -1,0 +1,64 @@
+{
+ "cohort": "hotpotqa dev full 5447, strict harness scorer, test sealed",
+ "first_stage": {
+  "dense-only": {
+   "ndcg": 0.7233,
+   "recall": 0.7297
+  },
+  "graphoff": {
+   "ndcg": 0.7507,
+   "recall": 0.7581
+  },
+  "graphon": {
+   "ndcg": 0.7578,
+   "recall": 0.7774
+  },
+  "lexonly-a0.75": {
+   "ndcg": 0.7659,
+   "recall": 0.7765
+  },
+  "union-a0.75": {
+   "ndcg": 0.7686,
+   "recall": 0.7798
+  }
+ },
+ "cascade_ce": {
+  "dense+CE": {
+   "ndcg": 0.8227,
+   "recall": 0.8168
+  },
+  "graphoff+CE": {
+   "ndcg": 0.8353,
+   "recall": 0.8334
+  },
+  "lexonly+CE": {
+   "ndcg": 0.843,
+   "recall": 0.8437
+  },
+  "union+CE": {
+   "ndcg": 0.8453,
+   "recall": 0.8474
+  },
+  "graphon+CE": {
+   "ndcg": 0.848,
+   "recall": 0.8516,
+   "note": "independently re-measured this lane, reproduces chain 84.81/85.16"
+  }
+ },
+ "significance_key": {
+  "union_fs vs dense": "+0.0453/+0.0501 SIG SIG",
+  "union_fs vs graphon": "+0.0107 SIG ndcg / +0.0024 ns recall",
+  "lexonly_fs vs dense": "+0.0427/+0.0468 SIG SIG",
+  "union+CE vs graphoff+CE": "+0.0100/+0.0140 SIG SIG",
+  "union+CE vs graphon+CE": "-0.0028/-0.0041 SIG LOSS (cascade inversion)",
+  "lexonly+CE vs graphon+CE": "-0.0051/-0.0079 SIG LOSS",
+  "union vs lexonly fs": "+0.0026/+0.0033 SIG (small real embedding effect at cohort power)"
+ },
+ "consistency_control": "both cohort runs restricted to pilot qids reproduce pilot measurements exactly",
+ "custody_sha256": {
+  "ctrlunion-full-ce.jsonl": "8e21958230201fbf65d82b8d1963dff0b7cca422874758bd78a192aae0f31e13",
+  "lexonlyfull-ce.jsonl": "9836463371701fc3397e4627cdb688e1146881afa66e7186254b8d9ca640b1a0",
+  "ctrlunion-full-sweep-a0.75.jsonl": "64abb3b9b948e4e22780941336615cb0432b5e370fd089510bde4688bbad9f69",
+  "lexonlyfull-sweep-a0.75.jsonl": "ce4c34b749ae578311f6173852ebb45a07b30fb0576a6cd40de59e59e0a2d14f"
+ }
+}
