@@ -1,0 +1,31 @@
+{
+ "setting": "fixed 1000-doc pool, 240 dev queries, retrieval stage only, CPU identical hardware, embeddings bge-small-en-v1.5 384d fp32",
+ "dense": {
+  "latency_ms": {
+   "mean": 0.0873149042111739,
+   "p50": 0.07770849970256677,
+   "p95": 0.1000872507574968
+  },
+  "matrix_bytes": 1536000,
+  "matrix_mb": 1.536,
+  "build_seconds_incl_embedding": 63.8,
+  "peak_rss_mb_after_build": 5130.4
+ },
+ "graph": {
+  "latency_ms": {
+   "mean": 895.6239088498857,
+   "p50": 944.9183750002703,
+   "p95": 1080.7924994503082
+  },
+  "nodes": 14035,
+  "edges": 17708,
+  "csr_equivalent_bytes": 752500,
+  "csr_mb": 0.752,
+  "build_seconds_excl_np_extraction": 0.05,
+  "peak_rss_mb_after_build": 5130.4,
+  "np_extraction_cost_note": "spaCy extraction amortized offline: 389k passages in 17min on 28 cores = ~0.75ms/passage one-time indexing cost"
+ },
+ "ratio_graph_over_dense_latency_mean": 10257.4,
+ "ratio_graph_over_dense_memory": 0.49,
+ "elapsed": 297.4
+}
