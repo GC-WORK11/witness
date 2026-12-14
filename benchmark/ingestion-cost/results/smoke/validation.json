@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "batch_rows": 42,
+    "config_output_hashes_match": true,
+    "embedding_rows": 64,
+    "leakage_controls_false": true,
+    "measurement_passages": 32,
+    "methods": 6,
+    "passage_rows": 192
+  },
+  "created_epoch": 1797268005.333888,
+  "errors": [],
+  "ok": true,
+  "outdir": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/results/smoke",
+  "schema_version": "witness-ingestion-cost-validation-v1",
+  "warnings": []
+}

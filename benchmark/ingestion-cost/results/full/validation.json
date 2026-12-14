@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "batch_rows": 1575,
+    "config_output_hashes_match": true,
+    "embedding_rows": 2400,
+    "leakage_controls_false": true,
+    "measurement_passages": 1200,
+    "methods": 6,
+    "passage_rows": 7200
+  },
+  "created_epoch": 1797268005.667248,
+  "errors": [],
+  "ok": true,
+  "outdir": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/results/full",
+  "schema_version": "witness-ingestion-cost-validation-v1",
+  "warnings": []
+}

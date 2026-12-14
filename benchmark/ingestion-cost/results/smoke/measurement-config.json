@@ -1,0 +1,2922 @@
+{
+  "argv": [
+    "/home/ubuntu/repos/witness/benchmark/ingestion-cost/measure_cost.py",
+    "--sample",
+    "/home/ubuntu/repos/witness/benchmark/ingestion-cost/sample/hotpotqa-train-passages-measurement1200-warmup32-seed20251214.jsonl",
+    "--sample-manifest",
+    "/home/ubuntu/repos/witness/benchmark/ingestion-cost/sample/sample-manifest.json",
+    "--outdir",
+    "/home/ubuntu/repos/witness/benchmark/ingestion-cost/results/smoke",
+    "--run-label",
+    "smoke-n32-batch16-t1-finalcode",
+    "--batch-size",
+    "16",
+    "--torch-threads",
+    "1",
+    "--torch-interop-threads",
+    "1",
+    "--max-measurement",
+    "32",
+    "--embedding-spec",
+    "minilm_l6_v2|sentence-transformers/all-MiniLM-L6-v2|1110a243fdf4706b3f48f1d95db1a4f5529b4d41|/home/ubuntu/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "--embedding-spec",
+    "bge_small_en_v15|BAAI/bge-small-en-v1.5|5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|/home/ubuntu/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  ],
+  "batch_size": 16,
+  "embedding_batch_order": "descending character length, then sample_index, reproducing SentenceTransformer.encode's length sorting so joint-batch costs can be attributed",
+  "environment": {
+    "cpu": {
+      "lscpu": {
+        "argv": [
+          "sh",
+          "-c",
+          "lscpu | sed -n '1,40p'"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  32\nOn-line CPU(s) list:                     0-31\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      1\nCore(s) per socket:                      32\nSocket(s):                               1\nStepping:                                7\nBogoMIPS:                                4999.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat vnmi umip pku ospke avx512_vnni md_clear flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                35.8 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-31\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected"
+      },
+      "os_cpu_count": 32,
+      "sched_affinity_count": 32,
+      "sched_affinity_cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "device": "cpu",
+    "memory": {
+      "free_h": {
+        "argv": [
+          "free",
+          "-h"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "total        used        free      shared  buff/cache   available\nMem:           125Gi        12Gi        14Gi        30Mi        98Gi       112Gi\nSwap:             0B          0B          0B"
+      },
+      "process_peak_rss_bytes_linux": 807440384,
+      "process_rss_bytes_at_config_capture": 628142080
+    },
+    "package_versions": {
+      "numpy": "2.4.6",
+      "pyarrow": "25.0.1",
+      "sentence_transformers": "5.7.0",
+      "spacy": "3.8.21",
+      "torch": "2.9.1+cpu",
+      "transformers": "4.57.6"
+    },
+    "platform": {
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+      "release": "6.8.0-1060-aws",
+      "system": "Linux"
+    },
+    "python": {
+      "executable": "/tmp/witness-ingestion-cost-venv/bin/python",
+      "implementation": "CPython",
+      "version": "3.11.18 (main, Oct 30 2026, 04:39:56) [GCC 11.4.0]"
+    },
+    "thread_settings": {
+      "environment": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "RAYON_NUM_THREADS": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "measurement_interpretation": "single-process/single-intra-op-thread CPU measurement; process CPU time is also recorded so multithreaded CPU consumption would be visible",
+      "spacy_n_process": 1,
+      "torch_interop_threads_requested": 1,
+      "torch_num_interop_threads": 1,
+      "torch_num_threads": 1,
+      "torch_threads_requested": 1
+    }
+  },
+  "extraction_batch_order": "measurement sample order",
+  "finished_epoch": 1797266398.5194213,
+  "leakage_controls": {
+    "qrels_accessed": false,
+    "sample_manifest_columns_read": [
+      "context"
+    ],
+    "test_accessed": false,
+    "validation_accessed": false
+  },
+  "measurement_passages": 32,
+  "methods": [
+    {
+      "batch_size_configured": 16,
+      "implementation": "exact PHRASE_RE/STOP_SINGLE/JUNK filtering copied in substance from benchmark/hotpotqa/generate_independent_graph.py; title-map lookup and edge emission omitted",
+      "load_seconds": 0.0,
+      "method": "regex_capitalized_phrase_reference",
+      "method_family": "regex_reference_not_spacy",
+      "rss_bytes_after_measurement": 474886144,
+      "rss_bytes_before_measurement": 474804224,
+      "run_id": "regex_capitalized_phrase_reference_batch",
+      "timing_basis": "batch_amortized_per_passage",
+      "warmup_passages": 32
+    },
+    {
+      "batch_size_configured": 16,
+      "implementation": "spaCy nlp.pipe followed by materializing doc.noun_chunks as (text,start_char,end_char)",
+      "load_seconds": 0.47371041500082356,
+      "method": "spacy_np_minimal_pipe",
+      "method_family": "spacy_noun_chunks",
+      "rss_bytes_after_measurement": 537694208,
+      "run_id": "spacy_np_minimal_pipe_batch",
+      "spacy_disabled_components": [
+        "senter",
+        "lemmatizer",
+        "ner"
+      ],
+      "spacy_model_meta": {
+        "author": "Explosion",
+        "components": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "senter",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "description": "English pipeline optimized for CPU. Components: tok2vec, tagger, parser, senter, ner, attribute_ruler, lemmatizer.",
+        "disabled": [
+          "senter",
+          "lemmatizer",
+          "ner"
+        ],
+        "email": "contact@explosion.ai",
+        "labels": {
+          "attribute_ruler": [],
+          "lemmatizer": [],
+          "ner": [
+            "CARDINAL",
+            "DATE",
+            "EVENT",
+            "FAC",
+            "GPE",
+            "LANGUAGE",
+            "LAW",
+            "LOC",
+            "MONEY",
+            "NORP",
+            "ORDINAL",
+            "ORG",
+            "PERCENT",
+            "PERSON",
+            "PRODUCT",
+            "QUANTITY",
+            "TIME",
+            "WORK_OF_ART"
+          ],
+          "parser": [
+            "ROOT",
+            "acl",
+            "acomp",
+            "advcl",
+            "advmod",
+            "agent",
+            "amod",
+            "appos",
+            "attr",
+            "aux",
+            "auxpass",
+            "case",
+            "cc",
+            "ccomp",
+            "compound",
+            "conj",
+            "csubj",
+            "csubjpass",
+            "dative",
+            "dep",
+            "det",
+            "dobj",
+            "expl",
+            "intj",
+            "mark",
+            "meta",
+            "neg",
+            "nmod",
+            "npadvmod",
+            "nsubj",
+            "nsubjpass",
+            "nummod",
+            "oprd",
+            "parataxis",
+            "pcomp",
+            "pobj",
+            "poss",
+            "preconj",
+            "predet",
+            "prep",
+            "prt",
+            "punct",
+            "quantmod",
+            "relcl",
+            "xcomp"
+          ],
+          "tagger": [
+            "$",
+            "''",
+            ",",
+            "-LRB-",
+            "-RRB-",
+            ".",
+            ":",
+            "ADD",
+            "AFX",
+            "CC",
+            "CD",
+            "DT",
+            "EX",
+            "FW",
+            "HYPH",
+            "IN",
+            "JJ",
+            "JJR",
+            "JJS",
+            "LS",
+            "MD",
+            "NFP",
+            "NN",
+            "NNP",
+            "NNPS",
+            "NNS",
+            "PDT",
+            "POS",
+            "PRP",
+            "PRP$",
+            "RB",
+            "RBR",
+            "RBS",
+            "RP",
+            "SYM",
+            "TO",
+            "UH",
+            "VB",
+            "VBD",
+            "VBG",
+            "VBN",
+            "VBP",
+            "VBZ",
+            "WDT",
+            "WP",
+            "WP$",
+            "WRB",
+            "XX",
+            "_SP",
+            "``"
+          ],
+          "tok2vec": []
+        },
+        "lang": "en",
+        "license": "MIT",
+        "name": "core_web_sm",
+        "performance": {
+          "dep_las": 0.8991533598,
+          "dep_las_per_type": {
+            "acl": {
+              "f": 0.7187851519,
+              "p": 0.7417295415,
+              "r": 0.6972176759000001
+            },
+            "acomp": {
+              "f": 0.9053064959,
+              "p": 0.9132441163,
+              "r": 0.8975056689
+            },
+            "advcl": {
+              "f": 0.6632124352000001,
+              "p": 0.6656519533,
+              "r": 0.6607907328
+            },
+            "advmod": {
+              "f": 0.8518019535,
+              "p": 0.8525198045,
+              "r": 0.8510853104
+            },
+            "agent": {
+              "f": 0.9222707424000001,
+              "p": 0.8994889267,
+              "r": 0.9462365591
+            },
+            "amod": {
+              "f": 0.9135505669,
+              "p": 0.9161996611000001,
+              "r": 0.9109167477000001
+            },
+            "appos": {
+              "f": 0.6759198061,
+              "p": 0.6866606983,
+              "r": 0.6655097614000001
+            },
+            "attr": {
+              "f": 0.9146391753,
+              "p": 0.8972491909,
+              "r": 0.9327165685000001
+            },
+            "aux": {
+              "f": 0.9806658074000001,
+              "p": 0.9792295402000001,
+              "r": 0.982106294
+            },
+            "auxpass": {
+              "f": 0.9620139357,
+              "p": 0.9494232476000001,
+              "r": 0.9749430524
+            },
+            "case": {
+              "f": 0.9845847837,
+              "p": 0.9782608696,
+              "r": 0.9909909910000001
+            },
+            "cc": {
+              "f": 0.8321938347000001,
+              "p": 0.8345964153000001,
+              "r": 0.8298050472
+            },
+            "ccomp": {
+              "f": 0.8059349514,
+              "p": 0.7786216062,
+              "r": 0.8352342159
+            },
+            "compound": {
+              "f": 0.9232766957,
+              "p": 0.916113822,
+              "r": 0.9305524616
+            },
+            "conj": {
+              "f": 0.7700387645,
+              "p": 0.7649689441,
+              "r": 0.7751762336
+            },
+            "csubj": {
+              "f": 0.724137931,
+              "p": 0.7039106145,
+              "r": 0.7455621302000001
+            },
+            "csubjpass": {
+              "f": 0.7142857143,
+              "p": 0.625,
+              "r": 0.8333333333
+            },
+            "dative": {
+              "f": 0.7329341317,
+              "p": 0.7669172932,
+              "r": 0.7018348624
+            },
+            "dep": {
+              "f": 0.23762376240000002,
+              "p": 0.3686006826,
+              "r": 0.1753246753
+            },
+            "det": {
+              "f": 0.9775496068,
+              "p": 0.9768729642,
+              "r": 0.9782271875
+            },
+            "dobj": {
+              "f": 0.9314538419,
+              "p": 0.9231431478000001,
+              "r": 0.9399155311
+            },
+            "expl": {
+              "f": 0.9861849097000001,
+              "p": 0.9789029536,
+              "r": 0.9935760171
+            },
+            "intj": {
+              "f": 0.6425855513000001,
+              "p": 0.6679841897000001,
+              "r": 0.619047619
+            },
+            "mark": {
+              "f": 0.9045226131,
+              "p": 0.9028511088000001,
+              "r": 0.906200318
+            },
+            "meta": {
+              "f": 0.5853658537,
+              "p": 0.8,
+              "r": 0.4615384615
+            },
+            "neg": {
+              "f": 0.9499499499,
+              "p": 0.9475786321,
+              "r": 0.9523331661000001
+            },
+            "nmod": {
+              "f": 0.6653061224,
+              "p": 0.7528868360000001,
+              "r": 0.5959780622
+            },
+            "npadvmod": {
+              "f": 0.7437650102000001,
+              "p": 0.7748267898000001,
+              "r": 0.7150976909
+            },
+            "nsubj": {
+              "f": 0.9513963894,
+              "p": 0.9573684677000001,
+              "r": 0.9454983571000001
+            },
+            "nsubjpass": {
+              "f": 0.9187116564000001,
+              "p": 0.9159021407,
+              "r": 0.9215384615000001
+            },
+            "nummod": {
+              "f": 0.9333164621000001,
+              "p": 0.9353284301,
+              "r": 0.9313131313
+            },
+            "oprd": {
+              "f": 0.7719298246,
+              "p": 0.8287671233,
+              "r": 0.7223880597
+            },
+            "parataxis": {
+              "f": 0.5234093637,
+              "p": 0.5860215054,
+              "r": 0.4728850325
+            },
+            "pcomp": {
+              "f": 0.8681626928,
+              "p": 0.8693820225000001,
+              "r": 0.8669467787
+            },
+            "pobj": {
+              "f": 0.9640645819,
+              "p": 0.9620664033,
+              "r": 0.966071078
+            },
+            "poss": {
+              "f": 0.9765060241,
+              "p": 0.9741586538,
+              "r": 0.9788647343
+            },
+            "preconj": {
+              "f": 0.5810055866,
+              "p": 0.5591397849,
+              "r": 0.6046511628
+            },
+            "predet": {
+              "f": 0.8719008264,
+              "p": 0.8406374502,
+              "r": 0.9055793991000001
+            },
+            "prep": {
+              "f": 0.8586257006,
+              "p": 0.8541604085000001,
+              "r": 0.8631379245
+            },
+            "prt": {
+              "f": 0.8478073947,
+              "p": 0.8148760331,
+              "r": 0.8835125448000001
+            },
+            "quantmod": {
+              "f": 0.8191126280000001,
+              "p": 0.8625336927,
+              "r": 0.7798537774000001
+            },
+            "relcl": {
+              "f": 0.7713925419000001,
+              "p": 0.7660107335,
+              "r": 0.776850508
+            },
+            "root": {
+              "f": 0.9046678936,
+              "p": 0.9179682195000001,
+              "r": 0.8917474767
+            },
+            "xcomp": {
+              "f": 0.8914123492,
+              "p": 0.8814035088000001,
+              "r": 0.9016511127
+            }
+          },
+          "dep_uas": 0.9176955214,
+          "ents_f": 0.8433119744,
+          "ents_p": 0.8429743795,
+          "ents_per_type": {
+            "CARDINAL": {
+              "f": 0.8411967779,
+              "p": 0.8149386845000001,
+              "r": 0.8692033294
+            },
+            "DATE": {
+              "f": 0.8669581512000001,
+              "p": 0.8531038722000001,
+              "r": 0.8812698413000001
+            },
+            "EVENT": {
+              "f": 0.40625000000000006,
+              "p": 0.6341463415,
+              "r": 0.29885057470000004
+            },
+            "FAC": {
+              "f": 0.3489361702,
+              "p": 0.3904761905,
+              "r": 0.3153846154
+            },
+            "GPE": {
+              "f": 0.9044262757,
+              "p": 0.9142205757,
+              "r": 0.8948396095000001
+            },
+            "LANGUAGE": {
+              "f": 0.6896551724000001,
+              "p": 0.7692307692,
+              "r": 0.625
+            },
+            "LAW": {
+              "f": 0.4166666667,
+              "p": 0.44642857140000003,
+              "r": 0.390625
+            },
+            "LOC": {
+              "f": 0.667826087,
+              "p": 0.7356321839000001,
+              "r": 0.6114649682000001
+            },
+            "MONEY": {
+              "f": 0.9103857567,
+              "p": 0.915274463,
+              "r": 0.9055489965
+            },
+            "NORP": {
+              "f": 0.9027611044,
+              "p": 0.9031224980000001,
+              "r": 0.9024000000000001
+            },
+            "ORDINAL": {
+              "f": 0.8204379562,
+              "p": 0.7741046832,
+              "r": 0.8726708075
+            },
+            "ORG": {
+              "f": 0.8045827366,
+              "p": 0.7904834996000001,
+              "r": 0.8191940615000001
+            },
+            "PERCENT": {
+              "f": 0.8960125098,
+              "p": 0.9153354633,
+              "r": 0.8774885145
+            },
+            "PERSON": {
+              "f": 0.8798474253,
+              "p": 0.8574969021000001,
+              "r": 0.9033942559
+            },
+            "PRODUCT": {
+              "f": 0.3087248322,
+              "p": 0.5287356322,
+              "r": 0.2180094787
+            },
+            "QUANTITY": {
+              "f": 0.6794871795,
+              "p": 0.8153846154000001,
+              "r": 0.5824175824
+            },
+            "TIME": {
+              "f": 0.7321428571,
+              "p": 0.7454545455,
+              "r": 0.7192982456
+            },
+            "WORK_OF_ART": {
+              "f": 0.3927492447,
+              "p": 0.47445255470000003,
+              "r": 0.3350515464
+            }
+          },
+          "ents_r": 0.8436498397000001,
+          "sents_f": 0.9068156724,
+          "sents_p": 0.9200841934,
+          "sents_r": 0.8939244013000001,
+          "speed": 9426.1029865937,
+          "tag_acc": 0.9729372620000001,
+          "token_acc": 0.9986194413,
+          "token_f": 0.9957239226000001,
+          "token_p": 0.9956819193,
+          "token_r": 0.9957659295000001
+        },
+        "pipeline": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "attribute_ruler"
+        ],
+        "requirements": [],
+        "sources": [
+          {
+            "author": "Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston",
+            "license": "commercial (licensed by Explosion)",
+            "name": "OntoNotes 5",
+            "url": "https://catalog.ldc.upenn.edu/LDC2013T19"
+          },
+          {
+            "author": "Emory University",
+            "license": "Citation provided for reference, no code packaged with model",
+            "name": "ClearNLP Constituent-to-Dependency Conversion",
+            "url": "https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md"
+          },
+          {
+            "author": "Princeton University",
+            "license": "WordNet 3.0 License",
+            "name": "WordNet 3.0",
+            "url": "https://wordnet.princeton.edu/"
+          }
+        ],
+        "spacy_git_version": "5010fcbd3",
+        "spacy_version": ">=3.8.0,<3.9.0",
+        "url": "https://explosion.ai",
+        "vectors": {
+          "keys": 0,
+          "mode": "default",
+          "name": null,
+          "vectors": 0,
+          "width": 0
+        },
+        "version": "3.8.0"
+      },
+      "spacy_pipe_components": [
+        "tok2vec",
+        "tagger",
+        "parser",
+        "attribute_ruler"
+      ],
+      "timing_basis": "batch_amortized_per_passage",
+      "warmup_passages": 32
+    },
+    {
+      "batch_size_configured": 1,
+      "implementation": "one spaCy nlp(text) call per passage followed by materializing doc.noun_chunks as (text,start_char,end_char)",
+      "load_seconds": 0.0,
+      "method": "spacy_np_minimal_single_call",
+      "method_family": "spacy_noun_chunks",
+      "rss_bytes_after_measurement": 537710592,
+      "run_id": "spacy_np_minimal_single_call",
+      "spacy_disabled_components": [
+        "senter",
+        "lemmatizer",
+        "ner"
+      ],
+      "spacy_model_meta": {
+        "author": "Explosion",
+        "components": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "senter",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "description": "English pipeline optimized for CPU. Components: tok2vec, tagger, parser, senter, ner, attribute_ruler, lemmatizer.",
+        "disabled": [
+          "senter",
+          "lemmatizer",
+          "ner"
+        ],
+        "email": "contact@explosion.ai",
+        "labels": {
+          "attribute_ruler": [],
+          "lemmatizer": [],
+          "ner": [
+            "CARDINAL",
+            "DATE",
+            "EVENT",
+            "FAC",
+            "GPE",
+            "LANGUAGE",
+            "LAW",
+            "LOC",
+            "MONEY",
+            "NORP",
+            "ORDINAL",
+            "ORG",
+            "PERCENT",
+            "PERSON",
+            "PRODUCT",
+            "QUANTITY",
+            "TIME",
+            "WORK_OF_ART"
+          ],
+          "parser": [
+            "ROOT",
+            "acl",
+            "acomp",
+            "advcl",
+            "advmod",
+            "agent",
+            "amod",
+            "appos",
+            "attr",
+            "aux",
+            "auxpass",
+            "case",
+            "cc",
+            "ccomp",
+            "compound",
+            "conj",
+            "csubj",
+            "csubjpass",
+            "dative",
+            "dep",
+            "det",
+            "dobj",
+            "expl",
+            "intj",
+            "mark",
+            "meta",
+            "neg",
+            "nmod",
+            "npadvmod",
+            "nsubj",
+            "nsubjpass",
+            "nummod",
+            "oprd",
+            "parataxis",
+            "pcomp",
+            "pobj",
+            "poss",
+            "preconj",
+            "predet",
+            "prep",
+            "prt",
+            "punct",
+            "quantmod",
+            "relcl",
+            "xcomp"
+          ],
+          "tagger": [
+            "$",
+            "''",
+            ",",
+            "-LRB-",
+            "-RRB-",
+            ".",
+            ":",
+            "ADD",
+            "AFX",
+            "CC",
+            "CD",
+            "DT",
+            "EX",
+            "FW",
+            "HYPH",
+            "IN",
+            "JJ",
+            "JJR",
+            "JJS",
+            "LS",
+            "MD",
+            "NFP",
+            "NN",
+            "NNP",
+            "NNPS",
+            "NNS",
+            "PDT",
+            "POS",
+            "PRP",
+            "PRP$",
+            "RB",
+            "RBR",
+            "RBS",
+            "RP",
+            "SYM",
+            "TO",
+            "UH",
+            "VB",
+            "VBD",
+            "VBG",
+            "VBN",
+            "VBP",
+            "VBZ",
+            "WDT",
+            "WP",
+            "WP$",
+            "WRB",
+            "XX",
+            "_SP",
+            "``"
+          ],
+          "tok2vec": []
+        },
+        "lang": "en",
+        "license": "MIT",
+        "name": "core_web_sm",
+        "performance": {
+          "dep_las": 0.8991533598,
+          "dep_las_per_type": {
+            "acl": {
+              "f": 0.7187851519,
+              "p": 0.7417295415,
+              "r": 0.6972176759000001
+            },
+            "acomp": {
+              "f": 0.9053064959,
+              "p": 0.9132441163,
+              "r": 0.8975056689
+            },
+            "advcl": {
+              "f": 0.6632124352000001,
+              "p": 0.6656519533,
+              "r": 0.6607907328
+            },
+            "advmod": {
+              "f": 0.8518019535,
+              "p": 0.8525198045,
+              "r": 0.8510853104
+            },
+            "agent": {
+              "f": 0.9222707424000001,
+              "p": 0.8994889267,
+              "r": 0.9462365591
+            },
+            "amod": {
+              "f": 0.9135505669,
+              "p": 0.9161996611000001,
+              "r": 0.9109167477000001
+            },
+            "appos": {
+              "f": 0.6759198061,
+              "p": 0.6866606983,
+              "r": 0.6655097614000001
+            },
+            "attr": {
+              "f": 0.9146391753,
+              "p": 0.8972491909,
+              "r": 0.9327165685000001
+            },
+            "aux": {
+              "f": 0.9806658074000001,
+              "p": 0.9792295402000001,
+              "r": 0.982106294
+            },
+            "auxpass": {
+              "f": 0.9620139357,
+              "p": 0.9494232476000001,
+              "r": 0.9749430524
+            },
+            "case": {
+              "f": 0.9845847837,
+              "p": 0.9782608696,
+              "r": 0.9909909910000001
+            },
+            "cc": {
+              "f": 0.8321938347000001,
+              "p": 0.8345964153000001,
+              "r": 0.8298050472
+            },
+            "ccomp": {
+              "f": 0.8059349514,
+              "p": 0.7786216062,
+              "r": 0.8352342159
+            },
+            "compound": {
+              "f": 0.9232766957,
+              "p": 0.916113822,
+              "r": 0.9305524616
+            },
+            "conj": {
+              "f": 0.7700387645,
+              "p": 0.7649689441,
+              "r": 0.7751762336
+            },
+            "csubj": {
+              "f": 0.724137931,
+              "p": 0.7039106145,
+              "r": 0.7455621302000001
+            },
+            "csubjpass": {
+              "f": 0.7142857143,
+              "p": 0.625,
+              "r": 0.8333333333
+            },
+            "dative": {
+              "f": 0.7329341317,
+              "p": 0.7669172932,
+              "r": 0.7018348624
+            },
+            "dep": {
+              "f": 0.23762376240000002,
+              "p": 0.3686006826,
+              "r": 0.1753246753
+            },
+            "det": {
+              "f": 0.9775496068,
+              "p": 0.9768729642,
+              "r": 0.9782271875
+            },
+            "dobj": {
+              "f": 0.9314538419,
+              "p": 0.9231431478000001,
+              "r": 0.9399155311
+            },
+            "expl": {
+              "f": 0.9861849097000001,
+              "p": 0.9789029536,
+              "r": 0.9935760171
+            },
+            "intj": {
+              "f": 0.6425855513000001,
+              "p": 0.6679841897000001,
+              "r": 0.619047619
+            },
+            "mark": {
+              "f": 0.9045226131,
+              "p": 0.9028511088000001,
+              "r": 0.906200318
+            },
+            "meta": {
+              "f": 0.5853658537,
+              "p": 0.8,
+              "r": 0.4615384615
+            },
+            "neg": {
+              "f": 0.9499499499,
+              "p": 0.9475786321,
+              "r": 0.9523331661000001
+            },
+            "nmod": {
+              "f": 0.6653061224,
+              "p": 0.7528868360000001,
+              "r": 0.5959780622
+            },
+            "npadvmod": {
+              "f": 0.7437650102000001,
+              "p": 0.7748267898000001,
+              "r": 0.7150976909
+            },
+            "nsubj": {
+              "f": 0.9513963894,
+              "p": 0.9573684677000001,
+              "r": 0.9454983571000001
+            },
+            "nsubjpass": {
+              "f": 0.9187116564000001,
+              "p": 0.9159021407,
+              "r": 0.9215384615000001
+            },
+            "nummod": {
+              "f": 0.9333164621000001,
+              "p": 0.9353284301,
+              "r": 0.9313131313
+            },
+            "oprd": {
+              "f": 0.7719298246,
+              "p": 0.8287671233,
+              "r": 0.7223880597
+            },
+            "parataxis": {
+              "f": 0.5234093637,
+              "p": 0.5860215054,
+              "r": 0.4728850325
+            },
+            "pcomp": {
+              "f": 0.8681626928,
+              "p": 0.8693820225000001,
+              "r": 0.8669467787
+            },
+            "pobj": {
+              "f": 0.9640645819,
+              "p": 0.9620664033,
+              "r": 0.966071078
+            },
+            "poss": {
+              "f": 0.9765060241,
+              "p": 0.9741586538,
+              "r": 0.9788647343
+            },
+            "preconj": {
+              "f": 0.5810055866,
+              "p": 0.5591397849,
+              "r": 0.6046511628
+            },
+            "predet": {
+              "f": 0.8719008264,
+              "p": 0.8406374502,
+              "r": 0.9055793991000001
+            },
+            "prep": {
+              "f": 0.8586257006,
+              "p": 0.8541604085000001,
+              "r": 0.8631379245
+            },
+            "prt": {
+              "f": 0.8478073947,
+              "p": 0.8148760331,
+              "r": 0.8835125448000001
+            },
+            "quantmod": {
+              "f": 0.8191126280000001,
+              "p": 0.8625336927,
+              "r": 0.7798537774000001
+            },
+            "relcl": {
+              "f": 0.7713925419000001,
+              "p": 0.7660107335,
+              "r": 0.776850508
+            },
+            "root": {
+              "f": 0.9046678936,
+              "p": 0.9179682195000001,
+              "r": 0.8917474767
+            },
+            "xcomp": {
+              "f": 0.8914123492,
+              "p": 0.8814035088000001,
+              "r": 0.9016511127
+            }
+          },
+          "dep_uas": 0.9176955214,
+          "ents_f": 0.8433119744,
+          "ents_p": 0.8429743795,
+          "ents_per_type": {
+            "CARDINAL": {
+              "f": 0.8411967779,
+              "p": 0.8149386845000001,
+              "r": 0.8692033294
+            },
+            "DATE": {
+              "f": 0.8669581512000001,
+              "p": 0.8531038722000001,
+              "r": 0.8812698413000001
+            },
+            "EVENT": {
+              "f": 0.40625000000000006,
+              "p": 0.6341463415,
+              "r": 0.29885057470000004
+            },
+            "FAC": {
+              "f": 0.3489361702,
+              "p": 0.3904761905,
+              "r": 0.3153846154
+            },
+            "GPE": {
+              "f": 0.9044262757,
+              "p": 0.9142205757,
+              "r": 0.8948396095000001
+            },
+            "LANGUAGE": {
+              "f": 0.6896551724000001,
+              "p": 0.7692307692,
+              "r": 0.625
+            },
+            "LAW": {
+              "f": 0.4166666667,
+              "p": 0.44642857140000003,
+              "r": 0.390625
+            },
+            "LOC": {
+              "f": 0.667826087,
+              "p": 0.7356321839000001,
+              "r": 0.6114649682000001
+            },
+            "MONEY": {
+              "f": 0.9103857567,
+              "p": 0.915274463,
+              "r": 0.9055489965
+            },
+            "NORP": {
+              "f": 0.9027611044,
+              "p": 0.9031224980000001,
+              "r": 0.9024000000000001
+            },
+            "ORDINAL": {
+              "f": 0.8204379562,
+              "p": 0.7741046832,
+              "r": 0.8726708075
+            },
+            "ORG": {
+              "f": 0.8045827366,
+              "p": 0.7904834996000001,
+              "r": 0.8191940615000001
+            },
+            "PERCENT": {
+              "f": 0.8960125098,
+              "p": 0.9153354633,
+              "r": 0.8774885145
+            },
+            "PERSON": {
+              "f": 0.8798474253,
+              "p": 0.8574969021000001,
+              "r": 0.9033942559
+            },
+            "PRODUCT": {
+              "f": 0.3087248322,
+              "p": 0.5287356322,
+              "r": 0.2180094787
+            },
+            "QUANTITY": {
+              "f": 0.6794871795,
+              "p": 0.8153846154000001,
+              "r": 0.5824175824
+            },
+            "TIME": {
+              "f": 0.7321428571,
+              "p": 0.7454545455,
+              "r": 0.7192982456
+            },
+            "WORK_OF_ART": {
+              "f": 0.3927492447,
+              "p": 0.47445255470000003,
+              "r": 0.3350515464
+            }
+          },
+          "ents_r": 0.8436498397000001,
+          "sents_f": 0.9068156724,
+          "sents_p": 0.9200841934,
+          "sents_r": 0.8939244013000001,
+          "speed": 9426.1029865937,
+          "tag_acc": 0.9729372620000001,
+          "token_acc": 0.9986194413,
+          "token_f": 0.9957239226000001,
+          "token_p": 0.9956819193,
+          "token_r": 0.9957659295000001
+        },
+        "pipeline": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "attribute_ruler"
+        ],
+        "requirements": [],
+        "sources": [
+          {
+            "author": "Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston",
+            "license": "commercial (licensed by Explosion)",
+            "name": "OntoNotes 5",
+            "url": "https://catalog.ldc.upenn.edu/LDC2013T19"
+          },
+          {
+            "author": "Emory University",
+            "license": "Citation provided for reference, no code packaged with model",
+            "name": "ClearNLP Constituent-to-Dependency Conversion",
+            "url": "https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md"
+          },
+          {
+            "author": "Princeton University",
+            "license": "WordNet 3.0 License",
+            "name": "WordNet 3.0",
+            "url": "https://wordnet.princeton.edu/"
+          }
+        ],
+        "spacy_git_version": "5010fcbd3",
+        "spacy_version": ">=3.8.0,<3.9.0",
+        "url": "https://explosion.ai",
+        "vectors": {
+          "keys": 0,
+          "mode": "default",
+          "name": null,
+          "vectors": 0,
+          "width": 0
+        },
+        "version": "3.8.0"
+      },
+      "spacy_pipe_components": [
+        "tok2vec",
+        "tagger",
+        "parser",
+        "attribute_ruler"
+      ],
+      "timing_basis": "individual_passage_wall_and_process_cpu",
+      "warmup_passages": 32
+    },
+    {
+      "batch_size_configured": 16,
+      "implementation": "spaCy nlp.pipe followed by materializing doc.noun_chunks as (text,start_char,end_char)",
+      "load_seconds": 0.39477334299954236,
+      "method": "spacy_np_full_default_pipe",
+      "method_family": "spacy_noun_chunks",
+      "rss_bytes_after_measurement": 539668480,
+      "run_id": "spacy_np_full_default_pipe_batch",
+      "spacy_disabled_components": [
+        "senter"
+      ],
+      "spacy_model_meta": {
+        "author": "Explosion",
+        "components": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "senter",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "description": "English pipeline optimized for CPU. Components: tok2vec, tagger, parser, senter, ner, attribute_ruler, lemmatizer.",
+        "disabled": [
+          "senter"
+        ],
+        "email": "contact@explosion.ai",
+        "labels": {
+          "attribute_ruler": [],
+          "lemmatizer": [],
+          "ner": [
+            "CARDINAL",
+            "DATE",
+            "EVENT",
+            "FAC",
+            "GPE",
+            "LANGUAGE",
+            "LAW",
+            "LOC",
+            "MONEY",
+            "NORP",
+            "ORDINAL",
+            "ORG",
+            "PERCENT",
+            "PERSON",
+            "PRODUCT",
+            "QUANTITY",
+            "TIME",
+            "WORK_OF_ART"
+          ],
+          "parser": [
+            "ROOT",
+            "acl",
+            "acomp",
+            "advcl",
+            "advmod",
+            "agent",
+            "amod",
+            "appos",
+            "attr",
+            "aux",
+            "auxpass",
+            "case",
+            "cc",
+            "ccomp",
+            "compound",
+            "conj",
+            "csubj",
+            "csubjpass",
+            "dative",
+            "dep",
+            "det",
+            "dobj",
+            "expl",
+            "intj",
+            "mark",
+            "meta",
+            "neg",
+            "nmod",
+            "npadvmod",
+            "nsubj",
+            "nsubjpass",
+            "nummod",
+            "oprd",
+            "parataxis",
+            "pcomp",
+            "pobj",
+            "poss",
+            "preconj",
+            "predet",
+            "prep",
+            "prt",
+            "punct",
+            "quantmod",
+            "relcl",
+            "xcomp"
+          ],
+          "tagger": [
+            "$",
+            "''",
+            ",",
+            "-LRB-",
+            "-RRB-",
+            ".",
+            ":",
+            "ADD",
+            "AFX",
+            "CC",
+            "CD",
+            "DT",
+            "EX",
+            "FW",
+            "HYPH",
+            "IN",
+            "JJ",
+            "JJR",
+            "JJS",
+            "LS",
+            "MD",
+            "NFP",
+            "NN",
+            "NNP",
+            "NNPS",
+            "NNS",
+            "PDT",
+            "POS",
+            "PRP",
+            "PRP$",
+            "RB",
+            "RBR",
+            "RBS",
+            "RP",
+            "SYM",
+            "TO",
+            "UH",
+            "VB",
+            "VBD",
+            "VBG",
+            "VBN",
+            "VBP",
+            "VBZ",
+            "WDT",
+            "WP",
+            "WP$",
+            "WRB",
+            "XX",
+            "_SP",
+            "``"
+          ],
+          "tok2vec": []
+        },
+        "lang": "en",
+        "license": "MIT",
+        "name": "core_web_sm",
+        "performance": {
+          "dep_las": 0.8991533598,
+          "dep_las_per_type": {
+            "acl": {
+              "f": 0.7187851519,
+              "p": 0.7417295415,
+              "r": 0.6972176759000001
+            },
+            "acomp": {
+              "f": 0.9053064959,
+              "p": 0.9132441163,
+              "r": 0.8975056689
+            },
+            "advcl": {
+              "f": 0.6632124352000001,
+              "p": 0.6656519533,
+              "r": 0.6607907328
+            },
+            "advmod": {
+              "f": 0.8518019535,
+              "p": 0.8525198045,
+              "r": 0.8510853104
+            },
+            "agent": {
+              "f": 0.9222707424000001,
+              "p": 0.8994889267,
+              "r": 0.9462365591
+            },
+            "amod": {
+              "f": 0.9135505669,
+              "p": 0.9161996611000001,
+              "r": 0.9109167477000001
+            },
+            "appos": {
+              "f": 0.6759198061,
+              "p": 0.6866606983,
+              "r": 0.6655097614000001
+            },
+            "attr": {
+              "f": 0.9146391753,
+              "p": 0.8972491909,
+              "r": 0.9327165685000001
+            },
+            "aux": {
+              "f": 0.9806658074000001,
+              "p": 0.9792295402000001,
+              "r": 0.982106294
+            },
+            "auxpass": {
+              "f": 0.9620139357,
+              "p": 0.9494232476000001,
+              "r": 0.9749430524
+            },
+            "case": {
+              "f": 0.9845847837,
+              "p": 0.9782608696,
+              "r": 0.9909909910000001
+            },
+            "cc": {
+              "f": 0.8321938347000001,
+              "p": 0.8345964153000001,
+              "r": 0.8298050472
+            },
+            "ccomp": {
+              "f": 0.8059349514,
+              "p": 0.7786216062,
+              "r": 0.8352342159
+            },
+            "compound": {
+              "f": 0.9232766957,
+              "p": 0.916113822,
+              "r": 0.9305524616
+            },
+            "conj": {
+              "f": 0.7700387645,
+              "p": 0.7649689441,
+              "r": 0.7751762336
+            },
+            "csubj": {
+              "f": 0.724137931,
+              "p": 0.7039106145,
+              "r": 0.7455621302000001
+            },
+            "csubjpass": {
+              "f": 0.7142857143,
+              "p": 0.625,
+              "r": 0.8333333333
+            },
+            "dative": {
+              "f": 0.7329341317,
+              "p": 0.7669172932,
+              "r": 0.7018348624
+            },
+            "dep": {
+              "f": 0.23762376240000002,
+              "p": 0.3686006826,
+              "r": 0.1753246753
+            },
+            "det": {
+              "f": 0.9775496068,
+              "p": 0.9768729642,
+              "r": 0.9782271875
+            },
+            "dobj": {
+              "f": 0.9314538419,
+              "p": 0.9231431478000001,
+              "r": 0.9399155311
+            },
+            "expl": {
+              "f": 0.9861849097000001,
+              "p": 0.9789029536,
+              "r": 0.9935760171
+            },
+            "intj": {
+              "f": 0.6425855513000001,
+              "p": 0.6679841897000001,
+              "r": 0.619047619
+            },
+            "mark": {
+              "f": 0.9045226131,
+              "p": 0.9028511088000001,
+              "r": 0.906200318
+            },
+            "meta": {
+              "f": 0.5853658537,
+              "p": 0.8,
+              "r": 0.4615384615
+            },
+            "neg": {
+              "f": 0.9499499499,
+              "p": 0.9475786321,
+              "r": 0.9523331661000001
+            },
+            "nmod": {
+              "f": 0.6653061224,
+              "p": 0.7528868360000001,
+              "r": 0.5959780622
+            },
+            "npadvmod": {
+              "f": 0.7437650102000001,
+              "p": 0.7748267898000001,
+              "r": 0.7150976909
+            },
+            "nsubj": {
+              "f": 0.9513963894,
+              "p": 0.9573684677000001,
+              "r": 0.9454983571000001
+            },
+            "nsubjpass": {
+              "f": 0.9187116564000001,
+              "p": 0.9159021407,
+              "r": 0.9215384615000001
+            },
+            "nummod": {
+              "f": 0.9333164621000001,
+              "p": 0.9353284301,
+              "r": 0.9313131313
+            },
+            "oprd": {
+              "f": 0.7719298246,
+              "p": 0.8287671233,
+              "r": 0.7223880597
+            },
+            "parataxis": {
+              "f": 0.5234093637,
+              "p": 0.5860215054,
+              "r": 0.4728850325
+            },
+            "pcomp": {
+              "f": 0.8681626928,
+              "p": 0.8693820225000001,
+              "r": 0.8669467787
+            },
+            "pobj": {
+              "f": 0.9640645819,
+              "p": 0.9620664033,
+              "r": 0.966071078
+            },
+            "poss": {
+              "f": 0.9765060241,
+              "p": 0.9741586538,
+              "r": 0.9788647343
+            },
+            "preconj": {
+              "f": 0.5810055866,
+              "p": 0.5591397849,
+              "r": 0.6046511628
+            },
+            "predet": {
+              "f": 0.8719008264,
+              "p": 0.8406374502,
+              "r": 0.9055793991000001
+            },
+            "prep": {
+              "f": 0.8586257006,
+              "p": 0.8541604085000001,
+              "r": 0.8631379245
+            },
+            "prt": {
+              "f": 0.8478073947,
+              "p": 0.8148760331,
+              "r": 0.8835125448000001
+            },
+            "quantmod": {
+              "f": 0.8191126280000001,
+              "p": 0.8625336927,
+              "r": 0.7798537774000001
+            },
+            "relcl": {
+              "f": 0.7713925419000001,
+              "p": 0.7660107335,
+              "r": 0.776850508
+            },
+            "root": {
+              "f": 0.9046678936,
+              "p": 0.9179682195000001,
+              "r": 0.8917474767
+            },
+            "xcomp": {
+              "f": 0.8914123492,
+              "p": 0.8814035088000001,
+              "r": 0.9016511127
+            }
+          },
+          "dep_uas": 0.9176955214,
+          "ents_f": 0.8433119744,
+          "ents_p": 0.8429743795,
+          "ents_per_type": {
+            "CARDINAL": {
+              "f": 0.8411967779,
+              "p": 0.8149386845000001,
+              "r": 0.8692033294
+            },
+            "DATE": {
+              "f": 0.8669581512000001,
+              "p": 0.8531038722000001,
+              "r": 0.8812698413000001
+            },
+            "EVENT": {
+              "f": 0.40625000000000006,
+              "p": 0.6341463415,
+              "r": 0.29885057470000004
+            },
+            "FAC": {
+              "f": 0.3489361702,
+              "p": 0.3904761905,
+              "r": 0.3153846154
+            },
+            "GPE": {
+              "f": 0.9044262757,
+              "p": 0.9142205757,
+              "r": 0.8948396095000001
+            },
+            "LANGUAGE": {
+              "f": 0.6896551724000001,
+              "p": 0.7692307692,
+              "r": 0.625
+            },
+            "LAW": {
+              "f": 0.4166666667,
+              "p": 0.44642857140000003,
+              "r": 0.390625
+            },
+            "LOC": {
+              "f": 0.667826087,
+              "p": 0.7356321839000001,
+              "r": 0.6114649682000001
+            },
+            "MONEY": {
+              "f": 0.9103857567,
+              "p": 0.915274463,
+              "r": 0.9055489965
+            },
+            "NORP": {
+              "f": 0.9027611044,
+              "p": 0.9031224980000001,
+              "r": 0.9024000000000001
+            },
+            "ORDINAL": {
+              "f": 0.8204379562,
+              "p": 0.7741046832,
+              "r": 0.8726708075
+            },
+            "ORG": {
+              "f": 0.8045827366,
+              "p": 0.7904834996000001,
+              "r": 0.8191940615000001
+            },
+            "PERCENT": {
+              "f": 0.8960125098,
+              "p": 0.9153354633,
+              "r": 0.8774885145
+            },
+            "PERSON": {
+              "f": 0.8798474253,
+              "p": 0.8574969021000001,
+              "r": 0.9033942559
+            },
+            "PRODUCT": {
+              "f": 0.3087248322,
+              "p": 0.5287356322,
+              "r": 0.2180094787
+            },
+            "QUANTITY": {
+              "f": 0.6794871795,
+              "p": 0.8153846154000001,
+              "r": 0.5824175824
+            },
+            "TIME": {
+              "f": 0.7321428571,
+              "p": 0.7454545455,
+              "r": 0.7192982456
+            },
+            "WORK_OF_ART": {
+              "f": 0.3927492447,
+              "p": 0.47445255470000003,
+              "r": 0.3350515464
+            }
+          },
+          "ents_r": 0.8436498397000001,
+          "sents_f": 0.9068156724,
+          "sents_p": 0.9200841934,
+          "sents_r": 0.8939244013000001,
+          "speed": 9426.1029865937,
+          "tag_acc": 0.9729372620000001,
+          "token_acc": 0.9986194413,
+          "token_f": 0.9957239226000001,
+          "token_p": 0.9956819193,
+          "token_r": 0.9957659295000001
+        },
+        "pipeline": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "requirements": [],
+        "sources": [
+          {
+            "author": "Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston",
+            "license": "commercial (licensed by Explosion)",
+            "name": "OntoNotes 5",
+            "url": "https://catalog.ldc.upenn.edu/LDC2013T19"
+          },
+          {
+            "author": "Emory University",
+            "license": "Citation provided for reference, no code packaged with model",
+            "name": "ClearNLP Constituent-to-Dependency Conversion",
+            "url": "https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md"
+          },
+          {
+            "author": "Princeton University",
+            "license": "WordNet 3.0 License",
+            "name": "WordNet 3.0",
+            "url": "https://wordnet.princeton.edu/"
+          }
+        ],
+        "spacy_git_version": "5010fcbd3",
+        "spacy_version": ">=3.8.0,<3.9.0",
+        "url": "https://explosion.ai",
+        "vectors": {
+          "keys": 0,
+          "mode": "default",
+          "name": null,
+          "vectors": 0,
+          "width": 0
+        },
+        "version": "3.8.0"
+      },
+      "spacy_pipe_components": [
+        "tok2vec",
+        "tagger",
+        "parser",
+        "attribute_ruler",
+        "lemmatizer",
+        "ner"
+      ],
+      "timing_basis": "batch_amortized_per_passage",
+      "warmup_passages": 32
+    },
+    {
+      "batch_size_configured": 16,
+      "implementation": "SentenceTransformer.encode on CPU, dynamic padding, length-sorted batches, float32 numpy output; tokenization, model-native pooling/normalization, and numpy conversion included in timed region",
+      "load_seconds": 0.1260074310011987,
+      "method": "embedding_minilm_l6_v2",
+      "method_family": "sentence_embedding",
+      "model_facts": {
+        "device": "cpu",
+        "embedding_dimension": 384,
+        "max_seq_length": 256,
+        "modules": [
+          "Transformer",
+          "Pooling",
+          "Normalize"
+        ]
+      },
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_path": "/home/ubuntu/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "rss_bytes_after_measurement": 642387968,
+      "run_id": "embedding_minilm_l6_v2_sorted_batch",
+      "timing_basis": "batch_amortized_per_passage",
+      "warmup_passages": 32
+    },
+    {
+      "batch_size_configured": 16,
+      "implementation": "SentenceTransformer.encode on CPU, dynamic padding, length-sorted batches, float32 numpy output; tokenization, model-native pooling/normalization, and numpy conversion included in timed region",
+      "load_seconds": 0.09743895500287181,
+      "method": "embedding_bge_small_en_v15",
+      "method_family": "sentence_embedding",
+      "model_facts": {
+        "device": "cpu",
+        "embedding_dimension": 384,
+        "max_seq_length": 512,
+        "modules": [
+          "Transformer",
+          "Pooling",
+          "Normalize"
+        ]
+      },
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "model_path": "/home/ubuntu/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "rss_bytes_after_measurement": 748568576,
+      "run_id": "embedding_bge_small_en_v15_sorted_batch",
+      "timing_basis": "batch_amortized_per_passage",
+      "warmup_passages": 32
+    }
+  ],
+  "model_load_records": [
+    {
+      "load_cpu_seconds": 0.4737107699999994,
+      "load_wall_seconds": 0.47371041500082356,
+      "meta": {
+        "author": "Explosion",
+        "components": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "senter",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "description": "English pipeline optimized for CPU. Components: tok2vec, tagger, parser, senter, ner, attribute_ruler, lemmatizer.",
+        "disabled": [
+          "senter",
+          "lemmatizer",
+          "ner"
+        ],
+        "email": "contact@explosion.ai",
+        "labels": {
+          "attribute_ruler": [],
+          "lemmatizer": [],
+          "ner": [
+            "CARDINAL",
+            "DATE",
+            "EVENT",
+            "FAC",
+            "GPE",
+            "LANGUAGE",
+            "LAW",
+            "LOC",
+            "MONEY",
+            "NORP",
+            "ORDINAL",
+            "ORG",
+            "PERCENT",
+            "PERSON",
+            "PRODUCT",
+            "QUANTITY",
+            "TIME",
+            "WORK_OF_ART"
+          ],
+          "parser": [
+            "ROOT",
+            "acl",
+            "acomp",
+            "advcl",
+            "advmod",
+            "agent",
+            "amod",
+            "appos",
+            "attr",
+            "aux",
+            "auxpass",
+            "case",
+            "cc",
+            "ccomp",
+            "compound",
+            "conj",
+            "csubj",
+            "csubjpass",
+            "dative",
+            "dep",
+            "det",
+            "dobj",
+            "expl",
+            "intj",
+            "mark",
+            "meta",
+            "neg",
+            "nmod",
+            "npadvmod",
+            "nsubj",
+            "nsubjpass",
+            "nummod",
+            "oprd",
+            "parataxis",
+            "pcomp",
+            "pobj",
+            "poss",
+            "preconj",
+            "predet",
+            "prep",
+            "prt",
+            "punct",
+            "quantmod",
+            "relcl",
+            "xcomp"
+          ],
+          "tagger": [
+            "$",
+            "''",
+            ",",
+            "-LRB-",
+            "-RRB-",
+            ".",
+            ":",
+            "ADD",
+            "AFX",
+            "CC",
+            "CD",
+            "DT",
+            "EX",
+            "FW",
+            "HYPH",
+            "IN",
+            "JJ",
+            "JJR",
+            "JJS",
+            "LS",
+            "MD",
+            "NFP",
+            "NN",
+            "NNP",
+            "NNPS",
+            "NNS",
+            "PDT",
+            "POS",
+            "PRP",
+            "PRP$",
+            "RB",
+            "RBR",
+            "RBS",
+            "RP",
+            "SYM",
+            "TO",
+            "UH",
+            "VB",
+            "VBD",
+            "VBG",
+            "VBN",
+            "VBP",
+            "VBZ",
+            "WDT",
+            "WP",
+            "WP$",
+            "WRB",
+            "XX",
+            "_SP",
+            "``"
+          ],
+          "tok2vec": []
+        },
+        "lang": "en",
+        "license": "MIT",
+        "name": "core_web_sm",
+        "performance": {
+          "dep_las": 0.8991533598,
+          "dep_las_per_type": {
+            "acl": {
+              "f": 0.7187851519,
+              "p": 0.7417295415,
+              "r": 0.6972176759000001
+            },
+            "acomp": {
+              "f": 0.9053064959,
+              "p": 0.9132441163,
+              "r": 0.8975056689
+            },
+            "advcl": {
+              "f": 0.6632124352000001,
+              "p": 0.6656519533,
+              "r": 0.6607907328
+            },
+            "advmod": {
+              "f": 0.8518019535,
+              "p": 0.8525198045,
+              "r": 0.8510853104
+            },
+            "agent": {
+              "f": 0.9222707424000001,
+              "p": 0.8994889267,
+              "r": 0.9462365591
+            },
+            "amod": {
+              "f": 0.9135505669,
+              "p": 0.9161996611000001,
+              "r": 0.9109167477000001
+            },
+            "appos": {
+              "f": 0.6759198061,
+              "p": 0.6866606983,
+              "r": 0.6655097614000001
+            },
+            "attr": {
+              "f": 0.9146391753,
+              "p": 0.8972491909,
+              "r": 0.9327165685000001
+            },
+            "aux": {
+              "f": 0.9806658074000001,
+              "p": 0.9792295402000001,
+              "r": 0.982106294
+            },
+            "auxpass": {
+              "f": 0.9620139357,
+              "p": 0.9494232476000001,
+              "r": 0.9749430524
+            },
+            "case": {
+              "f": 0.9845847837,
+              "p": 0.9782608696,
+              "r": 0.9909909910000001
+            },
+            "cc": {
+              "f": 0.8321938347000001,
+              "p": 0.8345964153000001,
+              "r": 0.8298050472
+            },
+            "ccomp": {
+              "f": 0.8059349514,
+              "p": 0.7786216062,
+              "r": 0.8352342159
+            },
+            "compound": {
+              "f": 0.9232766957,
+              "p": 0.916113822,
+              "r": 0.9305524616
+            },
+            "conj": {
+              "f": 0.7700387645,
+              "p": 0.7649689441,
+              "r": 0.7751762336
+            },
+            "csubj": {
+              "f": 0.724137931,
+              "p": 0.7039106145,
+              "r": 0.7455621302000001
+            },
+            "csubjpass": {
+              "f": 0.7142857143,
+              "p": 0.625,
+              "r": 0.8333333333
+            },
+            "dative": {
+              "f": 0.7329341317,
+              "p": 0.7669172932,
+              "r": 0.7018348624
+            },
+            "dep": {
+              "f": 0.23762376240000002,
+              "p": 0.3686006826,
+              "r": 0.1753246753
+            },
+            "det": {
+              "f": 0.9775496068,
+              "p": 0.9768729642,
+              "r": 0.9782271875
+            },
+            "dobj": {
+              "f": 0.9314538419,
+              "p": 0.9231431478000001,
+              "r": 0.9399155311
+            },
+            "expl": {
+              "f": 0.9861849097000001,
+              "p": 0.9789029536,
+              "r": 0.9935760171
+            },
+            "intj": {
+              "f": 0.6425855513000001,
+              "p": 0.6679841897000001,
+              "r": 0.619047619
+            },
+            "mark": {
+              "f": 0.9045226131,
+              "p": 0.9028511088000001,
+              "r": 0.906200318
+            },
+            "meta": {
+              "f": 0.5853658537,
+              "p": 0.8,
+              "r": 0.4615384615
+            },
+            "neg": {
+              "f": 0.9499499499,
+              "p": 0.9475786321,
+              "r": 0.9523331661000001
+            },
+            "nmod": {
+              "f": 0.6653061224,
+              "p": 0.7528868360000001,
+              "r": 0.5959780622
+            },
+            "npadvmod": {
+              "f": 0.7437650102000001,
+              "p": 0.7748267898000001,
+              "r": 0.7150976909
+            },
+            "nsubj": {
+              "f": 0.9513963894,
+              "p": 0.9573684677000001,
+              "r": 0.9454983571000001
+            },
+            "nsubjpass": {
+              "f": 0.9187116564000001,
+              "p": 0.9159021407,
+              "r": 0.9215384615000001
+            },
+            "nummod": {
+              "f": 0.9333164621000001,
+              "p": 0.9353284301,
+              "r": 0.9313131313
+            },
+            "oprd": {
+              "f": 0.7719298246,
+              "p": 0.8287671233,
+              "r": 0.7223880597
+            },
+            "parataxis": {
+              "f": 0.5234093637,
+              "p": 0.5860215054,
+              "r": 0.4728850325
+            },
+            "pcomp": {
+              "f": 0.8681626928,
+              "p": 0.8693820225000001,
+              "r": 0.8669467787
+            },
+            "pobj": {
+              "f": 0.9640645819,
+              "p": 0.9620664033,
+              "r": 0.966071078
+            },
+            "poss": {
+              "f": 0.9765060241,
+              "p": 0.9741586538,
+              "r": 0.9788647343
+            },
+            "preconj": {
+              "f": 0.5810055866,
+              "p": 0.5591397849,
+              "r": 0.6046511628
+            },
+            "predet": {
+              "f": 0.8719008264,
+              "p": 0.8406374502,
+              "r": 0.9055793991000001
+            },
+            "prep": {
+              "f": 0.8586257006,
+              "p": 0.8541604085000001,
+              "r": 0.8631379245
+            },
+            "prt": {
+              "f": 0.8478073947,
+              "p": 0.8148760331,
+              "r": 0.8835125448000001
+            },
+            "quantmod": {
+              "f": 0.8191126280000001,
+              "p": 0.8625336927,
+              "r": 0.7798537774000001
+            },
+            "relcl": {
+              "f": 0.7713925419000001,
+              "p": 0.7660107335,
+              "r": 0.776850508
+            },
+            "root": {
+              "f": 0.9046678936,
+              "p": 0.9179682195000001,
+              "r": 0.8917474767
+            },
+            "xcomp": {
+              "f": 0.8914123492,
+              "p": 0.8814035088000001,
+              "r": 0.9016511127
+            }
+          },
+          "dep_uas": 0.9176955214,
+          "ents_f": 0.8433119744,
+          "ents_p": 0.8429743795,
+          "ents_per_type": {
+            "CARDINAL": {
+              "f": 0.8411967779,
+              "p": 0.8149386845000001,
+              "r": 0.8692033294
+            },
+            "DATE": {
+              "f": 0.8669581512000001,
+              "p": 0.8531038722000001,
+              "r": 0.8812698413000001
+            },
+            "EVENT": {
+              "f": 0.40625000000000006,
+              "p": 0.6341463415,
+              "r": 0.29885057470000004
+            },
+            "FAC": {
+              "f": 0.3489361702,
+              "p": 0.3904761905,
+              "r": 0.3153846154
+            },
+            "GPE": {
+              "f": 0.9044262757,
+              "p": 0.9142205757,
+              "r": 0.8948396095000001
+            },
+            "LANGUAGE": {
+              "f": 0.6896551724000001,
+              "p": 0.7692307692,
+              "r": 0.625
+            },
+            "LAW": {
+              "f": 0.4166666667,
+              "p": 0.44642857140000003,
+              "r": 0.390625
+            },
+            "LOC": {
+              "f": 0.667826087,
+              "p": 0.7356321839000001,
+              "r": 0.6114649682000001
+            },
+            "MONEY": {
+              "f": 0.9103857567,
+              "p": 0.915274463,
+              "r": 0.9055489965
+            },
+            "NORP": {
+              "f": 0.9027611044,
+              "p": 0.9031224980000001,
+              "r": 0.9024000000000001
+            },
+            "ORDINAL": {
+              "f": 0.8204379562,
+              "p": 0.7741046832,
+              "r": 0.8726708075
+            },
+            "ORG": {
+              "f": 0.8045827366,
+              "p": 0.7904834996000001,
+              "r": 0.8191940615000001
+            },
+            "PERCENT": {
+              "f": 0.8960125098,
+              "p": 0.9153354633,
+              "r": 0.8774885145
+            },
+            "PERSON": {
+              "f": 0.8798474253,
+              "p": 0.8574969021000001,
+              "r": 0.9033942559
+            },
+            "PRODUCT": {
+              "f": 0.3087248322,
+              "p": 0.5287356322,
+              "r": 0.2180094787
+            },
+            "QUANTITY": {
+              "f": 0.6794871795,
+              "p": 0.8153846154000001,
+              "r": 0.5824175824
+            },
+            "TIME": {
+              "f": 0.7321428571,
+              "p": 0.7454545455,
+              "r": 0.7192982456
+            },
+            "WORK_OF_ART": {
+              "f": 0.3927492447,
+              "p": 0.47445255470000003,
+              "r": 0.3350515464
+            }
+          },
+          "ents_r": 0.8436498397000001,
+          "sents_f": 0.9068156724,
+          "sents_p": 0.9200841934,
+          "sents_r": 0.8939244013000001,
+          "speed": 9426.1029865937,
+          "tag_acc": 0.9729372620000001,
+          "token_acc": 0.9986194413,
+          "token_f": 0.9957239226000001,
+          "token_p": 0.9956819193,
+          "token_r": 0.9957659295000001
+        },
+        "pipeline": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "attribute_ruler"
+        ],
+        "requirements": [],
+        "sources": [
+          {
+            "author": "Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston",
+            "license": "commercial (licensed by Explosion)",
+            "name": "OntoNotes 5",
+            "url": "https://catalog.ldc.upenn.edu/LDC2013T19"
+          },
+          {
+            "author": "Emory University",
+            "license": "Citation provided for reference, no code packaged with model",
+            "name": "ClearNLP Constituent-to-Dependency Conversion",
+            "url": "https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md"
+          },
+          {
+            "author": "Princeton University",
+            "license": "WordNet 3.0 License",
+            "name": "WordNet 3.0",
+            "url": "https://wordnet.princeton.edu/"
+          }
+        ],
+        "spacy_git_version": "5010fcbd3",
+        "spacy_version": ">=3.8.0,<3.9.0",
+        "url": "https://explosion.ai",
+        "vectors": {
+          "keys": 0,
+          "mode": "default",
+          "name": null,
+          "vectors": 0,
+          "width": 0
+        },
+        "version": "3.8.0"
+      },
+      "model": "en_core_web_sm",
+      "variant": "minimal_for_noun_chunks"
+    },
+    {
+      "load_cpu_seconds": 0.3947647569999999,
+      "load_wall_seconds": 0.39477334299954236,
+      "meta": {
+        "author": "Explosion",
+        "components": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "senter",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "description": "English pipeline optimized for CPU. Components: tok2vec, tagger, parser, senter, ner, attribute_ruler, lemmatizer.",
+        "disabled": [
+          "senter"
+        ],
+        "email": "contact@explosion.ai",
+        "labels": {
+          "attribute_ruler": [],
+          "lemmatizer": [],
+          "ner": [
+            "CARDINAL",
+            "DATE",
+            "EVENT",
+            "FAC",
+            "GPE",
+            "LANGUAGE",
+            "LAW",
+            "LOC",
+            "MONEY",
+            "NORP",
+            "ORDINAL",
+            "ORG",
+            "PERCENT",
+            "PERSON",
+            "PRODUCT",
+            "QUANTITY",
+            "TIME",
+            "WORK_OF_ART"
+          ],
+          "parser": [
+            "ROOT",
+            "acl",
+            "acomp",
+            "advcl",
+            "advmod",
+            "agent",
+            "amod",
+            "appos",
+            "attr",
+            "aux",
+            "auxpass",
+            "case",
+            "cc",
+            "ccomp",
+            "compound",
+            "conj",
+            "csubj",
+            "csubjpass",
+            "dative",
+            "dep",
+            "det",
+            "dobj",
+            "expl",
+            "intj",
+            "mark",
+            "meta",
+            "neg",
+            "nmod",
+            "npadvmod",
+            "nsubj",
+            "nsubjpass",
+            "nummod",
+            "oprd",
+            "parataxis",
+            "pcomp",
+            "pobj",
+            "poss",
+            "preconj",
+            "predet",
+            "prep",
+            "prt",
+            "punct",
+            "quantmod",
+            "relcl",
+            "xcomp"
+          ],
+          "tagger": [
+            "$",
+            "''",
+            ",",
+            "-LRB-",
+            "-RRB-",
+            ".",
+            ":",
+            "ADD",
+            "AFX",
+            "CC",
+            "CD",
+            "DT",
+            "EX",
+            "FW",
+            "HYPH",
+            "IN",
+            "JJ",
+            "JJR",
+            "JJS",
+            "LS",
+            "MD",
+            "NFP",
+            "NN",
+            "NNP",
+            "NNPS",
+            "NNS",
+            "PDT",
+            "POS",
+            "PRP",
+            "PRP$",
+            "RB",
+            "RBR",
+            "RBS",
+            "RP",
+            "SYM",
+            "TO",
+            "UH",
+            "VB",
+            "VBD",
+            "VBG",
+            "VBN",
+            "VBP",
+            "VBZ",
+            "WDT",
+            "WP",
+            "WP$",
+            "WRB",
+            "XX",
+            "_SP",
+            "``"
+          ],
+          "tok2vec": []
+        },
+        "lang": "en",
+        "license": "MIT",
+        "name": "core_web_sm",
+        "performance": {
+          "dep_las": 0.8991533598,
+          "dep_las_per_type": {
+            "acl": {
+              "f": 0.7187851519,
+              "p": 0.7417295415,
+              "r": 0.6972176759000001
+            },
+            "acomp": {
+              "f": 0.9053064959,
+              "p": 0.9132441163,
+              "r": 0.8975056689
+            },
+            "advcl": {
+              "f": 0.6632124352000001,
+              "p": 0.6656519533,
+              "r": 0.6607907328
+            },
+            "advmod": {
+              "f": 0.8518019535,
+              "p": 0.8525198045,
+              "r": 0.8510853104
+            },
+            "agent": {
+              "f": 0.9222707424000001,
+              "p": 0.8994889267,
+              "r": 0.9462365591
+            },
+            "amod": {
+              "f": 0.9135505669,
+              "p": 0.9161996611000001,
+              "r": 0.9109167477000001
+            },
+            "appos": {
+              "f": 0.6759198061,
+              "p": 0.6866606983,
+              "r": 0.6655097614000001
+            },
+            "attr": {
+              "f": 0.9146391753,
+              "p": 0.8972491909,
+              "r": 0.9327165685000001
+            },
+            "aux": {
+              "f": 0.9806658074000001,
+              "p": 0.9792295402000001,
+              "r": 0.982106294
+            },
+            "auxpass": {
+              "f": 0.9620139357,
+              "p": 0.9494232476000001,
+              "r": 0.9749430524
+            },
+            "case": {
+              "f": 0.9845847837,
+              "p": 0.9782608696,
+              "r": 0.9909909910000001
+            },
+            "cc": {
+              "f": 0.8321938347000001,
+              "p": 0.8345964153000001,
+              "r": 0.8298050472
+            },
+            "ccomp": {
+              "f": 0.8059349514,
+              "p": 0.7786216062,
+              "r": 0.8352342159
+            },
+            "compound": {
+              "f": 0.9232766957,
+              "p": 0.916113822,
+              "r": 0.9305524616
+            },
+            "conj": {
+              "f": 0.7700387645,
+              "p": 0.7649689441,
+              "r": 0.7751762336
+            },
+            "csubj": {
+              "f": 0.724137931,
+              "p": 0.7039106145,
+              "r": 0.7455621302000001
+            },
+            "csubjpass": {
+              "f": 0.7142857143,
+              "p": 0.625,
+              "r": 0.8333333333
+            },
+            "dative": {
+              "f": 0.7329341317,
+              "p": 0.7669172932,
+              "r": 0.7018348624
+            },
+            "dep": {
+              "f": 0.23762376240000002,
+              "p": 0.3686006826,
+              "r": 0.1753246753
+            },
+            "det": {
+              "f": 0.9775496068,
+              "p": 0.9768729642,
+              "r": 0.9782271875
+            },
+            "dobj": {
+              "f": 0.9314538419,
+              "p": 0.9231431478000001,
+              "r": 0.9399155311
+            },
+            "expl": {
+              "f": 0.9861849097000001,
+              "p": 0.9789029536,
+              "r": 0.9935760171
+            },
+            "intj": {
+              "f": 0.6425855513000001,
+              "p": 0.6679841897000001,
+              "r": 0.619047619
+            },
+            "mark": {
+              "f": 0.9045226131,
+              "p": 0.9028511088000001,
+              "r": 0.906200318
+            },
+            "meta": {
+              "f": 0.5853658537,
+              "p": 0.8,
+              "r": 0.4615384615
+            },
+            "neg": {
+              "f": 0.9499499499,
+              "p": 0.9475786321,
+              "r": 0.9523331661000001
+            },
+            "nmod": {
+              "f": 0.6653061224,
+              "p": 0.7528868360000001,
+              "r": 0.5959780622
+            },
+            "npadvmod": {
+              "f": 0.7437650102000001,
+              "p": 0.7748267898000001,
+              "r": 0.7150976909
+            },
+            "nsubj": {
+              "f": 0.9513963894,
+              "p": 0.9573684677000001,
+              "r": 0.9454983571000001
+            },
+            "nsubjpass": {
+              "f": 0.9187116564000001,
+              "p": 0.9159021407,
+              "r": 0.9215384615000001
+            },
+            "nummod": {
+              "f": 0.9333164621000001,
+              "p": 0.9353284301,
+              "r": 0.9313131313
+            },
+            "oprd": {
+              "f": 0.7719298246,
+              "p": 0.8287671233,
+              "r": 0.7223880597
+            },
+            "parataxis": {
+              "f": 0.5234093637,
+              "p": 0.5860215054,
+              "r": 0.4728850325
+            },
+            "pcomp": {
+              "f": 0.8681626928,
+              "p": 0.8693820225000001,
+              "r": 0.8669467787
+            },
+            "pobj": {
+              "f": 0.9640645819,
+              "p": 0.9620664033,
+              "r": 0.966071078
+            },
+            "poss": {
+              "f": 0.9765060241,
+              "p": 0.9741586538,
+              "r": 0.9788647343
+            },
+            "preconj": {
+              "f": 0.5810055866,
+              "p": 0.5591397849,
+              "r": 0.6046511628
+            },
+            "predet": {
+              "f": 0.8719008264,
+              "p": 0.8406374502,
+              "r": 0.9055793991000001
+            },
+            "prep": {
+              "f": 0.8586257006,
+              "p": 0.8541604085000001,
+              "r": 0.8631379245
+            },
+            "prt": {
+              "f": 0.8478073947,
+              "p": 0.8148760331,
+              "r": 0.8835125448000001
+            },
+            "quantmod": {
+              "f": 0.8191126280000001,
+              "p": 0.8625336927,
+              "r": 0.7798537774000001
+            },
+            "relcl": {
+              "f": 0.7713925419000001,
+              "p": 0.7660107335,
+              "r": 0.776850508
+            },
+            "root": {
+              "f": 0.9046678936,
+              "p": 0.9179682195000001,
+              "r": 0.8917474767
+            },
+            "xcomp": {
+              "f": 0.8914123492,
+              "p": 0.8814035088000001,
+              "r": 0.9016511127
+            }
+          },
+          "dep_uas": 0.9176955214,
+          "ents_f": 0.8433119744,
+          "ents_p": 0.8429743795,
+          "ents_per_type": {
+            "CARDINAL": {
+              "f": 0.8411967779,
+              "p": 0.8149386845000001,
+              "r": 0.8692033294
+            },
+            "DATE": {
+              "f": 0.8669581512000001,
+              "p": 0.8531038722000001,
+              "r": 0.8812698413000001
+            },
+            "EVENT": {
+              "f": 0.40625000000000006,
+              "p": 0.6341463415,
+              "r": 0.29885057470000004
+            },
+            "FAC": {
+              "f": 0.3489361702,
+              "p": 0.3904761905,
+              "r": 0.3153846154
+            },
+            "GPE": {
+              "f": 0.9044262757,
+              "p": 0.9142205757,
+              "r": 0.8948396095000001
+            },
+            "LANGUAGE": {
+              "f": 0.6896551724000001,
+              "p": 0.7692307692,
+              "r": 0.625
+            },
+            "LAW": {
+              "f": 0.4166666667,
+              "p": 0.44642857140000003,
+              "r": 0.390625
+            },
+            "LOC": {
+              "f": 0.667826087,
+              "p": 0.7356321839000001,
+              "r": 0.6114649682000001
+            },
+            "MONEY": {
+              "f": 0.9103857567,
+              "p": 0.915274463,
+              "r": 0.9055489965
+            },
+            "NORP": {
+              "f": 0.9027611044,
+              "p": 0.9031224980000001,
+              "r": 0.9024000000000001
+            },
+            "ORDINAL": {
+              "f": 0.8204379562,
+              "p": 0.7741046832,
+              "r": 0.8726708075
+            },
+            "ORG": {
+              "f": 0.8045827366,
+              "p": 0.7904834996000001,
+              "r": 0.8191940615000001
+            },
+            "PERCENT": {
+              "f": 0.8960125098,
+              "p": 0.9153354633,
+              "r": 0.8774885145
+            },
+            "PERSON": {
+              "f": 0.8798474253,
+              "p": 0.8574969021000001,
+              "r": 0.9033942559
+            },
+            "PRODUCT": {
+              "f": 0.3087248322,
+              "p": 0.5287356322,
+              "r": 0.2180094787
+            },
+            "QUANTITY": {
+              "f": 0.6794871795,
+              "p": 0.8153846154000001,
+              "r": 0.5824175824
+            },
+            "TIME": {
+              "f": 0.7321428571,
+              "p": 0.7454545455,
+              "r": 0.7192982456
+            },
+            "WORK_OF_ART": {
+              "f": 0.3927492447,
+              "p": 0.47445255470000003,
+              "r": 0.3350515464
+            }
+          },
+          "ents_r": 0.8436498397000001,
+          "sents_f": 0.9068156724,
+          "sents_p": 0.9200841934,
+          "sents_r": 0.8939244013000001,
+          "speed": 9426.1029865937,
+          "tag_acc": 0.9729372620000001,
+          "token_acc": 0.9986194413,
+          "token_f": 0.9957239226000001,
+          "token_p": 0.9956819193,
+          "token_r": 0.9957659295000001
+        },
+        "pipeline": [
+          "tok2vec",
+          "tagger",
+          "parser",
+          "attribute_ruler",
+          "lemmatizer",
+          "ner"
+        ],
+        "requirements": [],
+        "sources": [
+          {
+            "author": "Ralph Weischedel, Martha Palmer, Mitchell Marcus, Eduard Hovy, Sameer Pradhan, Lance Ramshaw, Nianwen Xue, Ann Taylor, Jeff Kaufman, Michelle Franchini, Mohammed El-Bachouti, Robert Belvin, Ann Houston",
+            "license": "commercial (licensed by Explosion)",
+            "name": "OntoNotes 5",
+            "url": "https://catalog.ldc.upenn.edu/LDC2013T19"
+          },
+          {
+            "author": "Emory University",
+            "license": "Citation provided for reference, no code packaged with model",
+            "name": "ClearNLP Constituent-to-Dependency Conversion",
+            "url": "https://github.com/clir/clearnlp-guidelines/blob/master/md/components/dependency_conversion.md"
+          },
+          {
+            "author": "Princeton University",
+            "license": "WordNet 3.0 License",
+            "name": "WordNet 3.0",
+            "url": "https://wordnet.princeton.edu/"
+          }
+        ],
+        "spacy_git_version": "5010fcbd3",
+        "spacy_version": ">=3.8.0,<3.9.0",
+        "url": "https://explosion.ai",
+        "vectors": {
+          "keys": 0,
+          "mode": "default",
+          "name": null,
+          "vectors": 0,
+          "width": 0
+        },
+        "version": "3.8.0"
+      },
+      "model": "en_core_web_sm",
+      "variant": "full_default"
+    },
+    {
+      "facts": {
+        "device": "cpu",
+        "embedding_dimension": 384,
+        "max_seq_length": 256,
+        "modules": [
+          "Transformer",
+          "Pooling",
+          "Normalize"
+        ]
+      },
+      "load_cpu_seconds": 0.12600803399999982,
+      "load_wall_seconds": 0.1260074310011987,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "path": "/home/ubuntu/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "short_name": "minilm_l6_v2"
+    },
+    {
+      "facts": {
+        "device": "cpu",
+        "embedding_dimension": 384,
+        "max_seq_length": 512,
+        "modules": [
+          "Transformer",
+          "Pooling",
+          "Normalize"
+        ]
+      },
+      "load_cpu_seconds": 0.09742432300000026,
+      "load_wall_seconds": 0.09743895500287181,
+      "model": "BAAI/bge-small-en-v1.5",
+      "path": "/home/ubuntu/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "short_name": "bge_small_en_v15"
+    }
+  ],
+  "outputs": {
+    "batch_timings": {
+      "bytes": 22679,
+      "path": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/results/smoke/batch-timings.jsonl",
+      "rows": 42,
+      "sha256": "6a40c19419052accd29a733989e5b2b155bc886b6c2c6d8af54862d26d36ec7e"
+    },
+    "passage_timings": {
+      "bytes": 144849,
+      "path": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/results/smoke/passage-timings.jsonl",
+      "rows": 192,
+      "sha256": "95ff146e13a942cb139e5f9f5dbb3729d10e361236d201789af55125999f1e90"
+    }
+  },
+  "run_label": "smoke-n32-batch16-t1-finalcode",
+  "sample": {
+    "bytes": 1088899,
+    "path": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/sample/hotpotqa-train-passages-measurement1200-warmup32-seed20251214.jsonl",
+    "sha256": "e18e1617cbb77ef840c80246026cd2d38bec9eb6db0d09dff654ec3fe3ee7d78"
+  },
+  "sample_manifest": {
+    "bytes": 5639,
+    "path": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/sample/sample-manifest.json",
+    "sha256": "74616300775ef8fb2823e7827108d9104c0f506b1ff74d24320ef302d0f9efbd"
+  },
+  "schema_version": "witness-ingestion-cost-measurement-config-v1",
+  "started_epoch": 1797266385.5219152,
+  "timing_semantics": {
+    "cpu_ms_per_passage": "same basis using time.process_time, which aggregates CPU consumed by all threads in the process",
+    "excluded": "model/package download, installation, one-time model loading, warm-up input rows, output-file writing, graph edge assembly, index construction, storage serialization, network/API latency",
+    "included_embedding": "tokenization, CPU forward pass, pooling/normalization, and conversion of float32 embeddings to numpy rows",
+    "included_spacy": "spaCy tokenization/POS/dependency pipeline required for noun_chunks plus materialization of noun-chunk text and character spans; NER/lemmatizer disabled in minimal variant",
+    "wall_ms_per_passage": "for batch methods, batch wall time divided equally by actual batch size; for single-call methods, individual wall time"
+  },
+  "warmup_passages_per_method": 32
+}
