@@ -25,7 +25,7 @@ Witness is a fact-level graph retrieval and correction engine built on HydraDB. 
 7. “PPR mechanism resolved” or “inversion resolved” — insertion is supported; PPR necessity is refuted at first stage under matched exposure.
 8. scaling “production beats scipy” as public evidence until raw custody lands.
 9. ingestion-cost as a reproduced indexing-cost claim until raw custody lands; spaCy is not the current benchmark graph scan path.
-10. posting `launch/witness-launch-video.mp4` uncritically: v6 narration is mostly corrected, but visible frames still carry the old universal opening, universal “in milliseconds,” and an unfinished bare “margin” benchmark slide.
+10. posting any older launch MP4: use only the current v8 `launch/witness-launch-video.mp4`; v6/v3 and older are unsafe. The v8 frame+audio audit passes the former blockers, with only non-blocking precision simplifications on the benchmark slide.
 
 Additional forbidden/overstrong phrasing:
 
@@ -35,7 +35,7 @@ Additional forbidden/overstrong phrasing:
 
 ## New upstream `9d4e75e` answer-key warning
 
-Do not copy the newly added upstream A5/A6 answer key verbatim. Unsafe phrases: dependency structure “can't be closed at any price” and “every artifact is sha256-pinned: run make eval yourself.” Use the corrected answer key in the canonical patch instead.
+Do not copy any answer-key wording that says dependency structure “can't be closed at any price” or “every artifact is sha256-pinned: run make eval yourself.” Use the caveated wording in this cheatsheet and the current morning package instead.
 
 ## Strong positive facts safe to use
 
@@ -44,7 +44,7 @@ Do not copy the newly added upstream A5/A6 answer key verbatim. Unsafe phrases: 
 - Dense dev exact retrieval independently reproduced byte-exactly: raw pinned hash `f465c445...`; canonical frozen artifact hash `7b7a7c52...`; direct `cmp` pass. Use this as a strong reproducibility fact, but disclose that exactness depends on frozen block shape/BLAS environment.
 - Synthesis/lexsynth artifact math reproduces exactly; lexsynth+CE is about +3.1 nDCG / +4.3 recall over dense+CE.
 - Insertion is real sparse missing-bridge repair: exact slot audit shows net relevant-target substitutions dominate relevant displacements.
-- Public `main b536c96` `make eval` passes exit 0, covering frozen core metrics plus frozen CE/train verification; the live deployment regression matrix is 34 PASS / 0 FAIL.
+- Public `main 1ee0295` is launch-copy/video-only after the validated code/eval hardening; exact-tree `make eval` passed exit 0 at `25bf073`, and the live deployment regression matrix is 34 PASS / 0 FAIL.
 
 ## Mandatory caveats when a judge probes
 
