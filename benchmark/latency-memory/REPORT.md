@@ -27,3 +27,15 @@ Reproducible: `python3 bench_v2.py` (scipy CSR PPR). Setting: fixed 1000-doc poo
 5. Contention sensitivity: an earlier run under CPU contention (co-running embedding jobs) distorted dense query-inclusive latency to 967ms mean — implementation/contention sensitivity is real and disclosed. v1 naive pure-Python PPR implementation measured 895ms mean — the scipy CSR implementation is ~360x faster; implementation choice dominates algorithm choice at this scale.
 
 Custody: inputs are the frozen benchmark corpus + dev queries; see SHA256SUMS in repo evidence.
+
+## Addendum: depth-1000 controlled scale (measured 2026-12-14, same hardware)
+
+The controlled union-PPR experiment uses depth-1000 per-query pools (~11,178 nodes mean). Measured query-time costs at that scale:
+
+| component | mean | p95 |
+|---|---|---|
+| pool graph construction (pure Python) | 59.5ms | 78.5ms |
+| PPR core scipy CSR damping 0.5 | 47.7ms | 68.8ms |
+| implied query-time total incl. spaCy parse (~8ms) + query embedding (~10-15ms CPU) | ~125-130ms | — |
+
+Honest framing: at depth-1000 pool scale the pilot architecture is ~8x slower query-time than dense retrieval (~15ms incl. encoding) — BUT this comparison is architecture-dependent, not fundamental. The pilot rebuilds a pool-local graph per query; a production architecture would precompute one corpus-global graph offline (HippoRAG-style) with query-time PPR only, trading the 60ms construction for index-time cost. Dense retrieval equally depends on precomputed ANN indexes. The honest claim is therefore: pool-local proof-of-concept pays ~130ms/query on CPU; production viability depends on corpus-global graph construction whose validated scale ceiling remains the disclosed open risk (published graph-RAG validated at 6-12k passages only). Index-time phrase embedding (bge-small) is offline and amortized; query-time seeding needs only the query embedding + parse.
