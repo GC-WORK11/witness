@@ -37,3 +37,8 @@ The decisive controlled experiment: candidate universe = chain frozen true-contr
 Significance: ndcg +0.0056 CI[+0.0010,+0.0108] SIG; recall +0.0080 CI[+0.0010,+0.0150] SIG. The fused system beats the strongest measured cascade on BOTH metrics with statistical significance — margins are small because the CE ceiling compresses differences, but the direction is consistent with the first-stage evidence. Controlled-depth union also beats naive depth-100 union+CE by +0.0198/+0.0260 SIG, confirming pool construction matters independently.
 
 Full-cohort controlled run in progress (extraction ~75% at report time) — required confirmation before any headline claim.
+
+
+## Fusion-tax disclosure (pilot subset, per-query)
+
+Union-PPR is strictly WORSE than graphon on 71/500 queries (14%) and strictly worse than graphoff on 54/500 (11%) on ndcg@10 — the fusion-tax minority is real and quantified, consistent with the Fusion Tax literature. The delta distribution is right-skewed (mean +0.016, median 0.0, p10 −0.0715, p90 +0.1827 vs graphon): large wins on a minority of queries, small losses on fewer. Worst losses are identical against graphon and graphoff because augment_v5 abstains on those queries (graphon=graphoff there) — the loss mechanism is PPR mass concentrated on lexically-plausible but wrong entities, not interaction effects. Example loss shape: entity-ambiguous multi-constraint queries ("What music magazine ran from 1942 to 2008…") where propagating mass toward a wrong-but-central entity demotes the correct second-hop document. This is the documented boundary condition a hostile reviewer should attack first; it is published here before they can.
