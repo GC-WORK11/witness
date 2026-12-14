@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var m = location.search.match(/[?&]api=([^&]+)/);
+    if (m) window.WITNESS_API_BASE = decodeURIComponent(m[1]).replace(/\/$/, "");
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Witness — verifiable answers, repairable evidence</title>
+<style>
+  :root {
+    --ink: #141210; --paper: #faf8f4; --amber: #c2703d; --teal: #2c6e63;
+    --line: #e2ddd2; --soft: #6b6560; --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: -apple-system, "Inter", "Segoe UI", sans-serif; line-height: 1.5; }
+  main { max-width: 560px; margin: 0 auto; padding: 0 1.1rem 4rem; }
+  h1 { font-family: Georgia, "Iowan Old Style", serif; font-size: 2.6rem; letter-spacing: -0.03em; margin-top: 1.2rem; font-weight: 400; }
+  h1::after { content: ""; display: block; width: 2.6rem; height: 3px; background: var(--amber); margin-top: 0.55rem; }
+  .tagline { font-size: 1.05rem; color: var(--soft); margin-top: 0.5rem; max-width: 26rem; }
+  .tagline strong { color: var(--ink); }
+  h2 { font-size: 1.25rem; margin: 1.7rem 0 0.6rem; letter-spacing: -0.01em; }
+  .src { font-size: 0.75rem; color: var(--soft); margin-top: 0.5rem; }
+  textarea { width: 100%; min-height: 5.5rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.5;
+    padding: 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; }
+  textarea:focus { outline: 2px solid var(--amber); border-color: transparent; }
+  .srcbox { margin-top: 1rem; }
+  .srcbox label { font-family: var(--mono); font-size: 0.72rem; color: var(--soft); display: block; margin-bottom: 0.3rem; }
+  .srcbox input[type=text] { width: 100%; font-family: var(--mono); font-size: 0.78rem; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 0.4rem; background: #fff; }
+  button.go { width: 100%; margin-top: 1.2rem; padding: 0.95rem; font-size: 1.05rem; font-weight: 600;
+    background: var(--ink); color: var(--paper); border: 0; border-radius: 10px; cursor: pointer; min-height: 48px; }
+  button.go:active { transform: scale(0.99); }
+  .chip { display: inline-block; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 999px;
+    background: #fff; font-size: 0.9rem; cursor: pointer; min-height: 44px; }
+  .extracted { margin-top: 1rem; }
+  .fact { padding: 0.6rem 0.75rem; background: #fff; border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0; margin-top: 0.45rem; font-size: 0.92rem; box-shadow: 0 1px 2px rgba(20,18,16,0.05); }
+  .fact .rel { font-family: var(--mono); font-size: 0.65rem; color: #fff; background: var(--amber);
+    padding: 0.1rem 0.35rem; border-radius: 3px; letter-spacing: 0.05em; }
+  .fact blockquote { font-family: var(--mono); font-size: 0.74rem; color: var(--ink); display: block; margin-top: 0.3rem;
+    background: #fdf6ec; padding: 0.3rem 0.45rem; border-radius: 4px; }
+  .fact blockquote strong { background: #f5d9a8; font-weight: 600; }
+  .answer { margin-top: 1.4rem; padding: 1.1rem; background: var(--ink); color: var(--paper); border-radius: 12px; }
+  .answer .sentence { font-size: 1.15rem; line-height: 1.45; }
+  .answer .why { font-family: var(--mono); font-size: 0.72rem; color: #b7b0a4; margin-top: 0.7rem; }
+  .answer .why mark { background: none; color: #f0c99a; }
+  .impact { margin-top: 1rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .impact h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .impact .lost { color: #a33c2a; } .impact .kept { color: var(--teal); }
+  .diffline { font-family: var(--mono); font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 4px; display: block; margin-top: 0.25rem; }
+  .diffline.del { background: #fbeae5; color: #a33c2a; text-decoration: line-through; }
+  .diffline.add { background: #e5f3ee; color: var(--teal); }
+  pre.sdk { font-family: var(--mono); font-size: 0.72rem; background: var(--ink); color: #d8d2c6; padding: 0.9rem;
+    border-radius: 10px; overflow-x: auto; margin-top: 0.6rem; line-height: 1.6; }
+  .applist { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.8rem; }
+  .applist a { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    color: var(--ink); text-decoration: none; }
+  .applist a strong { display: block; font-size: 1.05rem; }
+  .applist a span { font-size: 0.85rem; color: var(--soft); }
+  footer { margin-top: 3rem; font-size: 0.75rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .stepnum { font-family: var(--mono); font-size: 0.7rem; color: var(--amber); letter-spacing: 0.08em; text-transform: uppercase; }
+  #demo-out { margin-top: 1rem; }
+  .empty-state { padding: 0.9rem; background: #fff; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.9rem; margin-top: 0.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav style="display:flex; gap:0.5rem; margin-top:0.8rem" aria-label="Witness apps">
+    <a href="/app.html#recut" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font-size:0.85rem">Recut — what should we watch</a>
+    <a href="/app.html#firstcall" style="flex:1; text-align:center; padding:0.55rem 0.4rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); text-decoration:none; font-size:0.85rem">First Call — what to ask the study team</a>
+  </nav>
+  <p style="font-size:0.85rem; margin:0.6rem 0 0; text-align:right"><a href="/verdict/verdict-difference.html" style="color:var(--teal)">the verdict difference — confident prose vs proof, side by side</a></p>
+  <h1>Witness</h1>
+  <p class="tagline">Answers you can check. Every claim carries <strong>the exact lines it came from</strong> — retract one line below and watch precisely what breaks, what survives, and what newly appears. Then undo.</p>
+
+  <h2>See it repair itself — your own two sources</h2>
+  <p style="font-size:0.92rem; color:var(--soft)">Paste two short film write-ups. Witness extracts the credits, connects the people, shows the exact lines. Then <strong>tap any extracted credit to retract exactly it</strong> — the answer re-derives live: what is removed, what survives on its own evidence, what newly surfaces. Tap again to undo. Nothing is staged: every step runs through the same engine the SDK ships.</p>
+
+  <div class="srcbox">
+    <label for="src-a-title">source A — title</label>
+    <input type="text" id="src-a-title" placeholder="the title of source A" value="">
+    <textarea id="src-a" placeholder="paste any film write-up here — yours, a review, an article. include who directed and who stars."></textarea>
+  </div>
+  <div class="srcbox">
+    <label for="src-b-title">source B — title</label>
+    <input type="text" id="src-b-title" placeholder="the title of source B" value="">
+    <textarea id="src-b" placeholder="a second write-up sharing at least one person with the first — that overlap is what witness connects."></textarea>
+  </div>
+  <button class="go" id="extract-go">Extract and connect</button>
+  <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">nothing to paste yet? <button id="load-example" style="background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:0.85rem;display:inline-block;padding:0.6rem 0.25rem;min-height:40px">load the worked example pair</button> — invented films, visibly filled in below, run through the identical path as your own text.</p>
+  <div id="evidence-graph" aria-label="evidence graph visualization"></div>
+  <div id="demo-out"></div>
+
+  <h2 id="lists">Which of your options still work? — your own two lists</h2>
+  <p style="font-size:0.92rem; color:var(--soft)"><strong>Example:</strong> list A = cafés open when you're free; list B = cafés in your budget — Witness answers exactly one question: <strong>what satisfies both</strong>, with the exact lines it stands on. Change a list tomorrow: what dropped out, what appeared, what still works — line by line. Your rows are sent to the server for processing (extraction and intersection happen engine-side, never in this page); the lists themselves are stored only in this browser's local storage, never server-side — clear your browser data and they are gone. Undo restores anything.</p>
+  <p style="font-size:0.92rem; margin-top:0.4rem"><button id="lists-example" style="background:var(--teal);color:#fff;border:none;border-radius:10px;min-height:44px;padding:0 1rem;cursor:pointer;font-size:0.95rem">see it work — load the café criteria example</button></p>
+
+  <div class="srcbox">
+    <label for="list-a-crit">list A — the criterion it proves, in your words</label>
+    <input type="text" id="list-a-crit" placeholder="for example: open when I'm free">
+    <textarea id="list-a" placeholder="one name per line — places, people, options, anything"></textarea>
+  </div>
+  <div class="srcbox">
+    <label for="list-b-crit">list B — the second criterion</label>
+    <input type="text" id="list-b-crit" placeholder="for example: in my budget">
+    <textarea id="list-b" placeholder="one name per line — overlapping names are what witness intersects"></textarea>
+  </div>
+  <div class="srcbox">
+    <label for="list-out-crit">ruled out — things to exclude <span style="color:var(--soft)">(optional)</span></label>
+    <input type="text" id="list-out-crit" placeholder="for example: already tried" value="">
+    <textarea id="list-out" placeholder="one name per line — these are excluded exactly, and the exclusion is shown"></textarea>
+  </div>
+  <button class="go" id="lists-go">What still works for me?</button>
+  <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">the example fills these same inputs visibly — nothing hidden, the identical path as your own lists.</p>
+  <div id="lists-out"></div>
+
+  <h2>Install</h2>
+  <details id="install-details"><summary style="cursor:pointer; font-size:0.95rem; margin-top:0.4rem">Install instructions — the exact tested wheel, copy-paste ready</summary>
+  <pre class="sdk" id="install-snippet"># install the exact tested wheel — there is no PyPI release;
+# an unrelated third-party package occupies that name on PyPI, so never bare-install it.
+python -m venv .venv && . .venv/bin/activate   # a clean, isolated venv
+# verify the artifact against the package manifest BEFORE installing it —
+# run from the extracted package root, this exact line:
+grep -F '  ./witness_graph_sdk-0.1.0-py3-none-linux_x86_64.whl' SHA256SUMS | sha256sum -c - && python -m pip install ./witness_graph_sdk-0.1.0-py3-none-linux_x86_64.whl
+
+# point the client at your HydraDB — environment, not code:
+export WITNESS_TOKEN_FILE=path/to/your/hydradb-token
+export WITNESS_BOLT=bolt://localhost:7687
+
+python -m witness.quickstart
+# runs the module below verbatim against YOUR database:
+# ingest (idempotent) → typed query with exclusion → correct one assertion →
+# impact with the unseen winner surfaced → undo, baseline restored exactly.
+# prints and asserts every step; exits non-zero if any guarantee breaks.</pre>
+  </details>
+  <pre class="sdk" id="repo-snippet" style="display:none"></pre>
+  <p class="src" id="repo-copy">This page is served by the exact tested package: a <code>SHA256SUMS</code> manifest covers every file, and the commands above verify the wheel against it before installing. The same package serves both reference apps below. The source repository is being prepared for open-sourcing with the benchmark harness and frozen evidence.</p>
+
+  <h2>The SDK, exactly as tested</h2>
+  <pre class="sdk" id="sdk-snippet">"""Verbatim-runnable quickstart. Copy this file or run: python -m witness.quickstart
+
+Requires env:
+  WITNESS_BOLT       bolt endpoint, default bolt://127.0.0.1:17687
+  WITNESS_TOKEN_FILE path to a file containing only the auth token (required)
+  WITNESS_NS         namespace, default witness-quickstart-demo
+
+Prints and asserts before / after / undo at each step. Exit nonzero on any failed assertion."""
+from __future__ import annotations
+
+import asyncio
+import os
+import sys
+
+from witness.client import WitnessClient
+from witness.extraction import ExtractionResult, ExtractedEntity, ExtractedRelation
+from witness.maintenance import Overlay, empty_overlay
+
+
+class ToyExtractor:
+    """Deterministic toy domain: 'X works at Y' sentences. Replace with your own adapter."""
+
+    def extract(self, text, *, source_id):
+        entities, relations = [], []
+        for sent in text.split('.'):
+            sent = sent.strip()
+            if ' works at ' in sent:
+                person, org = (x.strip() for x in sent.split(' works at '))
+                start = text.index(sent)
+                entities.append(ExtractedEntity('Person', person.lower(), person))
+                entities.append(ExtractedEntity('Org', org.lower(), org))
+                relations.append(ExtractedRelation(
+                    person.lower(), 'Person', 'WORKS_AT', org.lower(), 'Org',
+                    quote=sent, start_offset=start, end_offset=start + len(sent)))
+        return ExtractionResult(tuple(entities), tuple(relations))
+
+
+async def main() -&gt; int:
+    token_file = os.environ.get('WITNESS_TOKEN_FILE')
+    if not token_file:
+        print('set WITNESS_TOKEN_FILE to a file containing your HydraDB auth token', file=sys.stderr)
+        return 2
+    token = open(token_file).read().strip()
+    bolt = os.environ.get('WITNESS_BOLT', 'bolt://127.0.0.1:17687')
+    ns = os.environ.get('WITNESS_NS', 'witness-quickstart-demo')
+
+    c = WitnessClient(bolt, token, ns)
+    text = 'Ada works at Initech. Ada works at Globex. Grace works at Initech.'
+    r1 = await c.ingest_text(text, source_id='doc-1', extractor=ToyExtractor())
+    r2 = await c.ingest_text(text, source_id='doc-1', extractor=ToyExtractor())
+    print(f"ingest: {r1['entities']} entities {r1['relations']} relations; re-ingest idempotent: {r2}")
+    assert r1 == r2, 'idempotent re-ingest must produce identical counts'
+
+    from selfgraph.ids import entity_id
+    grace, ada = entity_id('Person', 'grace'), entity_id('Person', 'ada')
+    coll = {'collection_id': 'grace-not-ada', 'constraints': [
+        {'clause_id': 'pos', 'seed_id': grace, 'predicate': 'WORKS_AT', 'operator': 'and', 'group': 'main'},
+        {'clause_id': 'neg', 'seed_id': ada, 'predicate': 'WORKS_AT', 'operator': 'not', 'group': 'main'},
+    ]}
+    before = await c.execute(coll)
+    print(f"before: {len(before['matches'])} matches (Initech is excluded because Ada works there)")
+    assert len(before['matches']) == 0
+
+    res_ada = await c.execute({'collection_id': 'ada-orgs', 'constraints': [
+        {'clause_id': 'cl', 'seed_id': ada, 'predicate': 'WORKS_AT', 'operator': 'and', 'group': 'main'}]})
+    ini = entity_id('Org', 'initech')
+    step = next(m['proof_paths'][0]['steps'][0] for m in res_ada['matches'] if m['entity_id'] == ini)
+    rid = step['assertion_id']
+    print(f"correcting: retracting Ada's Initech assertion")
+    print(f"  exact source: \"{step['excerpt']}\" chars {step['start_offset']}..{step['end_offset']} of doc-1")
+
+    ov = Overlay(overlay_id='correction-1')
+    ov.withdrawn_assertions.add(rid)
+    imp = await c.impact([coll], ov)
+    added = [x['entity_id'] for a in imp['affected'] for x in a['difference']['added']]
+    print(f"after: unseen winner surfaced — {added}")
+    assert ini in added, 'Initech must newly match once the exclusion loses support'
+    assert not imp['rerun_all_mismatches'], 'oracle validation must be clean'
+
+    undo = await c.execute(coll, empty_overlay())
+    print(f"undo: {len(undo['matches'])} matches — baseline restored exactly")
+    assert len(undo['matches']) == len(before['matches'])
+    print('QUICKSTART PASS')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(asyncio.run(main()))
+</pre>
+
+  <h2>Two reference apps, one package</h2>
+  <div class="applist">
+    <a href="/app.html#recut" id="link-recut"><strong>Recut</strong><span>Movie night for two — one film out, exact reasons why. Consumer face of the same verifiable retrieval.</span></a>
+    <a href="/app.html#firstcall" id="link-fc"><strong>First Call</strong><span>Clinical-trial registry navigation for families — verified prerequisite links, read-aloud questions, never medical advice.</span></a>
+  </div>
+
+  <h2>Evidence and scope</h2>
+  <p style="font-size:0.92rem">What this is: retrieval over a graph of exactly-cited facts, with assertion-level repair — withdraw one credit and the answer re-derives with zero re-extraction and zero collateral. What it is not: a vector-similarity search, a chatbot, or a source of truth — the sources are. The personal-lists surface above is domain-independent — any criteria rows you paste. The write-up demo and Recut are honestly scoped to the film-credit extractor shipped in the repository; First Call demonstrates the same contract over ClinicalTrials.gov records.</p>
+
+  <footer>
+    Witness — verifiable search. Every rendered claim on this page is reproducible through the benchmark harness in the repository.
+  </footer>
+</main>
+<script src="/config.js"></script>
+<script src="/graphviz.js"></script>
+<script src="/witness.js"></script>
+</body>
+</html>

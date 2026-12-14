@@ -12,8 +12,10 @@ WORKDIR /app
 COPY witness_engine/ /app/api/witness_engine/
 COPY witness-sdk/witness/ /app/api/witness/
 COPY index.py hydra_sidecar.py /app/api/
-COPY apps/index.html apps/app.html apps/app.js apps/api-client.js apps/config.js apps/witness.js /app/public/
-COPY apps/site/ /app/public/site/
+COPY apps/app.html apps/app.js apps/api-client.js apps/config.js apps/witness.js /app/public/
+COPY apps/site/index.html /app/public/index.html
+COPY apps/site/assets/ /app/public/assets/
+COPY apps/demo/ /app/public/demo/
 COPY deploy/requirements.txt /app/requirements.txt
 
 RUN pip install --no-cache-dir -r /app/requirements.txt
