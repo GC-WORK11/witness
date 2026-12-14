@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witness — Graph retrieval and incremental answer repair</title>
+<meta name="description" content="Witness stores facts as a versioned knowledge graph with exact provenance. When a fact is corrected or retracted, it computes exactly which answers change — and undo restores everything byte-identically.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:title" content="Witness — Graph retrieval and incremental answer repair">
+<meta property="og:description" content="Exact provenance for every answer. Exact impact for every correction. Undo restores everything byte-identically.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#f5f1e8;
+  --ink:#221c14;
+  --soft:#6e6557;
+  --faint:#988e7c;
+  --rule:#d9d0bc;
+  --teal:#2c6e63;
+  --green:#239763;
+  --serif:"Newsreader",Georgia,serif;
+  --display:"Instrument Serif",Georgia,serif;
+  --mono:"Geist Mono","SFMono-Regular",ui-monospace,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:18.5px;
+  line-height:1.72;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ============ loading screen ============ */
+#loader{
+  position:fixed;inset:0;z-index:100;
+  background:var(--green);
+  overflow:hidden;
+  pointer-events:none;
+  animation:loader-out 0.45s cubic-bezier(0.7,0,0.2,1) 1.85s forwards;
+}
+#loader::before{
+  content:"";position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.045) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.045) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.08) 0 1px,transparent 1px 130px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.08) 0 1px,transparent 1px 130px);
+}
+@keyframes loader-out{to{transform:translateY(-100%);visibility:hidden}}
+#stage{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(940px,94vw);aspect-ratio:940/600;
+  container-type:inline-size;
+}
+.tile{
+  position:absolute;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.55);
+  opacity:0;
+  animation:tile-in 0.7s cubic-bezier(0.7,0,0.2,1) forwards;
+}
+@keyframes tile-in{
+  from{opacity:0;transform:translate(var(--sx),var(--sy))}
+  to{opacity:1;transform:translate(0,0)}
+}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.type-tile{
+  position:absolute;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.55);
+  color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  opacity:0;
+  animation:tile-in 0.7s cubic-bezier(0.7,0,0.2,1) forwards;
+}
+.type-tile .num{font-family:var(--display);font-size:6.5cqw;line-height:1;letter-spacing:-0.01em}
+.type-tile .cap{
+  margin-top:1.8cqw;font-family:var(--serif);font-size:1.15cqw;
+  letter-spacing:0.22em;text-transform:uppercase;opacity:0.85;text-align:center;line-height:1.9;
+}
+#wordmark-tile{flex-direction:row}
+#wordmark-tile .wm{
+  font-family:var(--display);color:#fff;
+  font-size:3.7cqw;letter-spacing:0.44em;padding-left:0.44em;
+}
+/* landscape composition */
+#t1{left:2%;top:5%;width:23%;height:44%;--sx:-130%;--sy:0%;animation-delay:0.10s}
+#t2{left:28%;top:5%;width:20.5%;height:28%;--sx:0%;--sy:-170%;animation-delay:0.28s}
+#t3{left:51.5%;top:5%;width:20.5%;height:28%;--sx:0%;--sy:-170%;animation-delay:0.42s}
+#t4{left:75%;top:5%;width:23%;height:44%;--sx:210%;--sy:0%;animation-delay:0.55s}
+#t5{left:28%;top:37%;width:20.5%;height:28.5%;--sx:0%;--sy:190%;animation-delay:0.68s}
+#t6{left:51.5%;top:37%;width:20.5%;height:28.5%;--sx:0%;--sy:190%;animation-delay:0.80s}
+#t7{left:2%;top:53%;width:23%;height:28%;--sx:-130%;--sy:0%;animation-delay:0.92s}
+#t9{left:75%;top:53%;width:23%;height:28%;--sx:210%;--sy:0%;animation-delay:1.04s}
+#t8{left:28%;top:69.5%;width:44%;height:15%;--sx:0%;--sy:230%;animation-delay:1.16s}
+#thydra{left:28%;top:87.5%;width:8.5%;height:8.5%;--sx:0%;--sy:250%;animation-delay:1.28s}
+#hydra-cap{left:37.5%;top:87.5%;width:34.5%;height:8.5%;--sx:0%;--sy:250%;animation-delay:1.34s}
+#hydra-cap .cap{margin-top:0}
+#thydra img{object-fit:cover}
+/* corner registration marks */
+.reg{position:absolute;width:4.6cqw;height:4.6cqw;opacity:0;animation:reg-in 0.01s steps(1) forwards}
+.reg svg{width:100%;height:100%;shape-rendering:crispEdges;display:block}
+#r-tl{top:-3%;left:-1%;animation-delay:0.2s}
+#r-tr{top:-3%;right:-1%;animation-delay:0.6s}
+#r-bl{bottom:-4%;left:-1%;animation-delay:0.95s}
+#r-br{bottom:-4%;right:-1%;animation-delay:1.25s}
+@keyframes reg-in{to{opacity:0.9}}
+/* portrait composition */
+@media (max-aspect-ratio: 3/4){
+  #stage{aspect-ratio:400/640;width:min(400px,90vw)}
+  #t1{left:4%;top:3%;width:54%;height:24%}
+  #t4{left:62%;top:3%;width:34%;height:24%}
+  #t2{left:4%;top:29.5%;width:44%;height:16%}
+  #t3{left:52%;top:29.5%;width:44%;height:16%}
+  #t5{left:4%;top:48%;width:44%;height:15%}
+  #t6{left:52%;top:48%;width:44%;height:15%}
+  #t7{left:4%;top:65.5%;width:44%;height:15%;display:none}
+  #t9{left:4%;top:65.5%;width:44%;height:15%}
+  #t8{left:52%;top:65.5%;width:44%;height:15%}
+  #thydra{left:4%;top:83%;width:13%;height:8%}
+  #hydra-cap{left:19%;top:83%;width:77%;height:8%}
+  .type-tile .num{font-size:9cqw}
+  .type-tile .cap{font-size:1.9cqw}
+  #wordmark-tile .wm{font-size:4.6cqw}
+  #hydra-cap .cap{font-size:1.9cqw}
+}
+@media (prefers-reduced-motion:reduce){#loader{display:none}}
+
+/* ============ paper ============ */
+.wrap{max-width:640px;margin:0 auto;padding:0 28px}
+
+nav{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-top:34px;
+  font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--soft);
+  font-family:var(--serif);
+}
+nav .wordmark{letter-spacing:0.3em;font-weight:500;color:var(--ink)}
+nav .links{display:flex;gap:26px}
+a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint);padding-bottom:2px}
+a:hover{border-bottom-color:var(--ink);color:var(--ink)}
+
+header{margin-top:92px;text-align:center}
+header h1{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(64px,13vw,88px);
+  line-height:1;
+  letter-spacing:-0.01em;
+}
+header .subtitle{
+  font-family:var(--display);font-style:italic;
+  font-size:clamp(21px,4.5vw,27px);
+  color:var(--soft);margin-top:18px;
+}
+header .byline{
+  margin-top:38px;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--soft);
+}
+header .venue{margin-top:12px;font-size:12.5px;color:var(--faint);font-style:italic}
+
+figure.plate{margin-top:68px}
+figure.plate img{display:block;width:100%;height:auto}
+figcaption{
+  margin-top:20px;font-size:14.5px;font-style:italic;color:var(--soft);line-height:1.6;
+}
+figcaption .fig{
+  font-style:normal;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--faint);margin-right:8px;
+}
+
+section{margin-top:88px}
+h2{
+  font-family:var(--display);font-weight:400;font-size:34px;line-height:1.15;margin-bottom:24px;
+}
+h2 .no{font-size:15px;color:var(--faint);font-family:var(--serif);font-style:italic;margin-right:12px;vertical-align:6px}
+p+p{margin-top:1.15em}
+.small{font-size:15.5px;color:var(--soft);line-height:1.65}
+.mono{font-family:var(--mono);font-size:0.82em}
+.margin-note{font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+
+figure.table{margin-top:40px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+caption{
+  text-align:left;font-size:14.5px;font-style:italic;color:var(--soft);
+  padding-bottom:16px;line-height:1.6;
+}
+caption .tno{font-style:normal;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint);margin-right:8px}
+thead th{
+  font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:400;
+  color:var(--soft);text-align:left;padding:10px 16px 10px 0;
+  border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);
+  white-space:nowrap;
+}
+thead th.n,tbody td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody td{padding:11px 16px 11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
+td .v{font-size:14px;color:var(--soft);font-style:italic}
+.pos{color:var(--teal)}
+
+/* repair sequence — typographic, hairline-separated */
+figure.repair{margin-top:44px}
+.beat{padding:22px 0;border-top:1px solid var(--rule)}
+.beat:last-of-type{border-bottom:1px solid var(--rule)}
+.beat .bt{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.beat .bq{font-size:16.5px;line-height:1.6}
+.beat .bq em{font-family:var(--display)}
+.beat .ba{margin-top:8px;font-size:15px;color:var(--soft)}
+.beat .strike{text-decoration:line-through;text-decoration-color:#8a4b12;color:var(--faint)}
+.beat .new{color:var(--teal)}
+
+/* install / reproduction code — hairline inset, no box */
+pre{
+  margin-top:24px;padding:18px 0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  font-family:var(--mono);font-size:13px;line-height:1.8;
+  overflow-x:auto;color:var(--ink);
+}
+pre .cm{color:var(--faint)}
+
+/* applications — editorial list */
+.app{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.app:first-of-type{border-top:1px solid var(--ink)}
+.app .an{font-family:var(--display);font-size:24px}
+.app .ad{margin-top:6px;font-size:16px;color:var(--soft);line-height:1.65}
+.app .al{display:inline-block;margin-top:10px;font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal)}
+
+.orn{text-align:center;margin-top:92px;color:var(--faint);letter-spacing:1.2em;padding-left:1.2em;font-size:13px;user-select:none}
+
+/* colophon */
+.colophon{
+  margin-top:56px;padding:24px 0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);
+}
+.colophon .ct{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.colophon p{font-size:15px;color:var(--soft);line-height:1.8}
+.colophon .mono{font-size:0.86em}
+
+footer{
+  margin-top:64px;padding:26px 0 60px;
+  font-size:14px;color:var(--soft);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase}
+
+@media (max-width:640px){
+  figure.plate img{height:330px;object-fit:cover;object-position:center}
+  body{font-size:17px}
+  nav{font-size:10.5px;letter-spacing:0.09em;flex-direction:column;gap:10px;align-items:flex-start}
+  nav .links{gap:16px;flex-wrap:wrap}
+  nav .wordmark{letter-spacing:0.22em}
+  header{margin-top:64px}
+  section{margin-top:64px}
+  h2{font-size:28px}
+  table{font-size:14.5px}
+  thead th{padding-right:10px}
+  tbody td{padding-right:10px}
+  td .v{display:block;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== loading ==================== -->
+<div id="loader" aria-hidden="true">
+  <div id="stage">
+    <div class="reg" id="r-tl"><svg viewBox="0 0 9 9"><g fill="#fff"><rect x="4" width="1" height="3"/><rect x="4" y="6" width="1" height="3"/><rect y="4" width="3" height="1"/><rect x="6" y="4" width="3" height="1"/></g></svg></div>
+    <div class="reg" id="r-tr"><svg viewBox="0 0 9 9"><g fill="#fff"><rect x="4" y="4" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></g></svg></div>
+    <div class="reg" id="r-bl"><svg viewBox="0 0 9 9"><g fill="#fff"><rect x="4" y="1" width="1" height="7"/><rect x="1" y="4" width="7" height="1"/></g></svg></div>
+    <div class="reg" id="r-br"><svg viewBox="0 0 9 9"><g fill="#fff"><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/></g></svg></div>
+
+    <div class="tile" id="t1"><img src="assets/tile-graph.jpg" alt=""></div>
+    <div class="tile" id="t2"><img src="assets/tile-ledger.jpg" alt=""></div>
+    <div class="tile" id="t3"><img src="assets/tile-calipers.jpg" alt=""></div>
+    <div class="tile" id="t4"><img src="assets/tile-seal.jpg" alt=""></div>
+    <div class="tile" id="t9"><img src="assets/tile-pen.jpg" alt=""></div>
+
+    <div class="type-tile" id="t5">
+      <div class="num">461×</div>
+      <div class="cap">correction cost<br>ten thousand answers</div>
+    </div>
+    <div class="type-tile" id="t6">
+      <div class="num">+12.5</div>
+      <div class="cap">nDCG@10 over dense<br>hotpotqa dev</div>
+    </div>
+    <div class="type-tile" id="t7">
+      <div class="num" style="font-size:4.2cqw">5,447/5,447</div>
+      <div class="cap">byte-identical<br>hydra replay</div>
+    </div>
+
+    <div class="type-tile" id="t8"><div class="wm">WITNESS</div></div>
+    <div class="tile" id="thydra"><img src="assets/hydra-logo.jpg" alt="HydraDB"></div>
+    <div class="type-tile" id="hydra-cap" style="align-items:flex-start;padding-left:5%;box-shadow:none">
+      <div class="cap" style="text-align:left">built on HydraDB</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== paper ==================== -->
+<div class="wrap">
+
+  <nav>
+    <span class="wordmark">Witness</span>
+    <span class="links">
+      <a href="#measured">measured</a>
+      <a href="#reproduction">reproduction</a>
+      <a href="#applications">applications</a>
+      <a href="https://github.com/GC-WORK11/witness">github</a>
+    </span>
+  </nav>
+
+  <header>
+    <h1>Witness</h1>
+    <div class="subtitle">Graph retrieval and incremental answer repair</div>
+    <div class="byline">built on HydraDB &nbsp;·&nbsp; SelfGraph &nbsp;·&nbsp; no vector index</div>
+    <div class="venue">HydraDB Prove-It, December 2026 — artifacts sha256-pinned, reproduction by make eval</div>
+  </header>
+
+  <figure class="plate">
+    <img src="assets/hero-plate.jpg" alt="Ink-drawn graph on cream paper: nodes joined by straight edges into a triangular mesh, one triangle tinted by a sepia wash">
+    <figcaption><span class="fig">Fig. 1</span>The evidence graph. Assertions join entities through typed edges; every edge stores the exact quote it came from, its character offsets, and the version of its source. Answers are computed over this structure, so a correction to one fact can be traced to every answer it affects.</figcaption>
+  </figure>
+
+  <section>
+    <div class="margin-note">Abstract</div>
+    <p>Witness ingests sources into a versioned knowledge graph with exact provenance: every fact carries its quote, character offsets, and source version. When one fact is corrected or retracted, Witness computes exactly which saved answers become wrong, which survive and why, and which new answers qualify — and undo restores everything byte-identically. Vector retrieval finds text that looks relevant. It cannot tell you which answers depended on a fact that stopped being true.</p>
+  </section>
+
+  <section id="measured">
+    <h2><span class="no">1.</span>The measured comparison</h2>
+    <p>Cross-encoder cascade measurements over frozen candidate rankings: zero-shot <span class="mono">bge-reranker-v2-m3</span> re-ordering only, no new text, no new candidates, no test split. The graph arm keeps its margin after the strongest documented retrieval lever is applied to every arm. Negative results are published with the same frozen artifacts.</p>
+
+    <figure class="table">
+      <table>
+        <caption><span class="tno">Table 1</span>HotpotQA dev cascade — 5,447 queries, frozen candidates.</caption>
+        <thead>
+          <tr><th>arm</th><th class="n">nDCG@10</th><th class="n">recall@10</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>dense-only <span class="v">(vector rag)</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">baseline</td></tr>
+          <tr><td>dense + ce</td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strongest non-graph</td></tr>
+          <tr><td>graph + ce</td><td class="n pos">84.81</td><td class="n pos">85.16</td><td class="v">+2.5 / +3.5 over dense+ce</td></tr>
+          <tr><td>union-pool + ce</td><td class="n pos">84.93</td><td class="n pos">85.37</td><td class="v">+12.6 / +12.4 over dense-only</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <figure class="table">
+      <table>
+        <caption><span class="tno">Table 2</span>MuSiQue-Ans dev cascade — 2,417 queries, cohort frozen before any outcome was inspected. The predeclared no-broad-win verdict stands.</caption>
+        <thead>
+          <tr><th>arm</th><th class="n">nDCG@10</th><th class="n">recall@10</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>dense + ce</td><td class="n">63.59</td><td class="n">64.37</td><td class="v"></td></tr>
+          <tr><td>normsum + ce <span class="v">(strongest hybrid)</span></td><td class="n">64.15</td><td class="n">65.18</td><td class="v"></td></tr>
+          <tr><td>graph + ce</td><td class="n">63.93</td><td class="n">64.87</td><td class="v">wash — 41/36 win/loss</td></tr>
+          <tr><td>union-pool + ce</td><td class="n pos">64.16</td><td class="n pos">65.22</td><td class="v">+8.93 / +7.28 vs dense-only</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <p class="small">Frozen byte-pinned artifacts and exact rerun commands: <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/hotpotqa/ce"><span class="mono">benchmark/hotpotqa/ce/</span></a> and <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/musique/frozen"><span class="mono">benchmark/musique/frozen/</span></a>. Two scoring incidents during measurement — a content-index permutation and a stale-analysis overwrite — were caught by validation and preserved in the <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/musique/audit-correction-supplement">audit-correction supplement</a>.</p>
+  </section>
+
+  <div class="orn">·&nbsp;·&nbsp;·</div>
+
+  <section>
+    <h2><span class="no">2.</span>Correction economics</h2>
+    <p>Re-validating 1,000 standing answers after one correction costs vector RAG 35+ seconds of retrieval compute at the measured exact-scan lower bound, excluding regeneration. Witness computes the exact impact set from the dependency graph without re-deriving unaffected answers: measured against the public deployment, one collection's impact averaged 769.7 ms wall time. Vector indexes do not store dependency structure, so the gap is structural, not parametric.</p>
+
+    <figure class="table">
+      <table>
+        <caption><span class="tno">Table 3</span>Rounded cost ratio, witness vs vector re-validation, by number of standing answers.</caption>
+        <thead>
+          <tr><th>standing answers</th><th class="n">100</th><th class="n">1,000</th><th class="n">10,000</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>correction cost ratio</td><td class="n pos">5×</td><td class="n pos">46×</td><td class="n pos">461×</td></tr>
+        </tbody>
+      </table>
+    </figure>
+
+    <figure class="repair">
+      <div class="beat">
+        <div class="bt">before — answer stands</div>
+        <div class="bq"><em>films directed by Randal Kleiser for friday-night</em></div>
+        <div class="ba">Grease (1978) — proof: passage[55:81] @ sv:4dc85b41</div>
+      </div>
+      <div class="beat">
+        <div class="bt">correction — credit retracted</div>
+        <div class="bq">the source line supporting <span class="mono">kleiser DIRECTED grease</span> is withdrawn</div>
+        <div class="ba"><span class="strike">Grease (1978)</span> — <span class="new">impact computed: one answer lost, survivors enumerated with proofs, newly qualifying answers surfaced</span></div>
+      </div>
+      <div class="beat">
+        <div class="bt">undo — byte-identical restore</div>
+        <div class="bq">the inverse overlay replays the retraction in reverse</div>
+        <div class="ba">Grease (1978) — every answer, proof, and version restored exactly</div>
+      </div>
+      <figcaption><span class="fig">Fig. 2</span>Correction propagation over one saved query. The repair is computed from dependency structure; it is not a regeneration of the answer set.</figcaption>
+    </figure>
+  </section>
+
+  <div class="orn">·&nbsp;·&nbsp;·</div>
+
+  <section id="reproduction">
+    <h2><span class="no">3.</span>Reproduction</h2>
+    <p>Every number on this page recomputes from frozen, sha256-pinned artifacts. <span class="mono">make eval</span> validates frozen-ranking custody byte-exactly, then rescores the published metrics for the dense-only, hybrid graph-off, and graph-on arms, with paired bootstrap intervals and win/loss/tie counts. Test splits remain sealed.</p>
+    <pre><span class="cm"># one-time setup — pinned dependency tree:</span>
+make -f benchmark/Makefile.hotpotqa-reproduce setup-python
+
+<span class="cm"># validate custody + recompute every published metric:</span>
+make eval</pre>
+    <p class="small">A separate HydraDB bounded-prefix replay re-executed the graph intervention through actual database reads and reproduced the frozen rankings exactly — 5,447 of 5,447 byte-identical, zero mismatches. Proof and artifact hashes: <a href="https://github.com/GC-WORK11/witness/blob/master/evidence/hydra-replay/INDEX.md"><span class="mono">evidence/hydra-replay/INDEX.md</span></a>.</p>
+  </section>
+
+  <section id="applications">
+    <h2><span class="no">4.</span>Applications</h2>
+    <p>Two reference applications run the same released package against the live deployment. The correction sequence above is interactive in both.</p>
+    <div class="app">
+      <div class="an">Recut</div>
+      <div class="ad">Film-credit editing for two people picking a movie. Dispute a credit, watch which collections go wrong and why, then undo.</div>
+      <a class="al" href="https://witness-demo.onrender.com/app.html">live demo</a>
+    </div>
+    <div class="app">
+      <div class="an">First Call</div>
+      <div class="ad">Clinical-trial prerequisites. Paste a registry link, get eligibility facts with exact registry citations — then challenge a citation and watch the answer degrade honestly.</div>
+      <a class="al" href="https://witness-demo.onrender.com/app.html#first-call">live demo</a>
+    </div>
+  </section>
+
+  <div class="orn">·&nbsp;·&nbsp;·</div>
+
+  <section>
+    <h2><span class="no">5.</span>Install</h2>
+    <p>Requires a running <a href="https://github.com/hydra-db/hydradb">HydraDB</a> (or compatible bolt endpoint) and <a href="https://github.com/hydra-db/selfgraph">SelfGraph</a> 0.3+. No vector index. No fixed catalog — start from an empty namespace with your own schema.</p>
+    <pre><span class="cm"># the distribution is witness-graph-sdk — never `pip install witness-sdk`,</span>
+<span class="cm"># that PyPI name belongs to an unrelated telemetry package:</span>
+pip install ./witness-sdk
+
+export WITNESS_TOKEN_FILE=/path/to/auth-token
+python -m witness.quickstart</pre>
+    <p class="small">The <a href="https://github.com/GC-WORK11/witness/blob/master/witness-sdk/docs/quickstart.md">60-second quickstart</a> ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the newly qualifying answer that surfaces, and undoes it — printing and asserting each step.</p>
+  </section>
+
+  <div class="colophon">
+    <div class="ct">cite this paper</div>
+    <p>Witness: graph retrieval and incremental answer repair. Built on HydraDB + SelfGraph. HydraDB Prove-It, December 2026. Artifacts sha256-pinned, frozen before inspection · reproduction <span class="mono">make eval</span> · test splits sealed.</p>
+  </div>
+
+  <footer>
+    <span>Witness — exact provenance, exact repair.</span>
+    <span class="fl">
+      <a href="https://github.com/GC-WORK11/witness">github</a>
+      <a href="https://witness-demo.onrender.com">demo</a>
+      <a href="#measured">measurements</a>
+    </span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var loader = document.getElementById('loader');
+  if (!loader) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    loader.remove(); return;
+  }
+  var kill = function(){ if (loader.parentNode) loader.remove(); };
+  loader.addEventListener('animationend', function(e){
+    if (e.target === loader) kill();
+  });
+  setTimeout(kill, 2900);
+  var skip = function(){
+    loader.style.animationDelay = '0s';
+    loader.style.animationDuration = '0.3s';
+  };
+  window.addEventListener('pointerdown', skip, {once:true});
+  window.addEventListener('keydown', skip, {once:true});
+})();
+</script>
+</body>
+</html>
