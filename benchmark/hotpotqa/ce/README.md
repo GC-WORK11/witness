@@ -22,6 +22,26 @@ documented lever in the literature, and graph-armed retrieval still beats that
 cascade by +2.5 nDCG@10 / +3.5 recall@10. Total margin over vector RAG
 dense-only: +12.6 nDCG@10 / +12.4 recall@10.
 
+## Ceiling decomposition — where the margin actually comes from
+
+The frozen top-100 pools themselves were measured against gold (script:
+`ceiling_analysis.py`):
+
+| pool | gold recall@100 ceiling |
+|---|---|
+| dense | 83.22% |
+| graph-on | 86.93% |
+| union | 87.29% |
+
+Read against the recall@10 results: dense+CE extracts 81.68/83.22 = 98.1% of
+what its pool even contains; graph+CE extracts 85.16/86.93 = 98.0%. The
+cross-encoder ordering is near-optimal for BOTH pools — the cascade margin
+comes substantially from the graph structure surfacing gold passages that
+dense retrieval never puts in the pool at all (+3.7 points of ceiling). This
+is the honest contribution decomposition: pool quality is the graph's
+contribution, ordering is the re-ranker's, and both are required for the
+headline number.
+
 ## Rerun every number
 
 Requirements: one NVIDIA GPU with >=4 GB free (T4 used; fp16, batch 32,
