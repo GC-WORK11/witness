@@ -74,6 +74,17 @@ Results as observed, published without framing. All numbers are nDCG@10 in perce
 | benchmark cohort | graph-armed nDCG@10 (%) | strongest hybrid (%) | dense-only (%) | verdict |
 |---|---|---|---|---|
 | MuSiQue-Ans dev (2,417, untouched, post-freeze selection) | 59.75 | 59.90 | 55.23 | **no broad graph win** — small significant gain only over matched slot controls |
+
+**MuSiQue cross-encoder cascade measurement (same frozen rankings, zero-shot bge-reranker-v2-m3 — post-freeze methodology, artifacts sha256-pinned in `benchmark/musique/frozen/`):**
+
+| arm | nDCG@10 (%) | recall@10 (%) |
+|---|---|---|
+| dense + CE | 63.59 | 64.37 |
+| normsum + CE | 64.15 | 65.18 |
+| graph + CE | 63.93 | 64.87 |
+| union-pool + CE | 64.16 | 65.22 |
+
+Read honestly: the cascade lifts every arm by ~4-9 points; the union-pool witness system beats vector-RAG dense-only by **+8.93 nDCG / +7.28 recall** on the cohort that was frozen before any outcome was inspected. Against the strongest hybrid + CE the graph arm remains a wash (−0.22, noise-level, 41 wins / 36 losses) — the predeclared no-broad-win verdict stands unchanged. The scorer was validated before scoring: no-CE arms reproduce the predeclared frozen numbers exactly. Two incidents during this measurement are documented in `benchmark/musique/audit-correction-supplement/`: a content-index permutation that the validation suite caught before publication, and a stale-analysis overwrite failure caught by manual re-verification — both artifacts of the wrong runs preserved in custody.
 | HotpotQA dev (5,447, selection-contaminated) | 75.78 | 75.07 | 72.33 | large positive, but dev informed design iteration — mechanism demonstration, not clean generalization |
 
 **Cross-encoder cascade (HotpotQA dev, frozen candidates, bge-reranker-v2-m3 re-ordering only — no new text, no new candidates, no test split):**
