@@ -752,7 +752,7 @@ def result_response(req: QueryRequest, result, ambiguity, overlay: Overlay, star
         'status': status,
         'snapshot_id': req.snapshot_id or NAMESPACE,
         'plan': {'collection_id': result['collection_id'], 'constraints': result.get('constraints', [])},
-        'matches': result['matches'][: int((req.bounds or {}).get('max_results') or 32)],
+        'matches': result['matches'][: max(0, int((req.bounds or {}).get('max_results') or 32))],
         'match_count_total': len(result['matches']),
         'negative_hits': {k: v for k, v in (result.get('negative_hits') or {}).items()},
         'cross_store': result.get('cross_store'),
@@ -1541,9 +1541,12 @@ def create_app():
                 ent = await store.get_node(NAMESPACE, L_ENTITY, eid)
                 if ent is not None and ent['id'] not in seen:
                     seen[ent['id']] = ent
-        if len(seen) < 2 and len(q) >= 3 and (not kind or kind == 'Film'):
+        norm = re.sub(r'[^a-z0-9]+', ' ', q.lower()).strip()
+        # the normalized query must carry real signal: an empty/1-2 char norm substring-matches
+        # the whole catalog, surfacing unrelated films for unicode-nonsense input — that is not
+        # an honest "nothing matched". the not-found path exists and is the correct answer there.
+        if len(seen) < 2 and len(norm) >= 3 and (not kind or kind == 'Film'):
             tidx = await film_title_index(store)
-            norm = re.sub(r'[^a-z0-9]+', ' ', q.lower()).strip()
             hits = []
             for key, entries in tidx.items():
                 if norm in key:
@@ -1962,7 +1965,11 @@ def create_app():
         raw_nct = body.get('nct_id')
         if raw_nct is not None and not isinstance(raw_nct, str):
             return {'status': 'failed', 'errors': [{'code': 'bad_request', 'message': 'nct_id must be a string — nothing was checked', 'retryable_hint': False}]}
-        nct = (raw_nct or '').strip().upper()
+        raw_stripped = (raw_nct or '').strip()
+        nct = raw_stripped.upper()
+        canonicalization_note = None
+        if raw_stripped and raw_stripped != nct:
+            canonicalization_note = f'input {raw_stripped!r} canonicalized to {nct!r} — disclosed, not silent'
         if not nct:
             return {'status': 'failed', 'errors': [{'code': 'bad_request', 'message': 'nct_id required', 'retryable_hint': False}]}
         if not re.fullmatch(r'NCT\d{8}', nct):
@@ -2219,6 +2226,8 @@ def create_app():
             'prerequisites': prereqs, 'rights_by_source': rights,
             'note': 'states only what the eligibility criteria text states; not an eligibility verdict for any person',
         }
+        if canonicalization_note:
+            resp['canonicalization_disclosed'] = canonicalization_note
         if study_title:
             resp['study_title'] = study_title
         if retrieved_date:
