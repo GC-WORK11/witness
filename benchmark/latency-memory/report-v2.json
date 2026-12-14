@@ -1,27 +1,27 @@
 {
  "setting": "fixed 1000-doc pool, 240 dev queries, CPU identical hardware, scipy CSR PPR, bge-small 384d fp32",
  "dense_scan_only_ms": {
-  "mean": 0.292,
-  "p50": 0.279,
-  "p95": 0.318
+  "mean": 0.254,
+  "p50": 0.251,
+  "p95": 0.282
  },
  "dense_incl_query_embedding_ms": {
-  "mean": 967.177,
-  "p50": 969.541,
-  "p95": 1185.403
+  "mean": 14.825,
+  "p50": 14.571,
+  "p95": 17.571
  },
  "graph_ppr_only_ms": {
-  "mean": 4.571,
-  "p50": 4.187,
-  "p95": 6.763
+  "mean": 2.468,
+  "p50": 2.442,
+  "p95": 2.753
  },
  "graph_incl_spacy_seed_ms": {
-  "mean": 18.764,
-  "p50": 15.768,
-  "p95": 33.259
+  "mean": 10.232,
+  "p50": 8.218,
+  "p95": 17.158
  },
  "graph_nodes": 14035,
  "graph_edges": 17708,
  "note": "graph_incl includes spaCy NP parse of query (~ms); dense_incl includes neural query encoding (~10-30ms CPU). scan_only/ppr_only are bare algorithm cores.",
- "elapsed": 566.1
+ "elapsed": 46.9
 }
