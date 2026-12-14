@@ -25,11 +25,19 @@ HYDRA_NAMESPACE ?= hpqa-alpha075d1k-replay
 .PHONY: setup-python hotpotqa-acquire hotpotqa-reproduce-smoke hotpotqa-generate-full-dev hotpotqa-reproduce-full-dev hotpotqa-verify-alpha075-perquery hotpotqa-verify-frozen-rankings hotpotqa-hydra-alpha075d1k-replay benchmark-custody-check eval
 .DELETE_ON_ERROR:
 
-setup-python:
+VENV_STAMP := $(REPO_ROOT)/benchmark/.venv/.setup-complete
+
+setup-python: $(VENV_STAMP)
+	@echo "benchmark python environment ready"
+
+# auto-bootstrap: any venv-dependent target builds the environment on first use,
+# so bare `make eval` on a fresh clone works without reading setup docs first.
+$(VENV_STAMP):
 	$(PYTHON_BIN) -c 'import sys; assert sys.version_info >= (3,11), "benchmark reproduction requires Python 3.11+"'
 	$(PYTHON_BIN) -m venv "$(REPO_ROOT)/benchmark/.venv"
 	"$(REPO_ROOT)/benchmark/.venv/bin/pip" install --no-cache-dir -r "$(REPO_ROOT)/benchmark/requirements.txt"
 	"$(REPO_ROOT)/benchmark/.venv/bin/pip" check
+	touch "$(VENV_STAMP)"
 
 hotpotqa-acquire: $(HOTPOT_INPUT_MANIFEST)
 $(HOTPOT_INPUT_MANIFEST):
@@ -135,10 +143,10 @@ benchmark-custody-check:
 
 eval: benchmark-custody-check hotpotqa-reproduce-full-dev hotpotqa-verify-alpha075-perquery $(HOTPOT_OUT)/same-llm-status.json
 
-hotpotqa-verify-frozen-rankings:
+hotpotqa-verify-frozen-rankings: $(VENV_STAMP)
 	$(PY) "$(REPO_ROOT)/benchmark/evidence/hotpotqa-frozen-rankings-v1/validate_frozen_rankings.py" --root "$(REPO_ROOT)/benchmark/evidence/hotpotqa-frozen-rankings-v1" --out "$(HOTPOT_OUT)/frozen-rankings-validation.json"
 
-hotpotqa-verify-alpha075-perquery:
+hotpotqa-verify-alpha075-perquery: $(VENV_STAMP)
 	$(PY) "$(HP)/verify_perquery_payload.py" --payload "$(REPO_ROOT)/benchmark/evidence/hotpotqa-alpha075-depth1000-perquery-v2" --python "$(PY)" --out "$(HOTPOT_OUT)/alpha075-perquery-payload-verification.json" --boots $(BOOTS)
 
 # Real HydraDB replay. The target deliberately does not fabricate a service: start a
