@@ -289,8 +289,8 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
       <div class="cap">correction cost<br>ten thousand answers</div>
     </div>
     <div class="type-tile" id="t6">
-      <div class="num">+12.5</div>
-      <div class="cap">nDCG@10 over dense<br>hotpotqa dev</div>
+      <div class="num">+13.1</div>
+      <div class="cap">nDCG@10 over dense vector rag<br>hotpotqa dev, canonical cascade</div>
     </div>
     <div class="type-tile" id="t7">
       <div class="num" style="font-size:4.2cqw">5,447/5,447</div>
@@ -350,6 +350,7 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
           <tr><td>dense + ce</td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strongest non-graph</td></tr>
           <tr><td>graph + ce</td><td class="n pos">84.81</td><td class="n pos">85.16</td><td class="v">+2.5 / +3.5 over dense+ce</td></tr>
           <tr><td>union-pool + ce</td><td class="n pos">84.93</td><td class="n pos">85.37</td><td class="v">+12.6 / +12.4 over dense-only</td></tr>
+          <tr><td><strong>canonical synthesis + ce</strong> <span class="v">(cpu-only, zero neural)</span></td><td class="n pos"><strong>85.39</strong></td><td class="n pos"><strong>85.95</strong></td><td class="v"><strong>strongest measured — sig over every control</strong></td></tr>
         </tbody>
       </table>
     </figure>
