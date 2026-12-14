@@ -1,0 +1,11 @@
+Every AI answer you have ever read is wrong somewhere. And the system cannot tell you where.
+
+The reason is structural. The industry stores knowledge by shredding text into numbers. Similar meanings, similar numbers. But you cannot look inside a number and ask which fact it holds. So when the world changes, there is only one repair: re-embed everything, and pray.
+
+Witness is built differently. It stores facts. Every claim is a connection in a graph, and every connection carries its receipt — the exact bytes it came from.
+
+Watch what that means. Ask a question, and the answer flows through the connections — every step inspectable, every claim proven. Then challenge one fact. One edge. Every answer that depended on it repairs itself. In milliseconds. No re-embedding. No prayer. And undo, puts it back.
+
+This is not a demo trick. On a public benchmark, this architecture beats vector search by over thirteen points — measured, significant, reproducible by anyone with a single command.
+
+Witness. Answers with receipts. Built on HydraDB.
