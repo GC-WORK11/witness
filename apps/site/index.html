@@ -342,8 +342,8 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
           <tr><th>arm</th><th class="n">nDCG@10</th><th class="n">recall@10</th><th></th></tr>
         </thead>
         <tbody>
-          <tr><td>dense-only <span class="v">(vector rag)</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">the incumbent baseline</td></tr>
-          <tr><td>dense + ce</td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strongest non-graph pipeline</td></tr>
+          <tr><td>dense-only <span class="v">(vector rag)</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">baseline</td></tr>
+          <tr><td>dense + ce</td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strongest non-graph</td></tr>
           <tr><td>graph + ce</td><td class="n pos">84.81</td><td class="n pos">85.16</td><td class="v">+2.5 / +3.5 over dense+ce</td></tr>
           <tr><td>union-pool + ce</td><td class="n pos">84.93</td><td class="n pos">85.37</td><td class="v">+12.6 / +12.4 over dense-only</td></tr>
         </tbody>
@@ -359,8 +359,8 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
         <tbody>
           <tr><td>dense + ce</td><td class="n">63.59</td><td class="n">64.37</td><td class="v"></td></tr>
           <tr><td>normsum + ce <span class="v">(strongest hybrid)</span></td><td class="n">64.15</td><td class="n">65.18</td><td class="v"></td></tr>
-          <tr><td>graph + ce</td><td class="n">63.93</td><td class="n">64.87</td><td class="v">wash vs hybrid — 41 wins, 36 losses</td></tr>
-          <tr><td>union-pool + ce</td><td class="n pos">64.16</td><td class="n pos">65.22</td><td class="v">+8.93 / +7.28 over pre-cascade dense-only</td></tr>
+          <tr><td>graph + ce</td><td class="n">63.93</td><td class="n">64.87</td><td class="v">wash — 41/36 win/loss</td></tr>
+          <tr><td>union-pool + ce</td><td class="n pos">64.16</td><td class="n pos">65.22</td><td class="v">+8.93 / +7.28 vs dense-only</td></tr>
         </tbody>
       </table>
     </figure>
