@@ -22,28 +22,36 @@ answers after one correction costs N times that — because nothing in the vecto
 records which answers depend on which facts, every answer must be re-derived blind.
 Answer regeneration cost is excluded entirely, so vector figures are strict lower bounds.
 
-## Measured results (final6 deployment, 2026-12-14)
+## Reproduced public-internet measurement (Render deployment, 2026-12-14)
 
-| standing answers | vector RAG revalidation (lower bound) | witness impact | ratio |
-|---|---|---|---|
-| 100 | 3,550 ms | ~103 ms | **34x** |
-| 1,000 | 35,500 ms | ~103 ms | **343x** |
-| 10,000 | 355,000 ms | ~103 ms | **3,436x** |
+These are wall-clock measurements of the public deployment, so they include network and
+hosting latency. They are not portable server-side compute measurements. The official
+harness measured mean impact latency of 769.7 ms for one collection (affected=1);
+using the 35.5 ms/query vector lower bound gives:
 
-The witness figure is constant in N because impact analysis is graph reachability, not
-answer re-derivation: only collections the correction actually touches re-derive at all.
+| standing answers | vector RAG revalidation (lower bound) | witness public wall latency | exact ratio | harness-rounded ratio |
+|---|---:|---:|---:|---:|
+| 100 | 3,550 ms | 769.7 ms | **4.6x** | **5x** |
+| 1,000 | 35,500 ms | 769.7 ms | **46.1x** | **46x** |
+| 10,000 | 355,000 ms | 769.7 ms | **461.2x** | **461x** |
+
+The witness server work is independent of N for a fixed affected set because impact
+analysis is graph reachability, not answer re-derivation: only collections the
+correction actually touches re-derive at all. The measured wall time additionally
+includes network latency and the current per-requested-collection verification scan.
 
 ## Honest limitation (read before citing)
 
-The current engine re-verifies every requested collection regardless of affectedness —
-measured ~40 ms per collection in the zero-affected control. The asymptotic constant-cost
-claim therefore holds for the affected-set computation, not yet for fleets of thousands of
-collections scanned in one call. The production design that removes the scan is a
-reverse-dependency index (fact → derivations, updated incrementally at write time); with
-it, unaffected collections are never examined. The measured ratios above compare against
-vector revalidation of the affected set's scale — the architectural point stands: vector
-systems cannot know the affected set at all, at any cost, because the dependency structure
-does not exist in the paradigm.
+The current engine re-verifies every requested collection regardless of affectedness.
+In the reproduced public-internet run, the zero-affected control averaged 1,550.4 ms
+wall time (affected=0), demonstrating substantial overhead even when no collection is
+affected; this measurement is therefore not a portable fixed server-compute
+constant. The asymptotic constant-cost claim therefore holds for the
+affected-set computation, not yet for fleets of thousands of collections scanned in
+one call. The production design that removes the scan is a reverse-dependency index
+(fact → derivations, updated incrementally at write time); with it, unaffected
+collections are never examined. Do not cite a fixed speedup ratio without rerunning
+`measure_churn.py` in the target environment and reporting that environment.
 
 ## Reproduce
 

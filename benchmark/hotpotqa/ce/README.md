@@ -45,8 +45,9 @@ headline number.
 ## Rerun every number
 
 Requirements: one NVIDIA GPU with >=4 GB free (T4 used; fp16, batch 32,
-maxlen 512, ~110 pairs/s), or CPU (much slower, same math). Network access to
-huggingface.co once, to fetch `BAAI/bge-reranker-v2-m3` (~2.2 GB).
+maxlen 512, ~110 pairs/s). The current public regeneration script is CUDA-only;
+CPU is not supported as written. Network access to huggingface.co once, to fetch
+`BAAI/bge-reranker-v2-m3` (~2.2 GB).
 
 Inputs: the standard pinned acquisition (`acquire_hotpotqa_inputs.py`, see
 HOTPOTQA_REPRODUCE.md) fetches the corpus parquet shards and
@@ -92,5 +93,6 @@ score, capped at 100 per query. `analyze_ce.py` reproduces the comparison
 table above from the frozen artifacts in one shot.
 
 fp16 nondeterminism note: exact tie rows are ordered lexically by doc id at
-write time, so re-runs reproduce rankings bit-for-bit even when raw logits
-differ in the last ulp.
+write time, so ranking order is deterministic. Raw floating-point score bytes are
+not guaranteed bit-identical across devices, dtypes, BLAS/CUDA versions, or
+hardware-dependent kernel scheduling.

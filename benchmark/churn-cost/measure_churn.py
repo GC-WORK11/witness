@@ -77,9 +77,10 @@ def main():
     one = result['measurements']['1_collections']['mean_ms']
     result['ratios'] = {f'{n}_answers': round(n * 35.5 / one) for n in (100, 1000, 10000)}
     result['honest_limitation'] = ('the current engine re-verifies every requested collection regardless of '
-        'affectedness (~40 ms per collection measured in the zero-affected control). The asymptotic advantage '
-        'requires the reverse-dependency index described in README — implemented as measurement-facing evidence, '
-        'not yet as production indexing.')
+        'affectedness; compare the zero-affected control in these measurements. Public wall latency includes '
+        'network/deployment overhead, so ratios are environment-specific and not portable server-compute constants. '
+        'The asymptotic advantage requires the reverse-dependency index described in README — implemented as '
+        'measurement-facing evidence, not yet as production indexing.')
 
     with open('churn-measurement.json', 'w') as f:
         json.dump(result, f, indent=1)
