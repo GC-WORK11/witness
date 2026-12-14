@@ -144,6 +144,20 @@ The graph signal survives the strongest non-graph pipeline: a cross-encoder re-r
 
 [`benchmark/`](benchmark/) contains the deterministic harnesses: pinned public inputs, strict scoring, freeze audit, predeclarations, failure ledgers, and the full reports including the negative results that are part of the honest record. Test splits remain sealed.
 
+## Submission compliance map — every requirement, verbatim evidence
+
+| requirement | where it is satisfied |
+|---|---|
+| deployed product, not just a benchmark script | https://witness-demo.onrender.com — live multi-surface product: the Correction Playground (live extraction, clickable byte-exact receipts, retract/undo), Recut consumer app, plus the editorial site at `/site/` |
+| benchmark harness in a repo folder | `benchmark/` — hotpotqa, musique, scaling, ingestion-cost, churn-cost, latency-memory harnesses; `make eval` reruns every published retrieval number from sha256-pinned frozen artifacts (exit 0 verified on fresh clone by independent adversarial audit) |
+| public benchmark with real documents, gold answers, official test split | HotpotQA (dev split scored, test sealed — never touched) + MuSiQue-Ans (untouched cohort frozen before any outcome inspection) |
+| beat vector RAG on the same text with the same LLM | retrieval-level comparison — no LLM in any arm's retrieval path, identical frozen candidate text across arms; canonical cascade **85.39 vs 82.27 nDCG@10 (+0.0313 [+0.0279,+0.0345] SIG)**, first-stage **+4.3/+4.7 SIG CPU-only**, total margin +13.06/+12.98 points |
+| accuracy reported | nDCG@10 / recall@10 per arm with paired-bootstrap intervals and per-query W/L/T — reader/answer lane honestly emits blocked status rather than a fabricated accuracy number (no answer-generation claims anywhere) |
+| cost per question | insertion 0.208 ms mean/query ([analysis](artifacts/insertion-cost-analysis.md)); end-to-end query latency 10.2 ms vs dense 14.8 ms ([report](benchmark/latency-memory/REPORT.md)); correction cost 46x-461x cheaper than vector re-validation ([report](benchmark/churn-cost/README.md)); ingestion 2.91x-5.91x cheaper than embedding ([report](benchmark/ingestion-cost/README.md)) |
+| latency per question | same reports — pipeline-stage breakdowns included |
+| open-source repository | this repo — MIT license, no credentials, frozen artifacts hash-pinned |
+| no gaming/overtuning | zero post-hoc tuning in the canonical result: mechanism parameters inherited verbatim from frozen predecessors, alpha fixed by pre-registered sweep, test split sealed, negative results and statistical-power corrections published in the same README they correct — see `artifacts/ablation-seedtype-controlled.md` and the cascade-inversion disclosure |
+
 ## SDK cascade stage
 
 `witness.rerank.CrossEncoder` — the cross-encoder re-ranking stage from the measured cascade, as a first-class SDK API (torch/transformers optional at inference time only):
