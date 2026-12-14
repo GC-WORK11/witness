@@ -81,6 +81,10 @@
     state.lastAnswered = false;
     state.impactHtml = "";
     renderExtraction();
+    if (window.WitGraph && $("evidence-graph")) {
+      if (!$("evidence-graph").querySelector("svg")) window.WitGraph.mount($("evidence-graph"));
+      window.WitGraph.build(state.facts);
+    }
   });
 
   function nameOf(id) {
@@ -117,6 +121,7 @@
           state.selection.push(id);
           b.style.background = "#e5f3ee";
         }
+        if (window.WitGraph && state.selection.includes(id)) window.WitGraph.pulse(id);
         if (state.selection.length === 2) renderShapeChoice();
       })
     );
@@ -139,8 +144,10 @@
     const fid = fc.dataset.fact;
     if (state.withdrawn.includes(fid)) {
       state.withdrawn = state.withdrawn.filter((x) => x !== fid);  // tap again un-retracts
+      if (window.WitGraph) window.WitGraph.restoreEdge(fid);
     } else {
       state.withdrawn.push(fid);
+      if (window.WitGraph) window.WitGraph.retractEdge(fid);
     }
     renderExtraction();
     if (state.selection.length === 2) {
@@ -219,6 +226,11 @@
     const [a, b] = state.selection;
     const co = $("connect-out");
     co.innerHTML = `<div class="empty-state">Asking the engine — sandbox evaluation over exactly your two sources…</div>`;
+    if (window.WitGraph) {
+      window.WitGraph.dimAll();
+      const liveEdges = window.WitGraph.factIdsFor(a, b).filter((fid) => !(state.withdrawn || []).includes(fid));
+      window.WitGraph.traverse(liveEdges);
+    }
     const roleOf = (pid) => {
       state.rolePicks = state.rolePicks || {};
       if (state.rolePicks[pid]) return state.rolePicks[pid];
@@ -352,6 +364,7 @@
         <div class="why">${steps}</div>
       </div>`;
     }).join("");
+    if (window.WitGraph) window.WitGraph.ignite(matches.map((m) => m.entity_id));
     const countNote = matches.length > 1
       ? `<p class="src" style="margin-top:0.4rem">exactly ${matches.length} matches — every one is shown above, nothing truncated.</p>`
       : "";

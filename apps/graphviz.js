@@ -1,0 +1,257 @@
+/* Witness evidence constellation — pure SVG force-lite graph, no dependencies.
+   Phases: extraction bloom -> connect traversal -> answer ignition -> retraction ripple -> undo restore. */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const G = {
+    nodes: new Map(), edges: new Map(), svg: null, raf: null,
+    W: 720, H: 340, dirty: true, photons: [], rings: [],
+  };
+
+  function el(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function mount(container) {
+    const svg = el("svg", { viewBox: `0 0 ${G.W} ${G.H}`, width: "100%", style: "display:block;border-radius:12px;background:radial-gradient(ellipse at 50% 40%, #1a1611 0%, #0d0b08 70%);margin:0.9rem 0 0.4rem" });
+    svg.innerHTML = `<defs>
+      <radialGradient id="wg-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e8b96f" stop-opacity="0.9"/><stop offset="100%" stop-color="#e8b96f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wg-glow-teal" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7fd4c1" stop-opacity="0.85"/><stop offset="100%" stop-color="#7fd4c1" stop-opacity="0"/></radialGradient>
+    </defs>`;
+    G.edgeLayer = el("g", {}); G.nodeLayer = el("g", {}); G.fxLayer = el("g", {});
+    svg.appendChild(G.edgeLayer); svg.appendChild(G.nodeLayer); svg.appendChild(G.fxLayer);
+    container.innerHTML = ""; container.appendChild(svg);
+    G.svg = svg;
+    return svg;
+  }
+
+  function tick() {
+    // force-lite: repulsion + springs + bipartite bias + center gravity
+    const ns = [...G.nodes.values()];
+    for (const a of ns) { a.fx = 0; a.fy = 0; }
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+      const a = ns[i], b = ns[j];
+      let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy || 1;
+      const f = Math.min(5200 / d2, 7);
+      a.fx += dx / Math.sqrt(d2) * f; a.fy += dy / Math.sqrt(d2) * f;
+      b.fx -= dx / Math.sqrt(d2) * f; b.fy -= dy / Math.sqrt(d2) * f;
+    }
+    for (const e of G.edges.values()) {
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (!a || !b) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const f = (d - 130) * 0.006;
+      a.fx += dx / d * f * d * 0.02; a.fy += dy / d * f * d * 0.02;
+      b.fx -= dx / d * f * d * 0.02; b.fy -= dy / d * f * d * 0.02;
+    }
+    for (const n of ns) {
+      const biasX = n.kind === "person" ? G.W * 0.17 : G.W * 0.82;
+      n.fx += (biasX - n.x) * 0.022 + (G.W / 2 - n.x) * 0.0004;
+      n.fy += (G.H / 2 - n.y) * 0.004;
+      n.vx = (n.vx + n.fx) * 0.82; n.vy = (n.vy + n.fy) * 0.82;
+      n.x = Math.max(46, Math.min(G.W - 46, n.x + n.vx));
+      n.y = Math.max(34, Math.min(G.H - 30, n.y + n.vy));
+    }
+    render();
+    // photons
+    const now = performance.now();
+    G.photons = G.photons.filter((p) => now - p.t0 < p.dur);
+    G.rings = G.rings.filter((r) => now - r.t0 < r.dur);
+    if (G.running) G.raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!G.running) { G.running = true; G.raf = requestAnimationFrame(tick); }
+  }
+
+  function render() {
+    if (!G.svg) return;
+    for (const e of G.edges.values()) {
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (!a || !b || !e.el) continue;
+      e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y);
+      e.el.setAttribute("x2", b.x); e.el.setAttribute("y2", b.y);
+      if (e.label) {
+        e.label.setAttribute("x", (a.x + b.x) / 2); e.label.setAttribute("y", (a.y + b.y) / 2 - 4);
+      }
+    }
+    for (const n of G.nodes.values()) {
+      if (!n.g) continue;
+      n.g.setAttribute("transform", `translate(${n.x},${n.y}) scale(${n.scale})`);
+    }
+    const now = performance.now();
+    for (const p of G.photons) {
+      const t = Math.min(1, (now - p.t0) / p.dur);
+      const e = G.edges.get(p.edge);
+      if (!e) continue;
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (!a || !b) continue;
+      p.el.setAttribute("cx", a.x + (b.x - a.x) * t);
+      p.el.setAttribute("cy", a.y + (b.y - a.y) * t);
+      p.el.setAttribute("opacity", 1 - t * 0.3);
+    }
+    for (const r of G.rings) {
+      const t = Math.min(1, (now - r.t0) / r.dur);
+      r.el.setAttribute("r", 8 + t * r.maxR);
+      r.el.setAttribute("opacity", 0.75 * (1 - t));
+    }
+  }
+
+  function nameOf(id) {
+    return id.replace(/^(person|film):/, "").replace(/^sb-visitor-sources-/, "").replace(/^sb-/, "").replace(/^[0-9a-f]{6,} /, "").replace(/^[0-9a-f]{6,}-/, "").replace(/-film$/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  const api = {
+    mount,
+    build(facts) {
+      if (!G.svg) return;
+      G.nodes.clear(); G.edges.clear(); G.photons = []; G.rings = [];
+      G.edgeLayer.innerHTML = ""; G.nodeLayer.innerHTML = ""; G.fxLayer.innerHTML = "";
+      const seen = new Set();
+      let i = 0;
+      for (const f of facts) {
+        for (const [id, kind] of [[f.from_id, "person"], [f.to_id, "film"]]) {
+          if (!seen.has(id)) {
+            seen.add(id);
+            const n = {
+              id, kind, x: (kind === "person" ? G.W * 0.17 : G.W * 0.82) + (Math.random() - 0.5) * 200,
+              y: G.H * 0.12 + Math.random() * G.H * 0.72, vx: 0, vy: 0, scale: 0, born: performance.now() + i * 130,
+            };
+            const g = el("g", { transform: `translate(${n.x},${n.y}) scale(0)`, style: "transition:none" });
+            const glowR = kind === "film" ? 34 : 26;
+            const glow = el("circle", { r: glowR, fill: kind === "film" ? "url(#wg-glow)" : "url(#wg-glow-teal)", opacity: 0, class: "wg-noglow" });
+            const c = el("circle", { r: kind === "film" ? 15 : 11, fill: kind === "film" ? "#241d13" : "#16211d", stroke: kind === "film" ? "#e8b96f" : "#7fd4c1", "stroke-width": 1.6 });
+            const t = el("text", { y: kind === "film" ? 30 : 25, "text-anchor": "middle", fill: "#c9b896", "font-size": "10.5", "font-family": "inherit" });
+            t.textContent = nameOf(id).length > 20 ? nameOf(id).slice(0, 19) + "…" : nameOf(id);
+            g.appendChild(glow); g.appendChild(c); g.appendChild(t);
+            n.g = g; n.glow = glow; n.circle = c;
+            G.nodes.set(id, n);
+            G.nodeLayer.appendChild(g);
+            i++;
+          }
+        }
+        const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#e8b96f" : f.type === "WROTE" ? "#c9a2e8" : "#7fd4c1", "stroke-width": 1.6, opacity: 0.62 });
+        const lab = el("text", { "text-anchor": "middle", fill: "#8a7d63", "font-size": "8.5" });
+        lab.textContent = f.type === "APPEARED_IN" ? "cast" : f.type.toLowerCase();
+        G.edgeLayer.appendChild(edgeEl); G.edgeLayer.appendChild(lab);
+        G.edges.set(f.id, { id: f.id, from: f.from_id, to: f.to_id, el: edgeEl, label: lab, type: f.type });
+      }
+      // staggered bloom
+      const bloom = () => {
+        const now = performance.now();
+        let pending = false;
+        for (const n of G.nodes.values()) {
+          const t = Math.max(0, Math.min(1, (now - n.born) / 480));
+          if (t < 1) pending = true;
+          const ease = t === 0 ? 0 : 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2); // soft back-out
+          n.scale = Math.max(0, Math.min(1.06, ease)) * (t >= 1 ? 1 : 1);
+          if (t >= 1) n.scale = 1;
+        }
+        render();
+        if (pending) requestAnimationFrame(bloom);
+      };
+      requestAnimationFrame(bloom);
+      start();
+    },
+
+    pulse(nodeId) {
+      const n = G.nodes.get(nodeId);
+      if (!n || !G.svg) return;
+      n.circle.setAttribute("stroke-width", 3);
+      const ring = el("circle", { cx: n.x, cy: n.y, r: 8, fill: "none", stroke: "#7fd4c1", "stroke-width": 1.6, opacity: 0.75 });
+      G.fxLayer.appendChild(ring);
+      G.rings.push({ el: ring, t0: performance.now(), dur: 1100, maxR: 42 });
+      const upd = () => { ring.setAttribute("cx", n.x); ring.setAttribute("cy", n.y); if (G.rings.find((r) => r.el === ring)) requestAnimationFrame(upd); };
+      upd();
+    },
+
+    traverse(factIds, done) {
+      if (!G.svg) { if (done) done(); return; }
+      let k = 0;
+      for (const fid of factIds) {
+        const e = G.edges.get(fid);
+        if (!e) continue;
+        const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+        if (!a || !b) continue;
+        const dot = el("circle", { r: 4.5, fill: "#ffe9c4", cx: a.x, cy: a.y });
+        G.fxLayer.appendChild(dot);
+        G.photons.push({ el: dot, edge: fid, t0: performance.now() + k * 260, dur: 900 });
+        e.el.setAttribute("stroke-width", 2.6);
+        e.el.setAttribute("opacity", 0.95);
+        setTimeout(() => { const dead = G.photons.find((p) => p.el === dot); if (!dead) dot.remove(); }, k * 260 + 1400);
+        k++;
+      }
+      if (done) setTimeout(done, k * 260 + 900);
+    },
+
+    ignite(entityIds) {
+      if (!G.svg) return;
+      for (const n of G.nodes.values()) n.glow.setAttribute("opacity", 0);
+      for (const id of entityIds) {
+        const n = G.nodes.get(id);
+        if (!n) continue;
+        const t0 = performance.now();
+        const anim = () => {
+          const t = Math.min(1, (performance.now() - t0) / 900);
+          n.glow.setAttribute("opacity", String(0.28 + 0.5 * Math.abs(Math.sin(t * Math.PI * 2)) * (1 - t * 0.4) + t * 0.3));
+          if (t < 1) requestAnimationFrame(anim);
+          else n.glow.setAttribute("opacity", "0.75");
+        };
+        anim();
+      }
+    },
+
+    dimAll() {
+      for (const n of G.nodes.values()) n.glow.setAttribute("opacity", 0);
+    },
+
+    retractEdge(fid) {
+      const e = G.edges.get(fid);
+      if (!e) return;
+      e.el.setAttribute("stroke-dasharray", "4 5");
+      e.el.setAttribute("opacity", 0.18);
+      e.el.setAttribute("stroke-width", 1);
+      // shockwave from the edge midpoint
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (a && b) {
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const ring = el("circle", { cx: mx, cy: my, r: 6, fill: "none", stroke: "#c2703d", "stroke-width": 1.8, opacity: 0.8 });
+        G.fxLayer.appendChild(ring);
+        G.rings.push({ el: ring, t0: performance.now(), dur: 1300, maxR: 90 });
+        const upd = () => {
+          const a2 = G.nodes.get(e.from), b2 = G.nodes.get(e.to);
+          if (a2 && b2) { ring.setAttribute("cx", (a2.x + b2.x) / 2); ring.setAttribute("cy", (a2.y + b2.y) / 2); }
+          if (G.rings.find((r) => r.el === ring)) requestAnimationFrame(upd); else ring.remove();
+        };
+        upd();
+      }
+    },
+
+    restoreEdge(fid) {
+      const e = G.edges.get(fid);
+      if (!e) return;
+      e.el.removeAttribute("stroke-dasharray");
+      e.el.setAttribute("opacity", 0.85);
+      e.el.setAttribute("stroke-width", 1.8);
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (a && b) {
+        const dot = el("circle", { r: 4, fill: "#a8e6cf", cx: a.x, cy: a.y });
+        G.fxLayer.appendChild(dot);
+        G.photons.push({ el: dot, edge: fid, t0: performance.now(), dur: 700 });
+        setTimeout(() => dot.remove(), 900);
+      }
+    },
+
+    factIdsFor(personA, personB) {
+      // edges incident to either selected person — the traversal paths
+      const out = [];
+      for (const e of G.edges.values()) {
+        if (e.from === personA || e.from === personB) out.push(e.id);
+      }
+      return out;
+    },
+  };
+
+  window.WitGraph = api;
+})();
