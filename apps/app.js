@@ -32,6 +32,16 @@ document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("clic
 if (location.hash === "#recut" || location.hash === "#firstcall") {
   showApp(location.hash.slice(1));
 }
+// same-document hash navigation: a link to app.html#firstcall opened while already inside
+// #recut changes only location.hash — without this listener the URL and the visible app
+// contradict each other. hashchange keeps them in lockstep, including clearing back to entry.
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#recut" || location.hash === "#firstcall") {
+    showApp(location.hash.slice(1));
+  } else if (!location.hash) {
+    showApp(null);
+  }
+});
 
 /* ---------- judge modes (inside inspector) ---------- */
 let mode = "example";
