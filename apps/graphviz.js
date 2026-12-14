@@ -27,6 +27,33 @@
     svg.appendChild(G.edgeLayer); svg.appendChild(G.nodeLayer); svg.appendChild(G.fxLayer);
     container.innerHTML = ""; container.appendChild(svg);
     G.svg = svg;
+
+    // bulletproof picking: hit-test in svg coordinate space — immune to paint order and pointer-events quirks
+    svg.addEventListener("click", (ev) => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      // nodes first — tighter radius
+      let bestN = null, bestNd = 26;
+      for (const n of G.nodes.values()) {
+        const d = Math.hypot(n.x - loc.x, n.y - loc.y);
+        if (d < bestNd) { bestNd = d; bestN = n; }
+      }
+      if (bestN) { if (api.onNodeClick) api.onNodeClick(bestN.id); return; }
+      // edges: point-to-segment distance
+      let bestE = null, bestEd = 14;
+      for (const e of G.edges.values()) {
+        const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+        if (!a || !b) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const len2 = dx * dx + dy * dy || 1;
+        let t = ((loc.x - a.x) * dx + (loc.y - a.y) * dy) / len2;
+        t = Math.max(0, Math.min(1, t));
+        const px = a.x + t * dx, py = a.y + t * dy;
+        const d = Math.hypot(px - loc.x, py - loc.y);
+        if (d < bestEd) { bestEd = d; bestE = e; }
+      }
+      if (bestE && api.onEdgeClick) api.onEdgeClick(bestE.id);
+    });
     return svg;
   }
 
