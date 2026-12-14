@@ -17,6 +17,8 @@ pip install ./witness-sdk  # local checkout (distribution: witness-graph-sdk)
 
 Requires a running [HydraDB](https://github.com/hydra-db/hydradb) (or compatible bolt endpoint) and [SelfGraph](https://github.com/hydra-db/selfgraph) 0.3+. No vector index required. No fixed catalog — start from an empty namespace with your own schema.
 
+**Architecture depth:** [docs/HYDRA-ARCHITECTURE.md](docs/HYDRA-ARCHITECTURE.md) maps every subsystem to its actual HydraDB usage — two-store serverless topology, graph-traversal retrieval, correction propagation as graph operations — including the honest boundaries of what is HydraDB-native today.
+
 ## Cache contract
 
 `impact` caches per-collection baselines for speed. Freshness is exact only for mutations mediated
