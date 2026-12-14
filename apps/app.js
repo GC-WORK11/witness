@@ -1918,7 +1918,11 @@ document.addEventListener("click", (e) => {
 
 let fcAnswer = null;
 
+let fcSubmitInflight = false;
 $("fc-go").addEventListener("click", () => {
+  if (fcSubmitInflight) return;  // one logical submission in flight — rapid re-clicks are duplicates, not new intent
+  fcSubmitInflight = true;
+  $("fc-go").setAttribute("aria-busy", "true");
   fcAnswer = null;
   fcLinkChallenged = false;
   fcChallengeSeq++;
@@ -1966,10 +1970,18 @@ $("fc-go").addEventListener("click", () => {
       Nothing was looked up, and nothing was guessed: a mistyped id can be a different real trial.
     </div>`;
     announce("That doesn't look like an exact registry number — nothing looked up");
+    fcSubmitInflight = false;
+    $("fc-go").removeAttribute("aria-busy");
     return;
   }
   window.__fcCurrentNct = id;
-  renderFcLookup(id);
+  const lookupDone = renderFcLookup(id);
+  // restore the submit control exactly when this logical submission settles — success,
+  // honest failure, or unreachable all land here; a stale-sequence early return settles too
+  Promise.resolve(lookupDone).finally(() => {
+    fcSubmitInflight = false;
+    $("fc-go").removeAttribute("aria-busy");
+  });
   // same focus discipline as recut: the question/result reaches the first viewport without losing the controls
   setTimeout(() => {
     const res = $("fc-results");
