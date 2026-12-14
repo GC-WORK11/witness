@@ -30,10 +30,13 @@ huggingface.co once, to fetch `BAAI/bge-reranker-v2-m3` (~2.2 GB).
 
 Inputs: the standard pinned acquisition (`acquire_hotpotqa_inputs.py`, see
 HOTPOTQA_REPRODUCE.md) fetches the corpus parquet shards and
-`queries/dev.parquet` into `benchmark/benchmark-out/hotpotqa/`. The lowered
-corpus pickle is the documented transform — `title.lower() + " " +
-text.lower()`, keyed by row id as string — the same derivation every
-generation script in this folder uses.
+`queries/dev.parquet` into `benchmark/benchmark-out/hotpotqa/`. Then build
+the lowered corpus pickle (the documented canonical transform —
+`title.lower() + " " + text.lower()`, keyed by row id as string):
+
+```
+python benchmark/hotpotqa/ce/build_ce_inputs.py
+```
 
 ```
 pip install torch transformers   # torch 2.5.1+cu121, transformers 4.46.3 used
