@@ -2,10 +2,10 @@ Every AI answer you have ever read is wrong somewhere. And the system cannot tel
 
 The reason is structural. The industry stores knowledge by shredding text into numbers. Similar meanings, similar numbers. But you cannot look inside a number and ask which fact it holds. So when the world changes, there is only one repair: re-embed everything, and pray.
 
-Witness is built differently. It stores facts. Every claim is a connection in a graph, and every connection carries its receipt — the exact passage it came from.
+Witness is built differently. It stores facts. Every fact it extracts is a connection in a graph — with its evidence attached: the exact passage it came from.
 
-Watch what that means. Ask a question, and the answer flows through the connections — every step inspectable. Then challenge one fact. One edge. Witness computes exactly what depended on it — what broke, what survived, and why. In milliseconds. No re-embedding. No prayer. And undo, puts it back.
+Watch what that means. Ask a question, and the answer flows through the connections — every step inspectable. Then challenge one fact. One edge. Witness computes exactly what depended on it — what broke, what survived, and why. Surgically. No re-embedding. No prayer. And undo, puts it back.
 
-This is not a demo trick. On a public benchmark, this architecture beats dense retrieval by three points under the same neural reranker — measured, significant, and the core numbers reproduce with a single command.
+This is not a demo trick. On a public benchmark, the full pipeline beats dense retrieval plus the same neural reranker by about three points — measured, significant, and the core numbers reproduce with a single command.
 
 Witness. Answers with receipts. Built on HydraDB.
