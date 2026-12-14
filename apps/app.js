@@ -206,8 +206,17 @@ function renderClarifyPicker(out, item, text, rel, side) {
   // not ask for; sequels must never be the primary card. engine semantics unchanged.
   const ordered = [...item.choices].sort((x, y) =>
     (y.choice_id === "__original_lookup__" ? 1 : 0) - (x.choice_id === "__original_lookup__" ? 1 : 0));
+  // honesty framing: the original-lookup option exists only when zero exact matches were found —
+  // its presence means every other card is definitionally a different film, not the typed title.
+  // the picker must say so, or a nonsense/unicode/unknown input ends up presenting unrelated
+  // catalog films as if they could answer the request.
+  const hasOriginalLookup = ordered.some((ch) => ch.choice_id === "__original_lookup__");
+  const noExactNote = hasOriginalLookup
+    ? `<p class="src" style="margin:0.2rem 0 0.5rem">No exact match for what you typed exists in this catalog. The first option looks up your actual title; everything below it is a <em>different film that happens to be nearby</em> — a suggestion to consider, never your title silently substituted.</p>`
+    : "";
   out.innerHTML = `
     <p class="diffbar">${item.question} <span class="src">(status: clarify — one question, then we continue)</span></p>
+    ${noExactNote}
     ${ordered.map((ch) => `
       <div class="card">
         <p class="film-title" style="font-size:1.1rem">${ch.label}</p>
@@ -1941,14 +1950,18 @@ $("fc-go").addEventListener("click", () => {
   window.__fcChallengeLockSeq = 0;
   const staleChallenge = document.getElementById("fc-challenge-view");
   if (staleChallenge) staleChallenge.remove();
+  const staleCaseNote = document.getElementById("fc-case-note");
+  if (staleCaseNote) staleCaseNote.innerHTML = "";
   fcSuppressDependent(false);
   // the arbitrary id input is the primary path — examples merely prefill it.
   // the id must be EXACTLY NCT + 8 digits, or the canonical clinicaltrials.gov study URL —
   // never silently corrected: a mistyped NCT071057099 is a different trial than NCT07105709,
   // and guessing which one the family means is how people call the wrong team.
   let id = null;
+  let caseCanonicalized = false;
   {
-    const raw = ($("unseen-nct").value || "").trim().toUpperCase();
+    const rawOriginal = ($("unseen-nct").value || "").trim();
+    const raw = rawOriginal.toUpperCase();
     // host-exact clinicaltrials.gov, exact study-path id; a trailing slash, query string or
     // fragment is fine (people copy links with ?format=... or #eligibility); extra path digits
     // or any other host/path shape is rejected, never partially matched into a wrong trial
@@ -1960,6 +1973,9 @@ $("fc-go").addEventListener("click", () => {
     } else {
       id = null;  // rejected below — never partially matched into a real but wrong trial id
     }
+    // registry ids are canonically uppercase; a lowercase paste is unambiguous intent, but a
+    // silent rewrite is still a silent rewrite — disclose it visibly before any lookup runs
+    caseCanonicalized = !!(id && rawOriginal !== id);
   }
   if (!id || !/^NCT\d{8}$/.test(id)) {
     const out = $("fc-results");
@@ -1975,6 +1991,21 @@ $("fc-go").addEventListener("click", () => {
     return;
   }
   window.__fcCurrentNct = id;
+  {
+    // the canonicalization disclosure lives outside fc-results — every render path inside the
+    // lookup overwrites that container, and a disclosure that vanishes with the first state
+    // change is no disclosure. cleared at the top of every new submission (above) so it
+    // always describes exactly the lookup currently on screen.
+    let note = $("fc-case-note");
+    if (!note) {
+      note = document.createElement("div");
+      note.id = "fc-case-note";
+      $("fc-results").parentElement.insertBefore(note, $("fc-results"));
+    }
+    note.innerHTML = caseCanonicalized
+      ? `<div class="empty-state case-note" style="margin-bottom:0.5rem"><strong>Read as ${id}.</strong> Registry ids are canonically uppercase — your lowercase input was read as its canonical uppercase form before submission, disclosed rather than silently rewritten. If that is not the study you meant, correct the id and submit again.</div>`
+      : "";
+  }
   const lookupDone = renderFcLookup(id);
   // restore the submit control exactly when this logical submission settles — success,
   // honest failure, or unreachable all land here; a stale-sequence early return settles too
