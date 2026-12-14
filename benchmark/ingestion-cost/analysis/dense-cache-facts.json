@@ -1,0 +1,14 @@
+{
+  "corpus_parquet": "/home/ubuntu/repos/witness/data/beir-cohere/hotpotqa-src/hotpotqa/corpus/0000.parquet",
+  "corpus_parquet_sha256": "6462fc6e8349973a744bfd55e297d4f9f7008810cb0f9de918c6360893d624f7",
+  "created_epoch": 1797268059.8594763,
+  "embedding_dim": 1024,
+  "embedding_element_type": "float32 according to parquet schema list<item: float>",
+  "embedding_payload_bytes_per_passage_float32": 4096,
+  "first_row_id": "12",
+  "first_row_title": "Anarchism",
+  "model_fact": "dataset/repo metadata identifies these as Cohere embed-english-v3 embeddings; encoder itself is not present locally",
+  "schema_version": "witness-ingestion-cost-dense-cache-facts-v1",
+  "source": "existing local benchmark input corpus, read-only inspection of first row only",
+  "test_or_qrels_read": false
+}

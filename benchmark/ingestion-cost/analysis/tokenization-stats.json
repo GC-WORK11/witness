@@ -1,0 +1,78 @@
+{
+  "counting_method": "AutoTokenizer.tokenize(text) token count plus tokenizer.num_special_tokens_to_add(pair=False); no truncation; compare with sentence_bert_config max_seq_length",
+  "created_epoch": 1797266949.4142575,
+  "measurement_passages": 1200,
+  "model_stats": [
+    {
+      "after_truncation_tokens_including_special": {
+        "max": 256.0,
+        "mean": 104.6825,
+        "min": 14.0,
+        "n": 1200,
+        "p05": 34.0,
+        "p25": 64.0,
+        "p50": 95.0,
+        "p75": 135.0,
+        "p95": 216.04999999999995,
+        "std_population": 53.748209524442146
+      },
+      "max_seq_length_used_by_sentence_transformer": 256,
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "passages_would_truncate": 35,
+      "passages_would_truncate_fraction": 0.029166666666666667,
+      "path": "/home/ubuntu/.cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "short_name": "minilm_l6_v2",
+      "tokens_truncated_away_total": 1781,
+      "untruncated_tokens_including_special": {
+        "max": 449.0,
+        "mean": 106.16666666666667,
+        "min": 14.0,
+        "n": 1200,
+        "p05": 34.0,
+        "p25": 64.0,
+        "p50": 95.0,
+        "p75": 135.0,
+        "p95": 216.04999999999995,
+        "std_population": 58.99458073039892
+      }
+    },
+    {
+      "after_truncation_tokens_including_special": {
+        "max": 449.0,
+        "mean": 106.16666666666667,
+        "min": 14.0,
+        "n": 1200,
+        "p05": 34.0,
+        "p25": 64.0,
+        "p50": 95.0,
+        "p75": 135.0,
+        "p95": 216.04999999999995,
+        "std_population": 58.99458073039892
+      },
+      "max_seq_length_used_by_sentence_transformer": 512,
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "passages_would_truncate": 0,
+      "passages_would_truncate_fraction": 0.0,
+      "path": "/home/ubuntu/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "short_name": "bge_small_en_v15",
+      "tokens_truncated_away_total": 0,
+      "untruncated_tokens_including_special": {
+        "max": 449.0,
+        "mean": 106.16666666666667,
+        "min": 14.0,
+        "n": 1200,
+        "p05": 34.0,
+        "p25": 64.0,
+        "p50": 95.0,
+        "p75": 135.0,
+        "p95": 216.04999999999995,
+        "std_population": 58.99458073039892
+      }
+    }
+  ],
+  "per_passage_file": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/analysis/tokenization-per-passage.jsonl",
+  "sample": "/home/ubuntu/repos/witness/benchmark/ingestion-cost/sample/hotpotqa-train-passages-measurement1200-warmup32-seed20251214.jsonl",
+  "schema_version": "witness-ingestion-cost-tokenization-stats-v1"
+}
