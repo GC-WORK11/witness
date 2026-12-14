@@ -1,4 +1,5 @@
+b50b841d7cc40c03ecf51bf8c34033a5eb145167d251f9156513f67c436bc439  synthesis-fs-full.jsonl.zst
+24200b82e9f7e64b51a21e69170eaa0fd6e9243dcaf151068b7ce3e57d4d1357  synthesis-ce.jsonl.zst
+# custody: uncompressed payload sha256
 9b8aa2bd75be966eb31e812a63ad411a8b69f7b499986e3ac625063fdbb645df  synthesis-fs-full.jsonl
 a1088cb686e3634a2d87815f6cb42b0dab75f0adf38ec1c58ac74fff05d945b9  synthesis-ce.jsonl
-02e14f2458ade118ea910daf7de156c708e849962d946969cc12c468b39ba36f  synthesis-ce.jsonl.zst
-b50b841d7cc40c03ecf51bf8c34033a5eb145167d251f9156513f67c436bc439  synthesis-fs-full.jsonl.zst
