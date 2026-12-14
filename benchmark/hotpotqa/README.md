@@ -88,6 +88,10 @@ From the repository root after fetching inputs:
 python benchmark/hotpotqa/build_dense_cache.py \
   --base data/beir-cohere/hotpotqa \
   --out data/beir-cohere/hotpotqa/dense-cache
+# Independent rebuild validation on a 125GiB machine produced byte-identical embeddings/id-map
+# (direct cmp pass), but cost is material: 12:04.55 wall including input custody hashing,
+# 127.954s inside the script's post-scan timer, and 22.67GiB peak RSS. Do not present cache
+# construction as lightweight; the output embedding matrix alone is about 20GiB uncompressed.
 
 # 2. Exact dense dev; train may use four frozen contiguous parts
 python benchmark/hotpotqa/retrieve_dense.py \

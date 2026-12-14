@@ -25,7 +25,13 @@ def main():
   if d!=dim:raise ValueError('dimension mismatch')
   meta.append({'path':p,'rows':f.metadata.num_rows,'sha256':shafile(p)})
  print('allocating',total,dim,flush=True)
- t0=time.time();arr=np.empty((total,dim),dtype=np.float32)
+ t0=time.time()
+ embpath=os.path.join(a.out,'corpus-embeddings.float32.npy')
+ # Write the final .npy as a memory-mapped file while decoding instead of allocating the
+ # entire matrix in anonymous memory first. open_memmap emits the same v1.0 header/data
+ # bytes as np.save for C-order float32 arrays. File-backed dirty pages can still appear
+ # in VmRSS; the memory benefit is kernel reclaimability/writeback rather than a low RSS reading.
+ arr=np.lib.format.open_memmap(embpath,mode='w+',dtype=np.float32,shape=(total,dim))
  ids=[];off=0
  for p in shards:
   f=pq.ParquetFile(p);st=time.time();sn=0
@@ -37,8 +43,7 @@ def main():
    if sn%100000==0:print(os.path.basename(p),sn,'elapsed',round(time.time()-st,1),flush=True)
   print('done shard',p,sn,flush=True)
  assert off==total and len(ids)==total
- embpath=os.path.join(a.out,'corpus-embeddings.float32.npy')
- np.save(embpath,arr,allow_pickle=False)
+ arr.flush();del arr
  import pickle
  ids_pkl_path=os.path.join(a.out,'corpus-ids.pkl')
  with open(ids_pkl_path,'wb') as pf: pickle.dump(ids,pf,protocol=4)

@@ -803,7 +803,7 @@ document.addEventListener("click", async (e) => {
   };
   // citation-vs-whole-credit granularity, visible: when this credit is independently backed by
   // more than one source, the two withdrawals have different consequences and the user chooses
-  const siblings = [...document.querySelectorAll(`[data-challenge="${btn.dataset.challenge}"]`)];
+  const siblings = [...document.querySelectorAll("[data-challenge]")].filter((x) => x.dataset.challenge === btn.dataset.challenge);
   // document-level dedupe: citations carrying the identical excerpt at the identical offsets are
   // the same underlying document passage under two labels — corroboration inside one document is
   // not independent support, and the granularity choice is never dressed up as if it were.
@@ -1839,7 +1839,7 @@ async function renderFcLiveChallenge(kind, binding) {
       holder.innerHTML = `
         <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
         <div class="empty-state" style="margin-top:0.6rem">
-          <strong>The question below was rebuilt — the evidence it was built from did not survive, though a verified link to ${fcTargetNct()} still stands on other citations.</strong><br><br>
+          <strong>The question below was rebuilt — the evidence it was built from did not survive, though a verified link to ${escUser(fcTargetNct())} still stands on other citations.</strong><br><br>
           The earlier question, your answer, and the call script were removed because they quoted what was withdrawn. The question now shown derives only from what remains. This is a challenge to this graph's citation, not to ClinicalTrials.gov — the registry records themselves are unchanged.
         </div>
         <button class="chip big" id="fc-undo-challenge" style="margin-top:0.6rem">Undo the challenge — restore the citation</button>`;
@@ -1878,7 +1878,7 @@ async function renderFcLiveChallenge(kind, binding) {
     holder.innerHTML = `
       <div class="sandbox-banner" style="margin-top:0.6rem">Sandbox evaluation — citation withdrawn. Sandbox reference <strong>${escUser(snap)}</strong>.${snapNote}</div>
       <div class="empty-state" style="margin-top:0.6rem">
-        <strong>This page's question no longer applies — it was specifically about completion of ${fcTargetNct()}, and that link does not survive.</strong><br><br>
+        <strong>This page's question no longer applies — it was specifically about completion of ${escUser(fcTargetNct())}, and that link does not survive.</strong><br><br>
         The question, the answer you gave, and the call script are removed because they belonged to that link alone. The graph does still hold ${unrelatedSurviving.length === 1 ? "one verified prerequisite" : unrelatedSurviving.length + " verified prerequisites"} for this record — concerning ${unrelatedSurviving.map((p) => escUser(p.target_nct)).join(", ")} — but this page does not know what those studies are or what they would ask, and it does not guess. What they mean is a question for the study team, starting from nothing.<br><br>
         This is a challenge to this graph's citation, not to ClinicalTrials.gov — the registry records themselves are unchanged.
       </div>
@@ -2150,7 +2150,12 @@ async function renderFcLookup(id) {
       <strong>${id} — no verified prerequisite link in this catalog.</strong><br>
       ${edges.length ? "The engine found possible links but none with cited positive support — they are reported as unverified, never treated as requirements." : "The engine holds no verified record for it — an honest unknown, not a negative."}
       The checkable record is always at <a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">clinicaltrials.gov/study/${id}</a>.
-      ${edges.length ? `<div style="margin-top:0.6rem">${edges.map((e) => `<p class="src">possible link to <a href="https://clinicaltrials.gov/study/${e.target || ''}" target="_blank" rel="noopener">${e.target || "unknown target"}</a> — <strong>not verified</strong> (${escUser(e.polarity)}); never a requirement until verified</p>`).join("")}</div>` : ""}
+      ${edges.length ? `<div style="margin-top:0.6rem">${edges.map((e) => {
+        const safeTarget = /^nct\d{8}$/i.test(String(e.target || ""))
+          ? `<a href="https://clinicaltrials.gov/study/${e.target}" target="_blank" rel="noopener">${escUser(e.target)}</a>`
+          : escUser(e.target || "unknown target");
+        return `<p class="src">possible link to ${safeTarget} — <strong>not verified</strong> (${escUser(e.polarity)}); never a requirement until verified</p>`;
+      }).join("")}</div>` : ""}
       <p class="src">engine status: ${escUser(resp.status)} — absence is reported, never assumed either way.</p>
     </div>`;
     announce("No verified record — honest unknown");
@@ -2293,7 +2298,7 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
         const rows = (e.supports && e.supports.length ? e.supports : (e.sup ? [e.sup] : []));
         return `
       <div class="card">
-        <p style="font-size:0.95rem; margin:0"><strong>The exact ${rows.length === 1 ? "line" : rows.length + " lines"} that link${rows.length === 1 ? "s" : ""} ${nctId} to ${linkFor(e.target)}</strong></p>
+        <p style="font-size:0.95rem; margin:0"><strong>The exact ${rows.length === 1 ? "line" : rows.length + " lines"} that link${rows.length === 1 ? "s" : ""} ${escUser(nctId)} to ${linkFor(e.target)}</strong></p>
         <details open><summary>the cited registry text — ${rows.length === 1 ? "one citation" : rows.length + " citations, each independently challengeable"}</summary>
           ${rows.map((supRow, ri) => {
             const evId = supRow.evidence_id || supRow.id || "";

@@ -1,4 +1,4 @@
-# Safe claims cheatsheet — use this until the remediation patch lands
+# Safe claims cheatsheet — current post-remediation wording boundary
 
 Date: 2026-12-15. This is the hostile-validator approved wording boundary. Do not copy stale launch/README/site text.
 
@@ -25,13 +25,17 @@ Witness is a fact-level graph retrieval and correction engine built on HydraDB. 
 7. “PPR mechanism resolved” or “inversion resolved” — insertion is supported; PPR necessity is refuted at first stage under matched exposure.
 8. scaling “production beats scipy” as public evidence until raw custody lands.
 9. ingestion-cost as a reproduced indexing-cost claim until raw custody lands; spaCy is not the current benchmark graph scan path.
-10. posting `launch/witness-launch-video.mp4` as-is: exact narration says “over 13 points” and “reproducible by anyone with a single command.”
+10. posting `launch/witness-launch-video.mp4` as-is: the current regenerated narration still says every connection carries a receipt, universal “in milliseconds,” and an ambiguous three-point architecture claim.
 
 Additional forbidden/overstrong phrasing:
 
 11. “every claim proven” — receipts make claims traceable/inspectable, not true.
 12. “correction costs almost nothing” or universal “milliseconds” — cost depends on deployment/collections; public one-collection impact averaged about 770 ms.
 13. “the train margin is at least as large” — it is numerically larger but clustered-bootstrap difference intervals include zero.
+
+## New upstream `9d4e75e` answer-key warning
+
+Do not copy the newly added upstream A5/A6 answer key verbatim. Unsafe phrases: dependency structure “can't be closed at any price” and “every artifact is sha256-pinned: run make eval yourself.” Use the corrected answer key in the canonical patch instead.
 
 ## Strong positive facts safe to use
 
@@ -40,7 +44,7 @@ Additional forbidden/overstrong phrasing:
 - Dense dev exact retrieval independently reproduced byte-exactly: raw pinned hash `f465c445...`; canonical frozen artifact hash `7b7a7c52...`; direct `cmp` pass. Use this as a strong reproducibility fact, but disclose that exactness depends on frozen block shape/BLAS environment.
 - Synthesis/lexsynth artifact math reproduces exactly; lexsynth+CE is about +3.1 nDCG / +4.3 recall over dense+CE.
 - Insertion is real sparse missing-bridge repair: exact slot audit shows net relevant-target substitutions dominate relevant displacements.
-- Frozen core `make eval` passes byte-exactly at public `main 41494b1`; the unpushed remediation patch extends eval to frozen CE/train verification and passes locally.
+- Public `main 8051680` extended `make eval` covers frozen core metrics plus frozen CE/train verification; patched-tree eval passed locally before landing, and the live deployment regression matrix is now 34 PASS / 0 FAIL.
 
 ## Mandatory caveats when a judge probes
 
