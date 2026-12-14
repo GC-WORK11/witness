@@ -31,7 +31,7 @@
 </style></head><body>
 
 <h1>The verdict difference</h1>
-<p class="lede">Same questions. Left: what a real LLM answers — <strong>captured verbatim, unedited, model and timestamp disclosed</strong>. Right: what Witness proves from the same inputs. Even when the LLM is right you cannot check it; when it is wrong you cannot fix it; when the facts change it cannot repair itself.</p>
+<p class="lede">Same questions. Left: what a real LLM answers — <strong>captured verbatim, unedited, model and timestamp disclosed</strong>. Right: what Witness proves once you hand it the evidence — the LLM never gets that chance, because there is nowhere to put it. Even when the LLM is right you cannot check it; when it is wrong you cannot fix it; when the facts change it cannot repair itself.</p>
 
 <h2>1 — the verification verdict: Grease (1978)</h2>
 <p class="stakes">A real film, a factual question, a confident answer — with one name invented out of thin air.</p>
@@ -43,14 +43,15 @@
     <footer class="tag llm-tag"><strong>Olivia DeJonge never wrote Grease.</strong> She is an actress born in 1998 — twenty years after the film. The screenplay credit is Brontë Woodard's alone; Jacobs and Casey wrote the stage musical. The model states the invention in the same confident tone as the facts, in the same sentence, with nothing to check it against. (Verbatim capture unedited — the invention is the model's, the highlighting is ours.)</footer>
   </div>
   <div class="side witness-side">
-    <header>what Witness proves<span class="src-note">live engine capture, final6 ingestion verification — real catalog ingest of the Grease write-up</span></header>
+    <header>what Witness proves<span class="src-note">summary of the live final6 ingestion verification, 2026-12-14 — real catalog ingest of the Grease write-up; reproducible end-to-end at the demo URL by pasting the same write-up</span></header>
     <div class="output">person:bronte-woodard — WROTE — film:grease-film
-evidence line: &quot;screenplay by Bronté Woodard&quot; — offsets [124:…], visitor-supplied source
+evidence line: &quot;screenplay by Bronté Woodard&quot; — verbatim quote row, visitor-supplied source
 
 person:randal-kleiser — DIRECTED — film:grease-film
-evidence line: &quot;directed by Randal Kleiser&quot; — offsets [55:…], visitor-supplied source
+evidence line: &quot;directed by Randal Kleiser&quot; — verbatim quote row, visitor-supplied source
 
-every line independently withdrawable. retract the Woodard line and the writing credit
+no mention of Olivia DeJonge anywhere — she is in no evidence line, so she is in no answer.
+every line independently withdrawable: retract the Woodard line and the writing credit
 re-derives live; tap again and undo restores it exactly.</div>
     <footer class="tag wit-tag">Every claim is checkable: the exact words it came from, where in the source, whose edit it survives. Nothing is asserted in prose you must trust — the lines are the answer.</footer>
   </div>
@@ -91,13 +92,13 @@ Now change a credit
 
 1 assertion retracted — tap the struck-through credit above to restore it. nothing else was touched.
 
-Edit either source above — change a name, delete a line — then re-run. Witness re-derives the answer and shows exactl
+Edit either source above — change a name, delete a line — then re-run. Witness re-derives the answer and shows exactly what changed. Nothing is recomputed in this page.
 
-after tapping it again:
+after tapping it again — undo restores it exactly:
 Orbital Decay connects them — Marcus Webb appears in it, Nebula Chen directed it.
 
 cast: “Orbital Decay stars Marcus Webb” · offsets [54:85) · visitor-supplied
-directed: “Orbital D</div>
+directed: “Orbital Decay is a 2024 film directed by Nebula Chen” · offsets [0:52) · visitor-supplied</div>
     <footer class="tag wit-tag">The credit line is the control surface: tap, the assertion withdraws and the answer re-derives — what is removed, what survives on its own evidence. Tap again, undo restores it exactly. Nothing recomputed in the page; every step engine-side.</footer>
   </div>
 </div>
