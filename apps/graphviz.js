@@ -4,7 +4,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const G = {
     nodes: new Map(), edges: new Map(), svg: null, raf: null,
-    W: 720, H: 340, dirty: true, photons: [], rings: [],
+    W: 720, H: 340, dirty: true, photons: [], rings: [], frozen: false, settleFrames: 0,
   };
 
   function el(tag, attrs) {
@@ -60,9 +60,19 @@
         n.fy += (G.H / 2 - n.y) * 0.004;
       }
       n.vx = (n.vx + n.fx) * 0.82; n.vy = (n.vy + n.fy) * 0.82;
-      n.x = Math.max(46, Math.min(G.W - 46, n.x + n.vx));
-      n.y = Math.max(34, Math.min(G.H - 30, n.y + n.vy));
+      if (!G.frozen) {
+        n.x = Math.max(46, Math.min(G.W - 46, n.x + n.vx));
+        n.y = Math.max(34, Math.min(G.H - 30, n.y + n.vy));
+      }
     }
+    // settle detection: freeze the layout once motion is imperceptible — clickable edges, calmer canvas
+    let ke = 0;
+    for (const n of G.nodes.values()) ke += Math.abs(n.vx) + Math.abs(n.vy);
+    if (!G.frozen && G.settleFrames !== undefined && ke < 0.35) {
+      G.settleFrames++;
+      if (G.settleFrames > 25) { G.frozen = true; for (const n of G.nodes.values()) { n.vx = 0; n.vy = 0; } }
+    } else if (ke >= 0.35) { G.settleFrames = 0; }
+    if (G.frozen && (G.photons.length || G.rings.length)) { /* keep fx animating on the frozen layout */ }
     render();
     // photons
     const now = performance.now();
@@ -121,6 +131,7 @@
     onNodeClick: null,
     mount,
     build(facts) {
+      G.frozen = false; G.settleFrames = 0;
       if (!G.svg) return;
       G.nodes.clear(); G.edges.clear(); G.photons = []; G.rings = [];
       G.edgeLayer.innerHTML = ""; G.nodeLayer.innerHTML = ""; G.fxLayer.innerHTML = "";
@@ -154,7 +165,7 @@
             i++;
           }
         }
-        const hitEl = el("line", { stroke: "rgba(0,0,0,0)", "stroke-width": 16, "pointer-events": "stroke", style: "cursor:pointer" });
+        const hitEl = el("line", { stroke: "rgba(0,0,0,0)", "stroke-width": 22, "pointer-events": "stroke", style: "cursor:pointer" });
         hitEl.addEventListener("click", () => { if (api.onEdgeClick) api.onEdgeClick(f.id); });
         const edgeEl = el("line", { stroke: f.type === "DIRECTED" ? "#8a4b12" : f.type === "WROTE" ? "#5c4a7a" : "#14554c", "stroke-width": 1.7, opacity: 0.75, "stroke-linecap": "round" });
         const lab = el("text", { "text-anchor": "middle", fill: "#6b5f4a", "font-size": G.portrait ? "9.5" : "8.5", "pointer-events": "none" });
