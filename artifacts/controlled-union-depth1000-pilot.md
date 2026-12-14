@@ -27,4 +27,13 @@ The decisive controlled experiment: candidate universe = chain frozen true-contr
 - Recall@10 beats graphon numerically but NOT significantly (ns) — the recall win is real only vs graphoff/dense.
 - The earlier naive-union pilot's failure to beat graphon was therefore substantially a POOL-DEPTH artifact, as disclosed: on controlled identical pools, union-PPR wins. The mechanism itself is validated; the pool construction matters.
 - Caveats: 500-query dev subset, exploratory alpha (0.75 inherited from prior sweep — same alpha the chain uses, not tuned here), bge-small 33M embedder (literature uses 7B), seeding combine weight 0.5/0.5 a priori untuned, graph construction is pool-local NP co-occurrence without typed relations or synonymy edges.
-- CE cascade measurement in progress; full-cohort controlled run is the required confirmation before any headline claim.
+## CE cascade results (bge-reranker-v2-m3, same subset, added after initial report)
+
+| arm | ndcg@10 | recall@10 |
+|---|---|---|
+| graphoff+CE (strongest existing cascade) | 0.8378 | 0.8420 |
+| **unionPPR-d1000+CE (full fused system)** | **0.8434** | **0.8500** |
+
+Significance: ndcg +0.0056 CI[+0.0010,+0.0108] SIG; recall +0.0080 CI[+0.0010,+0.0150] SIG. The fused system beats the strongest measured cascade on BOTH metrics with statistical significance — margins are small because the CE ceiling compresses differences, but the direction is consistent with the first-stage evidence. Controlled-depth union also beats naive depth-100 union+CE by +0.0198/+0.0260 SIG, confirming pool construction matters independently.
+
+Full-cohort controlled run in progress (extraction ~75% at report time) — required confirmation before any headline claim.
