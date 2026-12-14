@@ -1,0 +1,29 @@
+{
+  "blas_threads": 28,
+  "blocked_matmul_shape": "max [64,1024] @ [1024,5233329]; final partial block used when query count is not divisible",
+  "cache_manifest_sha256": "2016fbd3e87bed4d349dcbe3c72caaf5895472ee6fe086acd004ea667989874e",
+  "corpus_rows": 5233329,
+  "created_epoch": 1797249307.942797,
+  "dim": 1024,
+  "hardware_note": "exact CPU blocked matmul; BLAS thread environment fixed before numpy import",
+  "inputs": {
+    "corpus_embedding_cache_sha256": "48bc10948031ee1a41cfb88cabbd2d6863e5254d69370f3da9eae91f890065e4",
+    "corpus_id_map_sha256": "672578c9a0436844c2de9ff04008a91f2cdd27d426981632aa33dc4039d020dd",
+    "query_parquet_sha256": "207bf7a85a12840250ee82d252ef38643af4c12aa46e56295013256544646b7d"
+  },
+  "queries_per_second": 16.679590125481297,
+  "query_block": 64,
+  "query_count": 2000,
+  "query_start": 0,
+  "rows_path": "/home/ubuntu/witness-chain/train-eval/dense-train2000.topk.jsonl",
+  "rows_sha256": "198c60df6cea5285c8c72a5800352b8c231a870bfebbcf7b535e7ed04bee5348",
+  "rows_stream_sha256": "198c60df6cea5285c8c72a5800352b8c231a870bfebbcf7b535e7ed04bee5348",
+  "schema_version": "ic006-beir-hotpotqa-dense-retrieval-config-v1",
+  "score_serialization": "Python JSON serialization of float32 score widened exactly to Python float",
+  "script_sha256": "3f300ac9bfb133d392e0bcd38e2521b17682b15e3ee96ebf1ffbbe29cd09bda3",
+  "search_seconds": 119.90702319145203,
+  "similarity": "float32 dot product",
+  "split": "train",
+  "tie_policy": "score descending, then doc_id ascending as Python/UTF-8 string ordering; boundary ties resolved by full-row scan",
+  "topk": 100
+}

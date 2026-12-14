@@ -85,6 +85,8 @@ Results as observed, published without framing. All numbers are nDCG@10 in perce
 | union-pool + CE | 64.16 | 65.22 |
 
 Read honestly: the cascade lifts every arm by ~4-9 points; the union-pool witness system beats vector-RAG dense-only by **+8.93 nDCG / +7.28 recall** on the cohort that was frozen before any outcome was inspected. Against the strongest hybrid + CE the graph arm remains a wash (−0.22, noise-level, 41 wins / 36 losses) — the predeclared no-broad-win verdict stands unchanged. The scorer was validated before scoring: no-CE arms reproduce the predeclared frozen numbers exactly. Two incidents during this measurement are documented in `benchmark/musique/audit-correction-supplement/`: a content-index permutation that the validation suite caught before publication, and a stale-analysis overwrite failure caught by manual re-verification — both artifacts of the wrong runs preserved in custody.
+
+**Train-cohort generalization (2,000 never-touched HotpotQA train queries, measured after the dev pipeline froze — [`benchmark/hotpotqa/train-generalization/`](benchmark/hotpotqa/train-generalization/)):** dense-only 71.73 / dense+CE **82.45** nDCG@10 — the cascade margin (+10.72 nDCG / +9.25 recall) is at least as large on the never-touched cohort as on dev (+9.94 / +8.71), with the dense-only baseline within noise across cohorts. The cascade effect is not dev-tuned noise.
 | HotpotQA dev (5,447, selection-contaminated) | 75.78 | 75.07 | 72.33 | large positive, but dev informed design iteration — mechanism demonstration, not clean generalization |
 
 **Cross-encoder cascade (HotpotQA dev, frozen candidates, bge-reranker-v2-m3 re-ordering only — no new text, no new candidates, no test split):**
