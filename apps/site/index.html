@@ -293,12 +293,12 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
     <div class="tile" id="t9"><img src="assets/tile-pen.jpg" alt=""></div>
 
     <div class="type-tile" id="t5">
-      <div class="num">461×</div>
-      <div class="cap">correction cost<br>ten thousand answers</div>
+      <div class="num">770ms</div>
+      <div class="cap">observed impact<br>one collection</div>
     </div>
     <div class="type-tile" id="t6">
-      <div class="num">+12.5</div>
-      <div class="cap">nDCG@10 over dense<br>hotpotqa dev</div>
+      <div class="num">+3.6</div>
+      <div class="cap">nDCG@10 over dense+CE<br>hotpotqa dev</div>
     </div>
     <div class="type-tile" id="t7">
       <div class="num" style="font-size:4.2cqw">5,447/5,447</div>
@@ -340,12 +340,12 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 
   <section>
     <div class="margin-note">The problem</div>
-    <p>Every AI app you use today retrieves knowledge the same way: vector RAG. Text is shredded into chunks, each chunk is squashed into a vector — a long list of numbers. Retrieval means finding numbers that sit close together. It works, until the world changes. A vector cannot tell you which facts it carries, so when one fact stops being true there is no surgical repair — you re-embed everything and hope. Every answer your system ever gave is wrong somewhere, and the system cannot tell you where.</p>
+    <p>Most AI apps retrieve knowledge through vector RAG: text is split into chunks, each chunk compressed into a vector — a long list of numbers — and retrieval finds numbers close together. It works, until the world changes. A plain vector index does not by itself record which extracted facts it carries or which saved answers depend on them, so correction loses the dependency structure needed for surgical repair.</p>
   </section>
 
   <section>
     <h2><span class="no">1.</span>Introducing Witness</h2>
-    <p>Witness stores facts, not vibes. Every claim is a typed edge in a graph — <em>Kleiser directed Grease</em> — and every edge carries its receipt: the exact quote, character offsets, and source version it came from. Ask a question and the answer flows through edges you can inspect one by one. Retract one fact and every answer that depended on it recomputes in milliseconds — survivors enumerated, newly qualifying answers surfaced — and undo restores the exact prior state. No re-embedding. No prayer.</p>
+    <p>Witness stores facts, not vibes. Claims are typed edges in a graph — <em>Kleiser directed Grease</em> — and extracted assertion evidence carries its receipt: the exact quote, character offsets, and source version it came from. Ask a question and the answer flows through edges you can inspect one by one. Retract one fact and Witness computes which saved answers depended on it — survivors enumerated, newly qualifying answers surfaced — and undo restores the exact prior state. In the measured public-internet one-collection path, impact averaged about 770 ms; that is not a universal constant.</p>
   </section>
 
   <div class="orn">·&nbsp;·&nbsp;·</div>
@@ -359,12 +359,14 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
           <tr><th></th><th class="n">nDCG@10</th><th class="n">recall@10</th><th></th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Witness</strong> <span class="v">graph retrieval</span></td><td class="n pos"><strong>84.81</strong></td><td class="n pos"><strong>85.16</strong></td><td class="v pos"><strong>+12.5 / +12.2</strong></td></tr>
-          <tr><td>Vector RAG <span class="v">dense-only</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">baseline</td></tr>
+          <tr><td><strong>Witness</strong> <span class="v">coverage-insertion composition + CE</span></td><td class="n pos"><strong>85.83</strong></td><td class="n pos"><strong>86.72</strong></td><td class="v pos"><strong>+3.6 / +5.0</strong></td></tr>
+          <tr><td><strong>Witness</strong> <span class="v">graph retrieval + CE</span></td><td class="n pos"><strong>84.81</strong></td><td class="n pos"><strong>85.16</strong></td><td class="v pos"><strong>+2.5 / +3.5</strong></td></tr>
+          <tr><td>Vector RAG <span class="v">dense + same CE</span></td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strong baseline</td></tr>
+          <tr><td>Vector RAG <span class="v">dense-only</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">first-stage reference</td></tr>
         </tbody>
       </table>
     </figure>
-    <p class="small">Fair fight: even after the strongest cross-encoder reranker is applied to <em>both</em> sides, Witness stays ahead (+2.5 nDCG / +3.5 recall over dense+ce). On MuSiQue there is no broad graph win — published with the same prominence, tables and frozen artifacts in the repo. Reproduce everything with one command: <span class="mono">make eval</span> — frozen byte-pinned rankings, paired bootstrap intervals, test splits sealed. Full measurements, caveats, and the audit trail: <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/hotpotqa/ce"><span class="mono">benchmark/</span></a>.</p>
+    <p class="small">Fair fight: the strongest measured composition uses a 75% dense+BM25 fusion backbone, a trivial lexical-overlap channel, mention-graph coverage insertion, and the same neural cross-encoder as the dense baseline; it beats dense+CE by +3.6 nDCG / +5.0 recall. Personalized PageRank is refuted at cascade level; coverage insertion is the graph mechanism that survives controls. On MuSiQue there is no broad graph win — published with the same prominence. Frozen core metrics reproduce with <span class="mono">make eval</span>; controlled artifact outcomes are score-verifiable from shipped bytes, while generation-path custody is disclosed as incomplete. Full measurements, caveats, and the audit trail: <a href="https://github.com/GC-WORK11/witness/tree/master/benchmark/hotpotqa/ce"><span class="mono">benchmark/</span></a>.</p>
   </section>
 
   <div class="orn">·&nbsp;·&nbsp;·</div>
@@ -418,12 +420,12 @@ pip install ./witness-sdk
 
 export WITNESS_TOKEN_FILE=/path/to/auth-token
 python -m witness.quickstart</pre>
-    <p class="small">The <a href="https://github.com/GC-WORK11/witness/blob/master/witness-sdk/docs/quickstart.md">60-second quickstart</a> ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the newly qualifying answer that surfaces, and undoes it — printing and asserting each step. Everything above re-computes from frozen artifacts with <span class="mono">make eval</span>.</p>
+    <p class="small">The <a href="https://github.com/GC-WORK11/witness/blob/master/witness-sdk/docs/quickstart.md">60-second quickstart</a> ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the newly qualifying answer that surfaces, and undoes it — printing and asserting each step. Frozen core metrics re-compute with <span class="mono">make eval</span>; controlled-matrix artifact outcomes are independently score-verifiable from sha256-pinned shipped bytes.</p>
   </section>
 
   <div class="colophon">
     <div class="ct">cite this paper</div>
-    <p>Witness — answers with receipts. Built on HydraDB + SelfGraph. HydraDB Prove-It, December 2026. Artifacts sha256-pinned · reproduction <span class="mono">make eval</span> · test splits sealed.</p>
+    <p>Witness — answers with receipts. Built on HydraDB + SelfGraph. HydraDB Prove-It, December 2026. Artifacts sha256-pinned · frozen-core reproduction <span class="mono">make eval</span> · test splits sealed.</p>
   </div>
 
   <footer>
