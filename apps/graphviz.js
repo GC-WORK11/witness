@@ -187,7 +187,7 @@
   }
 
   function nameOf(id) {
-    return id.replace(/^(person|film):/, "").replace(/^sb-visitor-sources-/, "").replace(/^sb-/, "").replace(/^[0-9a-f]{6,} /, "").replace(/^[0-9a-f]{6,}-/, "").replace(/-film$/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    return id.replace(/^(person|film):/, "").replace(/^sb-visitor-sources-/, "").replace(/^sb-/, "").replace(/^[0-9a-f]{6,} /, "").replace(/^[0-9a-f]{6,}-/, "").replace(/-film$/, "").replace(/[- ][0-9a-fA-F]{6,}$/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   }
 
   const api = {
