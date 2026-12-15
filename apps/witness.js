@@ -141,17 +141,24 @@
       out.innerHTML = `<div class="empty-state answer-morph"><strong>No credits extracted.</strong> The extractor found no directed/wrote/starring lines in that text — reported honestly, never filled in. Try phrasing like “directed by …” or “starring …”.</div>`;
       return;
     }
-    const people = [...new Set(state.facts.map((f) => f.from_id))];
     const perSrc = state.sources.map((s, i) => {
       const facts = state.facts.filter((f) => f.srcIdx === i);
       return `<p class="src" style="margin-top:0.3rem">${esc(s.title)} — <strong>${facts.length} credit${facts.length === 1 ? "" : "s"}</strong> extracted${facts.length ? "" : " — none found in this one"}</p>`;
     }).join("");
     out.innerHTML = perSrc + `
       <p class="stepnum" style="margin-top:1.4rem">now ask — tap exactly two people to connect</p>
-      <p class="src" style="margin:0.2rem 0 0.4rem">after the answer renders, tap any floating credit card on the constellation — or the edge itself — to cut exactly that fact, and watch what falls. tap again to undo.</p>
-      <div id="people-picks">${people.map((p) => `<button class="chip" data-person="${p}" style="margin:0.2rem 0.25rem 0 0">${nameOf(p)}</button>`).join("")}</div>
+      <p class="src" style="margin:0.2rem 0 0.4rem">after the answer renders, tap any credit card on the constellation — or the edge itself — to cut exactly that fact, and watch what falls. tap again to undo.</p>
+      <div id="people-picks"></div>
       <div id="connect-out"></div>`;
-    out.querySelectorAll("[data-person]").forEach((b) =>
+    renderPeoplePicks();
+  }
+
+  function renderPeoplePicks() {
+    const pp = $("people-picks");
+    if (!pp) return;
+    const people = [...new Set(state.facts.map((f) => f.from_id))];
+    pp.innerHTML = people.map((p) => `<button class="chip" data-person="${p}" style="margin:0.2rem 0.25rem 0 0;${state.selection.includes(p) ? "background:#e5f3ee;" : ""}">${nameOf(p)}</button>`).join("");
+    pp.querySelectorAll("[data-person]").forEach((b) =>
       b.addEventListener("click", () => {
         const id = b.dataset.person;
         if (state.selection.includes(id)) {
@@ -216,7 +223,7 @@
       <p class="wg-assert">${esc(nameOf(f.from_id))} ${esc(relPhrase(f.type))} ${esc(nameOf(f.to_id))}${retracted ? ' <span class="wg-retracted">— retracted</span>' : ""}</p>
       ${ev.quote ? `<blockquote>“${esc(ev.quote)}”</blockquote>` : ""}
       <p class="wg-meta">character offsets [${ev.start_offset ?? "?"}:${ev.end_offset ?? "?"}) · source: ${esc(src.title || "visitor-supplied")}</p>
-      <p class="wg-meta">this is the whole point — extracted assertion evidence carries the exact passage it came from. tap the floating card on the constellation — or this edge — to retract or restore it.</p>
+      <p class="wg-meta">this is the whole point — extracted assertion evidence carries the exact passage it came from. tap the credit card on the constellation — or this edge — to retract or restore it.</p>
     `);
   }
 
@@ -351,10 +358,22 @@
     const frect = frame.getBoundingClientRect();
     const scale = rect.width / vs.w;
     const center = window.WitGraph.graphCenter ? window.WitGraph.graphCenter() : { x: vs.w / 2, y: vs.h / 2 };
+    const stripMode = window.innerWidth <= 520;
+    if (stripMode && !state.mobileLeadersDropped && window.WitGraph.dropLeaders) {
+      window.WitGraph.dropLeaders();
+      state.mobileLeadersDropped = true;
+    }
+    if (!stripMode) state.mobileLeadersDropped = false;
     for (const c of state.floatCards) {
       const mid = window.WitGraph.edgeMid ? window.WitGraph.edgeMid(c.fid) : null;
       if (!mid) { c.el.style.display = "none"; continue; }
       c.el.style.display = "";
+      if (stripMode) {
+        // phones use a readable two-column strip below the plate rather than pinned overlay
+        // cards; hard position/leader logic is desktop-only.
+        c.el.style.left = ""; c.el.style.top = "";
+        continue;
+      }
       // engraving-plate annotation bands: cards sit in the top/bottom margins of the plate,
       // leader lines dropping to their edge — never occluding the constellation itself.
       // horizontal positions are slot-assigned per band (ordered by edge x) so cards never overlap.
@@ -368,7 +387,9 @@
       const margin = Math.min(150, vs.w * 0.13);
       const span = vs.w - margin * 2;
       let cx = margin + (nslots === 1 ? span / 2 : (slot / (nslots - 1)) * span);
-      cx = cx * 0.55 + mid.mx * 0.45;  // bias slots toward the edge's own x — shorter leader runs
+      // narrow portrait plates have only three card-widths of horizontal room; strict slots
+      // are the overlap guarantee there. desktop can afford biasing toward the edge midpoint.
+      if (vs.w >= 520) cx = cx * 0.55 + mid.mx * 0.45;
       const halfLogical = (c.el.offsetWidth / 2) / scale + 6;
       cx = Math.max(halfLogical, Math.min(vs.w - halfLogical, cx));  // never clip beyond the plate edges
       const ch = c.el.offsetHeight || 96;
@@ -543,7 +564,8 @@
     if (respFailed(resp)) {
       const code = (((resp || {}).errors || [])[0] || {}).code || (resp && resp.status) || "malformed";
       co.innerHTML = `<div class="answer answer-morph"><p class="sentence">The engine could not answer this — reported as a failure, not an empty result.</p>
-        <p class="why">Failure detail: ${esc(code)}. Nothing is inferred from a failed run; fix the input or the connection and try again.</p></div>`;
+        <p class="why">Failure detail: ${esc(code)}. Nothing is inferred from a failed run; fix the input or the connection and try again.</p></div>
+        ${editUi()}`;
       return;
     }
     const matches = (resp && resp.matches) || [];
@@ -624,56 +646,65 @@
       state.withdrawn = [];   // re-extraction invalidates prior retractions — the facts are new objects
       state.answer = null;
       state.prevAnswer = null;
-      // honest diff by full support identity: assertion shape + every evidence item's
-      // source id, quote, and exact offsets. quote-text-only comparison would miss an
-      // identical quote moving offsets or a duplicated support line lost from one source.
-      const identity = (f) => {
-        const ev = (f.evidence || []).map((e) => `${e.source_id}|${e.start_offset}|${e.end_offset}|${e.quote}`).sort().join(";");
-        return `${f.type}|${f.from_id}|${f.to_id}|${ev}`;
+      // semantic correction diff: a credit is the same when its source slot, people/film
+      // identity, and predicate are the same. evidence-quote movement/editing is reported as
+      // proof change, never as the credit itself being removed and re-added.
+      const creditKey = (f) => `${f.srcIdx}|${f.type}|${f.from_id}|${f.to_id}`;
+      const evidenceKey = (f) => (f.evidence || []).map((e) => `${e.quote}`).sort().join(";");
+      const oldKeys = new Set(oldFacts.map(creditKey));
+      const newKeys = new Set(newFacts.map(creditKey));
+      const lost = oldFacts.filter((f) => !newKeys.has(creditKey(f)));
+      const gained = newFacts.filter((f) => !oldKeys.has(creditKey(f)));
+      const oldByKey = new Map(oldFacts.map((f) => [creditKey(f), f]));
+      const proofChanged = newFacts.filter((f) => {
+        const prior = oldByKey.get(creditKey(f));
+        return prior && evidenceKey(prior) !== evidenceKey(f);
+      });
+      state.backup = state.backup || {
+        sources: state.sources.map((s) => ({ ...s })), facts: oldFacts,
+        selection: state.selection.slice(), rolePicks: { ...(state.rolePicks || {}) }, exclusion: !!state.exclusion,
       };
-      const oldIds = new Set(oldFacts.map(identity));
-      const newIds = new Set(newFacts.map(identity));
-      const lost = oldFacts.filter((f) => !newIds.has(identity(f)));
-      const gained = newFacts.filter((f) => !oldIds.has(identity(f)));
-      state.backup = state.backup || { sources: state.sources.map((s) => ({ ...s })), facts: oldFacts };
       state.sources = srcs;
       state.facts = newFacts;
       state.lastAnswered = true;
       let impactHtml = `<p class="stepnum" style="margin-top:0.6rem">what your edit changed</p>`;
       impactHtml += lost.map((f) => `<span class="diffline del">− ${nameOf(f.from_id)} ${f.type} — “${esc((f.evidence[0] || {}).quote || "")}”</span>`).join("");
       impactHtml += gained.map((f) => `<span class="diffline add">+ ${nameOf(f.from_id)} ${f.type} — “${esc((f.evidence[0] || {}).quote || "")}”</span>`).join("");
-      if (!lost.length && !gained.length) impactHtml += `<p class="src">No extracted credit or evidence changed — same quotes, same character offsets, same source lines, compared exactly. Whether the answer itself is unchanged is shown by the re-run answer below, not assumed here.</p>`;
+      impactHtml += proofChanged.map((f) => `<span class="diffline change">~ ${nameOf(f.from_id)} ${f.type} — same credit; its exact evidence quote changed</span>`).join("");
+      if (!lost.length && !gained.length && !proofChanged.length) impactHtml += `<p class="src">No extracted credit or evidence quote changed — same source slots, same credits, same exact quotes. Whether the answer itself is unchanged is shown by the re-run answer below, not assumed here.</p>`;
       state.impactHtml = impactHtml;
       io.innerHTML = impactHtml;
       spawnFloatCards();
       if (window.WitGraph) window.WitGraph.build(state.facts);
-      if (state.selection.length === 2) runConnection();
-      const ez = $("edit-zone");
-      if (ez && !$("undo-edit")) {
-        const btn = document.createElement("button");
-        btn.className = "chip"; btn.id = "undo-edit"; btn.style.marginTop = "0.5rem";
-        btn.textContent = "Undo — restore the original sources";
-        ez.insertBefore(btn, io);
+      const availablePeople = new Set(state.facts.map((f) => f.from_id));
+      const missingSelection = state.selection.filter((id) => !availablePeople.has(id));
+      state.selection = state.selection.filter((id) => availablePeople.has(id));
+      renderPeoplePicks();
+      if (state.selection.length === 2) {
+        runConnection();
+      } else {
+        const co = $("connect-out");
+        co.innerHTML = `<div class="answer answer-morph"><p class="sentence">${missingSelection.length ? `${missingSelection.map((id) => nameOf(id)).join(" and ")} no longer appear${missingSelection.length === 1 ? "s" : ""} in the extracted credits after your edit.` : "The selected people changed after your edit."}</p>
+          <p class="why">The engine did not guess which replacement name you meant. Pick two people from the refreshed list above — or undo the edit to restore the original question exactly.</p></div>
+          ${editUi()}`;
       }
     }
     if (e.target.id === "undo-edit" && state.backup) {
-      state.backup.sources.forEach((s) => { $(s.el).value = s.text; });
-      state.sources = state.backup.sources;
-      state.facts = state.backup.facts;
+      const backup = state.backup;
+      connectSeq++;  // invalidate any edited-state connect still in flight
+      backup.sources.forEach((s) => { $(s.el).value = s.text; });
+      state.sources = backup.sources;
+      state.facts = backup.facts;
+      state.selection = (backup.selection || []).slice();
+      state.rolePicks = { ...(backup.rolePicks || {}) };
+      state.exclusion = !!backup.exclusion;
       state.backup = null;
       state.lastAnswered = false;
       state.impactHtml = "";
-      if (state.selection.length === 2) runConnection();
       renderExtraction();
       spawnFloatCards();
       if (window.WitGraph) window.WitGraph.build(state.facts);
-      if (state.selection.length === 2) {
-        state.selection.forEach((id) => {
-          const b = document.querySelector(`[data-person="${id}"]`);
-          if (b) b.style.background = "#e5f3ee";
-        });
-        runConnection();
-      }
+      if (state.selection.length === 2) runConnection();
     }
   });
 })();

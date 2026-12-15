@@ -61,6 +61,7 @@
   .diffline { font-family: var(--mono); font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 4px; display: block; margin-top: 0.25rem; }
   .diffline.del { background: #fbeae5; color: #a33c2a; text-decoration: line-through; }
   .diffline.add { background: #e5f3ee; color: var(--teal); }
+  .diffline.change { background: #fff4d6; color: #795b18; }
   pre.sdk { font-family: var(--mono); font-size: 0.72rem; background: var(--ink); color: #d8d2c6; padding: 0.9rem;
     border-radius: 10px; overflow-x: auto; margin-top: 0.6rem; line-height: 1.6; }
   .applist { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.8rem; }
@@ -91,7 +92,7 @@
   .graph-bleed .graph-frame { max-width: 1120px; margin: 0 auto; position: relative; }
   #evidence-graph { position: relative; }
   /* floating annotation cards — paper scraps pinned to the constellation */
-  .fcard { position: absolute; width: 172px; padding: 0.5rem 0.6rem 0.45rem; background: #fdfaf1;
+  .fcard { position: absolute; box-sizing: border-box; width: 172px; padding: 0.5rem 0.6rem 0.45rem; background: #fdfaf1;
     border: 1px solid #e3d9c2; border-radius: 3px 7px 4px 8px; box-shadow: 0 2px 5px rgba(80,60,30,0.13), 0 8px 18px rgba(80,60,30,0.07);
     font-size: 0.72rem; line-height: 1.35; cursor: pointer; z-index: 5; transform: translate(-50%, -50%);
     transition: box-shadow 0.15s ease, opacity 0.35s ease, transform 0.08s ease; pointer-events: auto; }
@@ -112,6 +113,15 @@
   .fcard .fundo { display: none; margin-top: 0.2rem; font-size: 0.6rem; color: var(--teal); letter-spacing: 0.05em; }
   .fcard.torn .fundo { display: block; }
   @media (max-width: 700px) { .fcard { width: 128px; font-size: 0.66rem; } .fcard .fquote { display: none; } }
+  @media (max-width: 520px) {
+    .graph-bleed { padding: 0 0.65rem; }
+    .graph-bleed .graph-frame { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    #evidence-graph, .play-hint { flex: 0 0 100%; }
+    .fcard { position: static; transform: none; flex: 1 1 calc(50% - 0.35rem); width: auto; min-width: 0;
+      padding: 0.42rem 0.48rem 0.36rem; font-size: 0.66rem; line-height: 1.28; margin-top: 0.35rem; }
+    .fcard:active { transform: none; }
+    .fcard .fbody { margin-top: 0.2rem; }
+  }
   .play-hint { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 0.92rem; color: var(--soft); margin-top: 0.5rem; }
   .empty-state { padding: 0.9rem; background: #fff; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.9rem; margin-top: 0.8rem; }
   [data-person]:active, #shape-without:active, #shape-connect:active, .game-cta:active { transform: scale(0.95); transition: transform 0.07s ease; }
@@ -154,7 +164,7 @@
     <button class="go" id="extract-go">Extract and connect</button>
     <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">nothing to paste yet? <button id="load-example" style="background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:0.85rem;display:inline-block;padding:0.6rem 0.25rem;min-height:40px">load the worked example pair</button> — invented films, visibly filled in below, run through the identical path as your own text.</p>
   </div>
-  <div class="graph-bleed" id="graph-bleed"><div class="graph-frame"><div id="evidence-graph" aria-label="evidence graph visualization"></div><p class="play-hint" id="graph-hint" style="display:none">tap a floating card — or an edge — to cut that fact. tap again to undo.</p></div></div>
+  <div class="graph-bleed" id="graph-bleed"><div class="graph-frame"><div id="evidence-graph" aria-label="evidence graph visualization"></div><p class="play-hint" id="graph-hint" style="display:none">tap a credit card — or an edge — to cut that fact. tap again to undo.</p></div></div>
   <div id="demo-out"></div>
 
   <h2 id="lists">Which of your options still work? — your own two lists</h2>
