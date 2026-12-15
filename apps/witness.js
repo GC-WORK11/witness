@@ -615,7 +615,7 @@
     return `<div class="impact" id="edit-zone">
       <h3>Now change a credit</h3>
       ${(state.withdrawn || []).length ? `<p class="src" style="color:var(--amber)">${state.withdrawn.length} assertion${state.withdrawn.length === 1 ? "" : "s"} retracted — tap the struck-through credit above to restore it. nothing else was touched.</p>` : ""}
-      <p class="src" style="margin-top:0">Edit either source above — change a name, delete a line — then re-run. Witness re-derives the answer and shows exactly what changed. Nothing is recomputed in this page.</p>
+      <p class="src" style="margin-top:0">Edit either source — reopen them with “feed it different stories” above — change a name, delete a line, then re-run. Witness re-derives the answer engine-side and shows exactly what changed.</p>
       <button class="chip" id="reextract" style="margin-top:0.5rem">Re-extract with my edits</button>
       ${state.lastAnswered ? `<button class="chip" id="undo-edit" style="margin-top:0.5rem">Undo — restore the original sources</button>` : ""}
       <div id="impact-out">${state.impactHtml || ""}</div>

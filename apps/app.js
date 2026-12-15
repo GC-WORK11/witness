@@ -1994,7 +1994,7 @@ $("fc-go").addEventListener("click", () => {
   if (staleChallenge) staleChallenge.remove();
   fcSuppressDependent(false);
   // the arbitrary id input is the primary path — examples merely prefill it.
-  // the id must be EXACTLY NCT + 8 digits, or the canonical clinicaltrials.gov study URL —
+  // the id must be EXACTLY NCT + 8 digits, or the canonical clinicaltrials.gov study URL/host path —
   // never silently corrected: a mistyped NCT071057099 is a different trial than NCT07105709,
   // and guessing which one the family means is how people call the wrong team.
   let id = null;
@@ -2003,7 +2003,7 @@ $("fc-go").addEventListener("click", () => {
     // Match case-insensitively only to recognize the identifier shape, then preserve the
     // visitor's exact case in the backend request. The backend canonicalizes NCT ids and
     // returns canonicalization_disclosed; correcting case here would hide that disclosure.
-    const urlm = raw.match(/^https?:\/\/(?:www\.)?clinicaltrials\.gov\/(?:study|ct2\/show)\/(nct\d{8})(?:\/?(?:[?#][^\s]*)?)?$/i);
+    const urlm = raw.match(/^(?:https?:\/\/)?(?:www\.)?clinicaltrials\.gov\/(?:study|ct2\/show)\/(nct\d{8})(?:\/?(?:[?#][^\s]*)?)?$/i);
     if (urlm) {
       id = urlm[1];
     } else if (/^nct\d{8}$/i.test(raw)) {
