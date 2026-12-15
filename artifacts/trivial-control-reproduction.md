@@ -45,3 +45,16 @@ The defensible claim narrows to exactly what the chain's README now states: the 
 ## Custody
 
 trivial-uni-fs-full, trivial-bi-fs-full, trivialbi-ins-fs-full (+ CE cascade when complete) zstd-compressed in artifacts/ with roundtrip-verified payload sha256, added to SHA256SUMS.artifacts / SHA256SUMS.artifact-payloads.
+
+## CASCADE VERDICT — the decisive cell (added 07:45 IST)
+
+trivial-bigram + coverage insertion + CE cascade, full cohort, strict scorer: **0.8583 ndcg@10 / 0.8672 recall@10** — the strongest retrieval system measured on this benchmark, significantly ahead of every alternative on both metrics:
+
+| comparison | ndcg delta [CI] | recall delta [CI] | verdict |
+|---|---|---|---|
+| vs unionsynth+CE (0.8550/0.8615) | +0.0033 [+0.0011,+0.0056] | +0.0057 [+0.0024,+0.0091] | SIG SIG |
+| vs lexsynth+CE (0.8539/0.8595) | +0.0044 [+0.0020,+0.0069] | +0.0077 [+0.0043,+0.0112] | SIG SIG |
+| vs unionpool+CE (0.8493/0.8537) | +0.0091 [+0.0066,+0.0117] | +0.0135 [+0.0101,+0.0170] | SIG SIG |
+| vs dense+CE (0.8227/0.8168) | +0.0356 implied | +0.0504 implied | — |
+
+Causal architecture of the strongest measured system: 75% dense+BM25 hybrid backbone + 25% trivial surface-bigram overlap + mention-graph coverage-bridge insertion + neural CE. **No PPR anywhere — and the graph contribution that survives every control is the coverage-insertion mechanism, i.e. mention-graph traversal for missing-bridge repair, which is the graph-structured value.** The PPR reweighting channel is not merely dispensable: the trivial channel is significantly better at cascade level too. Honest caveat unchanged: this is dev-only, dense+BM25-exposed-pool evidence, not standalone dense-free retrieval; CE is neural; exactness gap vs the chain's internal trivial figures documented above and directionally immaterial to every verdict here.
