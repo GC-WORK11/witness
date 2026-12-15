@@ -92,9 +92,43 @@
       window.WitGraph.onNodeClick = showEntityReceipts;
     }
     spawnFloatCards();
+    collapseInput();
     const gb = $("graph-bleed");
     if (gb && state.facts.length) gb.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  // once the game starts the form retires — the constellation is the screen.
+  // a slim recap line is all that remains; one tap brings the form back.
+  function collapseInput() {
+    const iz = $("input-zone"), invite = $("invite");
+    if (invite) invite.style.display = "none";
+    if (iz) iz.hidden = true;
+    let recap = $("input-recap");
+    if (!recap) {
+      recap = document.createElement("div");
+      recap.id = "input-recap";
+      recap.style.cssText = "text-align:center;margin:0.6rem 0 0;font-size:0.8rem;color:var(--soft);";
+      const anchor = $("input-zone");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(recap, anchor);
+    }
+    const titles = (state.sources || []).map((s) => s.title).filter(Boolean);
+    recap.innerHTML = "";
+    const span = document.createElement("span");
+    span.textContent = titles.length ? titles.join(" · ") + " — " : "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "game-sub";
+    btn.style.cssText = "background:none;border:none;cursor:pointer;font-size:0.8rem;";
+    btn.textContent = "feed it different stories";
+    btn.addEventListener("click", () => {
+      recap.style.display = "none";
+      const z = $("input-zone");
+      if (z) { z.hidden = false; z.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    });
+    recap.appendChild(span);
+    recap.appendChild(btn);
+    recap.style.display = "";
+  }
 
   function nameOf(id) {
     // display names never leak the sandbox salt — it is structural isolation, not content
