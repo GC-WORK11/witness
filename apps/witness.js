@@ -335,6 +335,8 @@
       const span = vs.w - margin * 2;
       let cx = margin + (nslots === 1 ? span / 2 : (slot / (nslots - 1)) * span);
       cx = cx * 0.55 + mid.mx * 0.45;  // bias slots toward the edge's own x — shorter leader runs
+      const halfLogical = (c.el.offsetWidth / 2) / scale + 6;
+      cx = Math.max(halfLogical, Math.min(vs.w - halfLogical, cx));  // never clip beyond the plate edges
       const ch = c.el.offsetHeight || 96;
       let cy = bandTop ? (ch / 2 + 10) : vs.h - (ch / 2 + 10);
       c.el.style.left = (cx * scale + (rect.left - frect.left)) + "px";
