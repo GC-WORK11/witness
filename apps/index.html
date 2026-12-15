@@ -119,12 +119,12 @@
 
   <h2>Install</h2>
   <details id="install-details"><summary style="cursor:pointer; font-size:0.95rem; margin-top:0.4rem">Install instructions — the exact tested wheel, copy-paste ready</summary>
-  <pre class="sdk" id="install-snippet"># install the exact tested wheel — there is no PyPI release;
-# an unrelated third-party package occupies that name on PyPI, so never bare-install it.
+  <pre class="sdk" id="install-snippet"># install the SDK from the public source checkout — there is no PyPI release;
+# an unrelated third-party package occupies the witness-sdk name on PyPI, so never bare-install it.
+git clone https://github.com/GC-WORK11/witness.git
+cd witness
 python -m venv .venv && . .venv/bin/activate   # a clean, isolated venv
-# verify the artifact against the package manifest BEFORE installing it —
-# run from the extracted package root, this exact line:
-grep -F '  ./witness_graph_sdk-0.1.0-py3-none-linux_x86_64.whl' SHA256SUMS | sha256sum -c - && python -m pip install ./witness_graph_sdk-0.1.0-py3-none-linux_x86_64.whl
+python -m pip install ./witness-sdk             # distribution: witness-graph-sdk
 
 # point the client at your HydraDB — environment, not code:
 export WITNESS_TOKEN_FILE=path/to/your/hydradb-token
@@ -137,7 +137,7 @@ python -m witness.quickstart
 # prints and asserts every step; exits non-zero if any guarantee breaks.</pre>
   </details>
   <pre class="sdk" id="repo-snippet" style="display:none"></pre>
-  <p class="src" id="repo-copy">This page is served by the exact tested package: a <code>SHA256SUMS</code> manifest covers every file, and the commands above verify the wheel against it before installing. The same package serves both reference apps below. The source repository is being prepared for open-sourcing with the benchmark harness and frozen evidence.</p>
+  <p class="src" id="repo-copy">The source repository is public with the benchmark harness and frozen evidence. The local-checkout install above was validated in a fresh virtual environment. The repository <code>SHA256SUMS</code> covers the pinned release/evidence files explicitly listed in it; it is not a complete manifest of every benchmark measurement artifact. The same SDK serves both reference apps below.</p>
 
   <h2>The SDK, exactly as tested</h2>
   <pre class="sdk" id="sdk-snippet">"""Verbatim-runnable quickstart. Copy this file or run: python -m witness.quickstart
@@ -164,11 +164,14 @@ class ToyExtractor:
 
     def extract(self, text, *, source_id):
         entities, relations = [], []
-        for sent in text.split('.'):
-            sent = sent.strip()
+        cursor = 0
+        for segment in text.split('.'):
+            segment_start = cursor
+            cursor += len(segment) + 1
+            sent = segment.strip()
             if ' works at ' in sent:
                 person, org = (x.strip() for x in sent.split(' works at '))
-                start = text.index(sent)
+                start = segment_start + (len(segment) - len(segment.lstrip()))
                 entities.append(ExtractedEntity('Person', person.lower(), person))
                 entities.append(ExtractedEntity('Org', org.lower(), org))
                 relations.append(ExtractedRelation(
@@ -203,8 +206,10 @@ async def main() -&gt; int:
     print(f"before: {len(before['matches'])} matches (Initech is excluded because Ada works there)")
     assert len(before['matches']) == 0
 
-    res_ada = await c.execute({'collection_id': 'ada-orgs', 'constraints': [
-        {'clause_id': 'cl', 'seed_id': ada, 'predicate': 'WORKS_AT', 'operator': 'and', 'group': 'main'}]})
+    ada_coll = {'collection_id': 'ada-orgs', 'constraints': [
+        {'clause_id': 'cl', 'seed_id': ada, 'predicate': 'WORKS_AT', 'operator': 'and', 'group': 'main'}]}
+    res_ada = await c.execute(ada_coll)
+    pos_before = res_ada  # nonempty positive-only baseline for the exact undo proof comparison
     ini = entity_id('Org', 'initech')
     step = next(m['proof_paths'][0]['steps'][0] for m in res_ada['matches'] if m['entity_id'] == ini)
     rid = step['assertion_id']
@@ -222,6 +227,35 @@ async def main() -&gt; int:
     undo = await c.execute(coll, empty_overlay())
     print(f"undo: {len(undo['matches'])} matches — baseline restored exactly")
     assert len(undo['matches']) == len(before['matches'])
+
+    # exact proof restoration on the nonempty positive-only collection, keyed on the ACTUAL
+    # support tuples — evidence id, source id+version, quote, offsets — via the same
+    # fingerprint the maintenance oracle uses. the withdrawal must observably change the
+    # baseline first; undo must restore it exactly, and every support row must carry
+    # nonempty ids and versions.
+    from witness.maintenance import fingerprint_result
+    pos_base_fp = fingerprint_result(pos_before)
+    assert pos_base_fp, 'positive baseline must be nonempty for the undo proof check'
+    for eid, rows in pos_base_fp.items():
+        assert rows, f'{eid} baseline proof empty'
+        for _rid, sups in rows:
+            assert sups, f'{eid} proof step has no support rows'
+            for ev in sups:
+                assert ev[0] and ev[3], f'{eid} support missing evidence id or source version: {ev}'
+                assert ev[4] is not None and ev[5] is not None, f'{eid} support missing quote/offsets'
+    ov_pos = Overlay(overlay_id='correction-1')
+    ov_pos.withdrawn_assertions.add(rid)
+    pos_during = await c.execute(ada_coll, ov_pos)
+    during_fp = fingerprint_result(pos_during)
+    assert during_fp != pos_base_fp, 'withdrawal must observably change the baseline — otherwise undo proves nothing'
+    pos_undo = await c.execute(ada_coll, empty_overlay())
+    pos_undo_fp = fingerprint_result(pos_undo)
+    assert pos_undo_fp == pos_base_fp, (
+        'undo fingerprints differ from baseline: '
+        + str({k: (pos_base_fp.get(k), pos_undo_fp.get(k))
+               for k in set(pos_base_fp) | set(pos_undo_fp)
+               if pos_base_fp.get(k) != pos_undo_fp.get(k)}))
+    print(f'undo proof receipt: {len(pos_undo_fp)} matches restored exactly — assertion id, evidence id, source id+version, quote and offsets all identical; withdrawal delta verified nonzero first')
     print('QUICKSTART PASS')
     return 0
 
