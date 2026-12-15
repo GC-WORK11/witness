@@ -1705,32 +1705,94 @@ def create_app():
         fetch_failed = False
         saw_missing = False
         saw_thin = False
-        for cand in ((title + ' (film)') if not title.endswith(')') else title, title, title + ' (film)'):
+
+        def wiki_page(cand):
+            api = ('https://en.wikipedia.org/w/api.php?action=query&prop=extracts|pageprops&explaintext=1'
+                   '&redirects=1&format=json&titles=' + _up3.quote(cand))
+            req = _u3.Request(api, headers={'User-Agent': 'witness-demo/0.1 (verifiable-search research)'})
+            with _u3.urlopen(req, timeout=15) as r:
+                data = json.loads(r.read())
+            pages = (data.get('query') or {}).get('pages') or {}
+            return next(iter(pages.values()), {})
+
+        def usable_film_page(page, cand):
+            if 'missing' in page or not page.get('extract'):
+                return None, 'missing'
+            resolved_title = page.get('title') or cand
+            props = page.get('pageprops') or {}
+            # disambiguation, franchise, and series pages are not film entities even when their
+            # prose happens to contain credits for several real films.
+            if ('disambiguation' in props
+                    or re.search(r'\((?:disambiguation|franchise|film series|series)\)$', resolved_title, re.I)):
+                return None, 'thin'
+            extract = page['extract']
+            if len(extract) < 1500 or 'may refer to' in extract[:200]:
+                # a present but thin/disambiguation page is NOT absence evidence:
+                # it says nothing about whether a usable film article exists.
+                return None, 'thin'
+            if not re.search(r'\b(?:film|movie)\b', extract[:250].lower()):
+                # character/franchise/concept pages often mention films and directors later in
+                # the article; a film article identifies itself as a film in its opening sentence.
+                return None, 'thin'
+            if 'directed' not in extract[:3000].lower():
+                return None, 'thin'
+            return (extract[:60000], resolved_title), None
+
+        def try_candidate(cand):
+            nonlocal fetch_failed, saw_missing, saw_thin
             try:
-                api = ('https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1'
-                       '&redirects=1&format=json&titles=' + _up3.quote(cand))
-                req = _u3.Request(api, headers={'User-Agent': 'witness-demo/0.1 (verifiable-search research)'})
-                with _u3.urlopen(req, timeout=15) as r:
-                    data = json.loads(r.read())
-                pages = (data.get('query') or {}).get('pages') or {}
-                page = next(iter(pages.values()), {})
-                if 'missing' in page or not page.get('extract'):
-                    saw_missing = True
-                    continue
-                extract = page['extract']
-                if len(extract) < 1500 or 'may refer to' in extract[:200]:
-                    # a present but thin/disambiguation page is NOT absence evidence:
-                    # it says nothing about whether a usable film article exists.
-                    saw_thin = True
-                    continue
-                if 'directed' not in extract[:3000].lower():
-                    saw_thin = True
-                    continue
-                text, final_title = extract[:60000], page.get('title') or cand
-                break
+                usable, why = usable_film_page(wiki_page(cand), cand)
             except Exception:
                 fetch_failed = True
-                continue
+                return None
+            if usable:
+                return usable
+            if why == 'missing':
+                saw_missing = True
+            else:
+                saw_thin = True
+            return None
+
+        direct_candidates = ((title + ' (film)') if not title.endswith(')') else title, title, title + ' (film)')
+        for cand in dict.fromkeys(direct_candidates):
+            got = try_candidate(cand)
+            if got:
+                text, final_title = got
+                break
+
+        edition_candidates = []
+        if text is None:
+            try:
+                search_api = ('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=20'
+                              '&srsearch=' + _up3.quote(title + ' film'))
+                req = _u3.Request(search_api, headers={'User-Agent': 'witness-demo/0.1 (verifiable-search research)'})
+                with _u3.urlopen(req, timeout=15) as r:
+                    search_data = json.loads(r.read())
+                exact_edition = re.compile(r'^' + re.escape(title) + r'\s*\(\d{4}[^)]*film\)$', re.I)
+                for row in ((search_data.get('query') or {}).get('search') or []):
+                    rt = (row.get('title') or '').strip()
+                    if exact_edition.match(rt) and rt.lower() not in {x[0].lower() for x in edition_candidates}:
+                        snippet = re.sub(r'<[^>]+>', '', row.get('snippet') or '').strip()
+                        edition_candidates.append((rt, snippet[:140]))
+                    if len(edition_candidates) >= 6:
+                        break
+            except Exception:
+                fetch_failed = True
+
+        if text is None and len(edition_candidates) > 1:
+            return {'status': 'ambiguous', 'title': title,
+                    'error': 'multiple exact film editions exist under this title — choose one explicitly; the engine does not guess',
+                    'choices': [
+                        {'choice_id': 'livefilm-' + str(i), 'label': cand_title, 'entity_id': None,
+                         'disambiguating_facts': ['public-record film edition'] + ([snippet] if snippet else []),
+                         'consequence': {'ingest_unseen_title': cand_title}}
+                        for i, (cand_title, snippet) in enumerate(edition_candidates)
+                    ]}
+        if text is None and len(edition_candidates) == 1:
+            got = try_candidate(edition_candidates[0][0])
+            if got:
+                text, final_title = got
+
         if text is None:
             # partial failure: if ANY fetch attempt failed, nothing definitive is known —
             # a timeout on one alias must not convert another alias's absence into a negative.

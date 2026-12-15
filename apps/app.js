@@ -241,6 +241,53 @@ async function probeEntity(label, kind, role) {
   }
 }
 
+function renderLiveEditionChoices(out, ing, text, rel, side) {
+  const choices = (ing.choices || []).filter((ch) => ch && ch.consequence && ch.consequence.ingest_unseen_title);
+  if (!choices.length) return false;
+  out.hidden = false;
+  out.innerHTML = `
+    <p class="diffbar">Which “${escUser(text)}”? <span class="src">the public record has exact film editions — choose one; witness does not guess</span></p>
+    ${choices.map((ch) => `
+      <div class="card">
+        <p class="film-title" style="font-size:1.1rem">${escUser(ch.label)}</p>
+        <p class="reason">${escUser((ch.disambiguating_facts || []).join(" · "))}</p>
+        <button class="chip big" data-live-ingest="${escUser(ch.consequence.ingest_unseen_title)}">This one</button>
+      </div>`).join("")}`;
+  out.querySelectorAll("[data-live-ingest]").forEach((btn) =>
+    btn.addEventListener("click", () => { continueLiveIngest(btn.dataset.liveIngest, text, rel, out, side); }));
+  return true;
+}
+
+async function continueLiveIngest(title, typedText, rel, out, side) {
+  out.hidden = false;
+  out.innerHTML = `<div class="empty-state"><strong>“${escUser(title)}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
+  let ing = null;
+  try {
+    ing = await fetch(`${window.API_BASE}/v1/catalog/ingest-unseen`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title }),
+    }).then((r) => r.json());
+  } catch (e) { ing = null; }
+  if (ing && ing.status === "ambiguous" && renderLiveEditionChoices(out, ing, typedText, rel, side)) return;
+  if (ing && (ing.status === "ingested" || ing.status === "known")) {
+    const exactTitle = ing.title || title;
+    const inputId = (side === 0 || side === "0" || side === "your") ? "your-film" : "their-film";
+    const input = $(inputId);
+    if (input && input.value.trim() !== exactTitle) input.value = exactTitle;
+    delete consumerOverrides[`${side}|${typedText}|${rel}`];
+    delete consumerOverrides[`${side}|${exactTitle}|${rel}`];
+    announce(`${exactTitle} — ingested, resolving`);
+    setTimeout(() => $("recut-go").click(), 0);
+    return;
+  }
+  const honest = {
+    thin_extraction: `<strong>“${escUser(title)}” was found in the public record, but no usable film credits could be extracted.</strong><br>Reported honestly rather than as a usable film.`,
+    not_found: `<strong>“${escUser(title)}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>A checked negative about the lookup — not a claim about the world.`,
+    unavailable: `<strong>“${escUser(title)}” is not in this catalog, and the public record could not be reached just now.</strong><br>A failed lookup proves nothing either way — try again in a moment; nothing is assumed.`,
+  };
+  out.innerHTML = `<div class="empty-state">${honest[ing && ing.status] || `<strong>“${escUser(title)}” could not be looked up just now — the engine did not answer.</strong><br>Nothing is assumed either way.`}</div>`;
+}
+
 function renderClarifyPicker(out, item, text, rel, side) {
   out.hidden = false;
   // presentation order only: the original lookup — the exact title the user typed — leads.
@@ -270,31 +317,7 @@ function renderClarifyPicker(out, item, text, rel, side) {
       // offer to look the title up in the public record. set_seed is null there; seeding it
       // produced an undefined seed. ingest first, honestly, then resolve the same input fresh.
       if (ch.consequence && ch.consequence.ingest_unseen_title && !ch.consequence.set_seed) {
-        (async () => {
-          const title = ch.consequence.ingest_unseen_title;
-          out.hidden = false;
-          out.innerHTML = `<div class="empty-state"><strong>“${escUser(title)}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
-          let ing = null;
-          try {
-            ing = await fetch(`${window.API_BASE}/v1/catalog/ingest-unseen`, {
-              method: "POST", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ title }),
-            }).then((r) => r.json());
-          } catch (e) { ing = null; }
-          if (ing && (ing.status === "ingested" || ing.status === "known")) {
-            consumerOverrides[`${side}|${text}|${rel}`] = null;  // clear — fresh resolution must run, not the stale override
-            delete consumerOverrides[`${side}|${text}|${rel}`];
-            announce(`${title} — ingested, resolving`);
-            $("recut-go").click();
-            return;
-          }
-          const honest = {
-            thin_extraction: `<strong>“${escUser(title)}” was found in the public record, but no credits could be extracted from the article text.</strong><br>Reported honestly rather than as a usable film.`,
-            not_found: `<strong>“${escUser(title)}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>A checked negative about the lookup — not a claim about the world.`,
-            unavailable: `<strong>“${escUser(title)}” is not in this catalog, and the public record could not be reached just now.</strong><br>A failed lookup proves nothing either way — try again in a moment; nothing is assumed.`,
-          };
-          out.innerHTML = `<div class="empty-state">${honest[ing && ing.status] || `<strong>“${escUser(title)}” could not be looked up just now — the engine did not answer.</strong><br>Nothing is assumed either way.`}</div>`;
-        })();
+        continueLiveIngest(ch.consequence.ingest_unseen_title, text, rel, out, side);
         return;
       }
       consumerOverrides[`${side}|${text}|${rel}`] = { label: ch.label, kind: "entity", seed_id: ch.consequence.set_seed };
@@ -405,40 +428,8 @@ async function resolveConsumerInput(text, rel, out, side, _ingestTried) {
     // ONE bounded live ingest from the public record, then a fresh resolution of the same input.
     // honest at every step: progress is labeled, failure shapes are distinct, nothing is fabricated.
     if (resp && resp.status === "empty" && !_ingestTried) {
-      out.hidden = false;
-      out.innerHTML = `<div class="empty-state"><strong>“${escUser(text)}” is not in this catalog — checking the public record…</strong><br><span class="src">one bounded lookup of the real Wikipedia article, extracted live by the engine. nothing is invented if it is not there.</span></div>`;
-      let ing = null;
-      try {
-        ing = await fetch(`${window.API_BASE}/v1/catalog/ingest-unseen`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ title: text }),
-        }).then((r) => r.json());
-      } catch (e) { ing = null; }
-      if (ing && (ing.status === "ingested" || ing.status === "known")) {
-        return await resolveConsumerInput(text, rel, out, side, true);
-      }
-      if (ing && ing.status === "thin_extraction") {
-        out.innerHTML = `<div class="empty-state">
-          <strong>“${escUser(text)}” was found in the public record, but no credits could be extracted from the article text.</strong><br>
-          Reported honestly rather than as a usable film — the article is at <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(text.replace(/ /g, "_"))}" target="_blank" rel="noopener">wikipedia.org</a>.
-        </div>`;
-        return null;
-      }
-      if (ing && ing.status === "not_found") {
-        out.innerHTML = `<div class="empty-state">
-          <strong>“${escUser(text)}” is not in this catalog, and the public record answered: no usable film article exists under this title.</strong><br>
-          A checked negative about the lookup — the registry responded and there was nothing usable. Not a claim about the world: check the spelling, or try the exact Wikipedia title.
-        </div>`;
-        return null;
-      }
-      if (ing && ing.status === "unavailable") {
-        out.innerHTML = `<div class="empty-state">
-          <strong>“${escUser(text)}” is not in this catalog, and the public record could not be reached just now.</strong><br>
-          A failed lookup proves nothing either way — the article may exist and we could not check. Try again in a moment; nothing is assumed.
-        </div>`;
-        return null;
-      }
-      // ingest unreachable or failed — fall through to the honest not-in-catalog render below
+      await continueLiveIngest(text, text, rel, out, side);
+      return null;
     }
     // empty or unreachable: two distinct honest states — never guess at near-matches,
     // and never frame an unreachable engine as a catalog miss (nothing was searched at all)
@@ -1456,11 +1447,16 @@ function renderRecut() {
           const resp = await fetch(`${window.API_BASE}/v1/query`, {
             method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
           }).then((r) => r.json());
-          // exclude the seed films themselves — suggesting the film they already love is no alternative
-          const seedTitles = (ls.inputs || []).map((t) => (t || "").toLowerCase().replace(/\s*\(\d{4}\)\s*$/, "").trim());
-          const seenSetSolo = new Set(ls.seenIds || []);
-          const titles = (resp.matches || []).filter((m) => !seenSetSolo.has(m.entity_id)).map((m) => (m.display_meta || {}).title || m.display || m.entity_id).filter(Boolean)
-            .filter((t) => !seedTitles.some((st) => st && t.toLowerCase().replace(/\s*\(\d{4}[^)]*\)\s*$/, "").trim() === st));
+          // exclude the seed films themselves — suggesting the film they already love is no alternative.
+          // entity identity is primary; title normalization is only a fallback for older resolutions.
+          const stripEdition = (t) => (t || "").toLowerCase().replace(/\s*\(\d{4}[^)]*\)\s*$/, "").trim();
+          const seedTitles = (ls.inputs || []).map(stripEdition);
+          const excludedFilmIds = new Set([...(ls.inputFilmIds || []), ...(ls.seenIds || [])]);
+          const titles = (resp.matches || [])
+            .filter((m) => !excludedFilmIds.has(m.entity_id))
+            .map((m) => (m.display_meta || {}).title || m.display || m.entity_id)
+            .filter(Boolean)
+            .filter((t) => !seedTitles.some((st) => st && stripEdition(t) === st));
           if (titles.length) {
             parts.push(`<div class="card" style="margin-top:0.6rem"><p class="film-title" style="font-size:1.05rem">For the one who loves ${escUser((ls.inputs || [])[i] || seed.label)}</p>
               <p class="reason" style="margin-top:0.2rem">${titles.slice(0, 4).map((t) => `<strong>${escUser(t)}</strong>`).join(" · ")} — ${escUser(seed.label)} ${relNoun[(i === 0 ? ls.yourRole : ls.theirRole)] || "appears in"} ${titles.length === 1 ? "it" : "them"}. Not a shared pick — just theirs.</p></div>`);
@@ -1552,6 +1548,12 @@ function renderRecut() {
     }
     for (const x of seedMatches) {
       html += matchCardHtml(x.mv, { cls: "included", text: discoveries.length ? "One of your input films" : "One of your films — already known" }, "survivor");
+    }
+    if (!discoveries.length && !seedMatches.length) {
+      html += `<div class="empty-state" style="margin-top:0.6rem">
+        <strong>No remaining matches after your already-seen filter.</strong><br>
+        ${excludedCount} exact match${excludedCount === 1 ? "" : "es"} ${excludedCount === 1 ? "was" : "were"} excluded by your own filter. The engine is not claiming nothing fit before that exclusion — remove or change the already-seen titles and search again.
+      </div>`;
     }
     const ls2 = window.__lastSearch || {};
     const curRole = activeYourRole(ls2, false);
