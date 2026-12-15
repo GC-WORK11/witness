@@ -6,3 +6,6 @@ d3a07c9c9f1b8aa94f229f80916cfd51af4b7ff7db726c7da2a8bbf52d499539  lexsynth-ce.js
 01a59b8e18847d62367d123e9256dcaa20232078373b7ffe53a36169ec3c1552  lexsynth-fs-full.jsonl.zst
 24200b82e9f7e64b51a21e69170eaa0fd6e9243dcaf151068b7ce3e57d4d1357  synthesis-ce.jsonl.zst
 b50b841d7cc40c03ecf51bf8c34033a5eb145167d251f9156513f67c436bc439  synthesis-fs-full.jsonl.zst
+c65c0fd23fe6e5e94d46199b8098e1dbafd0a7b72cfa97608672ecc73201c448  trivial-bi-fs-full.jsonl.zst
+833205ca4311ba851efe339dc765f2c4604817f0a02f5745b11618271ac586dd  trivial-uni-fs-full.jsonl.zst
+3f082d8a8f5be5906f02f4d467250183a9aaec57144d3dfa1fca4c93f4ac4fec  trivialbi-ins-fs-full.jsonl.zst
