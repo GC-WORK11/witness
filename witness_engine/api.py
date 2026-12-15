@@ -1607,14 +1607,18 @@ def create_app():
             raw_name = (r.get('name') or '').strip()
             if raw_name == q:
                 return 'exact'
+            if raw_name.lower() == q.lower():
+                return 'case_exact'
             n = re.sub(r'[^a-z0-9]+', ' ', raw_name.lower()).strip()
-            n_base = re.sub(r'\s+(film|novel|book|\\d{4}.*)$', '', n).strip()
+            # strip trailing year+type qualifiers: "titanic 1997 film" -> "titanic"
+            n_base = re.sub(r'\s+\d{4}(\s+(film|novel|book))?$', '', n).strip()
+            n_base = re.sub(r'\s+(film|novel|book)$', '', n_base).strip()
             if n == qnorm or n_base == qnorm:
                 return 'normalized_exact'
             if n.startswith(qnorm):
                 return 'prefix'
             return 'fuzzy'
-        rank = {'exact': 0, 'normalized_exact': 1, 'prefix': 2, 'fuzzy': 3}
+        rank = {'exact': 0, 'case_exact': 1, 'normalized_exact': 2, 'prefix': 3, 'fuzzy': 4}
         matches = [
             {'entity_id': r['id'], 'type': r.get('type'), 'name': r.get('name'),
              'match_class': match_class(r),
@@ -1624,7 +1628,7 @@ def create_app():
         ][:12]
         # auto-seeding discipline: only a raw exact-class singleton may ever be treated as the
         # unambiguous answer; normalized/prefix/fuzzy result sets always carry the explicit choice list.
-        exact_matches = [m for m in matches if m['match_class'] == 'exact']
+        exact_matches = [m for m in matches if m['match_class'] in ('exact', 'case_exact', 'normalized_exact')]
         # exact-title priority: exactly one exact-class hit IS the answer regardless of how much
         # prefix/fuzzy noise coexists — 'Alien' after lookup resolves even though 'Alien 3' still
         # prefix-matches. two or more exact-class rows are true editions (remakes sharing a title)
@@ -1638,7 +1642,7 @@ def create_app():
             matches = exact_matches
         return {'schema_version': 'ic-006', 'q': q, 'matches': matches, 'status': status,
                 'auto_seedable': auto_seedable,
-                'resolution_note': 'only raw exact-title singletons are auto-seedable; normalized-exact, prefix, and fuzzy suggestions always require an explicit choice or the original lookup',
+                'resolution_note': 'raw exact, case-folded exact, and qualifier-stripped alias singletons are auto-seedable; multiple canonical hits (true editions) require an explicit choice, and prefix/fuzzy-only suggestions never auto-seed',
                 # a non-exact result set must NEVER dead-end: every suggestion is an explicit
                 # choice (even a singleton prefix/fuzzy hit) AND the original lookup stays
                 # available as a bounded option. sequels/remakes are exact only when the
