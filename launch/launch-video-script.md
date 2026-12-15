@@ -8,7 +8,7 @@ Claims-safety status: the current rendered `witness-launch-video.mp4` is the aud
 
 **0:00–0:08 — Hook (cold open on the money shot, no intro)**
 Screen: the Witness app mid-mutation. The bracket quote is visibly crossed out and replaced.
-Voice: "Every AI answer you've ever seen is already wrong somewhere — and it can't even tell you where."
+Voice: "When the world changes, an AI answer can go stale — and it can't tell you where."
 
 **0:08–0:20 — The problem, one breath**
 Screen: quick flash of a vanilla RAG answer (any chat UI) with a subtly wrong fact highlighted after the fact.
@@ -20,7 +20,7 @@ Voice: "Witness stores facts, not vibes. Every extracted claim is a graph assert
 
 **0:35–0:55 — The correction (the signature moment, slow down here)**
 Screen: challenge the Brad Pitt credit. Watch the mutation propagate. The mutation list fills. Undo restores it.
-Voice: "And when a fact is wrong — watch this. I challenge one edge. Every answer that depended on it recomputes in milliseconds. One surgical repair instead of a full re-index. Then undo puts it back. The retrieval baseline has no notion of this."
+Voice: "And when a fact is wrong — watch this. I challenge one edge. The affected answers re-derive live — measured around 770 milliseconds in this public demo path. One surgical repair instead of blind revalidation. Then undo puts it back. The retrieval baseline has no notion of this."
 
 **0:55–1:10 — The receipts, fast**
 Screen: quick cuts — the benchmark numbers table (or the repo README table), the paper-style website, make eval running in a terminal.
