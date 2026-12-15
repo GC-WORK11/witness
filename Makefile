@@ -13,7 +13,7 @@ PY ?= $(shell if [ -x "$(ROOT)/benchmark/.venv/bin/python" ]; then echo "$(ROOT)
 GATE ?= $(ROOT)/.eval-out
 QUEST ?= $(ROOT)/data/quest/val.jsonl
 
-.PHONY: eval eval-facets eval-scored eval-traversal eval-correction verify eval-musique eval-hotpotqa-ce eval-train-ce eval-train-uncertainty benchmark-custody-check
+.PHONY: eval eval-facets eval-scored eval-traversal eval-correction verify eval-musique eval-hotpotqa-ce eval-train-ce eval-train-uncertainty eval-controlled-artifacts benchmark-custody-check
 
 # custody gate at the ROOT: no eval path can bypass it. rules —
 #   distributed package (runtime SHA256SUMS present): the benchmark evidence manifest
@@ -93,3 +93,9 @@ eval-train-uncertainty:
 
 eval-replay-receipt:
 	$(PY) "$(ROOT)/benchmark/hotpotqa/verify_replay_receipt.py"
+
+# Verify all shipped controlled-matrix/synthesis/trivial ranking artifact outcomes end to end.
+# Heavier than frozen-core eval: decompresses and strictly rescores twelve full-cohort artifacts.
+# Intentionally not part of default eval; run after benchmark environment setup.
+eval-controlled-artifacts:
+	$(PY) "$(ROOT)/artifacts/verify_controlled_artifacts.py"
