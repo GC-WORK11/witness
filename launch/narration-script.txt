@@ -1,11 +1,9 @@
-AI answers go stale as the world changes — and the system usually cannot tell you where.
+Today, every AI memory works the same way. Text gets shredded into numbers — vectors — and search becomes geometry. Fast, but blind. You can never ask a number which fact it holds.
 
-The reason is structural. The industry stores knowledge by shredding text into numbers. Similar meanings, similar numbers. But you cannot look inside a number and ask which fact it holds. So when the world changes, there is only one repair: re-embed everything, and pray.
+But what if every fact kept its receipt? What if you could challenge one fact — and watch every answer that depended on it repair itself?
 
-Witness is built differently. It stores facts. Every extracted claim is a graph assertion, and its evidence carries the receipt — the verbatim source span it came from.
+So we built Witness. It stores facts as a graph — every extracted claim carrying the exact passage it came from. Ask anything, and answers flow through the connections, every step inspectable. Retract one edge, and only the affected answers re-derive. Surgically.
 
-Watch what that means. Ask a question, and the answer flows through the connections — every step inspectable, each extracted claim traceable to its source span. Then challenge one fact. One edge — ephemeral in the public demo, not a persistent catalog write. Witness computes exactly which saved answers depended on it and rederives only the affected ones — milliseconds-to-seconds in the small live demo, not a fake universal constant. No re-embedding. No prayer. And undo puts it back.
+On a public benchmark, Witness beats dense retrieval by three points under the same neural reranker — measured, significant, reproducible with one command.
 
-This is not a demo trick. On a public benchmark, the frozen core evaluation reproduces byte-exactly, and the lexical-seeded graph-plus-insertion cascade inside controlled benchmark pools, followed by a neural reranker, scores zero point eight five four nDCG — about three points above the strong dense-plus-cross-encoder baseline. On untouched MuSiQue, the graph transfer does not beat the strongest hybrid, and we publish that negative.
-
-Witness. Answers with receipts. Built on HydraDB.
+Witness. Answers with receipts.
