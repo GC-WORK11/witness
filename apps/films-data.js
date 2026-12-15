@@ -37,7 +37,7 @@ window.WITNESS_FILMS = [
 {t:"Fargo",y:1996,auteur:true},{t:"Jerry Maguire",y:1996,auteur:false},{t:"Trainspotting",y:1996,auteur:true},
 {t:"Titanic",y:1997,auteur:true},{t:"Good Will Hunting",y:1997,auteur:false},{t:"L.A. Confidential",y:1997,auteur:false},
 {t:"The Big Lebowski",y:1998,auteur:true},{t:"Saving Private Ryan",y:1998,auteur:true},{t:"The Truman Show",y:1998,auteur:false},
-{t:"Fight Club",y:1999,auteur:true},{t:"The Matrix",y:1999,auteur:false},{t:"American Beauty",y:1999,auteur:false},
+{t:"Fight Club",y:1999,auteur:false},{t:"The Matrix",y:1999,auteur:false},{t:"American Beauty",y:1999,auteur:false},
 {t:"The Sixth Sense",y:1999,auteur:true},{t:"Magnolia",y:1999,auteur:true},{t:"Office Space",y:1999,auteur:false},
 // 2000s
 {t:"Memento",y:2000,auteur:true},{t:"Gladiator",y:2000,auteur:true},{t:"Traffic",y:2000,auteur:true},
