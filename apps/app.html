@@ -126,6 +126,11 @@
   .dated { font-size: 0.78rem; color: var(--muted); }
   .diffbar { font-size: 0.9rem; color: var(--teal); margin-top: 0.5rem; }
   .empty-state { border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem; margin-top: 0.8rem; font-size: 0.95rem; background: #fff; }
+  .composed-answer {
+    border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s4); margin-top: var(--s4);
+    background: rgba(255,255,255,0.72);
+  }
+  .composed-answer p { margin: 0.25rem 0; }
   a { color: var(--teal); }
   .sr-announcer { position: absolute; left: -9999px; }
   :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
@@ -211,15 +216,15 @@
 
   /* ============ REDESIGN: two distinct consumer-grade visual systems ============ */
   :root {
-    /* recut — cinema: warm dark ink, projector amber, serif display */
-    --rc-bg: #171310;
-    --rc-surface: #221c16;
-    --rc-surface-2: #2b231b;
-    --rc-ink: #f2e8d8;
-    --rc-ink-soft: #b8a98f;
-    --rc-amber: #e0a458;
-    --rc-amber-deep: #b97f35;
-    --rc-line: #3d332a;
+    /* recut — changegraph watercolor cloud: pale blue air, white glass, sky ink */
+    --rc-bg: #edf7ff;
+    --rc-surface: rgba(255, 255, 255, 0.74);
+    --rc-surface-2: rgba(247, 252, 255, 0.66);
+    --rc-ink: #15324a;
+    --rc-ink-soft: #55758c;
+    --rc-amber: #287eaa;
+    --rc-amber-deep: #1d6288;
+    --rc-line: rgba(104, 157, 193, 0.34);
     /* firstcall — clinical calm: airy light, quiet teal-blue, rounded sans */
     --fc-bg: #f2f6f7;
     --fc-surface: #ffffff;
@@ -230,26 +235,40 @@
     --fc-line: #cfdfe3;
   }
 
-  /* ---------- RECUT: the cinematic one ---------- */
-  body.rc-theme { background: var(--rc-bg); color: var(--rc-ink); }
+  /* ---------- RECUT: pale watercolor cloud and glass ---------- */
+  body.rc-theme {
+    background:
+      radial-gradient(38rem 24rem at 12% -8%, rgba(166, 216, 255, 0.72), transparent 68%),
+      radial-gradient(34rem 22rem at 92% 8%, rgba(207, 235, 255, 0.78), transparent 66%),
+      radial-gradient(30rem 22rem at 45% 38%, rgba(255, 255, 255, 0.9), transparent 70%),
+      linear-gradient(180deg, #edf7ff 0%, #f8fcff 48%, #eaf5fc 100%);
+    background-attachment: fixed;
+    color: var(--rc-ink);
+  }
   body.rc-theme main { }
   body.rc-theme h1, body.rc-theme h2, body.rc-theme .film-title { color: var(--rc-ink); }
   body.rc-theme .sub { color: var(--rc-ink-soft); }
-  body.rc-theme .seed-block, body.rc-theme .card, body.rc-theme .empty-state, body.rc-theme .question-box {
+  body.rc-theme .seed-block, body.rc-theme .card, body.rc-theme .empty-state, body.rc-theme .question-box, body.rc-theme .composed-answer {
     background: var(--rc-surface); border-color: var(--rc-line); color: var(--rc-ink);
+    backdrop-filter: blur(14px) saturate(1.14);
+    -webkit-backdrop-filter: blur(14px) saturate(1.14);
+    box-shadow: 0 18px 46px rgba(60, 117, 154, 0.13), inset 0 1px 0 rgba(255,255,255,0.82);
+    border-radius: 18px;
   }
   body.rc-theme input[type="text"], body.rc-theme select, body.rc-theme textarea, body.rc-theme input[list] {
     background: var(--rc-surface-2); border-color: var(--rc-line); color: var(--rc-ink);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
   body.rc-theme input::placeholder { color: var(--rc-ink-soft); opacity: 0.7; }
   body.rc-theme label { color: var(--rc-ink-soft); }
   body.rc-theme .go {
-    background: var(--rc-amber); color: #1c1410; box-shadow: 0 2px 0 var(--rc-amber-deep);
+    background: var(--rc-amber); color: #fff; box-shadow: 0 2px 0 var(--rc-amber-deep);
     font-weight: 600;
   }
   body.rc-theme .go:active { box-shadow: 0 1px 0 var(--rc-amber-deep); }
   body.rc-theme .chip { background: transparent; border-color: var(--rc-amber); color: var(--rc-amber); }
-  body.rc-theme .chip[aria-pressed="true"] { background: var(--rc-amber); color: #1c1410; }
+  body.rc-theme .chip[aria-pressed="true"] { background: var(--rc-amber); color: #fff; }
   body.rc-theme .passage {
     background: var(--rc-surface-2); box-shadow: inset 4px 0 0 var(--rc-amber); color: var(--rc-ink);
   }
@@ -258,12 +277,12 @@
   body.rc-theme summary { color: var(--rc-amber); }
   body.rc-theme details.inspector summary { color: var(--rc-ink-soft); }
   body.rc-theme .diffbar { color: var(--rc-amber); }
-  body.rc-theme .badge.included, body.rc-theme .badge.kept { background: var(--rc-amber); color: #1c1410; border-color: var(--rc-amber); }
-  body.rc-theme .card.survivor { box-shadow: inset 5px 0 0 var(--rc-amber), 0 1px 0 rgba(0,0,0,0.3); }
+  body.rc-theme .badge.included, body.rc-theme .badge.kept { background: var(--rc-amber); color: #fff; border-color: var(--rc-amber); }
+  body.rc-theme .card.survivor { box-shadow: inset 5px 0 0 var(--rc-amber), 0 18px 46px rgba(60, 117, 154, 0.13); }
   body.rc-theme .segctl { border-color: var(--rc-amber); background: var(--rc-surface-2); }
   body.rc-theme .segctl .seg-thumb { background: var(--rc-amber); }
   body.rc-theme .segctl button { color: var(--rc-amber); }
-  body.rc-theme .segctl button[aria-pressed="true"] { color: #1c1410; }
+  body.rc-theme .segctl button[aria-pressed="true"] { color: #fff; }
   body.rc-theme .backlink { color: var(--rc-amber); }
   body.rc-theme :focus-visible { outline-color: var(--rc-amber); }
 
@@ -330,7 +349,7 @@
     background: transparent; border-color: var(--rc-line); color: var(--rc-ink);
   }
   body.rc-theme nav.recut-sub button[aria-pressed="true"], body.rc-theme .modebar button[aria-pressed="true"] {
-    background: var(--rc-amber); color: #1c1410; border-color: var(--rc-amber);
+    background: var(--rc-amber); color: #fff; border-color: var(--rc-amber);
   }
   body.rc-theme input[type="checkbox"] { accent-color: var(--rc-amber); }
   body.fc-theme input[type="checkbox"] { accent-color: var(--fc-accent); }

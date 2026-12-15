@@ -574,7 +574,15 @@ $("recut-go").addEventListener("click", async () => {
   const t0 = performance.now();
   try {
     const client = witnessClient;
-  diffResponse = await client.queryDiff(mk(null), mk(activeYourRole({ yourRole }, true)), { signal: ctrl.signal });
+    diffResponse = await client.queryDiff(mk(null), mk(activeYourRole({ yourRole }, true)), {
+      signal: ctrl.signal,
+      composeAnswer: true,
+      composerContext: {
+        inputs: window.__lastSearch.inputs,
+        input_film_ids: window.__lastSearch.inputFilmIds,
+        seen_ids: window.__lastSearch.seenIds,
+      },
+    });
     recutState = { edited: false };
     renderRecut();
     // post-submit focus: the results block fills the first viewport — the first result, its why,
@@ -1407,9 +1415,19 @@ function renderRecut() {
   const out = $("recut-results");
   out.hidden = false;
   const dv = WitnessClient.diffView(diffResponse);
+  const composer = diffResponse.answer_composer || null;
+  const composedText = composer && composer.status === "generated"
+    ? (recutState.edited ? composer.changed_text : composer.base_text)
+    : null;
 
   // first result at the top; edit control directly beneath it; engineering in inspector
   let html = "";
+  const composedHeader = composedText ? `<div class="composed-answer">
+    <p class="diffbar" style="margin-top:0">Witness answer — composed on the server from the verified result</p>
+    <p>${escUser(composedText)}</p>
+    <p class="src">composition model: ${escUser(composer.model || "server composer")} · exact receipts below remain the proof; wording never overrides them.</p>
+  </div>` : "";
+  html += composedHeader;
   // honest empty over any transport: no matches is a first-class outcome, never a bare control
   if (!recutState.edited && diffResponse.before.matches.length === 0) {
     const cov = diffResponse.before.coverage || {};
@@ -1421,7 +1439,7 @@ function renderRecut() {
       : (ls0.seenIds || []).length
         ? `<p class="src" style="margin:0.4rem 0 0">already-seen filter applied by exact film identity — exclusions held in this empty result too.</p>`
         : "";
-    out.innerHTML = `<div class="empty-state">
+    out.innerHTML = `${composedHeader}<div class="empty-state">
       <strong>No film in this catalog fits you both.</strong><br>
       The engine examined the evidence and found nothing satisfying both conditions — it does not guess.
       ${unresolvedNote}
@@ -2049,6 +2067,12 @@ let fcLookupSeq = 0;
 // ask the engine what it can verify -> render ONLY what verifies -> nothing hardcoded,
 // nothing fixture-shaped, no fallback when the backend is gone. The two documented
 // examples are shortcuts that paste their registry id into this same path.
+function fcComposerBlock(resp) {
+  const comp = resp && resp.answer_composer && resp.answer_composer.status === "generated" ? resp.answer_composer : null;
+  if (!comp || !comp.text) return "";
+  return `<div class="composed-answer"><p class="diffbar" style="margin-top:0">Witness answer — composed on the server from the verified record</p><p>${escUser(comp.text)}</p><p class="src">composition model: ${escUser(comp.model || "server composer")} · exact registry receipts remain the proof.</p></div>`;
+}
+
 async function renderFcLookup(id) {
   const out = $("fc-results");
   out.hidden = false;
@@ -2137,12 +2161,14 @@ async function renderFcLookup(id) {
         const liveWord = fresh ? "was checked against the live ClinicalTrials.gov record" : `was checked against its ClinicalTrials.gov record as retrieved${when || " earlier"} — a cached check, not a live one`;
         const unknownTitle = resp.study_title ? `<p style="font-size:0.92rem; color:var(--fc-ink-soft, #52707a); margin:0.3rem 0 0"><em>${escUser(resp.study_title)}</em></p>` : "";
         const retrievedLine = resp.source_retrieved ? ` · record retrieved ${String(resp.source_retrieved).slice(0, 10)}` : (when ? ` · record retrieved${when}` : "");
-        const neutralQ = `Does ${id} require taking part in or completing an earlier study, and where should I check exactly what is required?`;
+        const fcCompEmpty = resp && resp.answer_composer && resp.answer_composer.status === "generated" ? resp.answer_composer : null;
+        const neutralQ = (fcCompEmpty && fcCompEmpty.opening_question) || `Does ${id} require taking part in or completing an earlier study, and where should I check exactly what is required?`;
         out.innerHTML = `<div class="empty-state">
+          ${fcComposerBlock(resp)}
           <strong>${id} ${liveWord} — and no prerequisite link was detected in it.</strong><br>
           ${unknownTitle}
           That is an <strong>unknown</strong>, not a negative: the extraction may miss phrasings it does not know, so absence of a detected clause is not evidence of absence. The record itself is the source of truth.
-          <div class="question-box" id="fc-question-text" style="margin-top:0.6rem">“${neutralQ}”</div>
+          <div class="question-box" id="fc-question-text" style="margin-top:0.6rem">“${escUser(neutralQ)}”</div>
           <button class="chip" id="fc-copy-question" style="margin:0.35rem 0 0.2rem">Copy the question</button><span class="src" id="fc-copy-note" style="font-size:10px; margin-left:0.4rem"></span>
           <p class="src">source: <a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">clinicaltrials.gov/study/${id}</a>${escUser(retrievedLine)} — ${escUser(provenanceLine)}; eligibility questions remain with the study team.</p>
         </div>`;
@@ -2178,6 +2204,7 @@ async function renderFcLookup(id) {
     const ce = complexEdges[0];
     const linkFor2 = (n) => /^nct\d{8}$/i.test(String(n || "")) ? `<a href="https://clinicaltrials.gov/study/${n}" target="_blank" rel="noopener">${escUser(n)}</a>` : escUser(n || "unknown target");
     out.innerHTML = `<div class="empty-state">
+      ${fcComposerBlock(resp)}
       <strong>${id} links to ${linkFor2(ce.target)} — but the wording is complex, and this page will not simplify it.</strong><br>
       The exact clause in the registry record:
       <div class="passage" style="margin:0.6rem 0">“${escUser(ce.sup.quote)}”</div>
@@ -2189,6 +2216,7 @@ async function renderFcLookup(id) {
   }
   if (!verifiedEdges.length) {
     out.innerHTML = `<div class="empty-state">
+      ${fcComposerBlock(resp)}
       <strong>${id} — no verified prerequisite link in this catalog.</strong><br>
       ${edges.length ? "The engine found possible links but none with cited positive support — they are reported as unverified, never treated as requirements." : "The engine holds no verified record for it — an honest unknown, not a negative."}
       The checkable record is always at <a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">clinicaltrials.gov/study/${id}</a>.
@@ -2309,6 +2337,8 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
       : completion && !completionScope
         ? `The registry ties this study to an earlier one with a completion requirement whose exact scope the record does not settle — read the exact clause below; what counts is a question for the study team.`
         : W.question;
+  const fcComposer = resp && resp.answer_composer && resp.answer_composer.status === "generated" ? resp.answer_composer : null;
+  const questionHtml = fcComposer && fcComposer.opening_question ? escUser(fcComposer.opening_question) : questionText;
   const escHtml = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const canonicalizationNote = resp && resp.canonicalization_disclosed
     ? `<p class="src" style="margin:0 0 0.45rem">${escHtml(resp.canonicalization_disclosed)}</p>`
@@ -2317,7 +2347,8 @@ function renderFcJourney(nctId, verifiedEdges, allEdges, resp) {
     <div class="card">
       <h2 style="margin-top:0">One question first</h2>
       ${canonicalizationNote}
-      <p style="font-size:1.2rem; line-height:1.55; font-weight:500">${questionText}</p>
+      ${fcComposer && fcComposer.text ? `<div class="composed-answer"><p class="diffbar" style="margin-top:0">Witness answer — composed on the server from the verified record</p><p>${escUser(fcComposer.text)}</p><p class="src">composition model: ${escUser(fcComposer.model || "server composer")} · exact registry receipts below remain the proof.</p></div>` : ""}
+      <p style="font-size:1.2rem; line-height:1.55; font-weight:500">${questionHtml}</p>
       <div class="passage" style="margin:0.5rem 0 0.6rem">“${escUser(primary.sup.quote)}”
         <div class="src">the exact words in ${escUser(nctId)}'s entry criteria${retrievalDate ? ` · retrieved from the registry on ${escUser(String(retrievalDate).slice(0, 10))}` : ""}${safeHttpUrl(sourceUrl) ? ` · <a href="${escUser(safeHttpUrl(sourceUrl))}" target="_blank" rel="noopener">the source record</a>` : ""}</div>
       </div>
@@ -2407,11 +2438,16 @@ function renderFcJourneyAnswer(prev, nctId, targetNct, predicate, quote, complet
   // the scope's own words. when the engine reports no scope the question defers to the verbatim
   // clause entirely — never implying all doses, the whole trial, or eligibility either way.
   const confirmHow = specificPart ? "how that is confirmed in your records" : W.confirmHow;
-  const q = completion && completionScope
+  let q = completion && completionScope
     ? `I'm calling about study ${nctId}. Its registry record says completing ${completionScope} of study ${targetNct} is part of the entry criteria — the exact words are: "${quote || ""}". What counts as completing ${completionScope} in ${targetNct}, and how can the team confirm it? The person hoping to join ${stateWords}.`
     : completion && !completionScope
       ? `I'm calling about study ${nctId}. Its registry record mentions a completion requirement tied to study ${targetNct} — the exact words are: "${quote || ""}". What exactly counts toward that requirement, and how can the team confirm it? The person hoping to join ${stateWords}.`
       : `I'm calling about study ${nctId}. Its registry record says ${criterionPhrase} is part of the entry criteria. The person hoping to join ${stateWords}. Can you tell me what that means for whether they can join — and ${confirmHow}?`;
+  const fcComposer = window.__fcPrereq && window.__fcPrereq.answer_composer && window.__fcPrereq.answer_composer.status === "generated"
+    ? window.__fcPrereq.answer_composer : null;
+  if (fcComposer && fcComposer.answer_scripts && typeof fcComposer.answer_scripts[fcAnswer] === "string") {
+    q = fcComposer.answer_scripts[fcAnswer];
+  }
   el.innerHTML = `
     ${changed ? `<p class="diffbar">Your answer changed — the question below updated. Nothing else was settled.</p>` : ""}
     <div class="question-box" id="fc-question-text">“${escUser(q)}”</div>

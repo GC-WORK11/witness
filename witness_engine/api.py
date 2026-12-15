@@ -121,6 +121,8 @@ class DiffRequest(BaseModel):
     request_id: str | None = None
     base: QueryRequest
     changed: QueryRequest
+    compose_answer: bool = False
+    composer_context: dict[str, Any] | None = None
 
 
 
@@ -1493,7 +1495,7 @@ def create_app():
             difference['physical_catalog_snapshot'] = SNAPSHOT_BASE
             if snap_base == SNAPSHOT_BASE and (base.get('cross_store') or {}).get('scratch_participated'):
                 pass  # note attached above; base reference text stays the physical-store pin
-        return _retag_live_provenance({
+        response = {
             'schema_version': 'ic-006', 'request_id': req.request_id or ('diff-' + uuid4().hex),
             'base': base, 'changed': changed, 'difference': difference,
             'previous_snapshot': snap_base, 'current_snapshot': snap_cur,
@@ -1501,7 +1503,18 @@ def create_app():
             'change_summary': f'{added} entered, {lost} left, {retained} retained.',
             'overlay_applied': changed.get('overlay_applied', False),
             'scratch_incomplete': bool(base.get('scratch_incomplete') or changed.get('scratch_incomplete')),
-        })
+        }
+        if req.compose_answer:
+            try:
+                from .answer_composer import compose_recut_diff
+                response['answer_composer'] = await compose_recut_diff(req, base, changed, difference)
+            except Exception as e:
+                # composition is an optional wording layer; deterministic receipts must never fail because of it
+                response['answer_composer'] = {
+                    'surface': 'recut', 'model': None, 'status': 'fallback', 'composer': 'deterministic',
+                    'fallback_reason': 'composer internal error: ' + type(e).__name__,
+                }
+        return _retag_live_provenance(response)
 
     @app.get('/v1/collections')
     async def get_collections():
@@ -2372,6 +2385,15 @@ def create_app():
                 'snapshot': None,
                 'snapshot_verified': False,
                 'note': 'reference binds the pinned current study source version and the exact overlay content digest; no store byte identity is verified for the trial namespace',
+            }
+        try:
+            from .answer_composer import compose_firstcall
+            resp['answer_composer'] = await compose_firstcall(resp)
+        except Exception as e:
+            # composition is an optional wording layer; deterministic receipts must never fail because of it
+            resp['answer_composer'] = {
+                'surface': 'firstcall', 'model': None, 'status': 'fallback', 'composer': 'deterministic',
+                'fallback_reason': 'composer internal error: ' + type(e).__name__,
             }
         return resp
 

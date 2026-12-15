@@ -251,8 +251,13 @@ class WitnessClient {
     return resp;
   }
 
-  async queryDiff(base, changed, { signal } = {}) {
-    const resp = await this.transport.post("/v1/query/diff", { base, changed }, { signal });
+  async queryDiff(base, changed, { signal, composeAnswer = false, composerContext = null } = {}) {
+    const body = { base, changed };
+    if (composeAnswer) {
+      body.compose_answer = true;
+      if (composerContext) body.composer_context = composerContext;
+    }
+    const resp = await this.transport.post("/v1/query/diff", body, { signal });
     this._check(resp, validateDiffResponse);
     // engine emits base/changed; fixtures historically used before/after — normalize both directions
     if (resp.base && !resp.before) resp.before = resp.base;
