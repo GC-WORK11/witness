@@ -546,6 +546,17 @@
   const goBtn = document.getElementById("lists-go");
   if (!goBtn) return;
   const $l = (id) => document.getElementById(id);
+  function escHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function coldStartNotice(el, baseHtml) {
+    el.innerHTML = baseHtml;
+    const t = setTimeout(() => {
+      if (el.querySelector(".cold-note")) return;
+      const cur = el.innerHTML;
+      if (!cur.includes("empty-state")) return;
+      el.innerHTML = cur + `<p class="src cold-note" style="margin-top:0.4rem">Still working — the demo engine sleeps when idle and this first answer can take up to a minute while it wakes. Nothing is stuck; there is no canned fallback to swap in.</p>`;
+    }, 5000);
+    return t;
+  }
   const LS_KEY = "witness-lists-v2"; // legacy single-slot key, superseded by per-question keys
   const LS_LAST = "witness-lists-v3-last";
   const SHARED_LABEL = "visitor-lists";
@@ -693,7 +704,7 @@
     let html = "";
     if (!q || (q.status !== "ok" && q.status !== "empty") || !Array.isArray(q.matches)) {
       const code = (((q || {}).errors || [])[0] || {}).code || (q && q.status) || "malformed";
-      out.innerHTML = `<div class="empty-state"><strong>The engine could not answer this — reported as a failure, not an empty result.</strong><br>Failure detail: ${code}. Nothing is inferred from a failed run.</div>`;
+      out.innerHTML = `<div class="empty-state"><strong>The engine could not answer this — reported as a failure, not an empty result.</strong><br>Failure detail: ${escHtml(code)}. Nothing is inferred from a failed run.</div>`;
       return;
     }
     const incomplete = (q.coverage && q.coverage.complete === false) || q.scratch_incomplete;
@@ -716,17 +727,17 @@
     } else {
       html += `<p class="stepnum" style="margin-top:0.6rem">still works — satisfies both, exactly:</p>`;
       for (const m of matches) {
-        const rows = rowsOf(m).map((r) => `“${r}”`).join(" · ");
-        html += `<div class="card" style="margin-top:0.4rem"><p class="film-title" style="font-size:1.05rem">${displayName(m)}</p>
-          <p class="reason">satisfies <strong>${critA}</strong> and <strong>${critB}</strong> — exact rows: ${rows}</p></div>`;
+        const rows = rowsOf(m).map((r) => `“${escHtml(r)}”`).join(" · ");
+        html += `<div class="card" style="margin-top:0.4rem"><p class="film-title" style="font-size:1.05rem">${escHtml(displayName(m))}</p>
+          <p class="reason">satisfies <strong>${escHtml(critA)}</strong> and <strong>${escHtml(critB)}</strong> — exact rows: ${rows}</p></div>`;
       }
       if (truncated) {
         const tail = fullPool.slice(displayCap);
         let tailHtml = "";
         for (const m of tail) {
-          const rows = rowsOf(m).map((r) => `“${r}”`).join(" · ");
-          tailHtml += `<div class="card" style="margin-top:0.4rem"><p class="film-title" style="font-size:1.05rem">${displayName(m)}</p>
-            <p class="reason">satisfies <strong>${critA}</strong> and <strong>${critB}</strong> — exact rows: ${rows}</p></div>`;
+          const rows = rowsOf(m).map((r) => `“${escHtml(r)}”`).join(" · ");
+          tailHtml += `<div class="card" style="margin-top:0.4rem"><p class="film-title" style="font-size:1.05rem">${escHtml(displayName(m))}</p>
+            <p class="reason">satisfies <strong>${escHtml(critA)}</strong> and <strong>${escHtml(critB)}</strong> — exact rows: ${rows}</p></div>`;
         }
         html += `<details style="margin-top:0.5rem"><summary style="cursor:pointer">the remaining ${tail.length} — every one engine-verified, none omitted</summary>${tailHtml}</details>`;
       }
@@ -740,12 +751,12 @@
         const q0 = (((steps[0] || {}).support || [])[0] || {}).quote || "";
         return { name: q0.split("|")[0].trim() || iid, quote: q0 };
       });
-      html += `<p class="src" style="margin-top:0.6rem">excluded exactly because you ruled them out — the engine's not-clause removed them, with the exact row: ${names.map((x) => `<strong>${x.name}</strong> (“${x.quote}”)`).join(", ")}</p>`;
+      html += `<p class="src" style="margin-top:0.6rem">excluded exactly because you ruled them out — the engine's not-clause removed them, with the exact row: ${names.map((x) => `<strong>${escHtml(x.name)}</strong> (“${escHtml(x.quote)}”)`).join(", ")}</p>`;
     }
     if (excludedNote) html += excludedNote;
     if (delta && delta.__failed) {
       html += `<div class="card" style="margin-top:0.7rem; border-left:3px solid var(--amber, #c2703d)"><p class="stepnum">the comparison against your saved lists could not be verified</p>
-        <p class="reason">the engine's diff did not reproduce the answer on screen exactly — so no dropped/appeared claims are made at all (${delta.__failed}). the current answer above stands on its own; your saved baseline is untouched.</p></div>`;
+        <p class="reason">the engine's diff did not reproduce the answer on screen exactly — so no dropped/appeared claims are made at all (${escHtml(delta.__failed)}). the current answer above stands on its own; your saved baseline is untouched.</p></div>`;
       delta = null;
     }
     if (delta) {
@@ -774,13 +785,13 @@
       ].filter(Boolean);
       html += `<div class="card" style="margin-top:0.7rem; border-left:3px solid var(--teal)"><p class="stepnum">what changed since your saved lists — engine-compared exactly</p>
         ${moveNotes.length ? `<p class="src" style="font-size:10px">${moveNotes.join("<br>")}</p>` : ""}
-        <p class="reason">still works: <strong>${still.length}</strong>${still.length ? ` — ${still.join(", ")}` : ""}<br>
-        dropped out: <strong>${dropped.length}</strong>${dropped.length ? ` — ${dropped.join(", ")} — no longer satisfies both — compare the two lists' rows to see exactly which criterion it lost` : ""}<br>
-        ${ruledOut.length ? `still qualifies but now ruled out: <strong>${ruledOut.length}</strong> — ${ruledOut.join(", ")} — both of your criteria still hold for ${ruledOut.length === 1 ? "it" : "them"}; the exclusion is what removed ${ruledOut.length === 1 ? "it" : "them"}<br>` : ""}
-        ${proofChanged.length && !(delta.__proofVersionedOnly || []).length && !(delta.__proofMaterial || []).length ? `still works, but the proof changed: <strong>${proofChanged.length}</strong> — ${proofChanged.join(", ")} — the engine reports a proof difference it did not break down<br>` : ""}
-        ${(delta.__proofVersionedOnly || []).length ? `still works, same rows — proof re-versioned: <strong>${delta.__proofVersionedOnly.length}</strong> — ${delta.__proofVersionedOnly.map(name).join(", ")} — the supporting rows are byte-identical (same quotes, offsets, assertions); the source was re-issued under a new version. nothing material changed.<br>` : ""}
-        ${(delta.__proofMaterial || []).length ? `still works, but the supporting rows themselves changed: <strong>${delta.__proofMaterial.length}</strong> — ${delta.__proofMaterial.map(name).join(", ")} — the quotes, offsets or assertions backing ${delta.__proofMaterial.length === 1 ? "it" : "them"} are materially different from before<br>` : ""}
-        newly appeared: <strong>${appeared.length}</strong>${appeared.length ? ` — ${appeared.join(", ")}` : ""}</p>
+        <p class="reason">still works: <strong>${still.length}</strong>${still.length ? ` — ${still.map(escHtml).join(", ")}` : ""}<br>
+        dropped out: <strong>${dropped.length}</strong>${dropped.length ? ` — ${dropped.map(escHtml).join(", ")} — no longer satisfies both — compare the two lists' rows to see exactly which criterion it lost` : ""}<br>
+        ${ruledOut.length ? `still qualifies but now ruled out: <strong>${ruledOut.length}</strong> — ${ruledOut.map(escHtml).join(", ")} — both of your criteria still hold for ${ruledOut.length === 1 ? "it" : "them"}; the exclusion is what removed ${ruledOut.length === 1 ? "it" : "them"}<br>` : ""}
+        ${proofChanged.length && !(delta.__proofVersionedOnly || []).length && !(delta.__proofMaterial || []).length ? `still works, but the proof changed: <strong>${proofChanged.length}</strong> — ${proofChanged.map(escHtml).join(", ")} — the engine reports a proof difference it did not break down<br>` : ""}
+        ${(delta.__proofVersionedOnly || []).length ? `still works, same rows — proof re-versioned: <strong>${delta.__proofVersionedOnly.length}</strong> — ${delta.__proofVersionedOnly.map(name).map(escHtml).join(", ")} — the supporting rows are byte-identical (same quotes, offsets, assertions); the source was re-issued under a new version. nothing material changed.<br>` : ""}
+        ${(delta.__proofMaterial || []).length ? `still works, but the supporting rows themselves changed: <strong>${delta.__proofMaterial.length}</strong> — ${delta.__proofMaterial.map(name).map(escHtml).join(", ")} — the quotes, offsets or assertions backing ${delta.__proofMaterial.length === 1 ? "it" : "them"} are materially different from before<br>` : ""}
+        newly appeared: <strong>${appeared.length}</strong>${appeared.length ? ` — ${appeared.map(escHtml).join(", ")}` : ""}</p>
         <button class="chip" id="lists-undo" style="margin-top:0.3rem">Undo — restore the saved lists</button>
         <button class="chip" id="lists-accept-baseline" style="margin-top:0.3rem; margin-left:0.3rem">Keep these as my new baseline</button></div>`;
     }
@@ -874,7 +885,7 @@
       auditList(rb, rowsB, "list-b", "Second list");
       auditList(ro, rowsOut, "list-out", "Exclusion list");
       if (inputAudit.length) {
-        out.innerHTML = `<div class="empty-state"><strong>Input not processed — nothing was answered, because part of what you typed did not make it in.</strong><br>${inputAudit.map((x) => `• ${x}`).join("<br>")}<br><br>No list was partially applied: an exclusion that failed to extract cannot silently leave the item in your results. Fix the named input and run again.</div>`;
+        out.innerHTML = `<div class="empty-state"><strong>Input not processed — nothing was answered, because part of what you typed did not make it in.</strong><br>${inputAudit.map((x) => `• ${escHtml(x)}`).join("<br>")}<br><br>No list was partially applied: an exclusion that failed to extract cannot silently leave the item in your results. Fix the named input and run again.</div>`;
         return;
       }
       const factsA = ra.facts || [], factsB = rb.facts || [], factsOut = (ro && ro.facts) || [];
@@ -893,7 +904,7 @@
       if (ab.ambiguous) conflicts.push(`the second list carries ${ab.count} distinct criteria in its rows`);
       if (ao.ambiguous) conflicts.push(`the exclusion list carries ${ao.count} distinct criteria in its rows — applying only the dominant one would silently leave the others' items in your results`);
       if (conflicts.length) {
-        out.innerHTML = `<div class="empty-state"><strong>Conflicting criteria inside one list — nothing was answered.</strong><br>${conflicts.map((x) => `• ${x}`).join("<br>")}<br><br>Each list must test exactly one criterion. Split the rows so every row in a list pipes the same attribute — or run separate questions. Nothing was partially applied.</div>`;
+        out.innerHTML = `<div class="empty-state"><strong>Conflicting criteria inside one list — nothing was answered.</strong><br>${conflicts.map((x) => `• ${escHtml(x)}`).join("<br>")}<br><br>Each list must test exactly one criterion. Split the rows so every row in a list pipes the same attribute — or run separate questions. Nothing was partially applied.</div>`;
         return;
       }
       // an exclusion criterion identical to a positive one blanket-removes everything — that is
@@ -1077,7 +1088,7 @@
       }
       if (stale()) return;
       const mism = runFlags.attrMismatch || [];
-      const ambNote = mism.length ? `<p class="src" style="font-size:10px; color:#8a6d1d">${mism.join("<br>")}</p>` : "";
+      const ambNote = mism.length ? `<p class="src" style="font-size:10px; color:#8a6d1d">${mism.map(escHtml).join("<br>")}</p>` : "";
       const storeKey = lsKeyForIds(aa.id, ab.id, ao.id);
       // never accept an incomplete answer as a baseline: coverage.complete must be explicitly true,
       // scratch must not be flagged incomplete — a partial answer is displayed with its disclosure
