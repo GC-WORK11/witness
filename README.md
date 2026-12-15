@@ -80,6 +80,8 @@ Domain extraction is pluggable (`witness.extraction.TypedExtractor`); film-credi
 
 Reproduce the published numbers below (requires Python 3.11+ and the `zstd` CLI):
 
+**Prerequisite: python3.11+ and GNU make** (on Ubuntu 22.04: `sudo apt install python3.11` — machines with only python3.10 fail setup early with a clear error).
+
 ```bash
 # one-time setup: creates benchmark/.venv with the pinned dependency tree (needs network):
 make -f benchmark/Makefile.hotpotqa-reproduce setup-python
