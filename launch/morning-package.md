@@ -27,7 +27,7 @@
 
 ## The click path (rehearse once at 06:40)
 
-1. Open https://witness-demo.onrender.com — the main page IS the playground.
+1. Open https://witness-demo.onrender.com/playground.html — the correction playground.
 2. On the current game-style page click “play with two invented films” and let it auto-extract (on the older layout, click “load the worked example pair” → “Extract and connect”). Watch the constellation bloom — facts appearing as edges LIVE. Say: "nothing hardcoded — this extraction just happened."
 3. **Click any edge in the constellation** — the receipt inspector opens: exact quote + character offsets. Say the line: "extracted assertion evidence carries its receipt — the verbatim source span it came from."
 4. Tap exactly two people — Nebula Chen and Marcus Webb — then click “What Nebula Chen … made without Marcus Webb …”. The first answer is an honest empty because Marcus blocks the only Nebula film. Open the proof — exact lines.
@@ -48,7 +48,7 @@ If anything hiccups: keep talking, honesty over polish, one take is fine.
 
 **Repo:** https://github.com/GC-WORK11/witness (public)
 
-**Live demo:** https://witness-demo.onrender.com
+**Live demo:** https://witness-demo.onrender.com/playground.html
 
 **Product site:** https://witness-demo.onrender.com/site/
 
