@@ -1,0 +1,14 @@
+name: keepalive
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: warm witness + changegraph
+        run: |
+          curl -s -o /dev/null -w "witness playground %{http_code} %{time_total}s\n" https://witness-demo.onrender.com/playground.html
+          curl -s -o /dev/null -w "witness app %{http_code} %{time_total}s\n" https://witness-demo.onrender.com/app.html
+          curl -s -o /dev/null -w "changegraph %{http_code} %{time_total}s\n" https://changegraph.onrender.com
