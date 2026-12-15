@@ -31,9 +31,9 @@ As a byproduct of the synthesis experiment, this lane regenerated the independen
 ## Coverage caveats added after independent Child-D validation
 
 - The synthesis artifact numerics themselves independently reproduce exactly, and synthesis+CE is significant over the already-public dense+CE, graphon+CE, and unionpool+CE artifacts.
-- `ctrlunion-full-sweep-a0.75.jsonl`, `ctrlunion-full-ce.jsonl`, `lexonlyfull-sweep-a0.75.jsonl`, and `lexonlyfull-ce.jsonl` are absent from every public branch; hashes alone are not scoreable custody.
+- `ctrlunion-full-sweep-a0.75.jsonl.zst`, `ctrlunion-full-ce.jsonl.zst`, `lexonlyfull-sweep-a0.75.jsonl.zst`, and `lexonlyfull-ce.jsonl.zst` are now published in `main`; their compressed and decompressed bytes hash-verify, and their published nDCG/recall metrics independently reproduce exactly. Their generation-path custody remains incomplete.
 - The synthesis generation script and the upstream lane's raw scan/assembly logs remain absent/private, but Child-D independently regenerated the mention graph from pinned public inputs and reproduced the frozen graphon artifact byte-exactly on 5,447/5,447 queries. Thus the graphon mechanism claim is independently confirmed even though the upstream lane's original custody is incomplete.
-- Therefore the controlled ladder and “significant against every alternative cascade” wording remain only partially outsider-verifiable.
+- Therefore controlled-ladder ranking outcomes are outsider-verifiable as measured artifacts, while causal generation provenance and any broad “significant against every alternative cascade” wording still require the scope caveats above.
 
 ## Minor observations (none are numeric discrepancies)
 
