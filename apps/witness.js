@@ -59,15 +59,15 @@
       { title: $("src-b-title").value.trim() || "Source B", text: $("src-b").value.trim(), el: "src-b" },
     ].filter((s) => s.text.length >= 20);
     if (srcs.length < 2) {
-      out.innerHTML = `<div class="empty-state">Paste both sources — extraction needs real text, not a stub.</div>`;
+      out.innerHTML = `<div class="empty-state answer-morph">Paste both sources — extraction needs real text, not a stub.</div>`;
       return;
     }
-    coldStartNotice(out, `<div class="empty-state">Extracting server-side…</div>`);
+    coldStartNotice(out, `<div class="empty-state answer-morph">Extracting server-side…</div>`);
     let ingests;
     try {
       ingests = await Promise.all(srcs.map((s) => post("/v1/sandbox/ingest", { text: s.text, label: "visitor-sources", title: s.title })));
     } catch (e) {
-      out.innerHTML = `<div class="empty-state"><strong>The engine is unreachable.</strong> Nothing is extracted, nothing is assumed — the demo never falls back to canned output.</div>`;
+      out.innerHTML = `<div class="empty-state answer-morph"><strong>The engine is unreachable.</strong> Nothing is extracted, nothing is assumed — the demo never falls back to canned output.</div>`;
       return;
     }
     state.sources = srcs;
@@ -138,7 +138,7 @@
   function renderExtraction() {
     const out = $("demo-out");
     if (!state.facts.length) {
-      out.innerHTML = `<div class="empty-state"><strong>No credits extracted.</strong> The extractor found no directed/wrote/starring lines in that text — reported honestly, never filled in. Try phrasing like “directed by …” or “starring …”.</div>`;
+      out.innerHTML = `<div class="empty-state answer-morph"><strong>No credits extracted.</strong> The extractor found no directed/wrote/starring lines in that text — reported honestly, never filled in. Try phrasing like “directed by …” or “starring …”.</div>`;
       return;
     }
     const people = [...new Set(state.facts.map((f) => f.from_id))];
@@ -435,7 +435,7 @@
     const stale = () => seq !== connectSeq;
     const [a, b] = state.selection;
     const co = $("connect-out");
-    co.innerHTML = `<div class="empty-state">Asking the engine — sandbox evaluation over exactly your two sources…</div>`;
+    co.innerHTML = `<div class="empty-state answer-morph">Asking the engine — sandbox evaluation over exactly your two sources…</div>`;
     if (window.WitGraph) {
       window.WitGraph.dimAll();
       const liveEdges = window.WitGraph.factIdsFor(a, b).filter((fid) => !(state.withdrawn || []).includes(fid));
@@ -452,7 +452,7 @@
     const ambiguous = [a, b].filter((pid) => !roleOf(pid));
     if (ambiguous.length) {
       renderShapeChoice();
-      co.insertAdjacentHTML("afterbegin", `<div class="empty-state"><strong>${ambiguous.map((x) => nameOf(x)).join(" and ")} ${ambiguous.length === 1 ? "is" : "are"} credited in more than one role in your sources.</strong><br>Pick the role below — the answer depends on it, and witness does not guess. Nothing was searched yet.</div>`);
+      co.insertAdjacentHTML("afterbegin", `<div class="empty-state answer-morph"><strong>${ambiguous.map((x) => nameOf(x)).join(" and ")} ${ambiguous.length === 1 ? "is" : "are"} credited in more than one role in your sources.</strong><br>Pick the role below — the answer depends on it, and witness does not guess. Nothing was searched yet.</div>`);
       return;
     }
     const mk = (facts, overlayExtra) => ({
@@ -487,7 +487,7 @@
       }
     } catch (e) {
       if (stale()) return;
-      co.innerHTML = `<div class="empty-state"><strong>Engine unreachable mid-demo.</strong> Nothing is assumed.</div>`;
+      co.innerHTML = `<div class="empty-state answer-morph"><strong>Engine unreachable mid-demo.</strong> Nothing is assumed.</div>`;
       return;
     }
     if (stale()) return;  // a newer lookup/undo superseded this request — its response never renders
@@ -542,7 +542,7 @@
     const co = $("connect-out");
     if (respFailed(resp)) {
       const code = (((resp || {}).errors || [])[0] || {}).code || (resp && resp.status) || "malformed";
-      co.innerHTML = `<div class="answer"><p class="sentence">The engine could not answer this — reported as a failure, not an empty result.</p>
+      co.innerHTML = `<div class="answer answer-morph"><p class="sentence">The engine could not answer this — reported as a failure, not an empty result.</p>
         <p class="why">Failure detail: ${esc(code)}. Nothing is inferred from a failed run; fix the input or the connection and try again.</p></div>`;
       return;
     }
@@ -550,7 +550,7 @@
     if (!matches.length) {
       const aVerbEmpty = { directed: "was directed by", wrote: "was written by", appeared: "stars", "is credited on": "is credited to" }[roleWord(resp, a)] || "is credited to";
       const bRoleNounEmpty = { directed: "as director", wrote: "as writer", appeared: "as a cast member", "is credited on": "in any credited role" }[roleWord(resp, b)] || "";
-      co.innerHTML = `<div class="answer"><p class="sentence">${state.exclusion
+      co.innerHTML = `<div class="answer answer-morph"><p class="sentence">${state.exclusion
         ? `No film in your two sources ${aVerbEmpty} ${nameOf(a)} while excluding ${nameOf(b)} ${bRoleNounEmpty}.`
         : `No film in your two sources connects ${nameOf(a)} and ${nameOf(b)} that way.`}</p>
         <p class="why">Honest empty — nothing in these sources carries support for that combination. This is absence of support in the text you pasted, not a negative fact about the world.</p></div>
@@ -846,12 +846,12 @@
     let html = "";
     if (!q || (q.status !== "ok" && q.status !== "empty") || !Array.isArray(q.matches)) {
       const code = (((q || {}).errors || [])[0] || {}).code || (q && q.status) || "malformed";
-      out.innerHTML = `<div class="empty-state"><strong>The engine could not answer this — reported as a failure, not an empty result.</strong><br>Failure detail: ${escHtml(code)}. Nothing is inferred from a failed run.</div>`;
+      out.innerHTML = `<div class="empty-state answer-morph"><strong>The engine could not answer this — reported as a failure, not an empty result.</strong><br>Failure detail: ${escHtml(code)}. Nothing is inferred from a failed run.</div>`;
       return;
     }
     const incomplete = (q.coverage && q.coverage.complete === false) || q.scratch_incomplete;
     if (incomplete) {
-      html += `<div class="empty-state"><strong>This answer is partial — the engine states its coverage is incomplete.</strong> What follows is everything it could verify, but items may be missing and nothing here should be saved as a baseline.</div>`;
+      html += `<div class="empty-state answer-morph"><strong>This answer is partial — the engine states its coverage is incomplete.</strong> What follows is everything it could verify, but items may be missing and nothing here should be saved as a baseline.</div>`;
     }
     const matches = q.matches || [];
     // exact counts, never a guessed truncation: matches_full carries the unsliced set, so the
@@ -865,7 +865,7 @@
       ? `<p class="src" style="margin-top:0.5rem"><strong>exactly ${exactTotal} items satisfy both</strong> — ${displayCap} are shown above and the remaining ${exactTotal - displayCap} are listed in full below (the engine verified every one; nothing is hidden). narrow a criterion if you want a shorter list.</p>`
       : "";
     if (!matches.length) {
-      html += `<div class="empty-state"><strong>Nothing satisfies both criteria in these two lists.</strong> The overlap is honestly empty — witness does not guess. Check the names match exactly across lists; spelling differences are different entries, never merged silently.</div>`;
+      html += `<div class="empty-state answer-morph"><strong>Nothing satisfies both criteria in these two lists.</strong> The overlap is honestly empty — witness does not guess. Check the names match exactly across lists; spelling differences are different entries, never merged silently.</div>`;
     } else {
       html += `<p class="stepnum" style="margin-top:0.6rem">still works — satisfies both, exactly:</p>`;
       for (const m of matches) {
@@ -981,10 +981,10 @@
     const rawOut0 = $l("list-out") ? $l("list-out").value : "";
     const out = $l("lists-out");
     if (!critA || !critB || !aItems.length || !bItems.length) {
-      out.innerHTML = `<div class="empty-state"><strong>Both criteria and both lists are needed.</strong> Name what each list proves in your words, one name per line — nothing is assumed.</div>`;
+      out.innerHTML = `<div class="empty-state answer-morph"><strong>Both criteria and both lists are needed.</strong> Name what each list proves in your words, one name per line — nothing is assumed.</div>`;
       return;
     }
-    coldStartNotice(out, `<div class="empty-state">Asking the engine — extracting your rows exactly as pasted…</div>`);
+    coldStartNotice(out, `<div class="empty-state answer-morph">Asking the engine — extracting your rows exactly as pasted…</div>`);
     try {
       const rowsA = composeRows(aItems, critA);
       const rowsB = composeRows(bItems, critB);
@@ -1027,13 +1027,13 @@
       auditList(rb, rowsB, "list-b", "Second list");
       auditList(ro, rowsOut, "list-out", "Exclusion list");
       if (inputAudit.length) {
-        out.innerHTML = `<div class="empty-state"><strong>Input not processed — nothing was answered, because part of what you typed did not make it in.</strong><br>${inputAudit.map((x) => `• ${escHtml(x)}`).join("<br>")}<br><br>No list was partially applied: an exclusion that failed to extract cannot silently leave the item in your results. Fix the named input and run again.</div>`;
+        out.innerHTML = `<div class="empty-state answer-morph"><strong>Input not processed — nothing was answered, because part of what you typed did not make it in.</strong><br>${inputAudit.map((x) => `• ${escHtml(x)}`).join("<br>")}<br><br>No list was partially applied: an exclusion that failed to extract cannot silently leave the item in your results. Fix the named input and run again.</div>`;
         return;
       }
       const factsA = ra.facts || [], factsB = rb.facts || [], factsOut = (ro && ro.facts) || [];
       const isCriteria = (ra.extraction || {}).engine === "deterministic-sandbox-criteria-rows-v1";
       if (!isCriteria || (!factsA.length && !factsB.length)) {
-        out.innerHTML = `<div class="empty-state"><strong>No rows extracted.</strong> The engine did not read these as criteria rows — an honest unsupported-input state, not a failure of your lists. Supported input: names one per line (we compose the pipe rows transparently), or paste your own <em>Item | attribute</em> rows verbatim. Nothing was invented to fill the gap.</div>`;
+        out.innerHTML = `<div class="empty-state answer-morph"><strong>No rows extracted.</strong> The engine did not read these as criteria rows — an honest unsupported-input state, not a failure of your lists. Supported input: names one per line (we compose the pipe rows transparently), or paste your own <em>Item | attribute</em> rows verbatim. Nothing was invented to fill the gap.</div>`;
         return;
       }
       const aa = attrOf(factsA), ab = attrOf(factsB), ao = attrOf(factsOut);
@@ -1046,17 +1046,17 @@
       if (ab.ambiguous) conflicts.push(`the second list carries ${ab.count} distinct criteria in its rows`);
       if (ao.ambiguous) conflicts.push(`the exclusion list carries ${ao.count} distinct criteria in its rows — applying only the dominant one would silently leave the others' items in your results`);
       if (conflicts.length) {
-        out.innerHTML = `<div class="empty-state"><strong>Conflicting criteria inside one list — nothing was answered.</strong><br>${conflicts.map((x) => `• ${escHtml(x)}`).join("<br>")}<br><br>Each list must test exactly one criterion. Split the rows so every row in a list pipes the same attribute — or run separate questions. Nothing was partially applied.</div>`;
+        out.innerHTML = `<div class="empty-state answer-morph"><strong>Conflicting criteria inside one list — nothing was answered.</strong><br>${conflicts.map((x) => `• ${escHtml(x)}`).join("<br>")}<br><br>Each list must test exactly one criterion. Split the rows so every row in a list pipes the same attribute — or run separate questions. Nothing was partially applied.</div>`;
         return;
       }
       // an exclusion criterion identical to a positive one blanket-removes everything — that is
       // never what the visitor means by 'ruled out', and the empty result would look like an answer
       if (ao.id && (ao.id === aa.id || ao.id === ab.id)) {
-        out.innerHTML = `<div class="empty-state"><strong>The exclusion rows test the same criterion a positive list requires.</strong> Ruling out items by the very attribute the other list demands would remove every item that could ever match — a trivially empty answer to a question you did not ask. Give the exclusion rows their own criterion (for example: already tried, closed down) or leave the exclusion list empty. Nothing was answered.</div>`;
+        out.innerHTML = `<div class="empty-state answer-morph"><strong>The exclusion rows test the same criterion a positive list requires.</strong> Ruling out items by the very attribute the other list demands would remove every item that could ever match — a trivially empty answer to a question you did not ask. Give the exclusion rows their own criterion (for example: already tried, closed down) or leave the exclusion list empty. Nothing was answered.</div>`;
         return;
       }
       if (!aa.id || !ab.id) {
-        out.innerHTML = `<div class="empty-state"><strong>One list extracted no attribute rows.</strong> Both lists need at least one row that names its criterion. Nothing is assumed.</div>`;
+        out.innerHTML = `<div class="empty-state answer-morph"><strong>One list extracted no attribute rows.</strong> Both lists need at least one row that names its criterion. Nothing is assumed.</div>`;
         return;
       }
       // piped rows carry their own attribute — when it disagrees with the criterion field, the
@@ -1076,7 +1076,7 @@
       if (aa.id === ab.id) {
         // identical criteria on both lists: the 'intersection' degenerates — both seeds are the
         // same attribute and the two lists union into one, silently inventing a different question
-        out.innerHTML = `<div class="empty-state"><strong>Both lists name the same criterion.</strong> With identical criteria there is no intersection to compute — every row in either list satisfies the single shared test, and merging them would answer a question you did not ask. Give each list its own criterion in your words — they can overlap in meaning, but they must not be the same label.</div>`;
+        out.innerHTML = `<div class="empty-state answer-morph"><strong>Both lists name the same criterion.</strong> With identical criteria there is no intersection to compute — every row in either list satisfies the single shared test, and merging them would answer a question you did not ask. Give each list its own criterion in your words — they can overlap in meaning, but they must not be the same label.</div>`;
         return;
       }
       const facts = factsA.concat(factsB, factsOut);
@@ -1296,7 +1296,7 @@
       // errors respect ownership exactly like success: a stale run's failure must never
       // overwrite the newer run's output — not even with honest error copy.
       if (stale()) return;
-      out.innerHTML = `<div class="empty-state"><strong>The engine is unreachable.</strong> Nothing is extracted, nothing is assumed — the lists tool never falls back to canned output.</div>`;
+      out.innerHTML = `<div class="empty-state answer-morph"><strong>The engine is unreachable.</strong> Nothing is extracted, nothing is assumed — the lists tool never falls back to canned output.</div>`;
     }
   });
 

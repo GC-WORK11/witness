@@ -94,20 +94,32 @@
   .fcard { position: absolute; width: 172px; padding: 0.5rem 0.6rem 0.45rem; background: #fdfaf1;
     border: 1px solid #e3d9c2; border-radius: 3px 7px 4px 8px; box-shadow: 0 2px 5px rgba(80,60,30,0.13), 0 8px 18px rgba(80,60,30,0.07);
     font-size: 0.72rem; line-height: 1.35; cursor: pointer; z-index: 5; transform: translate(-50%, -50%);
-    transition: box-shadow 0.15s ease; pointer-events: auto; }
+    transition: box-shadow 0.15s ease, opacity 0.35s ease, transform 0.08s ease; pointer-events: auto; }
   .fcard:hover { box-shadow: 0 4px 8px rgba(80,60,30,0.2), 0 10px 22px rgba(80,60,30,0.1); }
   .fcard .frel { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.07em; color: #fff;
     background: var(--amber); padding: 0.06rem 0.3rem; border-radius: 2px; }
   .fcard .fbody { margin-top: 0.28rem; color: var(--ink); font-weight: 500; }
   .fcard .fquote { margin-top: 0.24rem; font-family: Georgia, serif; font-style: italic; font-size: 0.66rem; color: var(--soft);
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fcard:active { transform: translate(-50%,-50%) scale(0.94); transition: transform 0.08s ease; }
+  .fcard .fbody { position: relative; display: inline-block; }
+  .fcard .fbody::after { content: ""; position: absolute; left: -2px; right: auto; top: 55%; height: 1.5px; width: 0;
+    background: var(--ink); opacity: 0.75; transform: rotate(-0.6deg); transition: width 0.32s cubic-bezier(0.6,0,0.3,1); }
   .fcard.torn { opacity: 0.55; }
+  .fcard.torn .fbody::after { width: calc(100% + 4px); }
+  .fcard .fundo { transition: opacity 0.3s ease 0.15s; }
   .fcard.torn .fbody { text-decoration: line-through; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
   .fcard .fundo { display: none; margin-top: 0.2rem; font-size: 0.6rem; color: var(--teal); letter-spacing: 0.05em; }
   .fcard.torn .fundo { display: block; }
   @media (max-width: 700px) { .fcard { width: 128px; font-size: 0.66rem; } .fcard .fquote { display: none; } }
   .play-hint { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 0.92rem; color: var(--soft); margin-top: 0.5rem; }
   .empty-state { padding: 0.9rem; background: #fff; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.9rem; margin-top: 0.8rem; }
+  [data-person]:active, #shape-without:active, #shape-connect:active, .game-cta:active { transform: scale(0.95); transition: transform 0.07s ease; }
+  [data-person], #shape-without, #shape-connect { transition: transform 0.07s ease, background 0.12s ease; }
+  #connect-out .answer-morph { animation: answer-in 0.45s cubic-bezier(0.2,0,0.9,1) both; }
+  @keyframes answer-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  .fcard.entering { animation: card-in 0.5s cubic-bezier(0.2,0,0.9,1) backwards; }
+  @keyframes card-in { from { opacity: 0; margin-top: 10px; } to { opacity: 1; margin-top: 0; } }
 </style>
 </head>
 <body>
