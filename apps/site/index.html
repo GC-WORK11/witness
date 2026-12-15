@@ -402,15 +402,15 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
     <h2><span class="no">2.</span>Benchmarks</h2>
     <figure class="table">
       <table>
-        <caption><span class="tno">Table 1</span>HotpotQA dev — 5,447 queries, same cross-encoder on both sides. Higher is better.</caption>
+        <caption><span class="tno">Table 1</span>HotpotQA dev — 5,447 queries. CE rows use the same cross-encoder on both sides; first-stage rows are labeled references, not the headline comparator. Higher is better.</caption>
         <thead>
           <tr><th>benchmark</th><th class="n">Vector RAG</th><th class="n">Witness</th></tr>
         </thead>
         <tbody>
-          <tr><td>nDCG@10 <span class="v">dense + ce vs graph + ce</span></td><td class="n">82.27</td><td class="n pos"><strong>84.81</strong></td></tr>
-          <tr><td>recall@10 <span class="v">dense + ce vs graph + ce</span></td><td class="n">81.68</td><td class="n pos"><strong>85.16</strong></td></tr>
-          <tr><td>nDCG@10 <span class="v">first stage, no reranker</span></td><td class="n">72.33</td><td class="n pos"><strong>84.81</strong></td></tr>
-          <tr><td>recall@10 <span class="v">first stage, no reranker</span></td><td class="n">72.97</td><td class="n pos"><strong>85.16</strong></td></tr>
+          <tr><td>nDCG@10 <span class="v">dense + CE vs coverage-insertion composition + CE</span></td><td class="n">82.27</td><td class="n pos"><strong>85.83</strong></td></tr>
+          <tr><td>recall@10 <span class="v">dense + CE vs coverage-insertion composition + CE</span></td><td class="n">81.68</td><td class="n pos"><strong>86.72</strong></td></tr>
+          <tr><td>nDCG@10 <span class="v">dense-only first-stage reference vs composition before CE</span></td><td class="n">72.33</td><td class="n pos"><strong>78.37</strong></td></tr>
+          <tr><td>recall@10 <span class="v">dense-only first-stage reference vs composition before CE</span></td><td class="n">72.97</td><td class="n pos"><strong>80.30</strong></td></tr>
         </tbody>
       </table>
     </figure>
