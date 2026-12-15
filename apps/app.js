@@ -110,6 +110,46 @@ function wireCatalogCheck(inputId, side) {
 wireCatalogCheck("your-film", 0);
 wireCatalogCheck("their-film", 1);
 
+// ---- structured film suggestions: curated era-spanning dropdown (selection convenience, not coverage) ----
+// unknown titles stay typeable and fall through to the live Wikipedia ingest path unchanged.
+const FILMS = window.WITNESS_FILMS || [];
+const filmByTitle = {};
+FILMS.forEach((f) => { filmByTitle[f.t.toLowerCase()] = f; });
+(function populateFilmSuggestions() {
+  const dl = $("film-suggestions");
+  if (!dl) return;
+  dl.innerHTML = FILMS.map((f) => `<option value="${f.t.replace(/"/g, "&quot;")}">${f.y}</option>`).join("");
+})();
+
+// cascading refinement: once a curated film is recognized, the dimension default refines to how
+// that film is actually remembered — auteur-remembered films lead with direction, ensemble films
+// with cast — and the coverage hint gains era context. a manually changed select is never reset.
+const roleTouched = { your: false, their: false };
+["your", "their"].forEach((which) => {
+  const sel = $(`${which}-role`);
+  if (sel) sel.addEventListener("change", () => { roleTouched[which] = true; });
+});
+function refineForFilm(which) {
+  const el = $(`${which}-film`);
+  if (!el) return;
+  const f = filmByTitle[(el.value || "").trim().toLowerCase()];
+  if (!f) return;
+  const sel = $(`${which}-role`);
+  if (sel && !roleTouched[which]) {
+    sel.value = f.auteur ? "directed" : "cast";
+  }
+  const era = `${Math.floor(f.y / 10) * 10}s`;
+  const blk = el.closest(".seed-block");
+  const hint = blk && blk.querySelector(".catalog-hint");
+  if (hint && hint.dataset.state !== "ok") {
+    hint.textContent = `${f.y} · ${era} — recognized title; the engine will resolve it or say so honestly`;
+  }
+}
+["your-film", "their-film"].forEach((id, i) => {
+  const el = $(id);
+  if (el) el.addEventListener("change", () => refineForFilm(i === 0 ? "your" : "their"));
+});
+
 function refreshRoles(which) {
   // plain relations — WHO it is gets resolved from the typed input, not the select
   const relLabel = { directed: "whoever directed it", wrote: "whoever wrote it", cast: "someone in the cast" };
