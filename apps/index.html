@@ -12,8 +12,16 @@
 <title>Witness — verifiable answers, repairable evidence</title>
 <style>
   :root {
-    --ink: #141210; --paper: #faf8f4; --amber: #c2703d; --teal: #2c6e63;
-    --line: #e2ddd2; --soft: #6b6560; --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Menlo, monospace;
+    /* witness foundation tokens — shared across all surfaces */
+    --paper: #f7f2e9; --ink: #1b1a17; --soft: #6b6560;
+    --line: #d9d1c1; --teal: #2c6e63; --amber: #c2703d;
+    --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Menlo, monospace;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --t-caption: 0.78rem; --t-small: 0.88rem; --t-body: 1rem; --t-lead: 1.2rem; --t-title: 1.45rem; --t-display: 1.8rem;
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    --r-card: 14px; --r-control: 10px; --touch: 44px;
+    --dur: 150ms; --ease: cubic-bezier(0.2, 0, 0, 1);
   }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--paper); color: var(--ink); font-family: -apple-system, "Inter", "Segoe UI", sans-serif; line-height: 1.5; overflow-x: clip; }
