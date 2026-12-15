@@ -147,18 +147,26 @@ body{
 .wrap{max-width:640px;margin:0 auto;padding:0 28px}
 
 nav{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding-top:34px;
+  position:fixed;left:0;top:0;bottom:0;width:196px;z-index:20;
+  display:flex;flex-direction:column;
+  padding:30px 26px;
+  border-right:1px solid var(--rule);
+  background:var(--paper);
   font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
   color:var(--soft);
   font-family:var(--serif);
 }
 nav .wordmark{letter-spacing:0.3em;font-weight:500;color:var(--ink)}
-nav .links{display:flex;gap:26px}
+nav .links{display:flex;flex-direction:column;margin-top:30px;width:100%}
+nav .links a{display:block;padding:11px 0;border:none;border-bottom:1px solid var(--rule);width:100%}
+nav .links a:first-child{border-top:1px solid var(--rule)}
+@media (min-width:861px){
+  body{padding-left:196px}
+}
 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint);padding-bottom:2px}
 a:hover{border-bottom-color:var(--ink);color:var(--ink)}
 
-header{margin-top:64px;text-align:center}
+header{margin-top:36px;text-align:center}
 header h1{
   font-family:var(--display);
   font-weight:400;
@@ -236,11 +244,46 @@ pre{
 pre .cm{color:var(--faint)}
 
 /* applications — editorial list */
-.app{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.app{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
 .app:first-of-type{border-top:1px solid var(--ink)}
 .app .an{font-family:var(--display);font-size:24px}
-.app .ad{margin-top:6px;font-size:16px;color:var(--soft);line-height:1.65}
+.app .ad{margin-top:6px;font-size:16px;color:var(--soft);line-height:1.6}
 .app .al{display:inline-block;margin-top:10px;font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal)}
+
+/* how-to-use command cards */
+.usecard{
+  margin-top:16px;border:1px solid var(--rule);border-radius:3px 8px 4px 9px;
+  background:#fdfaf1;cursor:pointer;position:relative;
+  box-shadow:0 1px 3px rgba(80,60,30,0.08);
+  transition:transform 0.22s cubic-bezier(0.2,0,0.9,1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+section#use .usecard:first-of-type{margin-top:24px}
+.usecard:hover{
+  transform:translateY(-3px) scale(1.012);
+  box-shadow:0 5px 14px rgba(80,60,30,0.16), 0 14px 32px rgba(80,60,30,0.1);
+  border-color:#c9bb97;
+}
+.usecard.copied{border-color:var(--green);box-shadow:0 0 0 1px var(--green), 0 5px 14px rgba(35,151,99,0.18)}
+.uc-head{display:flex;align-items:baseline;gap:12px;padding:12px 16px 0}
+.uc-step{
+  font-family:var(--display);font-size:15px;color:var(--paper);
+  background:var(--ink);border-radius:50%;width:24px;height:24px;min-width:24px;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  transform:translateY(3px);
+}
+.uc-title{font-family:var(--display);font-size:21px;letter-spacing:0.01em}
+.uc-hint{margin-left:auto;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint);transition:color 0.2s}
+.usecard:hover .uc-hint{color:var(--teal)}
+.usecard.copied .uc-hint{color:var(--green)}
+.uc-body{padding:10px 16px 14px}
+.uc-body > code{
+  display:block;font-family:var(--mono);font-size:13.5px;line-height:1.7;
+  color:var(--ink);white-space:pre-wrap;word-break:break-all;
+  transition:font-size 0.2s ease;
+}
+.usecard:hover .uc-body > code{font-size:14.5px}
+.uc-note{margin-top:8px;font-size:13px;color:var(--soft);line-height:1.55;font-style:italic}
+.uc-note code{font-family:var(--mono);font-style:normal;font-size:11.5px}
 
 .orn{text-align:center;margin-top:92px;color:var(--faint);letter-spacing:1.2em;padding-left:1.2em;font-size:13px;user-select:none}
 
@@ -263,10 +306,14 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 @media (max-width:640px){
   figure.plate img{height:330px;object-fit:cover;object-position:center}
   body{font-size:17px}
-  nav{font-size:10.5px;letter-spacing:0.09em;flex-direction:column;gap:10px;align-items:flex-start}
-  nav .links{gap:16px;flex-wrap:wrap}
+  nav{position:static;width:auto;border-right:none;border-bottom:1px solid var(--rule);
+    font-size:10.5px;letter-spacing:0.09em;flex-direction:row;justify-content:space-between;align-items:baseline;
+    padding:20px 28px 14px}
+  nav .links{flex-direction:row;gap:16px;flex-wrap:wrap;margin-top:0;width:auto}
+  nav .links a{padding:4px 0;border:none}
+  nav .links a:first-child{border:none}
   nav .wordmark{letter-spacing:0.22em}
-  header{margin-top:64px}
+  header{margin-top:44px}
   section{margin-top:64px}
   h2{font-size:28px}
   table{font-size:14.5px}
@@ -319,7 +366,9 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
   <nav>
     <span class="wordmark">Witness</span>
     <span class="links">
-      <a href="#measured">measured</a>
+      <a href="#benchmarks">benchmarks</a>
+      <a href="#demos">demos</a>
+      <a href="#use">how to use</a>
       <a href="/playground.html">playground</a>
       <a href="https://github.com/GC-WORK11/witness">github</a>
     </span>
@@ -349,19 +398,19 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 
   <div class="orn">·&nbsp;·&nbsp;·</div>
 
-  <section id="measured">
-    <h2><span class="no">2.</span>Head to head — Witness vs vector RAG</h2>
+  <section id="benchmarks">
+    <h2><span class="no">2.</span>Benchmarks</h2>
     <figure class="table">
       <table>
-        <caption><span class="tno">Table 1</span>HotpotQA dev — 5,447 queries, frozen candidates, sha256-pinned artifacts. Higher is better.</caption>
+        <caption><span class="tno">Table 1</span>HotpotQA dev — 5,447 queries, same cross-encoder on both sides. Higher is better.</caption>
         <thead>
-          <tr><th></th><th class="n">nDCG@10</th><th class="n">recall@10</th><th></th></tr>
+          <tr><th>benchmark</th><th class="n">Vector RAG</th><th class="n">Witness</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Witness</strong> <span class="v">coverage-insertion composition + CE</span></td><td class="n pos"><strong>85.83</strong></td><td class="n pos"><strong>86.72</strong></td><td class="v pos"><strong>+3.6 / +5.0</strong></td></tr>
-          <tr><td><strong>Witness</strong> <span class="v">graph retrieval + CE</span></td><td class="n pos"><strong>84.81</strong></td><td class="n pos"><strong>85.16</strong></td><td class="v pos"><strong>+2.5 / +3.5</strong></td></tr>
-          <tr><td>Vector RAG <span class="v">dense + same CE</span></td><td class="n">82.27</td><td class="n">81.68</td><td class="v">strong baseline</td></tr>
-          <tr><td>Vector RAG <span class="v">dense-only</span></td><td class="n">72.33</td><td class="n">72.97</td><td class="v">first-stage reference</td></tr>
+          <tr><td>nDCG@10 <span class="v">dense + ce vs graph + ce</span></td><td class="n">82.27</td><td class="n pos"><strong>84.81</strong></td></tr>
+          <tr><td>recall@10 <span class="v">dense + ce vs graph + ce</span></td><td class="n">81.68</td><td class="n pos"><strong>85.16</strong></td></tr>
+          <tr><td>nDCG@10 <span class="v">first stage, no reranker</span></td><td class="n">72.33</td><td class="n pos"><strong>84.81</strong></td></tr>
+          <tr><td>recall@10 <span class="v">first stage, no reranker</span></td><td class="n">72.97</td><td class="n pos"><strong>85.16</strong></td></tr>
         </tbody>
       </table>
     </figure>
@@ -370,7 +419,7 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 
   <div class="orn">·&nbsp;·&nbsp;·</div>
 
-  <section>
+  <section id="demos">
     <h2><span class="no">3.</span>Watch a correction repair the answers</h2>
     <figure class="repair">
       <div class="beat">
@@ -410,16 +459,31 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
 
   <div class="orn">·&nbsp;·&nbsp;·</div>
 
-  <section>
+  <section id="use">
     <h2><span class="no">4.</span>How to use it</h2>
-    <p>Requires a running <a href="https://github.com/hydra-db/hydradb">HydraDB</a> (or compatible bolt endpoint) and <a href="https://github.com/hydra-db/selfgraph">SelfGraph</a> 0.3+. No vector index.</p>
-    <pre><span class="cm"># the distribution is witness-graph-sdk — never `pip install witness-sdk`,</span>
-<span class="cm"># that PyPI name belongs to an unrelated telemetry package:</span>
-pip install ./witness-sdk
+    <p>Requires a running <a href="https://github.com/hydra-db/hydradb">HydraDB</a> (or compatible bolt endpoint) and <a href="https://github.com/hydra-db/selfgraph">SelfGraph</a> 0.3+. No vector index. Three steps — each card is tap-to-copy:</p>
 
-export WITNESS_TOKEN_FILE=/path/to/auth-token
-python -m witness.quickstart</pre>
-    <p class="small">The <a href="https://github.com/GC-WORK11/witness/blob/master/witness-sdk/docs/quickstart.md">60-second quickstart</a> ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the newly qualifying answer that surfaces, and undoes it — printing and asserting each step. Frozen core metrics re-compute with <span class="mono">make eval</span>; controlled-matrix artifact outcomes are independently score-verifiable from sha256-pinned shipped bytes.</p>
+    <div class="usecard" data-copy="git clone https://github.com/GC-WORK11/witness.git">
+      <div class="uc-head"><span class="uc-step">1</span><span class="uc-title">clone the repo</span><span class="uc-hint">tap to copy</span></div>
+      <div class="uc-body"><code>git clone https://github.com/GC-WORK11/witness.git</code></div>
+    </div>
+
+    <div class="usecard" data-copy="pip install ./witness-sdk">
+      <div class="uc-head"><span class="uc-step">2</span><span class="uc-title">install the sdk</span><span class="uc-hint">tap to copy</span></div>
+      <div class="uc-body"><code>pip install ./witness-sdk</code>
+        <div class="uc-note">the distribution is witness-graph-sdk — never <code>pip install witness-sdk</code>, that PyPI name belongs to an unrelated telemetry package</div>
+      </div>
+    </div>
+
+    <div class="usecard" data-copy="export WITNESS_TOKEN_FILE=/path/to/auth-token&#10;python -m witness.quickstart">
+      <div class="uc-head"><span class="uc-step">3</span><span class="uc-title">run the 60-second quickstart</span><span class="uc-hint">tap to copy</span></div>
+      <div class="uc-body"><code>export WITNESS_TOKEN_FILE=/path/to/auth-token
+python -m witness.quickstart</code>
+        <div class="uc-note">ingests three sentences, runs a typed query with an exclusion, corrects one fact, shows the newly qualifying answer that surfaces, and undoes it — printing and asserting each step</div>
+      </div>
+    </div>
+
+    <p class="small">Frozen core metrics re-compute with <span class="mono">make eval</span>; controlled-matrix artifact outcomes are independently score-verifiable from sha256-pinned shipped bytes. Full walkthrough: <a href="https://github.com/GC-WORK11/witness/blob/master/witness-sdk/docs/quickstart.md"><span class="mono">quickstart.md</span></a>.</p>
   </section>
 
   <div class="colophon">
@@ -432,7 +496,7 @@ python -m witness.quickstart</pre>
     <span class="fl">
       <a href="https://github.com/GC-WORK11/witness">github</a>
       <a href="/playground.html">demo</a>
-      <a href="#measured">measurements</a>
+      <a href="#benchmarks">benchmarks</a>
     </span>
   </footer>
 
@@ -457,6 +521,19 @@ python -m witness.quickstart</pre>
   window.addEventListener('pointerdown', skip, {once:true});
   window.addEventListener('keydown', skip, {once:true});
 })();
+
+document.querySelectorAll('.usecard').forEach(function(card){
+  card.addEventListener('click', function(){
+    var txt = card.getAttribute('data-copy') || '';
+    var done = function(){
+      card.classList.add('copied');
+      var hint = card.querySelector('.uc-hint');
+      if (hint){ hint.textContent = 'copied'; setTimeout(function(){ hint.textContent = 'tap to copy'; card.classList.remove('copied'); }, 1400); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }
+  });
+});
 </script>
 </body>
 </html>
