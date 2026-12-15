@@ -250,6 +250,9 @@ pre .cm{color:var(--faint)}
 .app .ad{margin-top:6px;font-size:16px;color:var(--soft);line-height:1.6}
 .app .al{display:inline-block;margin-top:10px;font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal)}
 
+.film{margin-top:14px;border:1px solid var(--rule);border-radius:3px 8px 4px 9px;overflow:hidden;background:#fff}
+.film video{display:block;width:100%;height:auto;pointer-events:none}
+.filmcap{font-size:12.5px;font-style:italic;color:var(--soft);margin-top:8px;line-height:1.5}
 /* how-to-use command cards */
 .usecard{
   margin-top:16px;border:1px solid var(--rule);border-radius:3px 8px 4px 9px;
@@ -438,6 +441,8 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
         <div class="ba">Grease (1978) — every answer, proof, and version restored exactly</div>
       </div>
       <figcaption><span class="fig">Fig. 2</span>One correction, computed from dependency structure — not a regeneration of the answer set. Vector RAG has no structure to compute this from: re-validating 1,000 standing answers after one correction costs a vector system about 35.5 seconds of retrieval alone; the live Witness deployment measures the impact of one correction in 769.7 ms.</figcaption>
+    <div class="film"><video src="https://github.com/GC-WORK11/witness/releases/download/v1.0.0-launch/witness-launch-48s.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video></div>
+    <p class="filmcap">the 48-second film — what this engine is, and what a correction means.</p>
     </figure>
 
     <div class="app">
@@ -449,11 +454,15 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
       <div class="an">Recut</div>
       <div class="ad">Film-credit editing for two people picking a movie. Dispute a credit, watch which collections go wrong and why, then undo.</div>
       <a class="al" href="https://witness-demo.onrender.com/app.html#recut">live demo</a>
+      <div class="film"><video src="https://github.com/GC-WORK11/witness/releases/download/v1.0.0-launch/recut-demo.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video></div>
+      <p class="filmcap">two films in, one answer out — composed on the server, receipts underneath.</p>
     </div>
     <div class="app">
       <div class="an">First Call</div>
       <div class="ad">Clinical-trial prerequisites. Paste a registry link, get eligibility facts with exact citations — then challenge one and watch the answer degrade honestly.</div>
       <a class="al" href="https://witness-demo.onrender.com/app.html#firstcall">live demo</a>
+      <div class="film"><video src="https://github.com/GC-WORK11/witness/releases/download/v1.0.0-launch/firstcall-demo.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video></div>
+      <p class="filmcap">the first question to ask — every line traced to the registry record.</p>
     </div>
   </section>
 
