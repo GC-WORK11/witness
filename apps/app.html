@@ -354,6 +354,12 @@
   body.rc-theme input[type="checkbox"] { accent-color: var(--rc-amber); }
   body.fc-theme input[type="checkbox"] { accent-color: var(--fc-accent); }
   body.rc-theme .ansgrid .chip.big { background: var(--rc-surface-2); }
+
+  /* native ambient demo reels — no chrome, part of the page */
+  .demo-reel { margin: 2.2rem auto 0.4rem; max-width: 760px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(27,26,23,0.13), 0 2px 8px rgba(27,26,23,0.08); background: #fff; }
+  .demo-reel video { display: block; width: 100%; height: auto; pointer-events: none; }
+  .demo-cap { text-align: center; font-size: 0.8rem; color: var(--ink-soft); margin: 0.55rem 0 0; font-style: italic; }
 </style>
 </head>
 <body>
@@ -373,6 +379,10 @@
       <span>for families navigating clinical trials · never medical advice</span>
     </button>
     <p style="font-size:0.82rem; margin:0.7rem 0 0; text-align:center"><a href="verdict/verdict-difference.html" style="color:var(--teal)">the verdict difference — confident prose vs proof, side by side</a></p>
+    <div class="demo-reel">
+      <video src="https://github.com/GC-WORK11/witness/releases/download/v1.0.0-launch/witness-launch-48s.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+    </div>
+    <p class="demo-cap">the 48-second film — what this engine is and why it exists</p>
   </section>
 
   <!-- ============ RECUT ============ -->
@@ -412,6 +422,10 @@
 
 
     <div id="recut-results" hidden></div>
+    <div class="demo-reel">
+      <video src="https://github.com/GC-WORK11/witness/releases/download/v1.0.0-launch/recut-demo.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+    </div>
+    <p class="demo-cap">watch it happen — two films in, one answer out, composed on the server with its receipts</p>
 
     <details class="inspector" id="testing-controls" style="margin-top:1.2rem; display:none">
       <summary>testing controls — for reviewers</summary>
@@ -438,6 +452,10 @@
     <button class="go" id="fc-go">Find the first question</button>
 
     <div id="fc-results" hidden></div>
+    <div class="demo-reel">
+      <video src="https://github.com/GC-WORK11/witness/releases/download/v1.0.0-launch/firstcall-demo.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+    </div>
+    <p class="demo-cap">the first question to ask — composed live, every line traced to the registry</p>
   </section>
 
   <div class="sr-announcer" aria-live="polite" id="announcer"></div>
