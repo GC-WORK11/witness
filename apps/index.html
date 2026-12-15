@@ -16,7 +16,7 @@
     --line: #e2ddd2; --soft: #6b6560; --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--paper); color: var(--ink); font-family: -apple-system, "Inter", "Segoe UI", sans-serif; line-height: 1.5; }
+  body { background: var(--paper); color: var(--ink); font-family: -apple-system, "Inter", "Segoe UI", sans-serif; line-height: 1.5; overflow-x: clip; }
   main { max-width: 560px; margin: 0 auto; padding: 0 1.1rem 4rem; }
   h1 { font-family: Georgia, "Iowan Old Style", serif; font-size: 2.6rem; letter-spacing: -0.03em; margin-top: 1.2rem; font-weight: 400; }
   h1::after { content: ""; display: block; width: 2.6rem; height: 3px; background: var(--amber); margin-top: 0.55rem; }
@@ -63,6 +63,42 @@
   footer { margin-top: 3rem; font-size: 0.75rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 1rem; }
   .stepnum { font-family: var(--mono); font-size: 0.7rem; color: var(--amber); letter-spacing: 0.08em; text-transform: uppercase; }
   #demo-out { margin-top: 1rem; }
+
+  /* ---- game-like playground ---- */
+  #invite { text-align: center; margin: 1.6rem 0 0.4rem; }
+  #invite .invite-line { font-family: Georgia, "Iowan Old Style", serif; font-size: 1.5rem; line-height: 1.35; letter-spacing: -0.01em; }
+  #invite .invite-line em { font-style: italic; color: var(--amber); }
+  .game-cta { display: inline-block; margin-top: 1.1rem; padding: 0.95rem 2rem; font-size: 1.05rem; font-weight: 600;
+    background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; cursor: pointer; min-height: 52px;
+    box-shadow: 0 3px 0 rgba(20,18,16,0.22); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  .game-cta:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(20,18,16,0.2); }
+  .game-cta:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(20,18,16,0.22); }
+  .game-sub { display: block; margin: 0.7rem auto 0; background: none; border: none; color: var(--teal);
+    font-size: 0.92rem; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; padding: 0.5rem; }
+  #input-zone { margin-top: 1.2rem; }
+  #input-zone[hidden] { display: none; }
+  /* full-bleed constellation hero */
+  .graph-bleed { margin: 1.4rem calc(50% - 50vw) 0; padding: 0 1rem; display: none; }
+  .graph-bleed.on { display: block; }
+  .graph-bleed .graph-frame { max-width: 1120px; margin: 0 auto; position: relative; }
+  #evidence-graph { position: relative; }
+  /* floating annotation cards — paper scraps pinned to the constellation */
+  .fcard { position: absolute; width: 172px; padding: 0.5rem 0.6rem 0.45rem; background: #fdfaf1;
+    border: 1px solid #e3d9c2; border-radius: 3px 7px 4px 8px; box-shadow: 0 2px 5px rgba(80,60,30,0.13), 0 8px 18px rgba(80,60,30,0.07);
+    font-size: 0.72rem; line-height: 1.35; cursor: pointer; z-index: 5; transform: translate(-50%, -50%);
+    transition: box-shadow 0.15s ease; pointer-events: auto; }
+  .fcard:hover { box-shadow: 0 4px 8px rgba(80,60,30,0.2), 0 10px 22px rgba(80,60,30,0.1); }
+  .fcard .frel { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.07em; color: #fff;
+    background: var(--amber); padding: 0.06rem 0.3rem; border-radius: 2px; }
+  .fcard .fbody { margin-top: 0.28rem; color: var(--ink); font-weight: 500; }
+  .fcard .fquote { margin-top: 0.24rem; font-family: Georgia, serif; font-style: italic; font-size: 0.66rem; color: var(--soft);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fcard.torn { opacity: 0.55; }
+  .fcard.torn .fbody { text-decoration: line-through; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+  .fcard .fundo { display: none; margin-top: 0.2rem; font-size: 0.6rem; color: var(--teal); letter-spacing: 0.05em; }
+  .fcard.torn .fundo { display: block; }
+  @media (max-width: 700px) { .fcard { width: 128px; font-size: 0.66rem; } .fcard .fquote { display: none; } }
+  .play-hint { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 0.92rem; color: var(--soft); margin-top: 0.5rem; }
   .empty-state { padding: 0.9rem; background: #fff; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.9rem; margin-top: 0.8rem; }
 </style>
 </head>
@@ -77,21 +113,28 @@
   <p class="tagline">Answers you can check. Every claim carries <strong>the exact lines it came from</strong> — retract one line below and watch precisely what breaks, what survives, and what newly appears. Then undo.</p>
 
   <h2 id="playground">The Correction Playground — your own two sources, live</h2>
-  <p style="font-size:0.92rem; color:var(--soft)">This is an experiment, not a demo: paste any two short film write-ups — yours, a review, anything. Witness extracts the credits live, builds the fact graph in front of you, and connects the people. Then play god: <strong>tap any edge in the constellation or any extracted credit to retract exactly that fact</strong> — and watch the answer re-derive in real time: what breaks, what survives on its own evidence, what newly surfaces. Tap again to undo. Tap any node or edge to open its receipt — the exact passage and character offsets it came from. Nothing is staged, nothing hardcoded: every step runs live through the same engine the SDK ships. A vector index alone cannot do this — it does not carry fact-level dependency structure.</p>
+  <p style="font-size:0.92rem; color:var(--soft)">Nothing is staged: every step below runs live through the same engine the SDK ships — extraction, the graph, the repair. Tap any node or edge for its receipt: the exact passage it came from. A vector index alone cannot do this — it does not carry fact-level dependency structure.</p>
 
-  <div class="srcbox">
-    <label for="src-a-title">source A — title</label>
-    <input type="text" id="src-a-title" placeholder="the title of source A" value="">
-    <textarea id="src-a" placeholder="paste any film write-up here — yours, a review, an article. include who directed and who stars."></textarea>
+  <div id="invite">
+    <p class="invite-line">Feed me two stories.<br>I will show you the invisible threads —<br>then let you <em>cut one</em> and watch what falls.</p>
+    <button class="game-cta" id="play-example">play with two invented films</button>
+    <button class="game-sub" id="play-own">or feed it your own stories</button>
   </div>
-  <div class="srcbox">
-    <label for="src-b-title">source B — title</label>
-    <input type="text" id="src-b-title" placeholder="the title of source B" value="">
-    <textarea id="src-b" placeholder="a second write-up sharing at least one person with the first — that overlap is what witness connects."></textarea>
+  <div id="input-zone" hidden>
+    <div class="srcbox">
+      <label for="src-a-title">source A — title</label>
+      <input type="text" id="src-a-title" placeholder="the title of source A" value="">
+      <textarea id="src-a" placeholder="paste any film write-up here — yours, a review, an article. include who directed and who stars."></textarea>
+    </div>
+    <div class="srcbox">
+      <label for="src-b-title">source B — title</label>
+      <input type="text" id="src-b-title" placeholder="the title of source B" value="">
+      <textarea id="src-b" placeholder="a second write-up sharing at least one person with the first — that overlap is what witness connects."></textarea>
+    </div>
+    <button class="go" id="extract-go">Extract and connect</button>
+    <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">nothing to paste yet? <button id="load-example" style="background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:0.85rem;display:inline-block;padding:0.6rem 0.25rem;min-height:40px">load the worked example pair</button> — invented films, visibly filled in below, run through the identical path as your own text.</p>
   </div>
-  <button class="go" id="extract-go">Extract and connect</button>
-  <p style="font-size:0.85rem; margin-top:0.5rem; color:var(--soft)">nothing to paste yet? <button id="load-example" style="background:none;border:none;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:0.85rem;display:inline-block;padding:0.6rem 0.25rem;min-height:40px">load the worked example pair</button> — invented films, visibly filled in below, run through the identical path as your own text.</p>
-  <div id="evidence-graph" aria-label="evidence graph visualization"></div>
+  <div class="graph-bleed" id="graph-bleed"><div class="graph-frame"><div id="evidence-graph" aria-label="evidence graph visualization"></div><p class="play-hint" id="graph-hint" style="display:none">tap a floating card — or an edge — to cut that fact. tap again to undo.</p></div></div>
   <div id="demo-out"></div>
 
   <h2 id="lists">Which of your options still work? — your own two lists</h2>

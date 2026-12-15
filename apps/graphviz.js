@@ -17,7 +17,7 @@
     // portrait geometry on narrow screens: the 720-wide landscape viewBox shrinks to half-scale
     // on a phone, making labels illegible — a tall layout keeps fonts near true size
     const cw = container.clientWidth || window.innerWidth || 720;
-    if (cw < 520) { G.W = 360; G.H = 520; G.portrait = true; } else { G.W = 720; G.H = 340; G.portrait = false; }
+    if (cw < 520) { G.W = 360; G.H = 520; G.portrait = true; } else { G.W = 1060; G.H = 560; G.portrait = false; }
     const svg = el("svg", { viewBox: `0 0 ${G.W} ${G.H}`, width: "100%", style: "display:block;border-radius:12px;background:linear-gradient(160deg, #f9f5ec 0%, #f3edde 100%);border:1px solid #d9d1c1;margin:0.9rem 0 0.4rem" });
     svg.innerHTML = `<defs>
       <radialGradient id="wg-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8a4b12" stop-opacity="0.35"/><stop offset="100%" stop-color="#8a4b12" stop-opacity="0"/></radialGradient>
@@ -64,7 +64,7 @@
     for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
       const a = ns[i], b = ns[j];
       let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy || 1;
-      const f = Math.min((G.portrait ? 6800 : 5200) / d2, 7);
+      const f = Math.min((G.portrait ? 6800 : 9000) / d2, 7);
       a.fx += dx / Math.sqrt(d2) * f; a.fy += dy / Math.sqrt(d2) * f;
       b.fx -= dx / Math.sqrt(d2) * f; b.fy -= dy / Math.sqrt(d2) * f;
     }
@@ -72,7 +72,7 @@
       const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
       if (!a || !b) continue;
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-      const f = (d - 130) * 0.006;
+      const f = (d - (G.portrait ? 130 : 205)) * 0.006;
       a.fx += dx / d * f * d * 0.02; a.fy += dy / d * f * d * 0.02;
       b.fx -= dx / d * f * d * 0.02; b.fy -= dy / d * f * d * 0.02;
     }
@@ -82,14 +82,18 @@
         n.fx += (G.W / 2 - n.x) * 0.004;
         n.fy += (biasY - n.y) * 0.022 + (G.H / 2 - n.y) * 0.0004;
       } else {
-        const biasX = n.kind === "person" ? G.W * 0.17 : G.W * 0.82;
+        const biasX = n.kind === "person" ? G.W * 0.2 : G.W * 0.8;
         n.fx += (biasX - n.x) * 0.022 + (G.W / 2 - n.x) * 0.0004;
-        n.fy += (G.H / 2 - n.y) * 0.004;
+        n.fy += (G.H / 2 - n.y) * (G.portrait ? 0.004 : 0.012);
       }
       n.vx = (n.vx + n.fx) * 0.82; n.vy = (n.vy + n.fy) * 0.82;
       if (!G.frozen) {
         n.x = Math.max(46, Math.min(G.W - 46, n.x + n.vx));
-        n.y = Math.max(34, Math.min(G.H - 30, n.y + n.vy));
+        if (G.portrait) {
+          n.y = Math.max(34, Math.min(G.H - 30, n.y + n.vy));
+        } else {
+          n.y = Math.max(128, Math.min(G.H - 128, n.y + n.vy));
+        }
       }
     }
     // settle detection: freeze the layout once motion is imperceptible — clickable edges, calmer canvas
@@ -117,8 +121,41 @@
     for (const e of G.edges.values()) {
       const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
       if (!a || !b || !e.el) continue;
+      if (e.torn || e.heal) {
+        let t0f = 0, t1f = 1;
+        if (e.torn) {
+          const t = Math.min(1, (performance.now() - e.tear.t0) / e.tear.dur);
+          const ez = 1 - Math.pow(1 - t, 2.4);
+          t0f = 0.5 - 0.42 * ez; t1f = 0.5 + 0.42 * ez;
+          e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y);
+          e.el.setAttribute("x2", a.x + (b.x - a.x) * t0f); e.el.setAttribute("y2", a.y + (b.y - a.y) * t0f);
+          if (e.stub) {
+            e.stub.setAttribute("x1", a.x + (b.x - a.x) * t1f); e.stub.setAttribute("y1", a.y + (b.y - a.y) * t1f);
+            e.stub.setAttribute("x2", b.x); e.stub.setAttribute("y2", b.y);
+          }
+        } else {
+          const t = Math.min(1, (performance.now() - e.heal.t0) / e.heal.dur);
+          if (t >= 1) {
+            e.heal = null;
+            if (e.stub) { e.stub.remove(); e.stub = null; }
+            e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y);
+            e.el.setAttribute("x2", b.x); e.el.setAttribute("y2", b.y);
+          } else {
+            const ez = 1 - Math.pow(1 - t, 2.4);
+            const g = 0.42 * (1 - ez);
+            t0f = 0.5 - g; t1f = 0.5 + g;
+            e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y);
+            e.el.setAttribute("x2", a.x + (b.x - a.x) * t0f); e.el.setAttribute("y2", a.y + (b.y - a.y) * t0f);
+            if (e.stub) {
+              e.stub.setAttribute("x1", a.x + (b.x - a.x) * t1f); e.stub.setAttribute("y1", a.y + (b.y - a.y) * t1f);
+              e.stub.setAttribute("x2", b.x); e.stub.setAttribute("y2", b.y);
+            }
+          }
+        }
+      } else {
       e.el.setAttribute("x1", a.x); e.el.setAttribute("y1", a.y);
       e.el.setAttribute("x2", b.x); e.el.setAttribute("y2", b.y);
+      }
       if (e.hit) {
         e.hit.setAttribute("x1", a.x); e.hit.setAttribute("y1", a.y);
         e.hit.setAttribute("x2", b.x); e.hit.setAttribute("y2", b.y);
@@ -172,8 +209,8 @@
               id, kind, x: G.W * 0.14 + Math.random() * G.W * 0.72,
               y: (kind === "person" ? G.H * 0.18 : G.H * 0.82) + (Math.random() - 0.5) * 160, vx: 0, vy: 0, scale: 0, born: performance.now() + i * 130,
             } : {
-              id, kind, x: (kind === "person" ? G.W * 0.17 : G.W * 0.82) + (Math.random() - 0.5) * 200,
-              y: G.H * 0.12 + Math.random() * G.H * 0.72, vx: 0, vy: 0, scale: 0, born: performance.now() + i * 130,
+              id, kind, x: (kind === "person" ? G.W * 0.2 : G.W * 0.8) + (Math.random() - 0.5) * 260,
+              y: G.H * 0.35 + Math.random() * G.H * 0.3, vx: 0, vy: 0, scale: 0, born: performance.now() + i * 130,
             };
             const g = el("g", { transform: `translate(${n.x},${n.y}) scale(0)`, style: "transition:none" });
             const glowR = kind === "film" ? 34 : 26;
@@ -272,9 +309,17 @@
     retractEdge(fid) {
       const e = G.edges.get(fid);
       if (!e) return;
-      e.el.setAttribute("stroke-dasharray", "4 5");
-      e.el.setAttribute("opacity", 0.18);
-      e.el.setAttribute("stroke-width", 1);
+      if (!e.stub) {
+        e.stub = el("line", { stroke: e.el.getAttribute("stroke"), "stroke-width": 1.4, opacity: 0.5, "stroke-linecap": "round" });
+        G.edgeLayer.appendChild(e.stub);
+      }
+      e.el.setAttribute("stroke-linecap", "round");
+      e.tear = { t0: performance.now(), dur: 520 };
+      e.torn = true;
+      e.el.setAttribute("opacity", 0.5);
+      e.el.setAttribute("stroke-width", 1.4);
+      e.el.removeAttribute("stroke-dasharray");
+      if (e.label) e.label.setAttribute("opacity", 0.25);
       // shockwave from the edge midpoint
       const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
       if (a && b) {
@@ -294,9 +339,12 @@
     restoreEdge(fid) {
       const e = G.edges.get(fid);
       if (!e) return;
+      e.torn = false;
+      e.heal = { t0: performance.now(), dur: 420 };
       e.el.removeAttribute("stroke-dasharray");
       e.el.setAttribute("opacity", 0.85);
       e.el.setAttribute("stroke-width", 1.8);
+      if (e.label) e.label.setAttribute("opacity", 1);
       const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
       if (a && b) {
         const dot = el("circle", { r: 4, fill: "#14554c", cx: a.x, cy: a.y });
@@ -304,6 +352,38 @@
         G.photons.push({ el: dot, edge: fid, t0: performance.now(), dur: 700 });
         setTimeout(() => dot.remove(), 900);
       }
+    },
+
+    edgeMid(fid) {
+      const e = G.edges.get(fid);
+      if (!e) return null;
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (!a || !b) return null;
+      return { mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, dx: b.x - a.x, dy: b.y - a.y };
+    },
+    viewSize() { return { w: G.W, h: G.H }; },
+    graphCenter() {
+      const ns = [...G.nodes.values()];
+      if (!ns.length) return { x: G.W / 2, y: G.H / 2 };
+      return { x: ns.reduce((q, n) => q + n.x, 0) / ns.length, y: ns.reduce((q, n) => q + n.y, 0) / ns.length };
+    },
+    leader(fid, x2, y2, show) {
+      const e = G.edges.get(fid);
+      if (!e) return;
+      if (!e.leaderEl) {
+        e.leaderEl = el("line", { stroke: "#978a6e", "stroke-width": 1.1, "stroke-dasharray": "1.5 4", opacity: 0.85, "pointer-events": "none" });
+        G.fxLayer.appendChild(e.leaderEl);
+      }
+      const a = G.nodes.get(e.from), b = G.nodes.get(e.to);
+      if (!a || !b) return;
+      e.leaderEl.setAttribute("x1", (a.x + b.x) / 2);
+      e.leaderEl.setAttribute("y1", (a.y + b.y) / 2);
+      e.leaderEl.setAttribute("x2", x2);
+      e.leaderEl.setAttribute("y2", y2);
+      e.leaderEl.style.display = show === false ? "none" : "";
+    },
+    dropLeaders() {
+      for (const e of G.edges.values()) if (e.leaderEl) { e.leaderEl.remove(); e.leaderEl = null; }
     },
 
     factIdsFor(personA, personB) {

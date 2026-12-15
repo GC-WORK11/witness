@@ -81,12 +81,19 @@
     state.lastAnswered = false;
     state.impactHtml = "";
     renderExtraction();
+    const bleed = $("graph-bleed");
+    if (bleed) bleed.classList.add("on");
+    const hint = $("graph-hint");
+    if (hint) hint.style.display = "";
     if (window.WitGraph && $("evidence-graph")) {
       if (!$("evidence-graph").querySelector("svg")) window.WitGraph.mount($("evidence-graph"));
       window.WitGraph.build(state.facts);
       window.WitGraph.onEdgeClick = showReceipt;
       window.WitGraph.onNodeClick = showEntityReceipts;
     }
+    spawnFloatCards();
+    const gb = $("graph-bleed");
+    if (gb && state.facts.length) gb.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   function nameOf(id) {
@@ -103,14 +110,11 @@
     const people = [...new Set(state.facts.map((f) => f.from_id))];
     const perSrc = state.sources.map((s, i) => {
       const facts = state.facts.filter((f) => f.srcIdx === i);
-      return `<div class="extracted">
-        <p class="stepnum">extracted from ${esc(s.title)}</p>
-        ${facts.length ? facts.map((f) => `<div class="fact" data-fact="${f.id}" role="button" tabindex="0" aria-pressed="${(state.withdrawn || []).includes(f.id) ? "true" : "false"}" aria-label="${(state.withdrawn || []).includes(f.id) ? "restore" : "retract"} this credit" style="cursor:pointer${(state.withdrawn || []).includes(f.id) ? ";opacity:0.45;text-decoration:line-through" : ""}" title="tap to retract exactly this credit"><span class="rel">${f.type}</span><span>${nameOf(f.from_id)} ${f.type === "APPEARED_IN" ? "appears in" : f.type === "DIRECTED" ? "directed" : f.type === "WROTE" ? "wrote" : f.type.toLowerCase()} ${nameOf(f.to_id)}<blockquote>“${esc((f.evidence[0] || {}).quote || "")}” — offsets [${(f.evidence[0] || {}).start_offset}:${(f.evidence[0] || {}).end_offset})</blockquote></span></div>`).join("") : `<p class="src">no credits extracted from this source</p>`}
-      </div>`;
+      return `<p class="src" style="margin-top:0.3rem">${esc(s.title)} — <strong>${facts.length} credit${facts.length === 1 ? "" : "s"}</strong> extracted${facts.length ? "" : " — none found in this one"}</p>`;
     }).join("");
     out.innerHTML = perSrc + `
       <p class="stepnum" style="margin-top:1.4rem">now ask — tap exactly two people to connect</p>
-      <p class="src" style="margin:0.2rem 0 0.4rem">after the answer renders, tap any extracted credit above to retract exactly that one assertion — and watch the impact. nothing else is touched.</p>
+      <p class="src" style="margin:0.2rem 0 0.4rem">after the answer renders, tap any floating credit card on the constellation — or the edge itself — to cut exactly that fact, and watch what falls. tap again to undo.</p>
       <div id="people-picks">${people.map((p) => `<button class="chip" data-person="${p}" style="margin:0.2rem 0.25rem 0 0">${nameOf(p)}</button>`).join("")}</div>
       <div id="connect-out"></div>`;
     out.querySelectorAll("[data-person]").forEach((b) =>
@@ -178,7 +182,7 @@
       <p class="wg-assert">${esc(nameOf(f.from_id))} ${esc(relPhrase(f.type))} ${esc(nameOf(f.to_id))}${retracted ? ' <span class="wg-retracted">— retracted</span>' : ""}</p>
       ${ev.quote ? `<blockquote>“${esc(ev.quote)}”</blockquote>` : ""}
       <p class="wg-meta">character offsets [${ev.start_offset ?? "?"}:${ev.end_offset ?? "?"}) · source: ${esc(src.title || "visitor-supplied")}</p>
-      <p class="wg-meta">this is the whole point — extracted assertion evidence carries the exact passage it came from. tap the fact card in the list below to retract or restore it.</p>
+      <p class="wg-meta">this is the whole point — extracted assertion evidence carries the exact passage it came from. tap the floating card on the constellation — or this edge — to retract or restore it.</p>
     `);
   }
 
@@ -222,6 +226,7 @@
       if (window.WitGraph) window.WitGraph.retractEdge(fid);
     }
     renderExtraction();
+    syncFloatCards();
     if (state.selection.length === 2) {
       state.selection.forEach((id) => {
         const b = document.querySelector(`[data-person="${id}"]`);
@@ -251,6 +256,102 @@
       $("src-b").value = "The Longest Night is a 2025 film directed by Tomas Reyes. The Longest Night stars Marcus Webb.";
       le.textContent = "example loaded — edit anything, or extract as-is";
     });
+  }
+
+  // ---- game invite: progressive disclosure — one playful line hides the form ----
+  {
+    const iz = $("input-zone"), invite = $("invite");
+    const open = () => {
+      if (iz) iz.hidden = false;
+      if (invite) invite.style.display = "none";
+    };
+    const own = $("play-own"), ex = $("play-example");
+    if (own) own.addEventListener("click", () => {
+      open();
+      const ta = $("src-a"); if (ta) ta.focus();
+    });
+    if (ex) ex.addEventListener("click", () => {
+      open();
+      const le = document.getElementById("load-example");
+      if (le) le.click();   // visibly fills the inputs — identical path as a paste
+      if (iz) iz.scrollIntoView({ behavior: "smooth", block: "center" });
+      // let the visitor see the inputs fill, then the identical extract path runs
+      setTimeout(() => { const g = $("extract-go"); if (g) g.click(); }, 1400);
+    });
+  }
+
+  // ---- floating annotation cards: credits pinned to the constellation, not a log list ----
+  function relVerb(t) { return t === "APPEARED_IN" ? "appears in" : t === "DIRECTED" ? "directed" : t === "WROTE" ? "wrote" : t.toLowerCase(); }
+
+  function spawnFloatCards() {
+    document.querySelectorAll(".fcard").forEach((c) => c.remove());
+    if (window.WitGraph && window.WitGraph.dropLeaders) window.WitGraph.dropLeaders();
+    state.floatCards = [];
+    const frame = document.querySelector(".graph-frame");
+    if (!frame || !state.facts.length) return;
+    state.facts.forEach((f, i) => {
+      const ev = (f.evidence || [])[0] || {};
+      const card = document.createElement("div");
+      card.className = "fcard" + ((state.withdrawn || []).includes(f.id) ? " torn" : "");
+      card.dataset.fact = f.id;
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-pressed", (state.withdrawn || []).includes(f.id) ? "true" : "false");
+      card.setAttribute("aria-label", ((state.withdrawn || []).includes(f.id) ? "restore" : "retract") + " this credit");
+      card.innerHTML = `<span class="frel">${f.type}</span><div class="fbody">${nameOf(f.from_id)} ${relVerb(f.type)} ${nameOf(f.to_id)}</div>${ev.quote ? `<div class="fquote">“${esc(ev.quote)}”</div>` : ""}<div class="fundo">retracted — tap to undo</div>`;
+      card.title = "tap to retract exactly this credit — again to undo";
+      frame.appendChild(card);
+      state.floatCards.push({ el: card, fid: f.id, i });
+    });
+    if (!state.floatRaf) floatLoop();
+  }
+
+  function floatLoop() {
+    state.floatRaf = requestAnimationFrame(floatLoop);
+    const cont = $("evidence-graph");
+    const svg = cont && cont.querySelector("svg");
+    const frame = document.querySelector(".graph-frame");
+    if (!svg || !frame || !window.WitGraph || !state.floatCards || !state.floatCards.length) return;
+    const vs = window.WitGraph.viewSize ? window.WitGraph.viewSize() : { w: 1060, h: 470 };
+    const rect = svg.getBoundingClientRect();
+    const frect = frame.getBoundingClientRect();
+    const scale = rect.width / vs.w;
+    const center = window.WitGraph.graphCenter ? window.WitGraph.graphCenter() : { x: vs.w / 2, y: vs.h / 2 };
+    for (const c of state.floatCards) {
+      const mid = window.WitGraph.edgeMid ? window.WitGraph.edgeMid(c.fid) : null;
+      if (!mid) { c.el.style.display = "none"; continue; }
+      c.el.style.display = "";
+      // engraving-plate annotation bands: cards sit in the top/bottom margins of the plate,
+      // leader lines dropping to their edge — never occluding the constellation itself.
+      // horizontal positions are slot-assigned per band (ordered by edge x) so cards never overlap.
+      const bandTop = (c.i % 2 === 0);
+      const mates = state.floatCards.filter((x) => (x.i % 2 === 0) === bandTop)
+        .map((x) => ({ x, m: window.WitGraph.edgeMid ? window.WitGraph.edgeMid(x.fid) : null }))
+        .filter((x) => x.m)
+        .sort((p, q) => p.m.mx - q.m.mx);
+      const slot = mates.findIndex((x) => x.x === c);
+      const nslots = Math.max(1, mates.length);
+      const margin = Math.min(150, vs.w * 0.13);
+      const span = vs.w - margin * 2;
+      let cx = margin + (nslots === 1 ? span / 2 : (slot / (nslots - 1)) * span);
+      const ch = c.el.offsetHeight || 96;
+      let cy = bandTop ? (ch / 2 + 10) : vs.h - (ch / 2 + 10);
+      c.el.style.left = (cx * scale + (rect.left - frect.left)) + "px";
+      c.el.style.top = (cy * scale + (rect.top - frect.top)) + "px";
+      if (window.WitGraph.leader) {
+        const torn = c.el.classList.contains("torn");
+        window.WitGraph.leader(c.fid, cx, cy + (bandTop ? ch / 2 - 4 : -(ch / 2 - 4)), !torn);
+      }
+    }
+  }
+
+  function syncFloatCards() {
+    if (!state.floatCards) return;
+    for (const c of state.floatCards) {
+      const torn = (state.withdrawn || []).includes(c.fid);
+      c.el.classList.toggle("torn", torn);
+      c.el.setAttribute("aria-pressed", torn ? "true" : "false");
+    }
   }
 
   const personRolesOf = (pid) => {
@@ -507,6 +608,8 @@
       if (!lost.length && !gained.length) impactHtml += `<p class="src">No extracted credit or evidence changed — same quotes, same character offsets, same source lines, compared exactly. Whether the answer itself is unchanged is shown by the re-run answer below, not assumed here.</p>`;
       state.impactHtml = impactHtml;
       io.innerHTML = impactHtml;
+      spawnFloatCards();
+      if (window.WitGraph) window.WitGraph.build(state.facts);
       if (state.selection.length === 2) runConnection();
       const ez = $("edit-zone");
       if (ez && !$("undo-edit")) {
@@ -525,6 +628,8 @@
       state.impactHtml = "";
       if (state.selection.length === 2) runConnection();
       renderExtraction();
+      spawnFloatCards();
+      if (window.WitGraph) window.WitGraph.build(state.facts);
       if (state.selection.length === 2) {
         state.selection.forEach((id) => {
           const b = document.querySelector(`[data-person="${id}"]`);
