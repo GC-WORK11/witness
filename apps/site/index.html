@@ -36,7 +36,7 @@ body{
   color:var(--ink);
   font-family:var(--serif);
   font-size:18.5px;
-  line-height:1.72;
+  line-height:1.6;
   font-optical-sizing:auto;
   -webkit-font-smoothing:antialiased;
 }
@@ -48,7 +48,7 @@ body{
   background:var(--green);
   overflow:hidden;
   pointer-events:none;
-  animation:loader-out 0.45s cubic-bezier(0.7,0,0.2,1) 1.85s forwards;
+  animation:loader-out 0.45s cubic-bezier(0.7,0,0.2,1) 2.55s forwards;
 }
 #loader::before{
   content:"";position:absolute;inset:0;
@@ -150,7 +150,7 @@ nav .links{display:flex;gap:26px}
 a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint);padding-bottom:2px}
 a:hover{border-bottom-color:var(--ink);color:var(--ink)}
 
-header{margin-top:92px;text-align:center}
+header{margin-top:64px;text-align:center}
 header h1{
   font-family:var(--display);
   font-weight:400;
@@ -168,7 +168,7 @@ header .byline{
 }
 header .venue{margin-top:12px;font-size:12.5px;color:var(--faint);font-style:italic}
 
-figure.plate{margin-top:68px}
+figure.plate{margin-top:44px}
 figure.plate img{display:block;width:100%;height:auto}
 figcaption{
   margin-top:20px;font-size:14.5px;font-style:italic;color:var(--soft);line-height:1.6;
@@ -178,12 +178,12 @@ figcaption .fig{
   color:var(--faint);margin-right:8px;
 }
 
-section{margin-top:88px}
+section{margin-top:60px}
 h2{
   font-family:var(--display);font-weight:400;font-size:34px;line-height:1.15;margin-bottom:24px;
 }
 h2 .no{font-size:15px;color:var(--faint);font-family:var(--serif);font-style:italic;margin-right:12px;vertical-align:6px}
-p+p{margin-top:1.15em}
+p+p{margin-top:1em}
 .small{font-size:15.5px;color:var(--soft);line-height:1.65}
 .mono{font-family:var(--mono);font-size:0.82em}
 .margin-note{font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
@@ -326,7 +326,7 @@ footer .fl{display:flex;gap:22px;font-size:12px;letter-spacing:0.16em;text-trans
   </header>
 
   <figure class="plate">
-    <img src="assets/hero-plate.jpg" alt="Ink-drawn graph on cream paper: nodes joined by straight edges into a triangular mesh, one triangle tinted by a sepia wash">
+    <img src="assets/hero-spheres.jpg" alt="Copperplate engraving: a constellation of nine ink-hatched spheres joined by curved edges into an organic graph, one sphere tinted sepia">
     <figcaption><span class="fig">Fig. 1</span>The evidence graph. Assertions join entities through typed edges; every edge stores the exact quote it came from, its character offsets, and the version of its source. Answers are computed over this structure, so a correction to one fact can be traced to every answer it affects.</figcaption>
   </figure>
 
@@ -479,7 +479,7 @@ python -m witness.quickstart</pre>
   loader.addEventListener('animationend', function(e){
     if (e.target === loader) kill();
   });
-  setTimeout(kill, 2900);
+  setTimeout(kill, 3600);
   var skip = function(){
     loader.style.animationDelay = '0s';
     loader.style.animationDuration = '0.3s';
