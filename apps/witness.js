@@ -177,8 +177,8 @@
       <p class="wg-kind">receipt — ${esc(f.type)}</p>
       <p class="wg-assert">${esc(nameOf(f.from_id))} ${esc(relPhrase(f.type))} ${esc(nameOf(f.to_id))}${retracted ? ' <span class="wg-retracted">— retracted</span>' : ""}</p>
       ${ev.quote ? `<blockquote>“${esc(ev.quote)}”</blockquote>` : ""}
-      <p class="wg-meta">exact bytes [${ev.start_offset ?? "?"}:${ev.end_offset ?? "?"}) · source: ${esc(src.title || "visitor-supplied")}</p>
-      <p class="wg-meta">this is the whole point — every assertion carries the exact passage it came from. tap the fact card in the list below to retract or restore it.</p>
+      <p class="wg-meta">character offsets [${ev.start_offset ?? "?"}:${ev.end_offset ?? "?"}) · source: ${esc(src.title || "visitor-supplied")}</p>
+      <p class="wg-meta">this is the whole point — extracted assertion evidence carries the exact passage it came from. tap the fact card in the list below to retract or restore it.</p>
     `);
   }
 

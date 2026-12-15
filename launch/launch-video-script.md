@@ -2,7 +2,7 @@
 
 Purpose: requirement 4 of the hackathon — "a launch video for the product to post on social media."
 Distinct from the technical walkthrough (requirement 3). This one is punchy, product-first, for X/LinkedIn.
-Claims-safety correction: the currently rendered `witness-launch-video.mp4` is **not safe to post as-is** because its narration repeats the misleading “over thirteen points” and one-command reproducibility claims. Use the corrected copy below and regenerate/replace the video before posting. No AI voiceover — Govinda's voice, energetic, casual — unless a corrected synthetic narration is explicitly re-rendered.
+Claims-safety status: the current rendered `witness-launch-video.mp4` is the audited v11 postable render. Do not use v10/v8/v6/v3 or older renders, whose narration/frames repeated misleading comparator and reproducibility claims. The copy below is the corrected source-script family; keep any future render aligned with it. No AI voiceover — Govinda's voice, energetic, casual — unless a corrected synthetic narration is explicitly re-rendered.
 
 ## Structure (75 seconds)
 
