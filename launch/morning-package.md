@@ -30,8 +30,8 @@
 1. Open https://witness-demo.onrender.com — the main page IS the playground.
 2. Click "load the worked example pair" → "Extract and connect". Watch the constellation bloom — facts appearing as edges LIVE. Say: "nothing hardcoded — this extraction just happened."
 3. **Click any edge in the constellation** — the receipt inspector opens: exact quote + character offsets. Say the line: "extracted assertion evidence carries its receipt — the verbatim source span it came from."
-4. Tap exactly two people to connect → the answer derives. Open the proof — exact lines.
-5. **The money shot**: tap an extracted credit to retract exactly that fact — watch the constellation ripple and the affected-answer analysis update live: what broke, what survived, what newly surfaced. Say: "one surgical repair instead of re-embedding everything — the exact large-scale cost ratio is still being measured, so I am not going to quote a fake multiplier."
+4. Tap exactly two people — Nebula Chen and Marcus Webb — then click “What Nebula Chen … made without Marcus Webb …”. The first answer is an honest empty because Marcus blocks the only Nebula film. Open the proof — exact lines.
+5. **The money shot**: tap Marcus’s extracted `APPEARED_IN Orbital Decay` credit to retract exactly that fact — watch the constellation ripple and the answer flip live: `Orbital Decay surfaced — previously excluded, now matching: an unseen winner`. Say: "one surgical repair instead of re-embedding everything — the exact large-scale cost ratio is still being measured, so I am not going to quote a fake multiplier."
 6. Tap again — undo restores it.
 7. Then quickly show https://witness-demo.onrender.com/app.html#recut — "the same engine as a consumer product: movie night for two" — run the Pulp Fiction / Fight Club path if time allows, or just show it and move on.
 8. Close on https://witness-demo.onrender.com/site/ — "and the whole thing is open source — the frozen core benchmark reproduces byte-exactly with make eval."
