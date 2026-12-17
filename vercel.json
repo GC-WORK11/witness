@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "sh deploy/build-vercel.sh",
+  "functions": {
+    "index.py": {
+      "memory": 2048,
+      "maxDuration": 60,
+      "excludeFiles": "{.github/**,apps/**,artifacts/**,benchmark/**,contracts/**,data/**,deploy/**,docs/**,evidence/**,launch/**,licenses/**,scripts/**,tests/**,witness-sdk/**}"
+    }
+  }
+}

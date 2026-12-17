@@ -39,8 +39,9 @@ async def deployment_meta():
 
 
 # local-harness convenience: serve the static bundle when public/ is present.
-# On Vercel this mount is unreachable (platform static hosting handles non-/v1 paths first).
-_public = os.path.join(os.path.dirname(HERE), 'public')
-if os.path.isdir(_public):
+# Vercel serves public/ at the platform edge; mounting it there would bypass the CDN.
+_public_candidates = (os.path.join(HERE, 'public'), os.path.join(os.path.dirname(HERE), 'public'))
+_public = next((p for p in _public_candidates if os.path.isdir(p)), None)
+if _public and not os.environ.get('VERCEL'):
     from fastapi.staticfiles import StaticFiles
     app.mount('/', StaticFiles(directory=_public, html=True), name='static')
