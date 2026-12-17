@@ -18,3 +18,5 @@ witness-source-*.tar.gz
 /public/
 /witness/
 /snapshot_identity.py
+.vercel
+.env*
