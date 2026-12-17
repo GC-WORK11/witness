@@ -27,13 +27,6 @@ cp -R witness-sdk/witness witness
 cp scripts/snapshot_identity.py snapshot_identity.py
 
 # Static runtime layout mirrors deploy/Dockerfile exactly.
-mkdir public
-cp apps/index.html public/playground.html
-cp apps/app.html apps/app.js apps/films-data.js apps/api-client.js apps/config.js apps/witness.js apps/graphviz.js public/
-cp -r apps/verdict public/verdict
-cp apps/site/index.html public/index.html
-cp -r apps/site/assets public/assets
-mkdir public/site
-cp -r apps/site/. public/site/
+sh deploy/build-static.sh
 
 echo "vercel runtime assembled"
