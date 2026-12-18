@@ -10,7 +10,17 @@ import subprocess
 import time
 import urllib.request
 
-BUNDLE = os.environ.get('WITNESS_HYDRA_BUNDLE', os.path.join(os.path.dirname(__file__), '..', 'hydra'))
+def _default_bundle():
+    here = os.path.dirname(os.path.abspath(__file__))
+    # Docker/package layout: api/hydra_sidecar.py beside ../hydra.
+    # Vercel root-entrypoint layout: hydra_sidecar.py beside ./hydra.
+    for cand in (os.path.join(here, '..', 'hydra'), os.path.join(here, 'hydra')):
+        if os.path.exists(os.path.join(cand, 'graph-node')):
+            return os.path.abspath(cand)
+    return os.path.abspath(os.path.join(here, '..', 'hydra'))
+
+
+BUNDLE = os.environ.get('WITNESS_HYDRA_BUNDLE', _default_bundle())
 SCRATCH = os.environ.get('WITNESS_HYDRA_SCRATCH', '/tmp/hydra-live')
 import random as _random
 _default_port = _random.randint(20000, 59999)

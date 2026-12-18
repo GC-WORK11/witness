@@ -13,3 +13,10 @@ benchmark/evidence/hotpotqa-frozen-rankings-v1/*.jsonl
 !benchmark/evidence/hotpotqa-frozen-rankings-v1/*.jsonl.zst
 benchmark/evidence/hotpotqa-alpha075-depth1000-perquery-v2/*-ranks.jsonl
 witness-source-*.tar.gz
+/.vercel/
+/hydra/
+/public/
+/witness/
+/snapshot_identity.py
+.vercel
+.env*

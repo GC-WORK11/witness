@@ -1,0 +1,9 @@
+/.vercel/
+/hydra/
+/witness/
+/snapshot_identity.py
+/artifacts/
+/benchmark/
+/data/
+/evidence/
+/launch/
